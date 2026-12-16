@@ -1,0 +1,198 @@
+//
+// Masterblazer
+//
+desc[lec-masterblazer]:
+
+name = Masterblazer
+icon = lec-masterblazer.png
+machine = pc
+osenv = dos
+ramkb = 4096
+fixdivover = true
+mips = $(MIPS_386DX_33)
+rootpath = C:\MASTER
+launch = $(rootpath)\MASTER.EXE$(CMDLINE_VIDEO)$(CMDLINE_AUDIO)
+filter = lucasfilm, action
+
+//
+// filesystem
+//
+mount[]: vpath = C:\;         srcpath = $(ifsdeltapath); writable = true
+mount[]: vpath = $(rootpath); srcpath = $(ifsinstallpath)
+
+//
+// graphics configuration
+//
+config[graphics]:
+    title = Graphics Configuration
+    option[ega]: name = $(EGA_NAME); videohw = vga; CMDLINE_VIDEO = $(SPACE)e
+    option[vga]: name = $(VGA_NAME); videohw = vga; CMDLINE_VIDEO = $(NULL); priority = 1
+end
+
+//
+// sound configuration
+//
+config[sound]:
+    title = Sound Configuration
+    option[speaker]: name = $(SPEAKER_NAME); audiohw = speaker; CMDLINE_AUDIO = $(SPACE)p
+    option[adlib]:   name = $(ADLIB_NAME);   audiohw = adlib;   CMDLINE_AUDIO = $(NULL); priority = 1
+end
+
+//
+// copy protection
+//
+$(include cp-masterblazer.inc)
+
+//
+// English
+//
+game[pc-1.0-en]:
+    name = English
+    anchorfile = BALL_V.SPR
+    file[]: crc = 5680d661; size =     25570; name = BALLV.EXE
+    file[]: crc = 5d9e3146; size =      8664; name = BALL_V.SPR
+    file[]: crc = 12bb86c4; size =     14867; name = COMPV.EXE
+    file[]: crc = 024b8647; size =      9348; name = DATAE.PCK
+    file[]: crc = dc89e68f; size =     11652; name = DATAV.PCK
+    file[]: crc = d686eb1d; size =     14624; name = DEMOV.EXE
+    file[]: crc = 56076c4d; size =       128; name = DISK.DAT
+    file[]: crc = ba6b8fc6; size =       128; name = DISK1.DAT
+    file[]: crc = 56076c4d; size =       128; name = DISK3.DAT
+    file[]: crc = cdff986e; size =       128; name = DISK5.DAT
+    file[]: crc = 81dbbc04; size =       128; name = DISKM.DAT
+    file[]: crc = 1d04379f; size =      3696; name = DITEM_V.SPR
+    file[]: crc = 9422dbed; size =      5868; name = DPIC_V.GFX
+    file[]: crc = 2b4ed479; size =      1312; name = GAME.DAT
+    file[]: crc = 95ee23d6; size =     14192; name = GOAL_V.SPR
+    file[]: crc = fe88e54e; size =       512; name = HICHAR_E.GFX
+    file[]: crc = 615f7d32; size =     12696; name = HIPIC_V.GFX
+    file[]: crc = 2403151d; size =       256; name = HIROTO_V.SPR
+    file[]: crc = 5bb960a6; size =     13153; name = HIV.EXE
+    file[]: crc = 83407d41; size =     14990; name = INSTALL.EXE
+    file[]: crc = 859ebf08; size =      7210; name = INTRO.EXE
+    file[]:                                   name = LIESMICH.DOC; optional = true
+    file[]: crc = ba4ab635; size =      5120; name = LOGO_E.GFX
+    file[]: crc = dccad301; size =      5120; name = LOGO_V.GFX
+    file[]: crc = b75b83fe; size =      4568; name = LPIC_E.GFX
+    file[]: crc = a5493e5f; size =      6964; name = LPIC_V.GFX
+    file[]: crc = 9ea5c27b; size =       132; name = LSTAR_E.SPR
+    file[]: crc = 98b1af11; size =       144; name = LSTAR_V.SPR
+    file[]: crc = c4d13e59; size =     10891; name = LUCASE.EXE
+    file[]: crc = 9f16f968; size =     10715; name = LUCASV.EXE
+    file[]: crc = 40a100d5; size =     24632; name = MASTER.EXE
+    file[]: crc = c0231d97; size =      2122; name = MCE.BIN
+    file[]: crc = 4e37045a; size =       512; name = MCHAR_E.GFX
+    file[]: crc = 27a2ac29; size =      2188; name = MCV.BIN
+    file[]: crc = 3c7cb490; size =      2748; name = MENU2_V.GFX
+    file[]: crc = f9ef4146; size =      4092; name = MENU_V.GFX
+    file[]: crc = 66278823; size =      2564; name = PIECE1.ADL
+    file[]: crc = 697a40e4; size =      1044; name = PIECE1.WAR
+    file[]: crc = 4318d4fc; size =      2036; name = PIECE10.ADL
+    file[]: crc = 1a60e4f1; size =       916; name = PIECE10.WAR
+    file[]: crc = 26c0c1ae; size =      2224; name = PIECE11.ADL
+    file[]: crc = f36c701d; size =       848; name = PIECE11.WAR
+    file[]: crc = 7c5b8b99; size =     15156; name = PIECE12.ADL
+    file[]: crc = cc45aa88; size =      8208; name = PIECE12.WAR
+    file[]: crc = 7a4da399; size =       353; name = PIECE13.ADL
+    file[]: crc = 4c03b320; size =       255; name = PIECE13.WAR
+    file[]: crc = ab73d996; size =       353; name = PIECE15.ADL
+    file[]: crc = 64d6ebe3; size =       254; name = PIECE15.WAR
+    file[]: crc = fd47a53c; size =      3868; name = PIECE2.ADL
+    file[]: crc = ba353f64; size =      1504; name = PIECE2.WAR
+    file[]: crc = 62c639e9; size =      5344; name = PIECE3.ADL
+    file[]: crc = ead95903; size =      2032; name = PIECE3.WAR
+    file[]: crc = 550e73a0; size =      3188; name = PIECE5.ADL
+    file[]: crc = 459e33ff; size =      1156; name = PIECE5.WAR
+    file[]: crc = 2a69733b; size =      8932; name = PIECE6.ADL
+    file[]: crc = 295d7e31; size =      1836; name = PIECE6.WAR
+    file[]: crc = 850bed42; size =      8028; name = PIECE7.ADL
+    file[]: crc = 2d832b57; size =      3180; name = PIECE7.WAR
+    file[]: crc = fbb57395; size =      1436; name = PIECE8.ADL
+    file[]: crc = b90b576f; size =       580; name = PIECE8.WAR
+    file[]: crc = 990b4a96; size =      1660; name = PIECE9.ADL
+    file[]: crc = bf5743e7; size =       932; name = PIECE9.WAR
+    file[]: crc = 42b1b883; size =     22452; name = RACEV.EXE
+    file[]:                                   name = README.DOC
+    file[]: crc = 54313116; size =     18396; name = ROTOBA_V.SPR
+    file[]: crc = 962405ff; size =     26452; name = ROTOFR_V.SPR
+    file[]: crc = da3d1337; size =      9648; name = ROTOFT_V.SPR
+    file[]: crc = 50583051; size =     26036; name = ROTOLE_V.SPR
+    file[]: crc = c4bb5f05; size =     23928; name = ROTORI_V.SPR
+    file[]: crc = 31932932; size =     10768; name = SBGND_V.GFX
+    file[]: crc = 425b29d5; size =       512; name = SCHAR.GFX
+    file[]: crc = e136d2c4; size =       724; name = SELSPR_V.SPR
+    file[]: crc = d8b21701; size =     12110; name = SELV.EXE
+    file[]: crc = c26f5448; size =      8832; name = SICON_V.GFX
+    file[]: crc = 8623e3da; size =       944; name = SKY.DAT
+    file[]: crc = 51a1d679; size =     21980; name = SROCK1_V.GFX
+    file[]: crc = 389ae050; size =     21660; name = SROCK2_V.GFX
+    file[]: crc = 1f24e652; size =     22984; name = SROCK3_V.GFX
+    file[]: crc = d072f842; size =     21780; name = SROCK4_V.GFX
+    file[]: crc = f54f181b; size =      6856; name = TANI1_V.GFX
+    file[]: crc = 5bc2c580; size =      8408; name = TANI2_V.GFX
+    file[]: crc = 7cfd441d; size =     10044; name = TBGND_V.GFX
+    file[]: crc = 6ef9a2f3; size =       480; name = TEXTF_E.GFX
+    file[]: crc = 969c843a; size =       504; name = TEXTF_V.GFX
+    file[]: crc = eaa688c4; size =      4072; name = TITELC_V.GFX
+    file[]: crc = 7ba33906; size =     12159; name = TITELV.EXE
+    file[]: crc = 4d517462; size =     22420; name = TITEL_V.GFX
+
+    file[]: crc = b8d31d9c; size =     24337; name = BALLE.EXE
+    file[]: crc = f63ea504; size =      8940; name = BALLL_E.SPR
+    file[]: crc = bf11a95d; size =      8708; name = BALLN_E.SPR
+    file[]: crc = abec7e75; size =      6600; name = BALLR_E.SPR
+    file[]: crc = 5ee8e979; size =     15119; name = COMPE.EXE
+    file[]: crc = b96ca5c1; size =     14576; name = DEMOE.EXE
+    file[]: crc = 1321d2f5; size =      2596; name = DITEM_E.SPR
+    file[]: crc = b9cdfdf6; size =      4384; name = DPIC_E.GFX
+    file[]: crc = 0083d2e6; size =     16064; name = GOAL_E.SPR
+    file[]: crc = ef9e3eea; size =     12369; name = HIE.EXE
+    file[]: crc = 4e12ba8c; size =      8640; name = HIPIC_E.GFX
+    file[]: crc = 3763fb27; size =       256; name = HIROTO_E.SPR
+    file[]: crc = 61629299; size =      3320; name = MENU2_E.GFX
+    file[]: crc = 158a91d9; size =      4760; name = MENU_E.GFX
+    file[]: crc = d3960fcb; size =      3904; name = MMON_E.GFX
+    file[]: crc = dc8766ab; size =      5752; name = MMON_V.GFX
+    file[]: crc = 92e1c02d; size =      9544; name = MPIC1_E.GFX
+    file[]: crc = 2e023b56; size =      6384; name = MPIC1_V.GFX
+    file[]: crc = 1d3bdeb1; size =     10968; name = MPIC2_E.GFX
+    file[]: crc = 455ac370; size =      7156; name = MPIC2_V.GFX
+    file[]: crc = 2d934254; size =      8960; name = MPIC3_V.GFX
+    file[]: crc = 988a9a75; size =      5608; name = MPIC4_V.GFX
+    file[]: crc = 9c63b244; size =     12537; name = MUSE.EXE
+    file[]: crc = 99c82832; size =     12745; name = MUSV.EXE
+    file[]: crc = 1a121be2; size =      2624; name = PIECE4.ADL
+    file[]: crc = af852435; size =      1332; name = PIECE4.WAR
+    file[]: crc = 09049907; size =     21151; name = RACEE.EXE
+    file[]: crc = f11dc0c9; size =     16500; name = ROTOBA_E.SPR
+    file[]: crc = 9b1185a9; size =     25608; name = ROTOFR_E.SPR
+    file[]: crc = 02e5693d; size =     10012; name = ROTOFT_E.SPR
+    file[]: crc = 37f4f818; size =     28060; name = ROTOLE_E.SPR
+    file[]: crc = bcf9cbda; size =     24260; name = ROTORI_E.SPR
+    file[]: crc = 39d5c66f; size =      8812; name = SBGND_E.GFX
+    file[]: crc = 04ad8f71; size =     12414; name = SELE.EXE
+    file[]: crc = 91c9cf7f; size =       944; name = SELSPR_E.SPR
+    file[]: crc = 0e25265d; size =      9128; name = SICON_E.GFX
+    file[]: crc = a2cd2a01; size =     22044; name = SROCK1_E.GFX
+    file[]: crc = 31a92ff1; size =     22408; name = SROCK2_E.GFX
+    file[]: crc = 89963297; size =     22620; name = SROCK3_E.GFX
+    file[]: crc = b8a5ec9a; size =     14860; name = TANI_E.SPR
+    file[]: crc = d3dbdd0b; size =      8436; name = TBGND_E.GFX
+    file[]: crc = 0a7a9b17; size =      6420; name = TITELC_E.GFX
+    file[]: crc = b8d387f8; size =     11757; name = TITELE.EXE
+    file[]: crc = e3bfdf8a; size =      9320; name = TITEL_E.GFX
+end
+
+//
+// English (Top Shots release)
+// This version has the copy protection removed
+//
+game[pc-1.0-en-topshots]:
+    name = English (Top Shots release)
+    imports = pc-1.0-en
+    file[]: crc = a35b1b4f; size =     42710; name = MASTER.EXE
+    file[]: crc = cdff986e; size =       128; name = DISK.DAT
+    file[]: crc = b2584267; size =       322; name = HIGHSCOR.BLZ; optional = true
+end
+
+end

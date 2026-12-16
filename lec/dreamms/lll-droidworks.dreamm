@@ -1,0 +1,302 @@
+//
+// Star Wars: DroidWorks
+//
+desc[lll-droidworks]:
+
+name = Star Wars: DroidWorks
+icon = lll-droidworks.png
+machine = pc
+osenv = windows
+rootpath = C:\Program Files\Lucas Learning\Star Wars DroidWorks
+launch = "$(rootpath)\DroidWorks.exe"
+filter = lucaslearning, kids, starwars
+
+//
+// filesystem
+//
+mount[]: vpath = C:\;          srcpath = $(ifsdeltapath); writable = true
+mount[]: vpath = $(rootpath);  srcpath = $(ifsinstallpath)
+mount[]: vpath = D:\;          srcpath = $(ifsinstallpath)
+
+//
+// frame limiting
+//
+config[framelimit]:
+    title = Frame Limiting
+    option[0]:      name = None
+    option[60]:     name = 60fps; kludge = droidworks15
+    option[30]:     name = 30fps; kludge = droidworks32
+    option[20]:     name = 20fps; kludge = droidworks49; priority = 1
+    option[15]:     name = 15fps; kludge = droidworks65
+    option[12]:     name = 12fps; kludge = droidworks82
+end
+
+//
+// message about limiting
+//
+warning[limiter]:
+    text = The physics in this game will break on modern fast computers. Use the Frame Limiting configuration setting to reduce the speed if you find that you are unable to complete puzzles due to physics issues.
+end
+
+//
+// registry
+//
+REGISTRY = [[[$(CRLF)
+    REGEDIT4
+    [HKEY_LOCAL_MACHINE\Software\Lucas Learning Ltd\Star Wars DroidWorks\1.0]
+    "InstallPath"="$$(rootpath)"
+    "Internet"="Enabled"
+    "SourcePath"="D:\\"
+]]]
+
+//
+// initialization script
+//
+script[init]:
+    code = [[[$(CRLF)
+        // import registry
+        winregistry_import_raw("$$(REGISTRY)");
+
+        // set CD volume label
+        drive_set_label("D", "DroidWorks");
+    ]]]
+end
+
+//
+// English
+//
+game[pc-1.0-en]:
+    name = English
+    anchorfile = dwStream.gob
+    file[]: crc = bf8d1c21; size =   1299968; name = DroidWorks.exe
+    file[]: crc = 1aa9ee9a; size = 174259022; name = dwCD.gob
+    file[]: crc = b23ea240; size =  49836177; name = dwHD.gob
+    file[]: crc = 9c7914bf; size =  12896041; name = dwMin.gob
+    file[]: crc = f11ec239; size =  19328518; name = dwStream.gob
+    file[]: crc = 5778c183; size =    279552; name = Launch.exe
+    file[]: crc = 4a8accd5; size =        56; name = Lucas Learning.url
+    file[]:                                   name = Readme.txt
+    file[]:                                   name = Troubleshooting Guide.doc
+    file[]: crc = 4e3643e5; size =   8168192; name = Movie\Complete_A.san
+    file[]: crc = 9941e4ae; size =   8628558; name = Movie\Complete_B.san
+    file[]: crc = 8a70cd78; size =   8120762; name = Movie\Complete_C.san
+    file[]: crc = 8598ce92; size =   9980248; name = Movie\Congrats_A.san
+    file[]: crc = 74e7a6fa; size =   8654542; name = Movie\Congrats_B.san
+    file[]: crc = c5a4b6f4; size =  14229874; name = Movie\Crystal01.san
+    file[]: crc = d8c03c0d; size =  11668758; name = Movie\CrystAL02.san
+    file[]: crc = f6a2acc5; size =  12937082; name = Movie\Crystal03.san
+    file[]: crc = 2df0b4d5; size =  11041426; name = Movie\Data.san
+    file[]: crc = b419979c; size =    280158; name = Movie\DROIDS.SAN
+    file[]: crc = 86948c37; size =  16713814; name = Movie\Ending.san
+    file[]: crc = 92fda641; size =   1770266; name = Movie\JawaOut.san
+    file[]: crc = 6f2faf03; size =   1321388; name = Movie\Lllogo.san
+    file[]: crc = af3268b1; size =  36372178; name = Movie\Opening.san
+    file[]: crc = 9fb2e22f; size =   1696186; name = Movie\OSTART.SAN
+    file[]: crc = 3ba5823f; size =   1693402; name = Movie\OStart2.san
+    file[]: crc = ca80abda; size =   6627802; name = Movie\RefIntro.san
+    file[]: crc = dcba1e4b; size =   1976380; name = Movie\REFROOM.SAN
+    file[]: crc = 45f6ba39; size =   1585468; name = Movie\RStart.san
+    file[]: crc = 9735b06d; size =   6587554; name = Movie\SEcrystal01.san
+    file[]: crc = 1c7d7e28; size =   5841432; name = Movie\SEcrystal02.san
+    file[]: crc = bfb5aeb7; size =   6724342; name = Movie\SEcrystal03.san
+    file[]: crc = d40f7a23; size =   3170102; name = Movie\SignIn.san
+    file[]: crc = 2ffcdf12; size =  18436576; name = Movie\SJcrystal02.san
+    file[]: crc = 7cadb8c6; size =  13402830; name = Movie\Swcrystal01.san
+    file[]: crc = b766ca72; size =   5494944; name = Movie\Swcrystal03.san
+    file[]: crc = 53370125; size =    926554; name = Movie\WSTART.SAN
+    file[]: name = CDDA.SOU; cdda = 94/90/102/58/60/53/72/59/56/84/83/69
+end
+
+//
+// German
+//
+game[pc-1.0-de]:
+    name = German
+    anchorfile = dwStream.gob
+    safedisc = 1d930487
+    file[]: crc = 102cb09d; size =    308278; name = BBRD1.BMP
+    file[]: crc = 8cc2401b; size =    308278; name = BBRD2.BMP
+    file[]: crc = 7ebd6add; size =    308278; name = BBRD3.BMP
+    file[]: crc = 75ebe88c; size =    326426; name = BBRD4.BMP
+    file[]: crc = 1a1cb63b; size =    308278; name = BBRD5.BMP
+    file[]: crc = 89ca12ae; size =    308278; name = BBRD6.BMP
+    file[]: crc = d7971928; size =       111; name = DATA.TAG
+    file[]: crc = 13f71bd4; size =    239491; name = DROIDWORKS.EXE
+    file[]: crc = e6fd3121; size =   1300480; name = DROIDWORKS.icd
+    file[]: crc = 49b8cbb6; size = 171288765; name = DWCD.GOB
+    file[]: crc = b84ee84e; size =  47521165; name = DWHD.GOB
+    file[]: crc = fac97e67; size =  12927941; name = DWMIN.GOB
+    file[]: crc = b6a4237e; size =  19328518; name = DWSTREAM.GOB
+    file[]: crc = ba7ee667; size =      4557; name = LANG.DAT
+    file[]: crc = 3f6f79ec; size =    208896; name = LAUNCH.EXE
+    file[]: crc = eab638d1; size =    177656; name = LAUNCHER.BMP
+    file[]: crc = 4e2c80dc; size =        54; name = LAUNCHER.INI
+    file[]: crc = 7a95834b; size =     18130; name = LAUNCHER.TAB
+    file[]: crc = f4dcd791; size =       334; name = LAYOUT.BIN
+    file[]: crc = f9edc7a9; size =       417; name = OS.DAT
+    file[]: crc = 2c3be8ab; size =     48128; name = POLYGLOT.DLL
+    file[]: crc = 1dd7714d; size =    308278; name = SCRN_01.BMP
+    file[]: crc = e53ff245; size =     32278; name = SMALLBOX.BMP
+    file[]: crc = ad632814; size =   8305004; name = MOVIE\Complete_A.san
+    file[]: crc = a94da929; size =   8765256; name = MOVIE\Complete_B.san
+    file[]: crc = 21b93e39; size =   8227816; name = MOVIE\Complete_C.san
+    file[]: crc = 00c605bb; size =   9989962; name = MOVIE\Congrats_A.san
+    file[]: crc = 999427dd; size =   8661652; name = MOVIE\Congrats_B.san
+    file[]: crc = 88c81fa6; size =  14241986; name = MOVIE\Crystal01.san
+    file[]: crc = 8c38acab; size =  11678502; name = MOVIE\Crystal02.san
+    file[]: crc = 2b4d8adb; size =  12949058; name = MOVIE\Crystal03.san
+    file[]: crc = 9f40aa31; size =  11050986; name = MOVIE\DATA.SAN
+    file[]: crc = cea6b376; size =    342754; name = MOVIE\DROIDS.SAN
+    file[]: crc = 9e7f450b; size =  16731010; name = MOVIE\ENDING.SAN
+    file[]: crc = 92fda641; size =   1770266; name = MOVIE\JAWAOUT.SAN
+    file[]: crc = 6f2faf03; size =   1321388; name = MOVIE\LLLOGO.SAN
+    file[]: crc = e7957a32; size =  36416516; name = MOVIE\OPENING.SAN
+    file[]: crc = 9fb2e22f; size =   1696186; name = MOVIE\OSTART.SAN
+    file[]: crc = 3ba5823f; size =   1693402; name = MOVIE\OSTART2.SAN
+    file[]: crc = 890dfe8e; size =   6634798; name = MOVIE\REFINTRO.SAN
+    file[]: crc = 7f5edb03; size =   1981230; name = MOVIE\REFROOM.SAN
+    file[]: crc = 45f6ba39; size =   1585468; name = MOVIE\RSTART.SAN
+    file[]: crc = 701b8188; size =   6597170; name = MOVIE\SECrystal01.san
+    file[]: crc = 4808630e; size =   5848594; name = MOVIE\SECrystal02.san
+    file[]: crc = 2eb124d0; size =   6728926; name = MOVIE\SECrystal03.san
+    file[]: crc = d573f82e; size =   3179580; name = MOVIE\SIGNIN.SAN
+    file[]: crc = 1ceb1acb; size =  18451142; name = MOVIE\SJCrystal02.san
+    file[]: crc = 7cadb8c6; size =  13402830; name = MOVIE\Swcrystal01.san
+    file[]: crc = 450a2d28; size =   5502208; name = MOVIE\SWCrystal03.san
+    file[]: crc = 53370125; size =    926554; name = MOVIE\WSTART.SAN
+end
+
+//
+// French
+//
+game[pc-1.0-fr]:
+    name = French
+    anchorfile = dwStream.gob
+    file[]: crc = 102cb09d; size =    308278; name = BBRD1.BMP
+    file[]: crc = 8cc2401b; size =    308278; name = BBRD2.BMP
+    file[]: crc = 7ebd6add; size =    308278; name = BBRD3.BMP
+    file[]: crc = 75ebe88c; size =    326426; name = BBRD4.BMP
+    file[]: crc = 1a1cb63b; size =    308278; name = BBRD5.BMP
+    file[]: crc = 89ca12ae; size =    308278; name = BBRD6.BMP
+    file[]: crc = c7e32be4; size =       112; name = DATA.TAG
+    file[]: crc = 7b8d3620; size =   1299968; name = DROIDWORKS.EXE
+    file[]: crc = d1aa20d2; size = 180879926; name = DWCD.GOB
+    file[]: crc = 170d0411; size =  51068318; name = DWHD.GOB
+    file[]: crc = a60c86cb; size =  12897592; name = DWMIN.GOB
+    file[]: crc = 434eebe5; size =  19309036; name = DWSTREAM.GOB
+    file[]: crc = ba7ee667; size =      4557; name = LANG.DAT
+    file[]: crc = 3f6f79ec; size =    208896; name = LAUNCH.EXE
+    file[]: crc = 6a301391; size =    177656; name = LAUNCHER.BMP
+    file[]: crc = 83864cb3; size =        55; name = LAUNCHER.INI
+    file[]: crc = 291d58a3; size =     17376; name = LAUNCHER.TAB
+    file[]: crc = f4dcd791; size =       334; name = LAYOUT.BIN
+    file[]: crc = f9edc7a9; size =       417; name = OS.DAT
+    file[]: crc = 2c3be8ab; size =     48128; name = POLYGLOT.DLL
+    file[]:                                   name = README.TXT
+    file[]: crc = 1dd7714d; size =    308278; name = SCRN_01.BMP
+    file[]: crc = 54d026f1; size =     32278; name = SMALLBOX.BMP
+    file[]: crc = a1fc2a06; size =   8304828; name = MOVIE\COMPLETE_A.SAN
+    file[]: crc = 55a3db3e; size =   8765300; name = MOVIE\COMPLETE_B.SAN
+    file[]: crc = e137c05b; size =   8227838; name = MOVIE\COMPLETE_C.SAN
+    file[]: crc = 4c8f20bc; size =   9990002; name = MOVIE\CONGRATS_A.SAN
+    file[]: crc = bedef7ec; size =   8661782; name = MOVIE\CONGRATS_B.SAN
+    file[]: crc = 7c524bc5; size =  14242064; name = MOVIE\CRYSTAL01.SAN
+    file[]: crc = 828cc8bf; size =  11678716; name = MOVIE\CRYSTAL02.SAN
+    file[]: crc = 83859bea; size =  12949256; name = MOVIE\CRYSTAL03.SAN
+    file[]: crc = 3bd90e5c; size =  11051050; name = MOVIE\DATA.SAN
+    file[]: crc = eaa64f12; size =    342754; name = MOVIE\DROIDS.SAN
+    file[]: crc = 8cba14da; size =  16730834; name = MOVIE\ENDING.SAN
+    file[]: crc = 92fda641; size =   1770266; name = MOVIE\JAWAOUT.SAN
+    file[]: crc = 6f2faf03; size =   1321388; name = MOVIE\LLLOGO.SAN
+    file[]: crc = 9fee732b; size =  36418578; name = MOVIE\OPENING.SAN
+    file[]: crc = 9fb2e22f; size =   1696186; name = MOVIE\OSTART.SAN
+    file[]: crc = 3ba5823f; size =   1693402; name = MOVIE\OSTART2.SAN
+    file[]: crc = 78f570b0; size =   6635002; name = MOVIE\REFINTRO.SAN
+    file[]: crc = 35112617; size =   1981238; name = MOVIE\REFROOM.SAN
+    file[]: crc = 45f6ba39; size =   1585468; name = MOVIE\RSTART.SAN
+    file[]: crc = d9c71645; size =   6597268; name = MOVIE\SECRYSTAL01.SAN
+    file[]: crc = 2fe8217c; size =   5848686; name = MOVIE\SECRYSTAL02.SAN
+    file[]: crc = 0b7b8921; size =   6729076; name = MOVIE\SECRYSTAL03.SAN
+    file[]: crc = 261e3da3; size =   3179518; name = MOVIE\SIGNIN.SAN
+    file[]: crc = 34b0f3c5; size =  18451220; name = MOVIE\SJCRYSTAL02.SAN
+    file[]: crc = 7cadb8c6; size =  13402830; name = MOVIE\SWCRYSTAL01.SAN
+    file[]: crc = 17c414e9; size =   5502306; name = MOVIE\SWCRYSTAL03.SAN
+    file[]: crc = 53370125; size =    926554; name = MOVIE\WSTART.SAN
+end
+
+//
+// English Demo (9/18/1998)
+//
+// Sources:
+//   Redump: Star Wars - Episode I - The Gungan Frontier (USA)
+//
+demo[pc-en-demo-19980918]:
+    name = English Demo (1998-09-18)
+    anchorfile = DroidsDemo.exe
+    launch = "$(rootpath)\DroidsDemo.exe"
+    file[]: crc = 8a70cd78; size =   8120762; name = Complete_C.san
+    file[]: crc = b419979c; size =    280158; name = Droids.san
+    file[]: crc = a274e9d9; size =   1298432; name = DroidsDemo.exe
+    file[]: crc = ab37561b; size =  31068085; name = dwCD.gob
+    file[]: crc = adaab545; size =   4922956; name = dwStream.gob
+    file[]: crc = 6f2faf03; size =   1321388; name = Lllogo.san
+    file[]: crc = 209fc342; size =   4947344; name = Opening.san
+    file[]:                                   name = Readme.txt
+end
+
+//
+// English Demo (4/1/99)
+//
+// Sources:
+//   Redump: Star Wars - Pit Droids (Europe)
+//   Redump: Star Wars - Pit Droids (USA) (Rerelease)
+//   Redump: Star Wars - Pit Droids (USA)
+//
+demo[pc-en-demo-19990401]:
+    name = English Demo (1999-04-01)
+    imports = pc-en-demo-19980918
+    file[]: crc = e473e9e0; size =  31074241; name = dwCD.gob
+    file[]: crc = c715fdb8; size =   4922956; name = dwStream.gob
+end
+
+//
+// French Demo
+//
+// Sources:
+//   Archive.org: Star Wars - Pit Droids (Droides Mecanos) FR, https://archive.org/details/star-wars-pit-droids-droides-mecanos-fr
+//
+demo[pc-fr-demo]:
+    name = French Demo
+    anchorfile = DroidsDemo.exe
+    launch = "$(rootpath)\DroidsDemo.exe"
+    file[]: crc = e137c05b; size =   8227838; name = COMPLETE_C.SAN
+    file[]: crc = eaa64f12; size =    342754; name = DROIDS.SAN
+    file[]: crc = 438f9935; size =   1257472; name = DROIDSDEMO.EXE
+    file[]: crc = 2ef1c7e8; size =  31105764; name = DWCD.GOB
+    file[]: crc = adaab545; size =   4922956; name = DWSTREAM.GOB
+    file[]: crc = 6f2faf03; size =   1321388; name = LLLOGO.SAN
+    file[]: crc = fc781464; size =   4959646; name = OPENING.SAN
+    file[]:                                   name = Readme.txt
+end
+
+//
+// German Demo
+//
+// Sources:
+//   Archive.org: Star Wars Pit Droids German, https://archive.org/details/star-wars-pit-droids-german
+//
+demo[pc-de-demo]:
+    name = German Demo
+    anchorfile = DroidsDemo.exe
+    launch = "$(rootpath)\DroidsDemo.exe"
+    file[]: crc = 21b93e39; size =   8227816; name = COMPLETE_C.SAN
+    file[]: crc = cea6b376; size =    342754; name = DROIDS.SAN
+    file[]: crc = 438f9935; size =   1257472; name = DROIDSDEMO.EXE
+    file[]: crc = 85624eff; size =  31039441; name = DWCD.GOB
+    file[]: crc = adaab545; size =   4922956; name = DWSTREAM.GOB
+    file[]: crc = 6f2faf03; size =   1321388; name = LLLOGO.SAN
+    file[]: crc = dcaeaa16; size =   4959698; name = OPENING.SAN
+    file[]:                                   name = Readme.txt
+end
+
+end

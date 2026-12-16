@@ -1,0 +1,533 @@
+//
+// Star Wars: Screen Entertainment
+//
+desc[lec-swse]:
+
+name = Star Wars: Screen Entertainment
+icon = lec-swse.png
+machine = pc
+osenv = windows 3.1
+winres = 640x480x32
+mips = $(MIPS_486DX4_100)
+rootpath = C:\SAVER
+launch = "$(rootpath)\INTERMIS.EXE"
+filter = lucasarts, multimedia, starwars
+
+//
+// frame limiting
+//
+config[framelimit]:
+    title = Frame Limiting
+    option[0]:      name = None
+    option[60]:     name = 60fps; kludge = swse15
+    option[30]:     name = 30fps; kludge = swse32; priority = 1
+    option[20]:     name = 20fps; kludge = swse49
+    option[15]:     name = 15fps; kludge = swse65
+    option[12]:     name = 12fps; kludge = swse82
+end
+
+//
+// message about limiting
+//
+warning[limiter]:
+    text = Some of the screensavers (Death Star Trench, Scrolling Text), run way too fast on modern machines. DREAMM includes an adjustable Frame Limiter option that you can configure to help keep speeds more reasonable to the original.
+end
+
+//
+// fragment with overrides for installers
+//
+fragment[install-base]:
+    rootpath = D:\
+    launch = D:\INSTALL.EXE D: C:\SAVER
+    mips = $(MIPS_MAX)
+    AUTOINSTALL_SCRIPT = [[[$(CRLF)
+        // options dialog
+        wait("wintitle", "~Installation Options"); sleep(250);
+
+        // check all boxes
+        wincontrol_click(201);
+        wincontrol_click(202);
+        wincontrol_click(203);
+        wincontrol_click(204);
+        wincontrol_click(205);
+        wincontrol_click(206);
+        wincontrol_click(207);
+        wincontrol_click(208);
+        wincontrol_click(209);
+        wincontrol_click(210);
+        wincontrol_click(211);
+        wincontrol_click(212);
+        wincontrol_click(213);
+        wincontrol_click(214);
+        wincontrol_click(105);  // select GMIDI
+        wincontrol_click(300);  // add SFX
+        sleep(250);
+        wincontrol_click(1);    // OK
+
+        // enter name
+        wait("wintitle", "Star Wars Screen Entertainment");
+        sleep(250); wincontrol_click(100);
+        keyboard_type("DREAMM", 100);
+        sleep(250); wincontrol_click(1);
+
+        wait("wintitle", "");   // DDE warning
+        sleep(250); wincontrol_click(1);
+        wait("wintitle", "");  // complete
+        sleep(250); wincontrol_click(1);
+    ]]]
+end
+
+//
+// filesystem
+//
+mount[]: vpath = C:\;         srcpath = $(ifsdeltapath); writable = true
+mount[]: vpath = $(rootpath); srcpath = $(ifsinstallpath)
+
+//
+// sound configuration
+//
+config[sound]:
+    title = Sound Configuration
+    option[gmidi]: name = $(GMIDI_NAME); audiohw = gmidi
+end
+
+//
+// default intermission config (copied from real install)
+//
+ANTSW_DEFAULT = [[[$(CRLF)
+    [Intermission]
+    Saver Path=C:\SAVER
+    Volume=80
+    [Intermission Extensions]
+    IMAD_PLY.IMQ=s3614~AD~AD~
+    IMASAPLY.IMQ=s3596~ASA~ASA~
+    IMFLCPLY.IMQ=s3608~FLC Player~FLC~
+    IMFLIPLY.IMQ=s3608~FLI Player~FLI~
+    IMIMXPLY.IMQ=s3596~IMX~IMX~
+    IMNSSPLY.IMQ=s3596~NSS~NSS~
+    IMSAPPLY.IMQ=s2572~SAP~SAP~
+    IMSPXPLY.IMQ=s2572~SPX~SPX~
+    STORYBRD.IMX=s4620~Storyboards~
+    BLUPRINT.IMX=s4620~Blueprints~
+    BATTLES.IMX=s4620~Space Battles~
+    BIOS.IMX=s4620~Character Biographies~
+    JAWAS.IMX=s4620~Jawas~
+    CANTINA.IMX=s4620~Cantina~
+    HYPERSPC.IMX=s4620~Hyperspace~
+    ICLOCK.IMX=s4620~Imperial Clock~
+    TRENCH.IMX=s4620~Death Star Trench~
+    POSTERS.IMX=s4620~Poster Art~
+    RCLOCK.IMX=s4620~Rebel Clock~
+    SABRDUEL.IMX=s4620~Lightsaber Duel~
+    SWTEXT.IMX=s4620~Scrolling Text~
+    VADER.IMX=s4620~Darth Vader~
+]]]
+
+//
+// default SWSE config (copied from real install)
+//
+SWSE_DEFAULT = [[[$(CRLF)
+    [Storyboards]
+    Sound=1
+    Music=1
+    Quality=1
+    TextSpeed=3
+    StartAt=1
+    Position=0
+    TextSound=0
+
+    [Space Battles]
+    Sound=1
+    Music=1
+    Viewport=1
+    SmallDrift=1
+    LargeDrift=0
+    ShipDrift=1
+    UseFullScreen=1
+    MaxLargePlanets=4
+    MaxSmallPlanets=5
+    MaxShips=8
+    ChangeScene=300
+
+    [Scrolling Text]
+    Distance=1
+    ScrollSpeed=2
+    TextFile=C:\SAVER\SWTEXT.TXT
+    FontInfo=C0FF00000000000090010000000003020122417269616C004E657720526F6D616E0000000000672CF44F9100772CAC00672C
+    Music=1
+    UseEdit=0
+    Align=2
+
+    [Rebel Clock]
+    Sound=1
+
+    [Poster Art]
+    Sound=1
+    Music=1
+    Quality=1
+    Delay=25
+    Captions=1
+    TextSpeed=3
+    TextSound=0
+
+    [Jawas]
+    NumJawas=5
+    JawaTime=1
+    Sound=1
+
+    [Imperial Clock]
+    Sound=1
+    ClockStyle=1
+
+    [Hyperspace]
+    Sound=1
+    Music=1
+    Quality=1
+    Delay=15
+    NumStars=150
+    Viewport=1
+
+    [Death Star Trench]
+    Sound=0
+    Music=0
+    XWing=1
+    Tie=0
+
+    [Darth Vader]
+    Quality=1
+    Voice=1
+    Breath=1
+    Delay=30
+    Music=1
+
+    [Character Biographies]
+    Sound=1
+    Music=1
+    Quality=1
+    TextSpeed=3
+    TextSound=0
+
+    [Cantina]
+    Sound=1
+    Music=1
+    Quality=1
+    TextSpeed=3
+    TextSound=0
+
+    [Blueprints]
+    Sound=1
+    Music=1
+    Quality=1
+    TextSpeed=3
+    TextSound=0
+
+    [Lightsaber Duel]
+    Sound=1
+    Music=1
+    Blank=0
+
+    [Sound]
+    MIDI Type=1
+]]]
+
+//
+// initialization script
+//
+script[init]:
+    code = [[[$(CRLF)
+        // write default INI files if they don't yet exist
+        if (!file_exists("C:\\WINDOWS\\ANTSW.INI"))
+            file_save("C:\\WINDOWS\\ANTSW.INI", "$$(ANTSW_DEFAULT)");
+        if (!file_exists("C:\\WINDOWS\\SWSE.INI"))
+            file_save("C:\\WINDOWS\\SWSE.INI", "$$(SWSE_DEFAULT)");
+    ]]]
+end
+
+//
+// autoinstall script
+//
+AUTOINSTALL_SCRIPT = $(NULL)
+script[autoinstall]:
+    condition = is_installer()
+    code = [[[$(CRLF)
+        if (!prop("noautoinstall"))
+        {
+            input_lockout(true);
+            $(AUTOINSTALL_SCRIPT)
+            input_lockout(false);
+        }
+    ]]]
+end
+
+//
+// English
+//
+game[pc-en-cd]:
+    name = English (CD)
+    anchorfile = INTERMIS.EXE
+    file[]: crc = c3ac5899; size =      7304; name = AD_SND.DLL
+    file[]: crc = 4b9be68a; size =    107288; name = ANTSW.DLL
+    file[]: crc = a476852f; size =     37458; name = BATTLE.MID
+    file[]: crc = 53e3d7b4; size =    809472; name = BATTLES.IMX
+    file[]: crc = 79658bc5; size =    583680; name = BIOS.IMX       // 10/12/94
+    file[]: crc = 87850055; size =    369664; name = BLUPRINT.IMX
+    file[]: crc = 9f1f4008; size =    173162; name = CANTINA.IMX    // 10/12/94
+    file[]: crc = 0cb14c36; size =     26186; name = CANTINA.MID
+    file[]: crc = 15584eed; size =     19796; name = EMPIRE.MID
+    file[]: crc = 8ec62174; size =    210944; name = HYPERSPC.IMX   // 10/12/94
+    file[]: crc = d07ee51c; size =    306688; name = ICLOCK.IMX     // 10/12/94
+    file[]: crc = fc00e1ff; size =     26944; name = IMAD_PLY.IMQ
+    file[]: crc = b51e9cc5; size =     26752; name = IMASAPLY.IMQ
+    file[]: crc = 9848e475; size =      5136; name = IMFLCPLY.IMQ
+    file[]: crc = 92e15384; size =      5136; name = IMFLIPLY.IMQ
+    file[]: crc = d77d0786; size =      3936; name = IMIMXPLY.IMQ
+    file[]: crc = d6db120b; size =      7424; name = IMNSSPLY.IMQ
+    file[]: crc = 34bb81b1; size =      3904; name = IMSAPPLY.IMQ
+    file[]: crc = d3990e0a; size =      4192; name = IMSCRPLY.IMQ
+    file[]: crc = ebb9335b; size =      3488; name = IMSPXPLY.IMQ
+    file[]: crc = 7d573752; size =      1706; name = INSTDETL.DAT
+    file[]: crc = 65effd27; size =     76288; name = INSTLLR.EXE; optional = true
+    file[]: crc = 6b0c6df7; size =     74704; name = INTERMIS.EXE
+    file[]: crc = d6078634; size =     36094; name = INTERMSN.HLP
+    file[]: crc = 0ce6a092; size =     47000; name = INTRMLIB.DLL
+    file[]: crc = 0e345c0e; size =      2888; name = IWLIB.DLL
+    file[]: crc = cdfa03a0; size =    934436; name = JAWAS.IMX
+    file[]: crc = f0b52546; size =      9960; name = MEMMIDI.DLL
+    file[]: crc = cecebec4; size =    958464; name = POSTERS.IMX    // 10/12/94
+    file[]: crc = 9456b2f3; size =     68608; name = RCLOCK.IMX
+    file[]: crc = 2814c3c2; size =     54384; name = READJPG.DLL
+    file[]: crc = 6e67c554; size =    333824; name = SABRDUEL.IMX
+    file[]: crc = bfdc45c8; size =   1539072; name = STORYBRD.IMX   // 10/12/94
+    file[]: crc = 16e7b926; size =     50400; name = STRESS.DLL
+    file[]:                                   name = SWREADME.TXT
+    file[]: crc = 8e03f280; size =    133120; name = SWSE.DLL
+    file[]:                                   name = SWSESET.EXE
+    file[]: crc = 4d4721d7; size =   1989632; name = SWSFX.DLL
+    file[]: crc = 4fa7c304; size =     19968; name = SWTEXT.IMX     // 10/12/94
+    file[]: crc = bcec068d; size =       548; name = SWTEXT.TXT
+    file[]: crc = 1fc232cc; size =     18731; name = SWTHEME.MID
+    file[]: crc = 261664bd; size =    463360; name = TRENCH.IMX     // 10/12/94
+    file[]: crc = 321957dc; size =     44544; name = VADER.IMX
+end
+
+//
+// installer for above
+//
+installer[pc-en-cd-install]:
+    name = English CD Installer
+    installid = pc-en-cd
+    imports = install-base
+    anchorfile = SWSE1.ARJ
+    file[]: crc = 3787d4da; size =      5433; name = ANTHOOK.386
+    file[]: crc = 47fb20ed; size =     22478; name = DIB.DR_
+    file[]: crc = 345cd097; size =      1966; name = DVA.386
+    file[]: crc = a0b67fa1; size =      1162; name = DVA.38_
+    file[]: crc = a870e0ac; size =     40759; name = FM_BATTL.MI_
+    file[]: crc = d545b9c2; size =     20041; name = FM_CNTNA.MI_
+    file[]: crc = 753c6eba; size =     13741; name = FM_EMPIR.MI_
+    file[]: crc = 2c4cc2bb; size =      9889; name = FM_TITLE.MI_
+    file[]: crc = 5f69f42d; size =     30994; name = GM_BATTL.MI_
+    file[]: crc = 3e92a826; size =     16490; name = GM_CNTNA.MI_
+    file[]: crc = 5e8ec93f; size =     10992; name = GM_EMPIR.MI_
+    file[]: crc = 5cb2b064; size =     12444; name = GM_TITLE.MI_
+    file[]: crc = baaa298a; size =      4576; name = IMCPL.CPL
+    file[]: crc = 6f9e43aa; size =      3615; name = INSTALL.DAT
+    file[]: crc = 65effd27; size =     76288; name = INSTALL.EXE
+    file[]: crc = 7d573752; size =      1706; name = INSTDETL.DAT
+    file[]:                                   name = README.TXT
+    file[]: crc = cbc52589; size =     30448; name = SB6BATTL.MI_
+    file[]: crc = 7da51e7d; size =     17097; name = SB6CNTNA.MI_
+    file[]: crc = e9f69580; size =     10544; name = SB6EMPIR.MI_
+    file[]: crc = dbdeb7e2; size =     10936; name = SB6TITLE.MI_
+    file[]: crc = 15d69a54; size =     43990; name = SBPBATTL.MI_
+    file[]: crc = 41b8d4c9; size =     23692; name = SBPCNTNA.MI_
+    file[]: crc = 9e6037c8; size =     15117; name = SBPEMPIR.MI_
+    file[]: crc = 603a7b34; size =     14101; name = SBPTITLE.MI_
+    file[]: crc = 05d47fe9; size =     11409; name = STRESS.DL_
+    file[]: crc = cac4af55; size =    382777; name = SVGA.EXE
+    file[]: crc = 3a83c32f; size =      1165; name = SWSE.INI
+    file[]: crc = e6489af8; size =    552050; name = SWSE1.ARJ
+    file[]: crc = 4e0f6d91; size =   1455889; name = SWSE2.A01
+    file[]: crc = 424ceac0; size =   1455658; name = SWSE2.A02
+    file[]: crc = 82464cd6; size =   1192723; name = SWSE2.A03
+    file[]: crc = 71b4b505; size =   1455575; name = SWSE2.ARJ
+    file[]: crc = 49dd958e; size =     32032; name = SWSESET.EXE
+    file[]: crc = e1c819dc; size =        37; name = SYSINI.DAT
+    file[]: crc = cba256b8; size =     47327; name = WING.DL_
+    file[]: crc = c99ee5cd; size =      6713; name = WING32.DL_
+    file[]: crc = 9af214ff; size =     87460; name = WINGDE.DL_
+    file[]: crc = 1d9880ae; size =      5144; name = WINGDIB.DR_
+    file[]: crc = cac27720; size =      3326; name = WINGPAL.WN_
+end
+
+//
+// English 5x1.4M floppy
+//
+game[pc-en-floppy]:
+    name = English (Floppy)
+    imports = pc-en-cd
+    file[]: crc = bb7a14de; size =    583680; name = BIOS.IMX       // 8/17/94, offset 0xc68 = 0xeb vs 0xef on CD version
+    file[]: crc = a330b912; size =    173162; name = CANTINA.IMX    // 8/17/94, notable changes
+    file[]: crc = d2e07962; size =    210944; name = HYPERSPC.IMX   // 8/17/94, offset 0x855 = 0x18 vs 0x1c on CD version
+    file[]: crc = 77f29b9e; size =    306688; name = ICLOCK.IMX     // 8/17/94, several changes
+    file[]: crc = 73f4caed; size =    958464; name = POSTERS.IMX    // 8/17/94,
+    file[]: crc = 63e78769; size =   1539072; name = STORYBRD.IMX   // 10/4/94,
+    file[]: crc = a9b7ac0d; size =    463360; name = TRENCH.IMX     // 8/17/94,
+end
+
+//
+// installer for above
+//
+installer[pc-en-floppy-install]:
+    name = English 5×1.4M Floppy Installer
+    installid = pc-en-floppy
+    imports = pc-en-cd-install
+    file[]: crc = 48348d61; size =    552050; name = SWSE1.ARJ; exactonly = true
+    file[]: crc = f974525a; size =   1455650; name = SWSE2.ARJ; exactonly = true
+    file[]: crc = 85398e87; size =   1455521; name = SWSE2.A01; exactonly = true
+    file[]: crc = a8fb4581; size =   1455858; name = SWSE2.A02; exactonly = true
+    file[]: crc = d09a33c0; size =   1187165; name = SWSE2.A03; exactonly = true
+end
+
+//
+// English 5x1.4M floppy
+//
+game[pc-en-uk-floppy]:
+    name = English UK (Floppy)
+    imports = pc-en-floppy
+    file[]: crc = d07ee51c; size =    306688; name = ICLOCK.IMX     // 8/19/94, same as CD version
+    file[]: crc = 4e1c1a4e; size =     19968; name = SWTEXT.IMX     // 8/17/94
+    file[]: crc = 261664bd; size =    463360; name = TRENCH.IMX     // 8/19/94, same as CD version
+    file[]:                                   remove = SWSESET.EXE
+end
+
+//
+// installer for above
+//
+installer[pc-en-uk-floppy-install]:
+    name = English UK 5×1.4M Floppy Installer
+    installid = pc-en-uk-floppy
+    imports = pc-en-floppy-install
+    file[]: crc = 475b27b8; size =      3508; name = INSTALL.DAT
+    file[]: crc = f4f2cefb; size =   1455526; name = SWSE2.A01
+    file[]: crc = 1f2c0497; size =   1455856; name = SWSE2.A02
+    file[]: crc = c8d5dd26; size =   1187190; name = SWSE2.A03
+    file[]: crc = 66582ee6; size =    101783; name = WING.DL_
+    file[]: crc = 70b05537; size =      6741; name = WING32.DL_
+    file[]: crc = 2375a43f; size =     86525; name = WINGDE.DL_
+    file[]: crc = 16a48c10; size =     18247; name = WINGDIB.DR_
+    file[]: crc = c0380c3c; size =     20088; name = WINGPAL.WN_
+    file[]:                                   remove = DVA.38_
+    file[]:                                   remove = SWSESET.EXE
+end
+
+//
+// German 5x1.4M floppy
+//
+game[pc-de-floppy]:
+    name = German (Floppy)
+    imports = pc-en-floppy
+    file[]: crc = c6a8d8b1; size =    809472; name = BATTLES.IMX
+    file[]: crc = f0c0c8d4; size =    587776; name = BIOS.IMX
+    file[]: crc = 79c2ec88; size =    369664; name = BLUPRINT.IMX
+    file[]: crc = 534abf92; size =    177734; name = CANTINA.IMX
+    file[]: crc = 21ba615c; size =    210944; name = HYPERSPC.IMX
+    file[]: crc = bb63cec4; size =    306688; name = ICLOCK.IMX
+    file[]: crc = c3a3c9f2; size =    934402; name = JAWAS.IMX
+    file[]: crc = f4545ca2; size =    958464; name = POSTERS.IMX
+    file[]: crc = 86918c3f; size =     68608; name = RCLOCK.IMX
+    file[]: crc = 43f67820; size =    333824; name = SABRDUEL.IMX
+    file[]: crc = 92452689; size =   1551360; name = STORYBRD.IMX
+    file[]: crc = ac2979af; size =   1889280; name = SWSFX.DLL
+    file[]: crc = e0e362ef; size =     19968; name = SWTEXT.IMX
+    file[]: crc = 8f3b8227; size =    463360; name = TRENCH.IMX
+end
+
+//
+// installer for above
+//
+installer[pc-de-floppy-install]:
+    name = German 5×1.4M Floppy Installer
+    installid = pc-de-floppy
+    imports = pc-en-floppy-install
+    anchorfile = SWSE1.ARJ
+    file[]: crc = 216db0b0; size =     75264; name = INSTALL.EXE
+    file[]: crc = 9c5223f3; size =    552058; name = SWSE1.ARJ; exactonly = true
+    file[]: crc = c211b9ca; size =   1455574; name = SWSE2.A01; exactonly = true
+    file[]: crc = 1a4ed55f; size =   1455871; name = SWSE2.A02; exactonly = true
+    file[]: crc = 4fd2b1c1; size =   1189451; name = SWSE2.A03; exactonly = true
+    file[]: crc = b2cdf14d; size =   1455674; name = SWSE2.ARJ; exactonly = true
+end
+
+//
+// Japanese (CD)
+//
+game[pc-jp-cd]:
+    name = Japanese (CD)
+    imports = pc-en-cd
+    file[]: crc = eb988734; size =    583680; name = BIOS.IMX
+    file[]: crc = c102b8a6; size =    369664; name = BLUPRINT.IMX
+    file[]: crc = 8c374ce8; size =    173126; name = CANTINA.IMX
+    file[]: crc = 989de71f; size =    210944; name = HYPERSPC.IMX
+    file[]: crc = b06816e9; size =     34811; name = INTERMSN.HLP
+    file[]: crc = c3a3c9f2; size =    934402; name = JAWAS.IMX
+    file[]: crc = e3dcad98; size =    958464; name = POSTERS.IMX
+    file[]: crc = bbc38e33; size =   1539072; name = STORYBRD.IMX
+end
+
+//
+// installer for above
+//
+installer[pc-jp-cd-install]:
+    name = Japanese CD Installer
+    imports = pc-en-cd-install
+    installid = pc-jp-cd
+    locale = ja-jp
+    AUTOINSTALL_SCRIPT = [[[$(CRLF)
+        // options dialog
+        wait("wintitle", "~ｽﾀｰｳｫｰｽﾞ"); sleep(250);
+
+        // check all boxes
+        wincontrol_click(201);
+        wincontrol_click(202);
+        wincontrol_click(203);
+        wincontrol_click(204);
+        wincontrol_click(205);
+        wincontrol_click(206);
+        wincontrol_click(207);
+        wincontrol_click(208);
+        wincontrol_click(209);
+        wincontrol_click(210);
+        wincontrol_click(211);
+        wincontrol_click(212);
+        wincontrol_click(213);
+        wincontrol_click(214);
+        wincontrol_click(105);  // select GMIDI
+        wincontrol_click(300);  // add SFX
+        sleep(250);
+        wincontrol_click(1);    // OK
+
+        // enter name
+        wait("wintitle", "~ｽﾀｰｳｫｰｽﾞ");
+        sleep(250); wincontrol_click(100);
+        keyboard_type("DREAMM", 100);
+        sleep(250); wincontrol_click(1);
+
+        wait("wintitle", "");   // DDE warning
+        sleep(250); wincontrol_click(1);
+        wait("wintitle", "");  // complete
+        sleep(250); wincontrol_click(1);
+    ]]]
+    anchorfile = JSWSE1.ARJ
+    file[]: crc = 28367ac4; size =      3772; name = INSTALL.DAT
+    file[]: crc = 5bcb5f5c; size =     73728; name = INSTALL.EXE
+    file[]: crc = 5958e8d1; size =    248384; name = JSWSE1.ARJ; replace = SWSE1.ARJ; exactonly = true
+    file[]: crc = 2d777256; size =   1228249; name = JSWSE2.A01; replace = SWSE2.A01; exactonly = true
+    file[]: crc = 264a3815; size =   1228311; name = JSWSE2.A02; replace = SWSE2.A02; exactonly = true
+    file[]: crc = a4e20604; size =   1228291; name = JSWSE2.A03; replace = SWSE2.A03; exactonly = true
+    file[]: crc = f8db9fa3; size =    947867; name = JSWSE2.A04; exactonly = true
+    file[]: crc = 206cce71; size =   1228123; name = JSWSE2.ARJ; replace = SWSE2.ARJ; exactonly = true
+    file[]: crc = aa7b64a1; size =    254464; name = SWSE.EXE
+end
+
+end

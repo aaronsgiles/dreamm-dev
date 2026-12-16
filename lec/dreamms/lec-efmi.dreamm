@@ -1,0 +1,1518 @@
+//
+// Escape from Monkey Island
+//
+desc[lec-efmi]:
+
+name = Escape from Monkey Island
+icon = lec-efmi.png
+machine = pc
+osenv = windows
+rootpath = C:\Program Files\LucasArts\Monkey 4
+launch = "$(rootpath)\Monkey4.EXE"
+filter = lucasarts, adventure
+
+//
+// filesystem
+//
+mount[]: vpath = $(rootpath);           srcpath = $(ifsupgradepath); writable = true; condition = is_upgrader()
+mount[]: vpath = C:\;                   srcpath = $(ifsdeltapath); writable = true
+mount[]: vpath = $(rootpath);           srcpath = $(ifsinstallpath)
+mount[]: vpath = D:\Monkey4\MonkeyData; srcpath = $(ifsinstallpath)   // Mount here to appear as on a CD
+mount[]: vpath = D:\MonkeyData;         srcpath = $(ifsinstallpath)   // Demo version expects it to be at the root
+
+//
+// registry
+//
+ROOTKEY = HKEY_LOCAL_MACHINE
+REGVER = Retail
+OPENGL = 0
+FORCECOLOR = 1
+REGISTRY = [[[$(CRLF)
+    REGEDIT4
+    [$(ROOTKEY)\Software\LucasArts Entertainment Company LLC\Monkey4\$(REGVER)]
+    @="$$(rootpath)"
+    "CD Path"="D:\\"
+    "Executable"="$$(rootpath)\\Monkey4.exe"
+    "ForceColor"=dword:0000000$(FORCECOLOR)
+    "GUID"="{12345678-9ABC-DEF0-123456789ABCDE01}"
+    "Install Path"="$$(rootpath)"
+    "Installed"=dword:00000002
+    "OpenGL"=dword:0000000$(OPENGL)
+    "Registration"=dword:00000002
+    "SoundCard"="TRUE"
+]]]
+
+//
+// initialization script
+//
+script[init]:
+    code = [[[$(CRLF)
+        // initialize registry
+        winregistry_import_raw("$$(REGISTRY)");
+
+        // for the upgrader, create a SETUP.TAB reflecting the language
+        if (is_upgrader())
+            file_save("$$(rootpath)\\INSTALL\\setup.tab", "IDBTN_LAUNCHER_EXIT$(TAB)$(EXITVAL)$(CRLF)");
+    ]]]
+end
+
+//
+// upgrader script
+//
+script[autoinstall]:
+    condition = is_upgrader()
+    code = [[[$(CRLF)
+        if (!prop("noautoinstall"))
+        {
+            input_lockout(true);
+            wait("wintitle", "~LucasArts");   // info dialog
+            sleep(250); wincontrol_click(1);  // click ok
+            wait("wintitle", "~LucasArts");   // progress
+            wait("wintitle", "~LucasArts");   // complete dialog
+            sleep(250); wincontrol_click(1);  // click ok
+            input_lockout(false);
+        }
+    ]]]
+end
+
+//
+// warnings
+//
+V1_WARNING = true
+warning[v1]:
+    condition = is_game() && $(V1_WARNING)
+    text = [[[$(SPACE)
+        LucasArts has released an update for this version of the game.
+        You are strongly encouraged to *[download it here~900$(SEMI)https://appsupport.disney.com/hc/en-us/articles/360000760746-Where-can-I-find-updates-and-patches-for-Lucasfilm-games-]*.
+        To apply the patch, drag the downloaded EXE onto this window.
+    ]]]
+end
+
+SECUROM_WARNING = false
+warning[securom]:
+    condition = is_game() && $(SECUROM_WARNING)
+    text = This release was packaged with SecuROM copy protection, which isn’t currently supported in DREAMM. It will either crash or hang at a black screen upon launch.
+end
+
+//
+// fragment containing shared textures
+//
+fragment[textures]:
+    file[]: crc = 08be209e; size =      117; name = Textures\mego\A\1000.jmm
+    file[]: crc = 5f33b792; size =   376858; name = Textures\mego\A\1000.m4b
+    file[]: crc = 5c75a671; size =      116; name = Textures\mego\A\1100.jmm
+    file[]: crc = 1d8d16de; size =   261710; name = Textures\mego\A\1100.m4b
+    file[]: crc = 139ddce3; size =      115; name = Textures\mego\A\1105.jmm
+    file[]: crc = abe8e17a; size =   421370; name = Textures\mego\A\1105.m4b
+    file[]: crc = 2841a73f; size =      116; name = Textures\mego\A\1115.jmm
+    file[]: crc = e971d104; size =   526801; name = Textures\mego\A\1115.m4b
+    file[]: crc = 2841a73f; size =      116; name = Textures\mego\A\1117.jmm
+    file[]: crc = 04e06413; size =   530353; name = Textures\mego\A\1117.m4b
+    file[]: crc = 2841a73f; size =      116; name = Textures\mego\A\1118.jmm
+    file[]: crc = c443ccc7; size =   530353; name = Textures\mego\A\1118.m4b
+    file[]: crc = 2841a73f; size =      116; name = Textures\mego\A\1119.jmm
+    file[]: crc = d5d2e153; size =   526801; name = Textures\mego\A\1119.m4b
+    file[]: crc = 9017b43f; size =      114; name = Textures\mego\A\1120.jmm
+    file[]: crc = ce3d644c; size =   366095; name = Textures\mego\A\1120.m4b
+    file[]: crc = 4e11d81d; size =      114; name = Textures\mego\A\1125.jmm
+    file[]: crc = f9c851c6; size =   368290; name = Textures\mego\A\1125.m4b
+    file[]: crc = b45ac020; size =      114; name = Textures\mego\A\1130.jmm
+    file[]: crc = 13a23d2b; size =   363274; name = Textures\mego\A\1130.m4b
+    file[]: crc = 5ec99c0b; size =      115; name = Textures\mego\A\1135.jmm
+    file[]: crc = adf74352; size =   344048; name = Textures\mego\A\1135.m4b
+    file[]: crc = aa7430b7; size =      115; name = Textures\mego\A\1140.jmm
+    file[]: crc = 21deab64; size =   385844; name = Textures\mego\A\1140.m4b
+    file[]: crc = ad9fa924; size =      116; name = Textures\mego\A\1145.jmm
+    file[]: crc = 70dc0ee1; size =   437253; name = Textures\mego\A\1145.m4b
+    file[]: crc = 2d023e01; size =      116; name = Textures\mego\A\1146.jmm
+    file[]: crc = aca929ad; size =   437253; name = Textures\mego\A\1146.m4b
+    file[]: crc = e8607cb7; size =      116; name = Textures\mego\A\1147.jmm
+    file[]: crc = df0287b2; size =   437253; name = Textures\mego\A\1147.m4b
+    file[]: crc = 21d53dea; size =      114; name = Textures\mego\A\1150.jmm
+    file[]: crc = 130b8a12; size =   462435; name = Textures\mego\A\1150.m4b
+    file[]: crc = 05095b22; size =      115; name = Textures\mego\A\1155.jmm
+    file[]: crc = e4fded59; size =   162340; name = Textures\mego\A\1155.m4b
+    file[]: crc = e849a5d6; size =      115; name = Textures\mego\A\1160.jmm
+    file[]: crc = 30a811ea; size =   293161; name = Textures\mego\A\1160.m4b
+    file[]: crc = 84a19d7b; size =      115; name = Textures\mego\A\1165.jmm
+    file[]: crc = e7ef637d; size =   354183; name = Textures\mego\A\1165.m4b
+    file[]: crc = 84a19d7b; size =      115; name = Textures\mego\A\1166.jmm
+    file[]: crc = 71b01343; size =   354183; name = Textures\mego\A\1166.m4b
+    file[]: crc = 080f7b7f; size =      114; name = Textures\mego\A\1170.jmm
+    file[]: crc = 9127149f; size =   510918; name = Textures\mego\A\1170.m4b
+    file[]: crc = 080f7b7f; size =      114; name = Textures\mego\A\1171.jmm
+    file[]: crc = 87bacbd0; size =   510918; name = Textures\mego\A\1171.m4b
+    file[]: crc = 080f7b7f; size =      114; name = Textures\mego\A\1172.jmm
+    file[]: crc = 4d35f6ec; size =   510918; name = Textures\mego\A\1172.m4b
+    file[]: crc = 080f7b7f; size =      114; name = Textures\mego\A\1173.jmm
+    file[]: crc = 5201f5d7; size =   510918; name = Textures\mego\A\1173.m4b
+    file[]: crc = 07834d3c; size =      114; name = Textures\mego\A\1175.jmm
+    file[]: crc = 898041b1; size =   512276; name = Textures\mego\A\1175.m4b
+    file[]: crc = 081a5766; size =      114; name = Textures\mego\A\1180.jmm
+    file[]: crc = f1433137; size =   382500; name = Textures\mego\A\1180.m4b
+    file[]: crc = 1934dec0; size =      116; name = Textures\mego\A\1185.jmm
+    file[]: crc = c17fe3e7; size =   269129; name = Textures\mego\A\1185.m4b
+    file[]: crc = f8de53c7; size =       41; name = Textures\mego\A\1205.jmm
+    file[]: crc = b7328382; size =    45730; name = Textures\mego\A\1205.m4b
+    file[]: crc = 72fa2742; size =       44; name = Textures\mego\A\1210.jmm
+    file[]: crc = ad9055e4; size =   280205; name = Textures\mego\A\1210.m4b
+    file[]: crc = f8de53c7; size =       41; name = Textures\mego\A\7200.jmm
+    file[]: crc = 600a268f; size =   384903; name = Textures\mego\A\7200.m4b
+    file[]: crc = 12da0f54; size =      118; name = Textures\mego\B\2100.jmm
+    file[]: crc = 48943707; size =   560342; name = Textures\mego\B\2100.m4b
+    file[]: crc = 14ce2b23; size =      116; name = Textures\mego\B\2105.jmm
+    file[]: crc = 33b0e893; size =   507888; name = Textures\mego\B\2105.m4b
+    file[]: crc = 713a7a2f; size =      116; name = Textures\mego\B\2106.jmm
+    file[]: crc = 5ec5d172; size =   507888; name = Textures\mego\B\2106.m4b
+    file[]: crc = b58bb7e6; size =      113; name = Textures\mego\B\2107.jmm
+    file[]: crc = b664d9f1; size =   471421; name = Textures\mego\B\2107.m4b
+    file[]: crc = b0e65c31; size =      112; name = Textures\mego\B\2108.jmm
+    file[]: crc = 60c33953; size =   223467; name = Textures\mego\B\2108.m4b
+    file[]: crc = f904871c; size =      110; name = Textures\mego\B\2115.jmm
+    file[]: crc = 791e833b; size =   324822; name = Textures\mego\B\2115.m4b
+    file[]: crc = f0662d58; size =      116; name = Textures\mego\B\2116.jmm
+    file[]: crc = b0fd60b1; size =   273935; name = Textures\mego\B\2116.m4b
+    file[]: crc = 24a12420; size =      116; name = Textures\mego\B\2117.jmm
+    file[]: crc = a1bd2c0a; size =   273935; name = Textures\mego\B\2117.m4b
+    file[]: crc = 8f148000; size =      116; name = Textures\mego\B\2118.jmm
+    file[]: crc = 87003d8c; size =   273935; name = Textures\mego\B\2118.m4b
+    file[]: crc = e322a632; size =      111; name = Textures\mego\B\2119.jmm
+    file[]: crc = af740dd4; size =   228064; name = Textures\mego\B\2119.m4b
+    file[]: crc = 2d5822bb; size =      115; name = Textures\mego\B\2120.jmm
+    file[]: crc = 437f824e; size =   261814; name = Textures\mego\B\2120.m4b
+    file[]: crc = 82870394; size =      116; name = Textures\mego\B\2125.jmm
+    file[]: crc = 0284aaab; size =   521681; name = Textures\mego\B\2125.m4b
+    file[]: crc = f24bc2e3; size =      115; name = Textures\mego\B\2127.jmm
+    file[]: crc = c7c79581; size =   158265; name = Textures\mego\B\2127.m4b
+    file[]: crc = 88d61a37; size =      115; name = Textures\mego\B\2130.jmm
+    file[]: crc = a85bc7a5; size =   268711; name = Textures\mego\B\2130.m4b
+    file[]: crc = d7613f69; size =      115; name = Textures\mego\B\2135.jmm
+    file[]: crc = 31dd11dd; size =   196717; name = Textures\mego\B\2135.m4b
+    file[]: crc = 83434501; size =      117; name = Textures\mego\B\2140.jmm
+    file[]: crc = 64b78a2b; size =   476228; name = Textures\mego\B\2140.m4b
+    file[]: crc = dc53d8ca; size =      118; name = Textures\mego\B\2145.jmm
+    file[]: crc = 6fcf2dac; size =   506843; name = Textures\mego\B\2145.m4b
+    file[]: crc = d51206a4; size =      114; name = Textures\mego\B\2150.jmm
+    file[]: crc = 7f75e8ba; size =   356587; name = Textures\mego\B\2150.m4b
+    file[]: crc = 45d9f459; size =      117; name = Textures\mego\B\2155.jmm
+    file[]: crc = 8cd25b44; size =   301207; name = Textures\mego\B\2155.m4b
+    file[]: crc = dea3e0e4; size =      114; name = Textures\mego\B\2160.jmm
+    file[]: crc = 8c51082d; size =   449896; name = Textures\mego\B\2160.m4b
+    file[]: crc = 870a30a5; size =      114; name = Textures\mego\B\2165.jmm
+    file[]: crc = 08a2a8d9; size =   262859; name = Textures\mego\B\2165.m4b
+    file[]: crc = 7d4dcc80; size =      118; name = Textures\mego\B\2170.jmm
+    file[]: crc = 21a8f388; size =   604541; name = Textures\mego\B\2170.m4b
+    file[]: crc = 91993a72; size =      118; name = Textures\mego\B\2175.jmm
+    file[]: crc = e8fdbf12; size =   583121; name = Textures\mego\B\2175.m4b
+    file[]: crc = a8088b2e; size =      115; name = Textures\mego\B\2185.jmm
+    file[]: crc = 56ab5f9c; size =   373828; name = Textures\mego\B\2185.m4b
+    file[]: crc = 91993a72; size =      118; name = Textures\mego\B\2186.jmm
+    file[]: crc = ffae5749; size =   583121; name = Textures\mego\B\2186.m4b
+    file[]: crc = 75c21ca1; size =      118; name = Textures\mego\B\2190.jmm
+    file[]: crc = c945b782; size =   837762; name = Textures\mego\B\2190.m4b
+    file[]: crc = 1925bbc4; size =      116; name = Textures\mego\B\2195.jmm
+    file[]: crc = 328bdd78; size =   354915; name = Textures\mego\B\2195.m4b
+    file[]: crc = 62afc30d; size =       44; name = Textures\mego\B\2200.jmm
+    file[]: crc = 549d8700; size =   120335; name = Textures\mego\B\2200.m4b
+    file[]: crc = f8de53c7; size =       41; name = Textures\mego\B\2207.jmm
+    file[]: crc = 26c883a7; size =   133188; name = Textures\mego\B\2207.m4b
+    file[]: crc = f8de53c7; size =       41; name = Textures\mego\B\2208.jmm
+    file[]: crc = bfdc67ad; size =    66001; name = Textures\mego\B\2208.m4b
+    file[]: crc = aa453da8; size =       43; name = Textures\mego\B\2210.jmm
+    file[]: crc = 2ab26232; size =    43744; name = Textures\mego\B\2210.m4b
+    file[]: crc = 3bda4c79; size =   133814; name = Textures\mego\B\2215.m4b
+    file[]: crc = 649c36b9; size =   143428; name = Textures\mego\B\2220.m4b
+    file[]: crc = 11b99229; size =    49596; name = Textures\mego\B\2225.m4b
+    file[]: crc = 25ca1e77; size =      111; name = Textures\mego\C\3100.jmm
+    file[]: crc = e4975436; size =   255963; name = Textures\mego\C\3100.m4b
+    file[]: crc = 8736eaec; size =      111; name = Textures\mego\C\3102.jmm
+    file[]: crc = 27356311; size =   263904; name = Textures\mego\C\3102.m4b
+    file[]: crc = aada528c; size =      111; name = Textures\mego\C\3105.jmm
+    file[]: crc = dbd006c2; size =   501514; name = Textures\mego\C\3105.m4b
+    file[]: crc = 5c7edcd6; size =      111; name = Textures\mego\C\3106.jmm
+    file[]: crc = 611e4838; size =   255963; name = Textures\mego\C\3106.m4b
+    file[]: crc = 9492965b; size =      112; name = Textures\mego\C\3107.jmm
+    file[]: crc = c7a7e2c0; size =   502245; name = Textures\mego\C\3107.m4b
+    file[]: crc = b9974549; size =      113; name = Textures\mego\C\3110.jmm
+    file[]: crc = 0b98c14a; size =   481556; name = Textures\mego\C\3110.m4b
+    file[]: crc = 67bffa5e; size =      113; name = Textures\mego\C\3115.jmm
+    file[]: crc = 07a2709a; size =   515411; name = Textures\mego\C\3115.m4b
+    file[]: crc = bb865bdc; size =      113; name = Textures\mego\C\3120.jmm
+    file[]: crc = cbae88d7; size =   464838; name = Textures\mego\C\3120.m4b
+    file[]: crc = b9974549; size =      113; name = Textures\mego\C\3125.jmm
+    file[]: crc = b05d79cb; size =   481556; name = Textures\mego\C\3125.m4b
+    file[]: crc = 67bffa5e; size =      113; name = Textures\mego\C\3130.jmm
+    file[]: crc = 91976623; size =   515411; name = Textures\mego\C\3130.m4b
+    file[]: crc = bb865bdc; size =      113; name = Textures\mego\C\3135.jmm
+    file[]: crc = 1a638f46; size =   464838; name = Textures\mego\C\3135.m4b
+    file[]: crc = ac724b29; size =      116; name = Textures\mego\C\3140.jmm
+    file[]: crc = ec610ce8; size =   427222; name = Textures\mego\C\3140.m4b
+    file[]: crc = 0de325ff; size =      114; name = Textures\mego\C\3145.jmm
+    file[]: crc = 3db309d3; size =   528577; name = Textures\mego\C\3145.m4b
+    file[]: crc = ce5b0852; size =      112; name = Textures\mego\C\3147.jmm
+    file[]: crc = badc0090; size =   223153; name = Textures\mego\C\3147.m4b
+    file[]: crc = e0b8d789; size =      116; name = Textures\mego\C\3150.jmm
+    file[]: crc = 67c64911; size =   462226; name = Textures\mego\C\3150.m4b
+    file[]: crc = f8de53c7; size =       41; name = Textures\mego\C\3200.jmm
+    file[]: crc = 25605d15; size =    56492; name = Textures\mego\C\3200.m4b
+    file[]: crc = f8de53c7; size =       41; name = Textures\mego\C\3205.jmm
+    file[]: crc = e7f29ac1; size =    50745; name = Textures\mego\C\3205.m4b
+    file[]: crc = f8de53c7; size =       41; name = Textures\mego\C\3210.jmm
+    file[]: crc = 38b79826; size =    39356; name = Textures\mego\C\3210.m4b
+    file[]: crc = 4f67c9b1; size =      115; name = Textures\mego\C\4100.jmm
+    file[]: crc = 061be000; size =   417295; name = Textures\mego\C\4100.m4b
+    file[]: crc = 91985462; size =      112; name = Textures\mego\C\4105.jmm
+    file[]: crc = c8e6770d; size =   256276; name = Textures\mego\C\4105.m4b
+    file[]: crc = 4f67c9b1; size =      115; name = Textures\mego\C\4106.jmm
+    file[]: crc = cb5c3be6; size =   417295; name = Textures\mego\C\4106.m4b
+    file[]: crc = ba279e59; size =      117; name = Textures\mego\C\4110.jmm
+    file[]: crc = e872f8f0; size =   457942; name = Textures\mego\C\4110.m4b
+    file[]: crc = 0e8178a0; size =      117; name = Textures\mego\C\4115.jmm
+    file[]: crc = 91ee4a34; size =   512068; name = Textures\mego\C\4115.m4b
+    file[]: crc = 02f5f36c; size =      116; name = Textures\mego\C\4120.jmm
+    file[]: crc = 073b8ef6; size =   223362; name = Textures\mego\C\4120.m4b
+    file[]: crc = f8de53c7; size =       41; name = Textures\mego\C\4215.jmm
+    file[]: crc = d88b6405; size =    62970; name = Textures\mego\C\4215.m4b
+    file[]: crc = 18af5334; size =      113; name = Textures\mego\D\5100.jmm
+    file[]: crc = c09b87c2; size =   294102; name = Textures\mego\D\5100.m4b
+    file[]: crc = a42bd7a3; size =      112; name = Textures\mego\D\5105.jmm
+    file[]: crc = 8f8c6e8e; size =   307581; name = Textures\mego\D\5105.m4b
+    file[]: crc = b0f1f4f5; size =      113; name = Textures\mego\D\5106.jmm
+    file[]: crc = 295057bc; size =   225452; name = Textures\mego\D\5106.m4b
+    file[]: crc = 556cf361; size =      115; name = Textures\mego\D\5110.jmm
+    file[]: crc = 8e530486; size =   386889; name = Textures\mego\D\5110.m4b
+    file[]: crc = 1cf2527e; size =      115; name = Textures\mego\D\5115.jmm
+    file[]: crc = 2454caa7; size =   280832; name = Textures\mego\D\5115.m4b
+    file[]: crc = 394f177a; size =      116; name = Textures\mego\D\5117.jmm
+    file[]: crc = 572e0efc; size =   245932; name = Textures\mego\D\5117.m4b
+    file[]: crc = 859f3f1c; size =      115; name = Textures\mego\D\5120.jmm
+    file[]: crc = c670c1f8; size =   281459; name = Textures\mego\D\5120.m4b
+    file[]: crc = bfe25a0e; size =      115; name = Textures\mego\D\5125.jmm
+    file[]: crc = 9b816f17; size =   469958; name = Textures\mego\D\5125.m4b
+    file[]: crc = bcf64ff0; size =      114; name = Textures\mego\D\5130.jmm
+    file[]: crc = f7ff3e41; size =   495454; name = Textures\mego\D\5130.m4b
+    file[]: crc = dcb79013; size =      113; name = Textures\mego\D\5135.jmm
+    file[]: crc = d4e18671; size =   503081; name = Textures\mego\D\5135.m4b
+    file[]: crc = dcb79013; size =      113; name = Textures\mego\D\5136.jmm
+    file[]: crc = 33380ecf; size =   503081; name = Textures\mego\D\5136.m4b
+    file[]: crc = dcb79013; size =      113; name = Textures\mego\D\5137.jmm
+    file[]: crc = 640c01f9; size =   503081; name = Textures\mego\D\5137.m4b
+    file[]: crc = dcb79013; size =      113; name = Textures\mego\D\5138.jmm
+    file[]: crc = 9cadcdf6; size =   503081; name = Textures\mego\D\5138.m4b
+    file[]: crc = 786e8708; size =      117; name = Textures\mego\D\5140.jmm
+    file[]: crc = af2eae8a; size =   425445; name = Textures\mego\D\5140.m4b
+    file[]: crc = 786e8708; size =      117; name = Textures\mego\D\5141.jmm
+    file[]: crc = fe28d69a; size =   425445; name = Textures\mego\D\5141.m4b
+    file[]: crc = 786e8708; size =      117; name = Textures\mego\D\5142.jmm
+    file[]: crc = 581c2adb; size =   425445; name = Textures\mego\D\5142.m4b
+    file[]: crc = a42bd7a3; size =      112; name = Textures\mego\D\5145.jmm
+    file[]: crc = 8b71834e; size =   307581; name = Textures\mego\D\5145.m4b
+    file[]: crc = 8a08f22f; size =      114; name = Textures\mego\D\5150.jmm
+    file[]: crc = d9011dc6; size =   435268; name = Textures\mego\D\5150.m4b
+    file[]: crc = 440630c3; size =      116; name = Textures\mego\D\5155.jmm
+    file[]: crc = 6edefaf0; size =   421370; name = Textures\mego\D\5155.m4b
+    file[]: crc = b5bc6ee3; size =      116; name = Textures\mego\D\5160.jmm
+    file[]: crc = e3a34d72; size =   417818; name = Textures\mego\D\5160.m4b
+    file[]: crc = aaacc9d8; size =      115; name = Textures\mego\D\5165.jmm
+    file[]: crc = 922f858a; size =   418549; name = Textures\mego\D\5165.m4b
+    file[]: crc = 7399417c; size =      115; name = Textures\mego\D\5170.jmm
+    file[]: crc = 19874e69; size =   418549; name = Textures\mego\D\5170.m4b
+    file[]: crc = f8de53c7; size =       41; name = Textures\mego\D\5200.jmm
+    file[]: crc = dc6a2288; size =    56701; name = Textures\mego\D\5200.m4b
+    file[]: crc = f8de53c7; size =       41; name = Textures\mego\D\5205.jmm
+    file[]: crc = 88f46523; size =   223885; name = Textures\mego\D\5205.m4b
+    file[]: crc = f8de53c7; size =       41; name = Textures\mego\D\5215.jmm
+    file[]: crc = c53dc6e8; size =   134441; name = Textures\mego\D\5215.m4b
+    file[]: crc = f8de53c7; size =       41; name = Textures\mego\D\5220.jmm
+    file[]: crc = ab375264; size =   167669; name = Textures\mego\D\5220.m4b
+    file[]: crc = f8de53c7; size =       41; name = Textures\mego\D\5225.jmm
+    file[]: crc = 5fc8b11c; size =    46043; name = Textures\mego\D\5225.m4b
+    file[]: crc = f8de53c7; size =       41; name = Textures\mego\D\5230.jmm
+    file[]: crc = 06172620; size =    50850; name = Textures\mego\D\5230.m4b
+    file[]: crc = 35509668; size =      115; name = Textures\mego\D\6100.jmm
+    file[]: crc = 6930a50f; size =   348228; name = Textures\mego\D\6100.m4b
+    file[]: crc = 737275dd; size =      116; name = Textures\mego\D\6105.jmm
+    file[]: crc = 9b43b906; size =   568388; name = Textures\mego\D\6105.m4b
+    file[]: crc = f8de53c7; size =       41; name = Textures\mego\D\6110.jmm
+    file[]: crc = 6fcf1e7f; size =   233498; name = Textures\mego\D\6110.m4b
+    file[]: crc = 053d150e; size =      116; name = Textures\mego\S\1110.jmm
+    file[]: crc = 31ae5158; size =   356691; name = Textures\mego\S\1110.m4b
+    file[]: crc = 95c4ac4e; size =      114; name = Textures\mego\S\1195.jmm
+    file[]: crc = e16533f4; size =    72583; name = Textures\mego\S\1195.m4b
+    file[]: crc = f8de53c7; size =       41; name = Textures\mego\S\1200.jmm
+    file[]: crc = b7224d5d; size =    34340; name = Textures\mego\S\1200.m4b
+    file[]: crc = f8de53c7; size =       41; name = Textures\mego\S\1215.jmm
+    file[]: crc = 9739d295; size =    35490; name = Textures\mego\S\1215.m4b
+    file[]: crc = 2461c28d; size =   224616; name = Textures\mego\S\7210.m4b
+    file[]: crc = 29c6e35f; size =      119; name = Textures\spago\A\1000.jmm
+    file[]: crc = 747e01b0; size =  1504825; name = Textures\spago\A\1000.m4b
+    file[]: crc = a8c7e55b; size =      118; name = Textures\spago\A\1100.jmm
+    file[]: crc = 5625ba12; size =  1044234; name = Textures\spago\A\1100.m4b
+    file[]: crc = a461dea8; size =      117; name = Textures\spago\A\1105.jmm
+    file[]: crc = 8965c754; size =  1682875; name = Textures\spago\A\1105.m4b
+    file[]: crc = 12ecb799; size =      118; name = Textures\spago\A\1115.jmm
+    file[]: crc = d6bcaeab; size =  2104596; name = Textures\spago\A\1115.m4b
+    file[]: crc = c843158c; size =      118; name = Textures\spago\A\1117.jmm
+    file[]: crc = c10003b7; size =  2118807; name = Textures\spago\A\1117.m4b
+    file[]: crc = c843158c; size =      118; name = Textures\spago\A\1118.jmm
+    file[]: crc = 38164665; size =  2118807; name = Textures\spago\A\1118.m4b
+    file[]: crc = 12ecb799; size =      118; name = Textures\spago\A\1119.jmm
+    file[]: crc = 8d0b1c0d; size =  2104596; name = Textures\spago\A\1119.m4b
+    file[]: crc = 8c9221f2; size =      117; name = Textures\spago\A\1120.jmm
+    file[]: crc = c65634fa; size =  1461775; name = Textures\spago\A\1120.m4b
+    file[]: crc = 3fa63981; size =      117; name = Textures\spago\A\1125.jmm
+    file[]: crc = c0ef71e2; size =  1470552; name = Textures\spago\A\1125.m4b
+    file[]: crc = 226a2114; size =      117; name = Textures\spago\A\1130.jmm
+    file[]: crc = ac9f6e06; size =  1450490; name = Textures\spago\A\1130.m4b
+    file[]: crc = 5c7c8b85; size =      117; name = Textures\spago\A\1135.jmm
+    file[]: crc = 842050d3; size =  1373585; name = Textures\spago\A\1135.m4b
+    file[]: crc = da81a5f4; size =      117; name = Textures\spago\A\1140.jmm
+    file[]: crc = f9f0f5ba; size =  1540769; name = Textures\spago\A\1140.m4b
+    file[]: crc = ad109175; size =      118; name = Textures\spago\A\1145.jmm
+    file[]: crc = 6c0b9b2c; size =  1746405; name = Textures\spago\A\1145.m4b
+    file[]: crc = 2b88c7e8; size =      118; name = Textures\spago\A\1146.jmm
+    file[]: crc = 117b3782; size =  1746405; name = Textures\spago\A\1146.m4b
+    file[]: crc = 6f5d630c; size =      118; name = Textures\spago\A\1147.jmm
+    file[]: crc = 2efb2aac; size =  1746405; name = Textures\spago\A\1147.m4b
+    file[]: crc = 6fdbe610; size =      117; name = Textures\spago\A\1150.jmm
+    file[]: crc = 05f6fb56; size =  1847133; name = Textures\spago\A\1150.m4b
+    file[]: crc = df531e04; size =      116; name = Textures\spago\A\1155.jmm
+    file[]: crc = b36bc24c; size =   646754; name = Textures\spago\A\1155.m4b
+    file[]: crc = 158a54a7; size =      116; name = Textures\spago\A\1160.jmm
+    file[]: crc = 79c2cd20; size =  1170039; name = Textures\spago\A\1160.m4b
+    file[]: crc = 82dc5554; size =      117; name = Textures\spago\A\1165.jmm
+    file[]: crc = a9f85412; size =  1414127; name = Textures\spago\A\1165.m4b
+    file[]: crc = 82dc5554; size =      117; name = Textures\spago\A\1166.jmm
+    file[]: crc = 364173ba; size =  1414127; name = Textures\spago\A\1166.m4b
+    file[]: crc = e0c6d708; size =      117; name = Textures\spago\A\1170.jmm
+    file[]: crc = d393fd35; size =  2041066; name = Textures\spago\A\1170.m4b
+    file[]: crc = e0c6d708; size =      117; name = Textures\spago\A\1171.jmm
+    file[]: crc = 785f41ae; size =  2041066; name = Textures\spago\A\1171.m4b
+    file[]: crc = e0c6d708; size =      117; name = Textures\spago\A\1172.jmm
+    file[]: crc = 6bd9129b; size =  2041066; name = Textures\spago\A\1172.m4b
+    file[]: crc = e0c6d708; size =      117; name = Textures\spago\A\1173.jmm
+    file[]: crc = 4b340277; size =  2041066; name = Textures\spago\A\1173.m4b
+    file[]: crc = 327dbb74; size =      117; name = Textures\spago\A\1175.jmm
+    file[]: crc = bb83b871; size =  2048589; name = Textures\spago\A\1175.m4b
+    file[]: crc = 68183060; size =      117; name = Textures\spago\A\1180.jmm
+    file[]: crc = b345d1b0; size =  1527394; name = Textures\spago\A\1180.m4b
+    file[]: crc = b0a15b8e; size =      119; name = Textures\spago\A\1185.jmm
+    file[]: crc = da1a6552; size =  1073909; name = Textures\spago\A\1185.m4b
+    file[]: crc = f8de53c7; size =       41; name = Textures\spago\A\1205.jmm
+    file[]: crc = 87a794c8; size =   180312; name = Textures\spago\A\1205.m4b
+    file[]: crc = 72fa2742; size =       44; name = Textures\spago\A\1210.jmm
+    file[]: crc = 888b5027; size =  1118212; name = Textures\spago\A\1210.m4b
+    file[]: crc = f8de53c7; size =       41; name = Textures\spago\A\7200.jmm
+    file[]: crc = adf1d992; size =  1537007; name = Textures\spago\A\7200.m4b
+    file[]: crc = d57db122; size =      120; name = Textures\spago\B\2100.jmm
+    file[]: crc = 1a1e81ac; size =  2238761; name = Textures\spago\B\2100.m4b
+    file[]: crc = 3f552550; size =      118; name = Textures\spago\B\2105.jmm
+    file[]: crc = 4e633b10; size =  2028945; name = Textures\spago\B\2105.m4b
+    file[]: crc = 8f8c6eca; size =      118; name = Textures\spago\B\2106.jmm
+    file[]: crc = add0a4ca; size =  2028945; name = Textures\spago\B\2106.m4b
+    file[]: crc = 7f0f1584; size =      115; name = Textures\spago\B\2107.jmm
+    file[]: crc = 3e500a20; size =  1883078; name = Textures\spago\B\2107.m4b
+    file[]: crc = c3fdbe7b; size =      113; name = Textures\spago\B\2108.jmm
+    file[]: crc = 8c1a718b; size =   891261; name = Textures\spago\B\2108.m4b
+    file[]: crc = 8d55a592; size =      113; name = Textures\spago\B\2115.jmm
+    file[]: crc = 1bf9215d; size =  1296681; name = Textures\spago\B\2115.m4b
+    file[]: crc = b3bec58f; size =      118; name = Textures\spago\B\2116.jmm
+    file[]: crc = ec93856e; size =  1093135; name = Textures\spago\B\2116.m4b
+    file[]: crc = b5011b0c; size =      118; name = Textures\spago\B\2117.jmm
+    file[]: crc = 73f6f05c; size =  1093135; name = Textures\spago\B\2117.m4b
+    file[]: crc = 2b97775c; size =      118; name = Textures\spago\B\2118.jmm
+    file[]: crc = e1295b52; size =  1093135; name = Textures\spago\B\2118.m4b
+    file[]: crc = 6c40f9cc; size =      113; name = Textures\spago\B\2119.jmm
+    file[]: crc = 1c96332f; size =   909651; name = Textures\spago\B\2119.m4b
+    file[]: crc = 4f0daa96; size =      117; name = Textures\spago\B\2120.jmm
+    file[]: crc = 6e4e7fd1; size =  1044652; name = Textures\spago\B\2120.m4b
+    file[]: crc = 1c931daa; size =      119; name = Textures\spago\B\2125.jmm
+    file[]: crc = 7fc9e575; size =  2084116; name = Textures\spago\B\2125.m4b
+    file[]: crc = 11b57bb4; size =      116; name = Textures\spago\B\2127.jmm
+    file[]: crc = a5275395; size =   630454; name = Textures\spago\B\2127.m4b
+    file[]: crc = 0fa0f3b7; size =      117; name = Textures\spago\B\2130.jmm
+    file[]: crc = 523c92e2; size =  1072237; name = Textures\spago\B\2130.m4b
+    file[]: crc = cc636ea4; size =      116; name = Textures\spago\B\2135.jmm
+    file[]: crc = ffc2082d; size =   784263; name = Textures\spago\B\2135.m4b
+    file[]: crc = d3a6ce4b; size =      120; name = Textures\spago\B\2140.jmm
+    file[]: crc = b3d54d18; size =  1902304; name = Textures\spago\B\2140.m4b
+    file[]: crc = ba3c7f51; size =      120; name = Textures\spago\B\2145.jmm
+    file[]: crc = cd02a901; size =  2024766; name = Textures\spago\B\2145.m4b
+    file[]: crc = 67a007c9; size =      117; name = Textures\spago\B\2150.jmm
+    file[]: crc = ec6fdd50; size =  1423741; name = Textures\spago\B\2150.m4b
+    file[]: crc = e42dd5bd; size =      119; name = Textures\spago\B\2155.jmm
+    file[]: crc = 2ff24b5e; size =  1202222; name = Textures\spago\B\2155.m4b
+    file[]: crc = 583b29b8; size =      117; name = Textures\spago\B\2160.jmm
+    file[]: crc = fa4c8bb9; size =  1796978; name = Textures\spago\B\2160.m4b
+    file[]: crc = b8515985; size =      115; name = Textures\spago\B\2165.jmm
+    file[]: crc = 14153e47; size =  1048831; name = Textures\spago\B\2165.m4b
+    file[]: crc = ceec02dc; size =      120; name = Textures\spago\B\2170.jmm
+    file[]: crc = 660fdc74; size =  2415558; name = Textures\spago\B\2170.m4b
+    file[]: crc = b9698907; size =      120; name = Textures\spago\B\2175.jmm
+    file[]: crc = 8f14095d; size =  2329876; name = Textures\spago\B\2175.m4b
+    file[]: crc = a59cc325; size =      118; name = Textures\spago\B\2185.jmm
+    file[]: crc = 069bdb5d; size =  1492704; name = Textures\spago\B\2185.m4b
+    file[]: crc = b9698907; size =      120; name = Textures\spago\B\2186.jmm
+    file[]: crc = b31cd195; size =  2329876; name = Textures\spago\B\2186.m4b
+    file[]: crc = 91f615d8; size =      120; name = Textures\spago\B\2190.jmm
+    file[]: crc = 91b546f0; size =  3348443; name = Textures\spago\B\2190.m4b
+    file[]: crc = 1c14faa5; size =      119; name = Textures\spago\B\2195.jmm
+    file[]: crc = c50414d2; size =  1417053; name = Textures\spago\B\2195.m4b
+    file[]: crc = 62afc30d; size =       44; name = Textures\spago\B\2200.jmm
+    file[]: crc = 37182c9a; size =   478735; name = Textures\spago\B\2200.m4b
+    file[]: crc = f8de53c7; size =       41; name = Textures\spago\B\2207.jmm
+    file[]: crc = c8a8ba61; size =   530144; name = Textures\spago\B\2207.m4b
+    file[]: crc = f8de53c7; size =       41; name = Textures\spago\B\2208.jmm
+    file[]: crc = 44011e03; size =   261396; name = Textures\spago\B\2208.m4b
+    file[]: crc = aa453da8; size =       43; name = Textures\spago\B\2210.jmm
+    file[]: crc = 3498f0db; size =   172371; name = Textures\spago\B\2210.m4b
+    file[]: crc = dfe5e663; size =   532652; name = Textures\spago\B\2215.m4b
+    file[]: crc = 354dba22; size =   571104; name = Textures\spago\B\2220.m4b
+    file[]: crc = 21e23b22; size =   195358; name = Textures\spago\B\2225.m4b
+    file[]: crc = faaa3801; size =      113; name = Textures\spago\C\3100.jmm
+    file[]: crc = 0eca6135; size =  1021246; name = Textures\spago\C\3100.m4b
+    file[]: crc = d973920d; size =      113; name = Textures\spago\C\3102.jmm
+    file[]: crc = 29bef8a3; size =  1053011; name = Textures\spago\C\3102.m4b
+    file[]: crc = b7f408f5; size =      114; name = Textures\spago\C\3105.jmm
+    file[]: crc = ccbe162a; size =  2003450; name = Textures\spago\C\3105.m4b
+    file[]: crc = 3f5d7fa6; size =      113; name = Textures\spago\C\3106.jmm
+    file[]: crc = c0809477; size =  1021246; name = Textures\spago\C\3106.m4b
+    file[]: crc = 1b8bfd75; size =      115; name = Textures\spago\C\3107.jmm
+    file[]: crc = c8fd2a8b; size =  2006376; name = Textures\spago\C\3107.m4b
+    file[]: crc = 0d7b95be; size =      115; name = Textures\spago\C\3110.jmm
+    file[]: crc = a65a58e0; size =  1923202; name = Textures\spago\C\3110.m4b
+    file[]: crc = 459d7dcf; size =      115; name = Textures\spago\C\3115.jmm
+    file[]: crc = 9f410c76; size =  2059038; name = Textures\spago\C\3115.m4b
+    file[]: crc = d12cf1b8; size =      116; name = Textures\spago\C\3120.jmm
+    file[]: crc = 4cce0e8b; size =  1856746; name = Textures\spago\C\3120.m4b
+    file[]: crc = 0d7b95be; size =      115; name = Textures\spago\C\3125.jmm
+    file[]: crc = 0850ec49; size =  1923202; name = Textures\spago\C\3125.m4b
+    file[]: crc = 459d7dcf; size =      115; name = Textures\spago\C\3130.jmm
+    file[]: crc = c4cbd85a; size =  2059038; name = Textures\spago\C\3130.m4b
+    file[]: crc = d12cf1b8; size =      116; name = Textures\spago\C\3135.jmm
+    file[]: crc = e096a732; size =  1856746; name = Textures\spago\C\3135.m4b
+    file[]: crc = 7a866930; size =      118; name = Textures\spago\C\3140.jmm
+    file[]: crc = 0e19b81d; size =  1706281; name = Textures\spago\C\3140.m4b
+    file[]: crc = f7fc1d2b; size =      117; name = Textures\spago\C\3145.jmm
+    file[]: crc = 9bd04c48; size =  2111701; name = Textures\spago\C\3145.m4b
+    file[]: crc = a01a1175; size =      113; name = Textures\spago\C\3147.jmm
+    file[]: crc = b2530016; size =   889589; name = Textures\spago\C\3147.m4b
+    file[]: crc = c3eca719; size =      119; name = Textures\spago\C\3150.jmm
+    file[]: crc = 7f0c3004; size =  1846297; name = Textures\spago\C\3150.m4b
+    file[]: crc = f8de53c7; size =       41; name = Textures\spago\C\3200.jmm
+    file[]: crc = 68cb785d; size =   223362; name = Textures\spago\C\3200.m4b
+    file[]: crc = f8de53c7; size =       41; name = Textures\spago\C\3205.jmm
+    file[]: crc = 9965d004; size =   200374; name = Textures\spago\C\3205.m4b
+    file[]: crc = f8de53c7; size =       41; name = Textures\spago\C\3210.jmm
+    file[]: crc = 45f76ebc; size =   154398; name = Textures\spago\C\3210.m4b
+    file[]: crc = 910d6fbd; size =      117; name = Textures\spago\C\4100.jmm
+    file[]: crc = 1629cfe8; size =  1666575; name = Textures\spago\C\4100.m4b
+    file[]: crc = ace97554; size =      113; name = Textures\spago\C\4105.jmm
+    file[]: crc = 6c82aa67; size =  1022500; name = Textures\spago\C\4105.m4b
+    file[]: crc = 910d6fbd; size =      117; name = Textures\spago\C\4106.jmm
+    file[]: crc = 191e2457; size =  1666575; name = Textures\spago\C\4106.m4b
+    file[]: crc = 4292d181; size =      120; name = Textures\spago\C\4110.jmm
+    file[]: crc = 64f43506; size =  1829161; name = Textures\spago\C\4110.m4b
+    file[]: crc = 32ace2f8; size =      120; name = Textures\spago\C\4115.jmm
+    file[]: crc = 27d8ad68; size =  2045664; name = Textures\spago\C\4115.m4b
+    file[]: crc = c346f37b; size =      118; name = Textures\spago\C\4120.jmm
+    file[]: crc = 8fe5ba13; size =   890425; name = Textures\spago\C\4120.m4b
+    file[]: crc = f8de53c7; size =       41; name = Textures\spago\C\4215.jmm
+    file[]: crc = 729cf277; size =   248857; name = Textures\spago\C\4215.m4b
+    file[]: crc = 7393a7aa; size =      116; name = Textures\spago\D\5100.jmm
+    file[]: crc = ed574f8c; size =  1173383; name = Textures\spago\D\5100.m4b
+    file[]: crc = e5b95e24; size =      114; name = Textures\spago\D\5105.jmm
+    file[]: crc = 10944e3d; size =  1227718; name = Textures\spago\D\5105.m4b
+    file[]: crc = 8825d785; size =      115; name = Textures\spago\D\5106.jmm
+    file[]: crc = bf8dc33d; size =   899202; name = Textures\spago\D\5106.m4b
+    file[]: crc = bfe47fbd; size =      118; name = Textures\spago\D\5110.jmm
+    file[]: crc = c3f60d28; size =  1544949; name = Textures\spago\D\5110.m4b
+    file[]: crc = 9eee6f53; size =      117; name = Textures\spago\D\5115.jmm
+    file[]: crc = 8aa7fd02; size =  1120720; name = Textures\spago\D\5115.m4b
+    file[]: crc = 4a180668; size =      118; name = Textures\spago\D\5117.jmm
+    file[]: crc = 86eaf1e5; size =   981122; name = Textures\spago\D\5117.m4b
+    file[]: crc = 4dc473d5; size =      118; name = Textures\spago\D\5120.jmm
+    file[]: crc = 586958ab; size =  1123228; name = Textures\spago\D\5120.m4b
+    file[]: crc = cd519581; size =      117; name = Textures\spago\D\5125.jmm
+    file[]: crc = 67a0327d; size =  1877226; name = Textures\spago\D\5125.m4b
+    file[]: crc = 0c5db927; size =      117; name = Textures\spago\D\5130.jmm
+    file[]: crc = 8c720fb0; size =  1979208; name = Textures\spago\D\5130.m4b
+    file[]: crc = 72676e49; size =      116; name = Textures\spago\D\5135.jmm
+    file[]: crc = 1af5ced1; size =  2009301; name = Textures\spago\D\5135.m4b
+    file[]: crc = 72676e49; size =      116; name = Textures\spago\D\5136.jmm
+    file[]: crc = 9a5f11a4; size =  2009301; name = Textures\spago\D\5136.m4b
+    file[]: crc = 72676e49; size =      116; name = Textures\spago\D\5137.jmm
+    file[]: crc = 87f30399; size =  2009301; name = Textures\spago\D\5137.m4b
+    file[]: crc = 72676e49; size =      116; name = Textures\spago\D\5138.jmm
+    file[]: crc = 61ff5e0b; size =  2009301; name = Textures\spago\D\5138.m4b
+    file[]: crc = 85391be7; size =      118; name = Textures\spago\D\5140.jmm
+    file[]: crc = b1be84a0; size =  1701265; name = Textures\spago\D\5140.m4b
+    file[]: crc = 64bd5cc3; size =      120; name = Textures\spago\D\5141.jmm
+    file[]: crc = 19adc01e; size =  1699176; name = Textures\spago\D\5141.m4b
+    file[]: crc = 85391be7; size =      118; name = Textures\spago\D\5142.jmm
+    file[]: crc = 648fa8ed; size =  1701265; name = Textures\spago\D\5142.m4b
+    file[]: crc = e5b95e24; size =      114; name = Textures\spago\D\5145.jmm
+    file[]: crc = ed2e1e64; size =  1227718; name = Textures\spago\D\5145.m4b
+    file[]: crc = 37c96f59; size =      117; name = Textures\spago\D\5150.jmm
+    file[]: crc = c533fe2f; size =  1738464; name = Textures\spago\D\5150.m4b
+    file[]: crc = 9385c482; size =      118; name = Textures\spago\D\5155.jmm
+    file[]: crc = 8e8b9255; size =  1682875; name = Textures\spago\D\5155.m4b
+    file[]: crc = 0e664615; size =      119; name = Textures\spago\D\5160.jmm
+    file[]: crc = b26b1dad; size =  1668665; name = Textures\spago\D\5160.m4b
+    file[]: crc = 7885d034; size =      118; name = Textures\spago\D\5165.jmm
+    file[]: crc = 2f7f5cbd; size =  1671590; name = Textures\spago\D\5165.m4b
+    file[]: crc = 0a89b5dc; size =      118; name = Textures\spago\D\5170.jmm
+    file[]: crc = ff15aecb; size =  1671590; name = Textures\spago\D\5170.m4b
+    file[]: crc = f8de53c7; size =       41; name = Textures\spago\D\5200.jmm
+    file[]: crc = 2ddb77de; size =   224198; name = Textures\spago\D\5200.m4b
+    file[]: crc = f8de53c7; size =       41; name = Textures\spago\D\5205.jmm
+    file[]: crc = 4ebe14a9; size =   892932; name = Textures\spago\D\5205.m4b
+    file[]: crc = f8de53c7; size =       41; name = Textures\spago\D\5215.jmm
+    file[]: crc = 98b3c307; size =   535159; name = Textures\spago\D\5215.m4b
+    file[]: crc = f8de53c7; size =       41; name = Textures\spago\D\5220.jmm
+    file[]: crc = b24791cb; size =   668070; name = Textures\spago\D\5220.m4b
+    file[]: crc = f8de53c7; size =       41; name = Textures\spago\D\5225.jmm
+    file[]: crc = f74e91dc; size =   181566; name = Textures\spago\D\5225.m4b
+    file[]: crc = f8de53c7; size =       41; name = Textures\spago\D\5230.jmm
+    file[]: crc = 3c6a214e; size =   200792; name = Textures\spago\D\5230.m4b
+    file[]: crc = 27394b30; size =      117; name = Textures\spago\D\6100.jmm
+    file[]: crc = a2ea1556; size =  1390304; name = Textures\spago\D\6100.m4b
+    file[]: crc = d7cd89e7; size =      118; name = Textures\spago\D\6105.jmm
+    file[]: crc = 71b60fdc; size =  2270944; name = Textures\spago\D\6105.m4b
+    file[]: crc = f8de53c7; size =       41; name = Textures\spago\D\6110.jmm
+    file[]: crc = ade61a9b; size =   930967; name = Textures\spago\D\6110.m4b
+    file[]: crc = 4c66aa6e; size =      119; name = Textures\spago\S\1110.jmm
+    file[]: crc = 46e2c1c0; size =  1424158; name = Textures\spago\S\1110.m4b
+    file[]: crc = a8349cb8; size =      116; name = Textures\spago\S\1195.jmm
+    file[]: crc = 1096ce05; size =   287727; name = Textures\spago\S\1195.m4b
+    file[]: crc = f8de53c7; size =       41; name = Textures\spago\S\1200.jmm
+    file[]: crc = 282e9a2f; size =   134336; name = Textures\spago\S\1200.m4b
+    file[]: crc = f8de53c7; size =       41; name = Textures\spago\S\1215.jmm
+    file[]: crc = e065d82d; size =   139352; name = Textures\spago\S\1215.m4b
+    file[]: crc = fec1dc30; size =   895858; name = Textures\spago\S\7210.m4b
+end
+
+//
+// English 1.0
+//
+game[pc-1.0-en]:
+    name = English v1.0
+    anchorfile = Monkey4.exe
+    anchordepth = 1
+    imports = textures
+    file[]: crc = 6696be85; size =   286208; name = binkw32.dll
+    file[]: crc = 1859c179; size =    41984; name = Chorus.flt
+    file[]: crc = c6407bfd; size =  3684319; name = local.m4b
+    file[]: crc = c7a9bafd; size =   876544; name = Monkey4.exe
+    file[]: crc = 827b45ec; size =   126464; name = Mp3dec.asi
+    file[]: crc = f38ae738; size =   348672; name = Mss32.dll
+    file[]: crc = a7fc69f4; size =    56832; name = Reverb3.flt
+    file[]: crc = bcd00280; size =    41472; name = Sdelay.flt
+    file[]: crc = 62af6762; size = 18515664; name = artAll.m4b
+    file[]: crc = be6cd896; size = 41251924; name = artJam.m4b
+    file[]: crc = 5ca04293; size = 46606794; name = artLuc.m4b
+    file[]: crc = cc6965df; size = 42336840; name = artMel.m4b
+    file[]: crc = c5bfc174; size = 45988884; name = artMon.m4b
+    file[]: crc = 424f9574; size =  1614261; name = lip.m4b
+    file[]: crc = 06b262cc; size = 47546194; name = sfx.m4b
+    file[]: crc = 8555f995; size = 17325629; name = voiceAll.m4b
+    file[]: crc = a5f4ceeb; size = 74581230; name = voiceJam.m4b
+    file[]: crc = d9edaf32; size = 77103160; name = voiceLuc.m4b
+    file[]: crc = 4102a6a5; size = 67137000; name = voiceMel.m4b
+    file[]: crc = 7a235b8a; size = 34713505; name = voiceMon.m4b
+    file[]: crc = 8902f3f2; size = 26388624; name = Movies\bank.m4b
+    file[]: crc = f4202049; size = 21340064; name = Movies\dock.m4b
+    file[]: crc = fce8d777; size = 14055552; name = Movies\dumm.m4b
+    file[]: crc = b8c451d0; size = 19159512; name = Movies\ela2.m4b
+    file[]: crc = 96719f7f; size = 14276852; name = Movies\ela3.m4b
+    file[]: crc = 74370473; size = 16675008; name = Movies\espy.m4b
+    file[]: crc = 763a542b; size = 12366804; name = Movies\finis.m4b
+    file[]: crc = 9f569c49; size = 29079356; name = Movies\gmrr.m4b
+    file[]: crc = 47e1f8e8; size = 45448916; name = Movies\herm.m4b
+    file[]: crc = 3cc249b8; size = 39300312; name = Movies\home1.m4b
+    file[]: crc = ab5d7744; size = 50063220; name = Movies\home2.m4b
+    file[]: crc = 6a48b1d8; size = 27533464; name = Movies\intro_a.m4b
+    file[]: crc = b33f9e61; size =  6973396; name = Movies\intro_b.m4b
+    file[]: crc = f7e5e39d; size =  4764160; name = Movies\melt.m4b
+    file[]: crc = f5d33c28; size =   730332; name = Movies\moh_close_hat.m4b
+    file[]: crc = e99af917; size =   730340; name = Movies\moh_close_nohat.m4b
+    file[]: crc = eb5af457; size =   959568; name = Movies\moh_open_hat.m4b
+    file[]: crc = 17981294; size =   959588; name = Movies\moh_open_nohat.m4b
+    file[]: crc = 1a440303; size = 16262808; name = Movies\nose.m4b
+    file[]: crc = 10cfe4e0; size = 88703008; name = Movies\oznx.m4b
+    file[]: crc = c18a7fce; size =  1313452; name = Movies\rock.m4b
+    file[]: crc = 8729d3ff; size =   455096; name = Movies\rock1B.m4b
+    file[]: crc = 64bb4154; size =   440404; name = Movies\rock1C.m4b
+    file[]: crc = e1f2fdad; size =  6598700; name = Movies\sory.m4b
+    file[]:                                  name = Saves\efmi.cfg; optional = true
+    file[]: crc = 948988bc; size =    11107; name = Textures\FullMonkeyMap.imt
+end
+
+//
+// English 1.1
+//
+game[pc-1.1-en]:
+    name = English v1.1
+    imports = pc-1.0-en
+    V1_WARNING = false
+    file[]: crc = f96d36a9; size =    41984; name = Chorus.flt
+    file[]:                                  name = Monkey.exe; optional = true
+    file[]: crc = 5979514b; size =   876544; name = Monkey4.exe
+    file[]: crc = 30d13e57; size =   126464; name = Mp3dec.asi
+    file[]: crc = 14323efe; size =   349184; name = Mss32.dll
+    file[]: crc = fcaa48b6; size =   519671; name = patch.m4b
+    file[]: crc = ab9259c4; size =    56832; name = Reverb3.flt
+    file[]: crc = 5c23dcce; size =    41472; name = Sdelay.flt
+end
+
+//
+// English 1.1 updater
+//
+upgrader[pc-1.1-en-update]:
+    name = English v1.1 Updater
+    upgradeids = pc-1.0-en
+    anchorfile = MonkeyUpdate.exe
+    launch = "$(rootpath)\MonkeyUpdate.EXE"
+    EXITVAL = Exit
+    file[]: crc = be6120b9; size = 1176115; name = MonkeyUpdate.exe; exactonly = true
+end
+
+//
+// English 1.1 via updater
+//
+addon[1.1-en]:
+    name = English v1.1 update
+    upgradeids = pc-1.0-en
+    V1_WARNING = false
+    anchorfile = patch.m4b
+    file[]: crc = a2624601; size =    876544; name = Monkey4.exe; exactonly = true
+    file[]: crc = f96d36a9; size =     41984; name = Chorus.flt
+    file[]: crc = 30d13e57; size =    126464; name = Mp3dec.asi
+    file[]: crc = 14323efe; size =    349184; name = Mss32.dll
+    file[]: crc = fcaa48b6; size =    519671; name = patch.m4b
+    file[]: crc = ab9259c4; size =     56832; name = Reverb3.flt
+    file[]: crc = 5c23dcce; size =     41472; name = Sdelay.flt
+end
+
+//
+// English 1.1 (Amazon release)
+// - EXE modified to use HKCU instead of HKLM
+// - scripts modified to save relative to %USERPROFILE%
+//
+game[pc-1.1-en-amazon]:
+    name = English v1.1 (Amazon)
+    imports = pc-1.1-en
+    ROOTKEY = HKEY_CURRENT_USER
+    file[]: crc = dcf63ba9; size =    883096; name = Monkey4.exe
+    file[]: crc = a1cf5d03; size =    612193; name = patch.m4b
+end
+
+//
+// English 1.2 (Europe only?)
+//
+game[pc-1.2-en]:
+    name = Europe v1.2
+    imports = pc-1.1-en
+    file[]: crc = a2624601; size =   876544; name = Monkey4.exe
+    file[]: crc = 368db057; size =   519696; name = patch.m4b
+    file[]: crc = 3fbd8e31; size =        8; name = Textures\secrets.m4b
+end
+
+//
+// German 1.0
+//
+game[pc-1.0-de]:
+    name = German v1.0
+    anchorfile = Monkey4.exe
+    anchordepth = 1
+    imports = textures
+    file[]: crc = 6696be85; size =   286208; name = binkw32.dll
+    file[]: crc = 1859c179; size =    41984; name = Chorus.flt
+    file[]: crc = eafc22bd; size =   703371; name = i9n.m4b
+    file[]: crc = c6407bfd; size =  3684319; name = local.m4b
+    file[]: crc = 6ffe419f; size =   876544; name = Monkey4.exe
+    file[]: crc = 827b45ec; size =   126464; name = Mp3dec.asi
+    file[]: crc = f38ae738; size =   348672; name = Mss32.dll
+    file[]: crc = a7fc69f4; size =    56832; name = Reverb3.flt
+    file[]: crc = bcd00280; size =    41472; name = Sdelay.flt
+    file[]: crc = c3cdb454; size = 18512568; name = artAll.m4b
+    file[]: crc = 76a9bb92; size = 41241929; name = artJam.m4b
+    file[]: crc = 304404e3; size = 46501420; name = artLuc.m4b
+    file[]: crc = 2864e118; size = 42332236; name = artMel.m4b
+    file[]: crc = f3d581b0; size = 46002217; name = artMon.m4b
+    file[]: crc = 043d7a22; size =  1778590; name = lip.m4b
+    file[]: crc = 06b262cc; size = 47546194; name = sfx.m4b
+    file[]: crc = b2531b1d; size = 19999850; name = voiceAll.m4b
+    file[]: crc = 9d841e09; size = 84785620; name = voiceJam.m4b
+    file[]: crc = 5c7abe2f; size = 86029020; name = voiceLuc.m4b
+    file[]: crc = 5e060a66; size = 77387346; name = voiceMel.m4b
+    file[]: crc = 66e28d94; size = 38617179; name = voiceMon.m4b
+    file[]: crc = bc58a636; size = 26359300; name = Movies\bank.m4b
+    file[]: crc = 67cef2ca; size = 21217244; name = Movies\dock.m4b
+    file[]: crc = 616f4892; size = 13937216; name = Movies\dumm.m4b
+    file[]: crc = ce780903; size = 19083540; name = Movies\ela2.m4b
+    file[]: crc = 5157a201; size = 14266476; name = Movies\ela3.m4b
+    file[]: crc = 3816d92a; size = 16585104; name = Movies\espy.m4b
+    file[]: crc = c2396cea; size = 12447116; name = Movies\finis.m4b
+    file[]: crc = 62512a88; size = 28957472; name = Movies\gmrr.m4b
+    file[]: crc = 046a5866; size = 45248976; name = Movies\herm.m4b
+    file[]: crc = d777fdff; size = 39139156; name = Movies\home1.m4b
+    file[]: crc = fd96c68a; size = 50002100; name = Movies\home2.m4b
+    file[]: crc = 4d6ec7b1; size = 27539160; name = Movies\intro_a.m4b
+    file[]: crc = 10079375; size =  6900604; name = Movies\intro_b.m4b
+    file[]: crc = 88224722; size =  4715448; name = Movies\melt.m4b
+    file[]: crc = f5d33c28; size =   730332; name = Movies\moh_close_hat.m4b
+    file[]: crc = e99af917; size =   730340; name = Movies\moh_close_nohat.m4b
+    file[]: crc = eb5af457; size =   959568; name = Movies\moh_open_hat.m4b
+    file[]: crc = 17981294; size =   959588; name = Movies\moh_open_nohat.m4b
+    file[]: crc = 1c3dd6f2; size = 16193668; name = Movies\nose.m4b
+    file[]: crc = 3cdde0f3; size = 88211444; name = Movies\oznx.m4b
+    file[]: crc = c18a7fce; size =  1313452; name = Movies\rock.m4b
+    file[]: crc = 8729d3ff; size =   455096; name = Movies\rock1B.m4b
+    file[]: crc = 64bb4154; size =   440404; name = Movies\rock1C.m4b
+    file[]: crc = e1f2fdad; size =  6598700; name = Movies\sory.m4b
+    file[]:                                  name = Saves\efmi.cfg; optional = true
+    file[]: crc = 948988bc; size =    11107; name = Textures\FullMonkeyMap.imt
+end
+
+//
+// German 1.1
+//
+game[pc-1.1-de]:
+    name = German v1.1
+    imports = pc-1.0-de
+    V1_WARNING = false
+    file[]: crc = f96d36a9; size =    41984; name = Chorus.flt
+    file[]: crc = b19f23ba; size =  2545166; name = i9n.m4b
+    file[]: crc = 52c72c1c; size =   876544; name = Monkey4.exe
+    file[]: crc = 30d13e57; size =   126464; name = Mp3dec.asi
+    file[]: crc = 14323efe; size =   349184; name = Mss32.dll
+    file[]: crc = ab9259c4; size =    56832; name = Reverb3.flt
+    file[]: crc = 5c23dcce; size =    41472; name = Sdelay.flt
+    file[]: crc = fcaa48b6; size =   519671; name = patch.m4b
+end
+
+//
+// German 1.1 updater
+//
+upgrader[pc-1.1-de-update]:
+    name = German v1.1 Updater
+    upgradeids = pc-1.0-de
+    anchorfile = MonkeyUpdate_DEU.exe
+    launch = "$(rootpath)\MonkeyUpdate_DEU.EXE"
+    EXITVAL = Beenden
+    file[]: crc = 37d24337; size = 2282788; name = MonkeyUpdate_DEU.exe; exactonly = true
+end
+
+//
+// German 1.1 via updater
+//
+addon[1.1-de]:
+    name = German v1.1 update
+    anchorfile = patch.m4b
+    upgradeids = pc-1.0-de
+    V1_WARNING = false
+    file[]: crc = dab7bbb6; size =    876544; name = Monkey4.exe; exactonly = true
+    file[]: crc = f96d36a9; size =     41984; name = Chorus.flt
+    file[]: crc = b19f23ba; size =   2545166; name = i9n.m4b
+    file[]: crc = 30d13e57; size =    126464; name = Mp3dec.asi
+    file[]: crc = 14323efe; size =    349184; name = Mss32.dll
+    file[]: crc = ab9259c4; size =     56832; name = Reverb3.flt
+    file[]: crc = 5c23dcce; size =     41472; name = Sdelay.flt
+    file[]: crc = fcaa48b6; size =    519671; name = patch.m4b
+end
+
+//
+// Italian 1.0
+//
+game[pc-1.0-it]:
+    name = Italian v1.0
+    anchorfile = Monkey4.exe
+    anchordepth = 1
+    imports = textures
+    SECUROM_WARNING = true
+    file[]: crc = 6696be85; size =   286208; name = binkw32.dll
+    file[]: crc = 1859c179; size =    41984; name = Chorus.flt
+    file[]: crc = 1165a1db; size =   666207; name = i9n.m4b
+    file[]: crc = c6407bfd; size =  3684319; name = local.m4b
+    file[]: crc = df041d0e; size =  1173635; name = Monkey4.exe
+    file[]: crc = 827b45ec; size =   126464; name = Mp3dec.asi
+    file[]: crc = f38ae738; size =   348672; name = Mss32.dll
+    file[]: crc = a7fc69f4; size =    56832; name = Reverb3.flt
+    file[]: crc = bcd00280; size =    41472; name = Sdelay.flt
+    file[]: crc = 8c017b4f; size = 18513451; name = artAll.m4b
+    file[]: crc = 480ee27f; size = 41249738; name = artJam.m4b
+    file[]: crc = da125af8; size = 46605374; name = artLuc.m4b
+    file[]: crc = 2f5e1b12; size = 42337527; name = artMel.m4b
+    file[]: crc = cee8cf4d; size = 46002520; name = artMon.m4b
+    file[]: crc = f72eed68; size =  1827542; name = lip.m4b
+    file[]: crc = 06b262cc; size = 47546194; name = sfx.m4b
+    file[]: crc = 69a2be67; size = 21206992; name = voiceAll.m4b
+    file[]: crc = 8596a1ba; size = 88377804; name = voiceJam.m4b
+    file[]: crc = eec66eb2; size = 94028946; name = voiceLuc.m4b
+    file[]: crc = 4e114ba8; size = 81970319; name = voiceMel.m4b
+    file[]: crc = 416a657c; size = 42846167; name = voiceMon.m4b
+    file[]: crc = d2292b8f; size = 26272528; name = Movies\bank.m4b
+    file[]: crc = b9c190eb; size = 21217556; name = Movies\dock.m4b
+    file[]: crc = 3dc42d3e; size = 13949680; name = Movies\dumm.m4b
+    file[]: crc = dd24dbd2; size = 19065568; name = Movies\ela2.m4b
+    file[]: crc = 37f76d94; size = 14273004; name = Movies\ela3.m4b
+    file[]: crc = 81f63b2f; size = 16561076; name = Movies\espy.m4b
+    file[]: crc = 3ec4e6f5; size =  9979392; name = Movies\finis.m4b
+    file[]: crc = 9268a25d; size = 23166684; name = Movies\gmrr.m4b
+    file[]: crc = bf88de45; size = 45152080; name = Movies\herm.m4b
+    file[]: crc = 0c4c9ae9; size = 39140552; name = Movies\home1.m4b
+    file[]: crc = bb7a4516; size = 39693200; name = Movies\home2.m4b
+    file[]: crc = e2fac0f8; size = 27604520; name = Movies\intro_a.m4b
+    file[]: crc = df5ed659; size =  6887336; name = Movies\intro_b.m4b
+    file[]: crc = 29938605; size =  4712408; name = Movies\melt.m4b
+    file[]: crc = f5d33c28; size =   730332; name = Movies\moh_close_hat.m4b
+    file[]: crc = e99af917; size =   730340; name = Movies\moh_close_nohat.m4b
+    file[]: crc = eb5af457; size =   959568; name = Movies\moh_open_hat.m4b
+    file[]: crc = 17981294; size =   959588; name = Movies\moh_open_nohat.m4b
+    file[]: crc = 5f34480e; size = 16163608; name = Movies\nose.m4b
+    file[]: crc = b372bd95; size = 88064360; name = Movies\oznx.m4b
+    file[]: crc = d5b13149; size =  1305336; name = Movies\rock.m4b
+    file[]: crc = 8729d3ff; size =   455096; name = Movies\rock1B.m4b
+    file[]: crc = 64bb4154; size =   440404; name = Movies\rock1C.m4b
+    file[]: crc = e1f2fdad; size =  6598700; name = Movies\sory.m4b
+    file[]:                                  name = Saves\efmi.cfg; optional = true
+    file[]: crc = 948988bc; size =    11107; name = Textures\FullMonkeyMap.imt
+end
+
+//
+// Italian 1.1
+//
+game[pc-1.1-it]:
+    name = Italian v1.1
+    imports = pc-1.0-it
+    V1_WARNING = false
+    file[]: crc = f96d36a9; size =    41984; name = Chorus.flt
+    file[]: crc = 52c72c1c; size =   876544; name = Monkey4.exe
+    file[]: crc = 30d13e57; size =   126464; name = Mp3dec.asi
+    file[]: crc = 14323efe; size =   349184; name = Mss32.dll
+    file[]: crc = ab9259c4; size =    56832; name = Reverb3.flt
+    file[]: crc = 5c23dcce; size =    41472; name = Sdelay.flt
+    file[]: crc = fcaa48b6; size =   519671; name = patch.m4b
+end
+
+//
+// Italian 1.1 updater
+//
+upgrader[pc-1.1-it-update]:
+    name = Italian v1.1 Updater
+    upgradeids = pc-1.0-it
+    anchorfile = MonkeyUpdate_ITA.exe
+    launch = "$(rootpath)\MonkeyUpdate_ITA.EXE"
+    EXITVAL = Esci
+    file[]: crc = 338c7e02; size = 1622188; name = MonkeyUpdate_ITA.exe; exactonly = true
+end
+
+//
+// Italian 1.1 via updater
+//
+addon[1.1-it]:
+    name = Italian v1.1 update
+    upgradeids = pc-1.0-it
+    anchorfile = patch.m4b
+    V1_WARNING = false
+    file[]: crc = 1a2a8c45; size =  1185923; name = Monkey4.exe; exactonly = true
+    file[]: crc = f96d36a9; size =    41984; name = Chorus.flt
+    file[]: crc = 30d13e57; size =   126464; name = Mp3dec.asi
+    file[]: crc = 14323efe; size =   349184; name = Mss32.dll
+    file[]: crc = ab9259c4; size =    56832; name = Reverb3.flt
+    file[]: crc = 5c23dcce; size =    41472; name = Sdelay.flt
+    file[]: crc = fcaa48b6; size =   519671; name = patch.m4b
+end
+
+//
+// Portuguese (Brazil) 1.0
+//
+game[pc-1.0-pt]:
+    name = Portuguese (Brazil) v1.0
+    anchorfile = Monkey4.exe
+    anchordepth = 1
+    imports = textures
+    file[]: crc = 6696be85; size =   286208; name = binkw32.dll
+    file[]: crc = 1859c179; size =    41984; name = Chorus.flt
+    file[]: crc = a3ec8afc; size =   686712; name = i9n.m4b
+    file[]: crc = c6407bfd; size =  3684319; name = local.m4b
+    file[]: crc = c7a9bafd; size =   876544; name = Monkey4.exe
+    file[]: crc = 827b45ec; size =   126464; name = Mp3dec.asi
+    file[]: crc = f38ae738; size =   348672; name = Mss32.dll
+    file[]: crc = a7fc69f4; size =    56832; name = Reverb3.flt
+    file[]: crc = bcd00280; size =    41472; name = Sdelay.flt
+    file[]: crc = e23bd19a; size = 18515747; name = artAll.m4b
+    file[]: crc = d24f0599; size = 41241812; name = artJam.m4b
+    file[]: crc = e6f3e814; size = 46598211; name = artLuc.m4b
+    file[]: crc = 78208c7b; size = 42459818; name = artMel.m4b
+    file[]: crc = ca24eb01; size = 45992785; name = artMon.m4b
+    file[]: crc = 424f9574; size =  1614261; name = lip.m4b
+    file[]: crc = 06b262cc; size = 47546194; name = sfx.m4b
+    file[]: crc = 8555f995; size = 17325629; name = voiceAll.m4b
+    file[]: crc = a5f4ceeb; size = 74581230; name = voiceJam.m4b
+    file[]: crc = d9edaf32; size = 77103160; name = voiceLuc.m4b
+    file[]: crc = 4102a6a5; size = 67137000; name = voiceMel.m4b
+    file[]: crc = 7a235b8a; size = 34713505; name = voiceMon.m4b
+    file[]: crc = 4463a7de; size = 26208376; name = Movies\bank.m4b
+    file[]: crc = f79428bb; size = 21122856; name = Movies\dock.m4b
+    file[]: crc = 9bb9e4ce; size = 13949900; name = Movies\dumm.m4b
+    file[]: crc = 61ff3f6b; size = 19013528; name = Movies\ela2.m4b
+    file[]: crc = 33d25fce; size = 14276852; name = Movies\ela3.m4b
+    file[]: crc = e4096037; size = 16515564; name = Movies\espy.m4b
+    file[]: crc = 53bf021c; size = 12411728; name = Movies\finis.m4b
+    file[]: crc = 1975b0f5; size = 28858352; name = Movies\gmrr.m4b
+    file[]: crc = 10678ec5; size = 45001396; name = Movies\herm.m4b
+    file[]: crc = 776c904c; size = 38934772; name = Movies\home1.m4b
+    file[]: crc = 1e368dc3; size = 49608468; name = Movies\home2.m4b
+    file[]: crc = d3df9ee8; size = 27533464; name = Movies\intro_a.m4b
+    file[]: crc = 91d15378; size =  6871192; name = Movies\intro_b.m4b
+    file[]: crc = f7e5e39d; size =  4764160; name = Movies\melt.m4b
+    file[]: crc = f5d33c28; size =   730332; name = Movies\moh_close_hat.m4b
+    file[]: crc = e99af917; size =   730340; name = Movies\moh_close_nohat.m4b
+    file[]: crc = eb5af457; size =   959568; name = Movies\moh_open_hat.m4b
+    file[]: crc = 17981294; size =   959588; name = Movies\moh_open_nohat.m4b
+    file[]: crc = d85f27aa; size = 16136632; name = Movies\nose.m4b
+    file[]: crc = 30a0a9cf; size = 87875280; name = Movies\oznx.m4b
+    file[]: crc = c18a7fce; size =  1313452; name = Movies\rock.m4b
+    file[]: crc = 8729d3ff; size =   455096; name = Movies\rock1B.m4b
+    file[]: crc = 64bb4154; size =   440404; name = Movies\rock1C.m4b
+    file[]: crc = e1f2fdad; size =  6598700; name = Movies\sory.m4b
+    file[]: crc = cabd371a; size =     2350; name = Movies\bank.sub
+    file[]: crc = e44c1d2d; size =     1570; name = Movies\dock.sub
+    file[]: crc = 8430d03d; size =      288; name = Movies\dumm.sub
+    file[]: crc = 8da759a6; size =     1093; name = Movies\Ela2.sub
+    file[]: crc = fa0323c6; size =      255; name = Movies\Ela3.sub
+    file[]: crc = 508f8bb6; size =     1059; name = Movies\espy.sub
+    file[]: crc = b0aed9de; size =      112; name = Movies\finis.sub
+    file[]: crc = 4be32199; size =      460; name = Movies\gmrr.sub
+    file[]: crc = 0d73ff29; size =     1251; name = Movies\herm.sub
+    file[]: crc = ff834daa; size =     1131; name = Movies\home1.sub
+    file[]: crc = a0b346fb; size =     1204; name = Movies\home2.sub
+    file[]: crc = 9b44a79a; size =     2031; name = Movies\intro_a.sub
+    file[]: crc = e6ac3251; size =      100; name = Movies\intro_b.sub
+    file[]: crc = 2d427836; size =     1002; name = Movies\Nose.sub
+    file[]: crc = 037ef2b0; size =     5460; name = Movies\oznx.sub
+    file[]:                                  name = Saves\efmi.cfg; optional = true
+    file[]: crc = 948988bc; size =    11107; name = Textures\FullMonkeyMap.imt
+end
+
+//
+// Portuguese (Brazil) 1.1 updater
+//
+upgrader[pc-1.1-pt-update]:
+    name = Portuguese (Brazil) v1.1 Updater
+    upgradeids = pc-1.0-pt
+    anchorfile = MonkeyUpdate_BRZ.exe
+    launch = "$(rootpath)\MonkeyUpdate_BRZ.EXE"
+    EXITVAL = Sair
+    file[]: crc = 1fd3d275; size = 1424604; name = MonkeyUpdate_BRZ.exe; exactonly = true
+end
+
+//
+// Portuguese (Brazil) 1.1 via updater
+//
+addon[1.1-pt]:
+    name = Portuguese (Brazil) v1.1 update
+    upgradeids = pc-1.0-pt
+    anchorfile = patch.m4b
+    V1_WARNING = false
+    file[]: crc = f96d36a9; size =    41984; name = Chorus.flt
+    file[]: crc = dab7bbb6; size =   876544; name = Monkey4.exe; exactonly = true
+    file[]: crc = 30d13e57; size =   126464; name = Mp3dec.asi
+    file[]: crc = 14323efe; size =   349184; name = Mss32.dll
+    file[]: crc = ab9259c4; size =    56832; name = Reverb3.flt
+    file[]: crc = 5c23dcce; size =    41472; name = Sdelay.flt
+    file[]: crc = fcaa48b6; size =   519671; name = patch.m4b
+end
+
+//
+// Spanish 1.0
+//
+game[pc-1.0-es]:
+    name = Spanish v1.0
+    anchorfile = Monkey4.exe
+    anchordepth = 1
+    imports = textures
+    file[]: crc = 6696be85; size =   286208; name = binkw32.dll
+    file[]: crc = 1859c179; size =    41984; name = Chorus.flt
+    file[]: crc = 7cc7750f; size =   660328; name = i9n.m4b
+    file[]: crc = c6407bfd; size =  3684319; name = local.m4b
+    file[]: crc = a5edda83; size =   876544; name = Monkey4.exe
+    file[]: crc = 827b45ec; size =   126464; name = Mp3dec.asi
+    file[]: crc = f38ae738; size =   348672; name = Mss32.dll
+    file[]: crc = a7fc69f4; size =    56832; name = Reverb3.flt
+    file[]: crc = bcd00280; size =    41472; name = Sdelay.flt
+    file[]: crc = b58047e7; size = 18514404; name = artAll.m4b
+    file[]: crc = 2644910a; size = 41251489; name = artJam.m4b
+    file[]: crc = 481282c0; size = 46765345; name = artLuc.m4b
+    file[]: crc = 3c7ae299; size = 42434383; name = artMel.m4b
+    file[]: crc = 33bd6f09; size = 46000999; name = artMon.m4b
+    file[]: crc = 0c8782f2; size =  1709726; name = lip.m4b
+    file[]: crc = 06b262cc; size = 47546194; name = sfx.m4b
+    file[]: crc = 42aeaa53; size = 18486773; name = voiceAll.m4b
+    file[]: crc = 64dd4b09; size = 73249266; name = voiceJam.m4b
+    file[]: crc = d87872c7; size = 78083767; name = voiceLuc.m4b
+    file[]: crc = 065e2741; size = 68443179; name = voiceMel.m4b
+    file[]: crc = 0cbe4414; size = 34697830; name = voiceMon.m4b
+    file[]:                                  name = Install\messages.tab; optional = true
+    file[]: crc = 622e9406; size = 26283204; name = Movies\bank.m4b
+    file[]: crc = bfe31651; size =     2333; name = Movies\bank.sub
+    file[]: crc = 45ee054a; size = 21193252; name = Movies\dock.m4b
+    file[]: crc = 4db7d408; size =     1636; name = Movies\dock.sub
+    file[]: crc = 32f30dc2; size = 13923644; name = Movies\dumm.m4b
+    file[]: crc = 6d275336; size =      329; name = Movies\dumm.sub
+    file[]: crc = 4cb1a81b; size = 19024304; name = Movies\ela2.m4b
+    file[]: crc = 7a516e7d; size =     1205; name = Movies\Ela2.sub
+    file[]: crc = 438af2ee; size = 14245260; name = Movies\ela3.m4b
+    file[]: crc = 813ea0f5; size =      299; name = Movies\Ela3.sub
+    file[]: crc = 5d597e10; size = 16541488; name = Movies\espy.m4b
+    file[]: crc = d83f8440; size =     1082; name = Movies\espy.sub
+    file[]: crc = b381584e; size = 12419568; name = Movies\finis.m4b
+    file[]: crc = b0aed9de; size =      112; name = Movies\finis.sub
+    file[]: crc = 1425dc6f; size = 28985844; name = Movies\gmrr.m4b
+    file[]: crc = 4be32199; size =      460; name = Movies\gmrr.sub
+    file[]: crc = 9783fbde; size = 45005380; name = Movies\herm.m4b
+    file[]: crc = 02a0f91d; size =     1385; name = Movies\herm.sub
+    file[]: crc = a760132c; size = 39076012; name = Movies\home1.m4b
+    file[]: crc = fddb9f37; size =     1200; name = Movies\home1.sub
+    file[]: crc = c2660acf; size = 49880500; name = Movies\home2.m4b
+    file[]: crc = 033128e4; size =     1337; name = Movies\home2.sub
+    file[]: crc = b251d41a; size = 27608472; name = Movies\intro_a.m4b
+    file[]: crc = ad211e25; size =     2031; name = Movies\intro_a.sub
+    file[]: crc = a1d2e538; size =  6898076; name = Movies\intro_b.m4b
+    file[]: crc = e6ac3251; size =      100; name = Movies\intro_b.sub
+    file[]: crc = 4068f9ed; size =  4709528; name = Movies\melt.m4b
+    file[]: crc = edc87393; size =       55; name = Movies\melt.sub
+    file[]: crc = f5d33c28; size =   730332; name = Movies\moh_close_hat.m4b
+    file[]: crc = e99af917; size =   730340; name = Movies\moh_close_nohat.m4b
+    file[]: crc = eb5af457; size =   959568; name = Movies\moh_open_hat.m4b
+    file[]: crc = 17981294; size =   959588; name = Movies\moh_open_nohat.m4b
+    file[]: crc = 759220bf; size = 16156580; name = Movies\nose.m4b
+    file[]: crc = 2d427836; size =     1002; name = Movies\Nose.sub
+    file[]: crc = e0d170b7; size = 87955308; name = Movies\oznx.m4b
+    file[]: crc = 9a6561d7; size =     5598; name = Movies\oznx.sub
+    file[]: crc = c18a7fce; size =  1313452; name = Movies\rock.m4b
+    file[]: crc = 8729d3ff; size =   455096; name = Movies\rock1B.m4b
+    file[]: crc = 64bb4154; size =   440404; name = Movies\rock1C.m4b
+    file[]: crc = e1f2fdad; size =  6598700; name = Movies\sory.m4b
+    file[]:                                  name = Saves\efmi.cfg; optional = true
+    file[]: crc = 948988bc; size =    11107; name = Textures\FullMonkeyMap.imt
+end
+
+//
+// Spanish 1.1
+//
+game[pc-1.1-es]:
+    name = Spanish v1.1
+    imports = pc-1.0-es
+    V1_WARNING = false
+    file[]: crc = f96d36a9; size =    41984; name = Chorus.flt
+    file[]: crc = 52c72c1c; size =   876544; name = Monkey4.exe
+    file[]: crc = 30d13e57; size =   126464; name = Mp3dec.asi
+    file[]: crc = 14323efe; size =   349184; name = Mss32.dll
+    file[]: crc = ab9259c4; size =    56832; name = Reverb3.flt
+    file[]: crc = 5c23dcce; size =    41472; name = Sdelay.flt
+    file[]: crc = fcaa48b6; size =   519671; name = patch.m4b
+end
+
+//
+// Spanish 1.1 updater
+//
+upgrader[pc-1.1-es-update]:
+    name = Spanish v1.1 Updater
+    upgradeids = pc-1.0-es
+    anchorfile = MonkeyUpdate_ESP.exe
+    launch = "$(rootpath)\MonkeyUpdate_ESP.EXE"
+    EXITVAL = Salir
+    file[]: crc = 77ecfb30; size = 1416580; name = MonkeyUpdate_ESP.exe; exactonly = true
+end
+
+//
+// Spanish 1.1 via updater
+//
+addon[1.1-es]:
+    name = Spanish v1.1 update
+    anchorfile = patch.m4b
+    upgradeids = pc-1.0-es
+    V1_WARNING = false
+    file[]: crc = dab7bbb6; size =   876544; name = Monkey4.exe; exactonly = true
+    file[]: crc = f96d36a9; size =    41984; name = Chorus.flt
+    file[]: crc = 30d13e57; size =   126464; name = Mp3dec.asi
+    file[]: crc = 14323efe; size =   349184; name = Mss32.dll
+    file[]: crc = ab9259c4; size =    56832; name = Reverb3.flt
+    file[]: crc = 5c23dcce; size =    41472; name = Sdelay.flt
+    file[]: crc = fcaa48b6; size =   519671; name = patch.m4b
+end
+
+//
+// French 1.0
+//
+game[pc-1.0-fr]:
+    name = French v1.0
+    anchorfile = Monkey4.exe
+    anchordepth = 1
+    imports = textures
+    file[]: crc = 6696be85; size =   286208; name = binkw32.dll
+    file[]: crc = 1859c179; size =    41984; name = Chorus.flt
+    file[]: crc = 024c37e1; size =   700352; name = i9n.m4b
+    file[]: crc = c6407bfd; size =  3684319; name = local.m4b
+    file[]: crc = 6e65f072; size =   876544; name = Monkey4.exe
+    file[]: crc = 827b45ec; size =   126464; name = Mp3dec.asi
+    file[]: crc = f38ae738; size =   348672; name = Mss32.dll
+    file[]: crc = a7fc69f4; size =    56832; name = Reverb3.flt
+    file[]: crc = bcd00280; size =    41472; name = Sdelay.flt
+    file[]: crc = d92a25e6; size = 18514420; name = artAll.m4b
+    file[]: crc = a2ef89da; size = 41241209; name = artJam.m4b
+    file[]: crc = 40e5d407; size = 46736279; name = artLuc.m4b
+    file[]: crc = 55770a5f; size = 42333395; name = artMel.m4b
+    file[]: crc = a7704b09; size = 45996885; name = artMon.m4b
+    file[]: crc = eef04469; size =  1692366; name = lip.m4b
+    file[]: crc = 06b262cc; size = 47546194; name = sfx.m4b
+    file[]: crc = 1b561ef0; size = 20044753; name = voiceAll.m4b
+    file[]: crc = 7c87942e; size = 85373175; name = voiceJam.m4b
+    file[]: crc = d3033f40; size = 88260042; name = voiceLuc.m4b
+    file[]: crc = 74fe4af5; size = 70031094; name = voiceMel.m4b
+    file[]: crc = da8990ff; size = 38057132; name = voiceMon.m4b
+    file[]:                                  name = Install\messages.tab; optional = true
+    file[]: crc = fbebe12d; size = 26314924; name = Movies\bank.m4b
+    file[]: crc = 64b5578e; size =     2394; name = Movies\bank.sub
+    file[]: crc = 784b57cc; size = 21220928; name = Movies\dock.m4b
+    file[]: crc = 49997503; size =     1636; name = Movies\dock.sub
+    file[]: crc = 04689cc5; size = 13948988; name = Movies\dumm.m4b
+    file[]: crc = 829924ab; size =      329; name = Movies\dumm.sub
+    file[]: crc = a9806343; size = 19071324; name = Movies\ela2.m4b
+    file[]: crc = 276688ad; size =     1200; name = Movies\Ela2.sub
+    file[]: crc = 6916ce30; size = 14288136; name = Movies\ela3.m4b
+    file[]: crc = e63f4a37; size =      297; name = Movies\Ela3.sub
+    file[]: crc = 7861248b; size = 16596692; name = Movies\espy.m4b
+    file[]: crc = 742976ce; size =     1082; name = Movies\espy.sub
+    file[]: crc = dae4ed0f; size = 12462596; name = Movies\finis.m4b
+    file[]: crc = b0aed9de; size =      112; name = Movies\finis.sub
+    file[]: crc = 3f3745a5; size = 29019692; name = Movies\gmrr.m4b
+    file[]: crc = 4be32199; size =      460; name = Movies\gmrr.sub
+    file[]: crc = 8f993ae0; size = 45250216; name = Movies\herm.m4b
+    file[]: crc = 6730c2e6; size =     1382; name = Movies\herm.sub
+    file[]: crc = d7b1b19e; size = 39126600; name = Movies\home1.m4b
+    file[]: crc = 35b6a0e6; size =     1199; name = Movies\home1.sub
+    file[]: crc = dfa42471; size = 49996328; name = Movies\home2.m4b
+    file[]: crc = a9bb568a; size =     1337; name = Movies\home2.sub
+    file[]: crc = 60a89ebe; size = 27548232; name = Movies\intro_a.m4b
+    file[]: crc = ad211e25; size =     2031; name = Movies\intro_a.sub
+    file[]: crc = d12f90ee; size =  6908420; name = Movies\intro_b.m4b
+    file[]: crc = e6ac3251; size =      100; name = Movies\intro_b.sub
+    file[]: crc = 272a2d42; size =  4707952; name = Movies\melt.m4b
+    file[]: crc = edc87393; size =       55; name = Movies\melt.sub
+    file[]: crc = f5d33c28; size =   730332; name = Movies\moh_close_hat.m4b
+    file[]: crc = e99af917; size =   730340; name = Movies\moh_close_nohat.m4b
+    file[]: crc = eb5af457; size =   959568; name = Movies\moh_open_hat.m4b
+    file[]: crc = 17981294; size =   959588; name = Movies\moh_open_nohat.m4b
+    file[]: crc = 4b065305; size = 16166696; name = Movies\nose.m4b
+    file[]: crc = 2d427836; size =     1002; name = Movies\Nose.sub
+    file[]: crc = d387435d; size = 88048556; name = Movies\oznx.m4b
+    file[]: crc = 9554c85d; size =     5598; name = Movies\oznx.sub
+    file[]: crc = c18a7fce; size =  1313452; name = Movies\rock.m4b
+    file[]: crc = 8729d3ff; size =   455096; name = Movies\rock1B.m4b
+    file[]: crc = 64bb4154; size =   440404; name = Movies\rock1C.m4b
+    file[]: crc = e1f2fdad; size =  6598700; name = Movies\sory.m4b
+    file[]:                                  name = Saves\efmi.cfg; optional = true
+    file[]: crc = 948988bc; size =    11107; name = Textures\FullMonkeyMap.imt
+end
+
+//
+// French 1.1
+//
+game[pc-1.1-fr]:
+    name = French v1.1
+    imports = pc-1.0-fr
+    V1_WARNING = false
+    file[]: crc = f96d36a9; size =    41984; name = Chorus.flt
+    file[]: crc = e21750a4; size =  2545829; name = i9n.m4b
+    file[]: crc = 52c72c1c; size =   876544; name = Monkey4.exe
+    file[]: crc = 30d13e57; size =   126464; name = Mp3dec.asi
+    file[]: crc = 14323efe; size =   349184; name = Mss32.dll
+    file[]: crc = ab9259c4; size =    56832; name = Reverb3.flt
+    file[]: crc = 5c23dcce; size =    41472; name = Sdelay.flt
+    file[]: crc = fcaa48b6; size =   519671; name = patch.m4b
+end
+
+//
+// French 1.1 updater
+//
+upgrader[pc-1.1-fr-update]:
+    name = French v1.1 Updater
+    upgradeids = pc-1.0-fr
+    anchorfile = MonkeyUpdate_FRA.exe
+    launch = "$(rootpath)\MonkeyUpdate_FRA.EXE"
+    EXITVAL = Quitter
+    file[]: crc = ab0f75a4; size = 2369799; name = MonkeyUpdate_FRA.exe; exactonly = true
+end
+
+//
+// French 1.1 via updater
+//
+addon[1.1-fr]:
+    name = French v1.1 update
+    anchorfile = patch.m4b
+    upgradeids = pc-1.0-fr
+    V1_WARNING = false
+    file[]: crc = dab7bbb6; size =   876544; name = Monkey4.exe; exactonly = true
+    file[]: crc = f96d36a9; size =    41984; name = Chorus.flt
+    file[]: crc = e21750a4; size =  2545829; name = i9n.m4b
+    file[]: crc = 30d13e57; size =   126464; name = Mp3dec.asi
+    file[]: crc = 14323efe; size =   349184; name = Mss32.dll
+    file[]: crc = ab9259c4; size =    56832; name = Reverb3.flt
+    file[]: crc = 5c23dcce; size =    41472; name = Sdelay.flt
+    file[]: crc = fcaa48b6; size =   519671; name = patch.m4b
+end
+
+//
+// Simplified Chinese 1.2a
+//
+game[pc-1.2a-zh]:
+    name = Chinese (Simplified) v1.2a
+    anchorfile = Monkey4.exe
+    anchordepth = 1
+    V1_WARNING = false
+    imports = textures
+    file[]: crc = 6696be85; size =    286208; name = binkw32.dll
+    file[]: crc = 1859c179; size =     41984; name = Chorus.flt
+    file[]: crc = 12bd738d; size =    891176; name = font.tga
+    file[]: crc = 2e4d924d; size =    187829; name = i9n.m4b
+    file[]: crc = c6407bfd; size =   3684319; name = local.m4b
+    file[]: crc = 6ea833c2; size =     27950; name = Map.bin
+    file[]: crc = f9c77cdc; size =    884736; name = Monkey4.exe
+    file[]: crc = 827b45ec; size =    126464; name = Mp3dec.asi
+    file[]: crc = f38ae738; size =    348672; name = Mss32.dll
+    file[]: crc = 3553a2a8; size =    279070; name = patch.m4b
+    file[]: crc = a7fc69f4; size =     56832; name = Reverb3.flt
+    file[]: crc = a664bd99; size =    890400; name = SC-24.tga
+    file[]: crc = f4516d02; size =     27910; name = SC-Map.bin
+    file[]: crc = 4e7e832c; size =    595396; name = Script.tab
+    file[]: crc = bcd00280; size =     41472; name = Sdelay.flt
+    file[]: crc = 62af6762; size =  18515664; name = artAll.m4b
+    file[]: crc = be6cd896; size =  41251924; name = artJam.m4b
+    file[]: crc = 5ca04293; size =  46606794; name = artLuc.m4b
+    file[]: crc = cc6965df; size =  42336840; name = artMel.m4b
+    file[]: crc = c5bfc174; size =  45988884; name = artMon.m4b
+    file[]: crc = 424f9574; size =   1614261; name = lip.m4b
+    file[]: crc = 06b262cc; size =  47546194; name = sfx.m4b
+    file[]: crc = 8555f995; size =  17325629; name = voiceAll.m4b
+    file[]: crc = a5f4ceeb; size =  74581230; name = voiceJam.m4b
+    file[]: crc = d9edaf32; size =  77103160; name = voiceLuc.m4b
+    file[]: crc = 4102a6a5; size =  67137000; name = voiceMel.m4b
+    file[]: crc = 7a235b8a; size =  34713505; name = voiceMon.m4b
+    file[]: crc = 4463a7de; size =  26208376; name = Movies\bank.m4b
+    file[]: crc = f79428bb; size =  21122856; name = Movies\dock.m4b
+    file[]: crc = 9bb9e4ce; size =  13949900; name = Movies\dumm.m4b
+    file[]: crc = 61ff3f6b; size =  19013528; name = Movies\ela2.m4b
+    file[]: crc = 33d25fce; size =  14276852; name = Movies\ela3.m4b
+    file[]: crc = e4096037; size =  16515564; name = Movies\espy.m4b
+    file[]: crc = 53bf021c; size =  12411728; name = Movies\finis.m4b
+    file[]: crc = 1975b0f5; size =  28858352; name = Movies\gmrr.m4b
+    file[]: crc = 10678ec5; size =  45001396; name = Movies\herm.m4b
+    file[]: crc = 776c904c; size =  38934772; name = Movies\home1.m4b
+    file[]: crc = 1e368dc3; size =  49608468; name = Movies\home2.m4b
+    file[]: crc = d3df9ee8; size =  27533464; name = Movies\intro_a.m4b
+    file[]: crc = 91d15378; size =   6871192; name = Movies\intro_b.m4b
+    file[]: crc = f7e5e39d; size =   4764160; name = Movies\melt.m4b
+    file[]: crc = f5d33c28; size =    730332; name = Movies\moh_close_hat.m4b
+    file[]: crc = e99af917; size =    730340; name = Movies\moh_close_nohat.m4b
+    file[]: crc = eb5af457; size =    959568; name = Movies\moh_open_hat.m4b
+    file[]: crc = 17981294; size =    959588; name = Movies\moh_open_nohat.m4b
+    file[]: crc = d85f27aa; size =  16136632; name = Movies\nose.m4b
+    file[]: crc = 30a0a9cf; size =  87875280; name = Movies\oznx.m4b
+    file[]: crc = c18a7fce; size =   1313452; name = Movies\rock.m4b
+    file[]: crc = 8729d3ff; size =    455096; name = Movies\rock1B.m4b
+    file[]: crc = 64bb4154; size =    440404; name = Movies\rock1C.m4b
+    file[]: crc = e1f2fdad; size =   6598700; name = Movies\sory.m4b
+    file[]:                                   name = Saves\efmi.cfg; optional = true
+    file[]: crc = 948988bc; size =     11107; name = Textures\FullMonkeyMap.imt
+end
+
+//
+// Traditional Chinese 1.2a
+//
+game[pc-1.2a-tw]:
+    name = Chinese (Traditional) v1.2a
+    anchorfile = Monkey4.exe
+    anchordepth = 1
+    imports = pc-1.2a-zh
+    file[]: crc = 22e7a13b; size =   1002710; name = font.tga
+    file[]: crc = 4e8b788a; size =    220691; name = i9n.m4b
+    file[]: crc = a7df2409; size =     28780; name = map.bin
+    file[]: crc = 38e85229; size =    618346; name = Script.tab
+    file[]: crc = 4d48c0c4; size =    995053; name = TC-all-24.tga; replace = SC-24.tga
+    file[]: remove = SC-Map.bin
+end
+
+//
+// Korean
+//
+game[pc-1.2a-kr]:
+    name = Korean v1.2a
+    anchorfile = Monkey4.exe
+    anchordepth = 1
+    V1_WARNING = false
+    imports = textures
+    file[]: crc = 6696be85; size =    286208; name = binkw32.dll
+    file[]: crc = 1859c179; size =     41984; name = Chorus.flt
+    file[]: crc = 39005676; size =     86060; name = ENG.tga
+    file[]: crc = 87c3de8f; size =    457704; name = font.tga
+    file[]: crc = 2e4d924d; size =    187829; name = i9n.m4b
+    file[]: crc = 2ddba1c2; size =    340780; name = Korean_fixed.tga
+    file[]: crc = 157a6ec2; size =   2482552; name = kr16_24bpp.tga
+    file[]: crc = c6407bfd; size =   3684319; name = local.m4b
+    file[]: crc = 1d31e328; size =     12960; name = Map.bin
+    file[]: crc = f9c77cdc; size =    884736; name = Monkey4.exe
+    file[]: crc = 827b45ec; size =    126464; name = Mp3dec.asi
+    file[]: crc = f38ae738; size =    348672; name = Mss32.dll
+    file[]: crc = 3553a2a8; size =    279070; name = patch.m4b
+    file[]: crc = a7fc69f4; size =     56832; name = Reverb3.flt
+    file[]: crc = 50daeb8f; size =    707784; name = script.tab
+    file[]: crc = bcd00280; size =     41472; name = Sdelay.flt
+    file[]: crc = 62af6762; size =  18515664; name = artAll.m4b
+    file[]: crc = be6cd896; size =  41251924; name = artJam.m4b
+    file[]: crc = 5ca04293; size =  46606794; name = artLuc.m4b
+    file[]: crc = cc6965df; size =  42336840; name = artMel.m4b
+    file[]: crc = c5bfc174; size =  45988884; name = artMon.m4b
+    file[]: crc = 424f9574; size =   1614261; name = lip.m4b
+    file[]: crc = 06b262cc; size =  47546194; name = sfx.m4b
+    file[]: crc = 8555f995; size =  17325629; name = voiceAll.m4b
+    file[]: crc = a5f4ceeb; size =  74581230; name = voiceJam.m4b
+    file[]: crc = d9edaf32; size =  77103160; name = voiceLuc.m4b
+    file[]: crc = 4102a6a5; size =  67137000; name = voiceMel.m4b
+    file[]: crc = 7a235b8a; size =  34713505; name = voiceMon.m4b
+    file[]: crc = 4463a7de; size =  26208376; name = Movies\bank.m4b
+    file[]: crc = f79428bb; size =  21122856; name = Movies\dock.m4b
+    file[]: crc = 9bb9e4ce; size =  13949900; name = Movies\dumm.m4b
+    file[]: crc = 61ff3f6b; size =  19013528; name = Movies\ela2.m4b
+    file[]: crc = 33d25fce; size =  14276852; name = Movies\ela3.m4b
+    file[]: crc = e4096037; size =  16515564; name = Movies\espy.m4b
+    file[]: crc = 53bf021c; size =  12411728; name = Movies\finis.m4b
+    file[]: crc = 1975b0f5; size =  28858352; name = Movies\gmrr.m4b
+    file[]: crc = 10678ec5; size =  45001396; name = Movies\herm.m4b
+    file[]: crc = 776c904c; size =  38934772; name = Movies\home1.m4b
+    file[]: crc = 1e368dc3; size =  49608468; name = Movies\home2.m4b
+    file[]: crc = d3df9ee8; size =  27533464; name = Movies\intro_a.m4b
+    file[]: crc = 91d15378; size =   6871192; name = Movies\intro_b.m4b
+    file[]: crc = f7e5e39d; size =   4764160; name = Movies\melt.m4b
+    file[]: crc = f5d33c28; size =    730332; name = Movies\moh_close_hat.m4b
+    file[]: crc = e99af917; size =    730340; name = Movies\moh_close_nohat.m4b
+    file[]: crc = eb5af457; size =    959568; name = Movies\moh_open_hat.m4b
+    file[]: crc = 17981294; size =    959588; name = Movies\moh_open_nohat.m4b
+    file[]: crc = d85f27aa; size =  16136632; name = Movies\nose.m4b
+    file[]: crc = 30a0a9cf; size =  87875280; name = Movies\oznx.m4b
+    file[]: crc = c18a7fce; size =   1313452; name = Movies\rock.m4b
+    file[]: crc = 8729d3ff; size =    455096; name = Movies\rock1B.m4b
+    file[]: crc = 64bb4154; size =    440404; name = Movies\rock1C.m4b
+    file[]: crc = e1f2fdad; size =   6598700; name = Movies\sory.m4b
+    file[]:                                   name = Saves\efmi.cfg; optional = true
+    file[]: crc = 948988bc; size =     11107; name = Textures\FullMonkeyMap.imt
+end
+
+//
+// English Demo (Version A)
+//
+// Sources:
+//   Redump: Escape from Monkey Island (Europe) (Demo)
+//
+demo[pc-demo-en-a]:
+    name = English Demo (Version A)
+    REGVER = Demo
+    anchorfile = Monkey4.exe
+    anchordepth = 1
+    file[]: crc = 6696be85; size =   286208; name = binkw32.dll
+    file[]: crc = 3be8d2e3; size =  1410519; name = lip.lab; optional = true // missing from Minimum installs
+    file[]: crc = 50f555b4; size = 19826116; name = MagDemo.lab
+    file[]: crc = c39d512f; size =   884736; name = Monkey4.exe
+    file[]: crc = 60fb9ae0; size =   126976; name = Mp3dec.asi
+    file[]: crc = eb0cbd9c; size =   327680; name = Mss32.dll
+    file[]: crc = fc9983fa; size = 13454218; name = tile.lab
+    file[]: crc = 4a256c4d; size = 49473206; name = voice.lab; optional = true // missing from Minimum installs
+    file[]: crc = d2dabb42; size = 36109504; name = Movies\intro.lab; optional = true // missing from Mimimum/Typical installs
+    file[]: crc = 6f1c2d3e; size =     1550; name = Music\FullMonkeyMap.imt
+    file[]: crc = 19a33827; size =   748014; name = Music\MansionOut.lab
+    file[]: crc = 622d7305; size =  1283420; name = Music\MeleeDock.lab
+    file[]: crc = a5fed646; size =   721683; name = Music\MeleeMap.lab
+    file[]: crc = e8a695e6; size =  1250819; name = Music\MeleeTown.lab
+    file[]: crc = 4d979aaa; size =   996282; name = Music\Scumm Bar.lab
+    file[]: crc = 6fd75133; size =   996282; name = Music\Scumm Sleeper.lab
+    file[]: crc = 2c0e8fb5; size =   914780; name = Music\Shipyards.lab
+    file[]:                                  name = Saves\efmi.cfg; optional = true
+end
+
+//
+// English Demo (version B)
+//
+// Sources:
+//   LucasArts FTP: MonkeyComplete.exe
+//   LucasArts FTP: MonkeyMinimum.exe
+//   LucasArts FTP: MonkeyTypical.exe
+//   Archive.org, Escape from Monkey Island Demo FR DE ES, https://archive.org/download/escape-from-monkey-island-demo-fr-de-es
+//
+demo[pc-demo-en-b]:
+    name = English Demo (Version B)
+    imports = pc-demo-en-a
+    file[]: crc = 2a65f515; size =    26951; name = i9n.lab; optional = true
+    file[]: crc = 9803d8db; size =   155648; name = MnkyDemo.exe; optional = true
+    file[]: crc = b14039ed; size =   888832; name = Monkey4.exe
+end
+
+//
+// French Demo
+//
+// Sources needed
+//   Archive.org, Escape from Monkey Island Demo FR DE ES, https://archive.org/download/escape-from-monkey-island-demo-fr-de-es
+//
+demo[pc-demo-fr]:
+    name = French Demo
+    imports = pc-demo-en-b
+    file[]: crc = 842ce284; size =  1718385; name = i9n.lab
+    file[]: crc = 88a7e779; size =   155648; name = MnkyDemo.exe; optional = true
+    file[]: crc = 82b82556; size =     2175; name = Movies\intro.sub
+end
+
+//
+// German Demo
+//
+// Sources needed
+//   Archive.org, Escape from Monkey Island Demo FR DE ES, https://archive.org/download/escape-from-monkey-island-demo-fr-de-es
+//
+demo[pc-demo-de]:
+    name = German Demo
+    imports = pc-demo-en-b
+    file[]: crc = 2cc33a13; size =  1749051; name = i9n.lab
+    file[]: crc = bea84760; size =   155648; name = MnkyDemo.exe; optional = true
+    file[]: crc = 82b82556; size =     2175; name = Movies\intro.sub
+end
+
+//
+// Italian Demo
+//
+// Sources:
+//   Archive.org:  The Games Machine CD - Volume 098, https://archive.org/details/cdrom-gamesmachinecd-volume-098
+//
+demo[pc-demo-it]:
+    name = Italian Demo
+    imports = pc-demo-en-b
+    file[]: crc = 8cd2250f; size =   1712044; name = i9n.lab
+    file[]: crc = 88a7e779; size =    155648; name = MnkyDemo.exe; optional = true
+    file[]: crc = 82b82556; size =      2175; name = Movies\intro.sub
+end
+
+//
+// Spanish Demo
+//
+// Sources needed
+//   Archive.org, Escape from Monkey Island Demo FR DE ES, https://archive.org/download/escape-from-monkey-island-demo-fr-de-es
+//
+demo[pc-demo-es]:
+    name = Spanish Demo
+    imports = pc-demo-en-b
+    file[]: crc = 0022130e; size =  1740761; name = I9N.LAB
+    file[]: crc = bea84760; size =   155648; name = MNKYDEMO.EXE; optional = true
+    file[]: crc = 82b82556; size =     2175; name = Movies\intro.sub
+end
+
+end

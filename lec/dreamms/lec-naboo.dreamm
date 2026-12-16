@@ -1,0 +1,155 @@
+//
+// Star Wars Episode I: Battle for Naboo
+//
+desc[lec-naboo]:
+
+name = Star Wars Episode$(NBSP)I: Battle for Naboo
+icon = lec-naboo.png
+machine = pc
+osenv = windows
+TRUE_ROOTPATH = C:\Program Files\LucasArts\Battle for Naboo
+rootpath = $(TRUE_ROOTPATH)\data_pc
+launch = "$(rootpath)\bfn.exe"
+filter = lucasarts, starwars
+
+//
+// filesystem
+//
+mount[]: vpath = $(TRUE_ROOTPATH); srcpath = $(ifsupgradepath); writable = true; condition = is_upgrader()
+mount[]: vpath = C:\;              srcpath = $(ifsdeltapath); writable = true
+mount[]: vpath = $(TRUE_ROOTPATH); srcpath = $(ifsinstallpath)
+mount[]: vpath = D:\;              srcpath = $(ifsinstallpath)
+
+//
+// registry
+//
+REGISTRY = [[[$(CRLF)
+    REGEDIT4
+    [HKEY_LOCAL_MACHINE\SOFTWARE\LucasArts Entertainment Company LLC\Battle for Naboo\Retail]
+    "CD Path"="D:"
+    "Executable"="C:\\Program Files\\LucasArts\\Battle for Naboo\\data_pc\\BFN.exe"
+    "Install Path"="C:\\Program Files\\LucasArts\\Battle for Naboo"
+    "Launcher"="C:\\Program Files\\LucasArts\\Battle for Naboo\\BattleForNaboo.exe"
+    "Source Dir"="D:\\"
+    "Source Path"="D:"
+    "InstallType"=dword:00000001
+    "Installed"=dword:00000002
+]]]
+
+//
+// initialization script
+//
+script[init]:
+    code = [[[$(CRLF)
+        // import registry
+        winregistry_import_raw("$$(REGISTRY)");
+
+        // set the volume label on the CD
+        drive_set_label("D", "BFN_PC");
+    ]]]
+end
+
+//
+// warnings
+//
+SECUROM_WARNING = false
+warning[securom]:
+    condition = is_game() && $(SECUROM_WARNING)
+    text = This release was packaged with SecuROM copy protection, which isn’t currently supported in DREAMM. It will either crash or hang at a black screen upon launch.
+end
+
+//
+// English
+//
+game[pc-en]:
+    name = English
+    anchorfile = BattleforNaboo.exe
+    file[]: crc = ff5f1869; size =    159744; name = BattleforNaboo.exe
+    file[]: crc = dfd38c40; size =   1359872; name = data_pc\BFN.exe
+    file[]: crc = 7c5f86c7; size = 138430832; name = data_pc\data.bin
+    file[]: crc = ab013c5c; size =        64; name = data_pc\data.hdr
+    file[]: crc = c77b3a3a; size =     10682; name = Install\back.wav
+    file[]: crc = 624d4e08; size =     13548; name = Install\click.WAV
+    file[]: crc = 2a52bc4d; size =     36864; name = Install\doc.exe
+    file[]: crc = adbac6a7; size =    230456; name = Install\Launch.bmp
+    file[]: crc = 1996fe16; size =    126976; name = Install\lecsetup.dll
+    file[]:                                   name = Install\license.txt
+    file[]: crc = 1712f46e; size =       354; name = Install\messages.tab
+    file[]: crc = 2aa26cad; size =     32708; name = Install\open.WAV
+    file[]: crc = eea762cf; size =      2138; name = Install\Product.tab
+    file[]:                                   name = Install\readme.rtf
+    file[]:                                   name = Install\readme.txt
+    file[]: crc = 859afca1; size =     17341; name = Install\Setup.tab
+    file[]: crc = ec1eaa17; size =     44772; name = Install\start.WAV
+end
+
+//
+// German
+//
+game[pc-de]:
+    name = German
+    imports = pc-en
+    file[]: crc = 167c4d97; size =    159744; name = BattleforNaboo.exe
+    file[]: crc = 962baff3; size =   1359872; name = data_pc\bfn.exe
+    file[]: crc = 3c7dbe50; size = 138546768; name = data_pc\data.bin
+    file[]: crc = 38db3afa; size =        64; name = data_pc\data.hdr
+    file[]: crc = cf5c9f60; size =     76854; name = data_pc\lngm.dat
+    file[]: crc = fc9261e6; size =    230456; name = Install\launch.bmp
+    file[]: crc = adec43ed; size =    126976; name = Install\LecSetup.dll
+    file[]: crc = a4f1a386; size =      2173; name = Install\Product.tab
+    file[]: crc = ab059cd8; size =     19629; name = Install\Setup.tab
+end
+
+//
+// French
+//
+game[pc-fr]:
+    name = French
+    imports = pc-en
+    file[]: crc = 167c4d97; size =    159744; name = BattleforNaboo.exe
+    file[]: crc = 962baff3; size =   1359872; name = data_pc\bfn.exe
+    file[]: crc = 3c7dbe50; size = 138546768; name = data_pc\data.bin
+    file[]: crc = 38db3afa; size =        64; name = data_pc\data.hdr
+    file[]: crc = ab9f4545; size =     71979; name = data_pc\Lngm.dat
+    file[]: crc = fc9261e6; size =    230456; name = Install\launch.bmp
+    file[]: crc = adec43ed; size =    126976; name = Install\LecSetup.dll
+    file[]: crc = 178d3a1c; size =      2149; name = Install\Product.tab
+    file[]: crc = fd41585b; size =     18899; name = Install\Setup.tab
+end
+
+//
+// Italian
+//
+game[pc-it]:
+    name = Italian
+    imports = pc-en
+    SECUROM_WARNING = true
+    file[]: crc = 167c4d97; size =    159744; name = BattleforNaboo.exe
+    file[]: crc = c4e1278d; size =   1677443; name = data_pc\bfn.exe
+    file[]: crc = 3c7dbe50; size = 138546768; name = data_pc\data.bin
+    file[]: crc = 38db3afa; size =        64; name = data_pc\data.hdr
+    file[]: crc = 2e8edfcd; size =     72839; name = data_pc\lngm.dat
+    file[]: crc = fc9261e6; size =    230456; name = Install\launch.bmp
+    file[]: crc = adec43ed; size =    126976; name = Install\LecSetup.dll
+    file[]: crc = 0b58bb36; size =      2233; name = Install\Product.tab
+    file[]: crc = bf3bebf0; size =     17909; name = Install\Setup.tab
+end
+
+//
+// Spanish
+//
+game[pc-es]:
+    name = Spanish
+    imports = pc-en
+    file[]: crc = 167c4d97; size =    159744; name = BattleforNaboo.exe
+    file[]: crc = 89ecb634; size =   1359872; name = data_pc\bfn.exe
+    file[]: crc = 4668a9a2; size = 138546976; name = data_pc\data.bin
+    file[]: crc = c932a86c; size =        64; name = data_pc\data.hdr
+    file[]: crc = ba0508fb; size =     74824; name = data_pc\LNGM.DAT
+    file[]: crc = fc9261e6; size =    230456; name = Install\launch.bmp
+    file[]: crc = adec43ed; size =    126976; name = Install\LecSetup.dll
+    file[]: crc = 09609da0; size =      2279; name = Install\Product.tab
+    file[]: crc = fe0bd570; size =     18538; name = Install\Setup.tab
+end
+
+end

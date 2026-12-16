@@ -1,0 +1,129 @@
+//
+// Star Wars: Early Learning Activity Center
+//
+desc[lll-elac]:
+
+name = Star Wars: Early Learning Activity Center
+icon = lll-elac.png
+machine = pc
+osenv = windows
+rootpath = C:\Program Files\Lucas Learning\Star Wars Early Learning
+EXENAME = ACTIVITY CENTER
+launch = "$(rootpath)\$(EXENAME).exe"
+filter = lucaslearning, kids, starwars
+
+//
+// filesystem
+//
+mount[]: vpath = C:\;                                               srcpath = $(ifsdeltapath); writable = true
+mount[]: vpath = $(rootpath);                                       srcpath = $(ifsinstallpath)
+mount[]: vpath = D:\LUCAS LEARNING FOLDER\STAR WARS EARLY LEARNING; srcpath = $(ifsinstallpath)
+
+//
+// registry
+//
+REGISTRY = [[[$(CRLF)
+    REGEDIT4
+    [HKEY_LOCAL_MACHINE\Software\Lucas Learning\$(REGNAME)\1.0]
+    "InstallPath"="$$(rootpath)"
+    "SourcePath"="D:\\LUCAS LEARNING FOLDER\\STAR WARS EARLY LEARNING\\"
+]]]
+
+//
+// initialization script
+//
+script[init]:
+    code = [[[$(CRLF)
+        winregistry_import_raw("$$(REGISTRY)");
+    ]]]
+end
+
+//
+// English
+//
+game[pc-1.0-en]:
+    name = English
+    anchorfile = ACTIVITY CENTER.EXE
+    REGNAME = Star Wars Early Learning Activity Center
+    file[]: crc = f650d135; size =    770048; name = ACTIVITY CENTER.EXE
+    file[]: crc = 32fc0f81; size =    173878; name = BBRD1.BMP
+    file[]: crc = 2dcb6de5; size =    173878; name = BBRD2.BMP
+    file[]: crc = d9730878; size =    173878; name = BBRD3.BMP
+    file[]: crc = af78ed9f; size =       114; name = DATA.TAG
+    file[]: crc = 39c2d08c; size =      5492; name = DATA1.CAB
+    file[]: crc = 1983b38e; size =       353; name = LAYOUT.BIN
+    file[]: crc = e970dc45; size =        54; name = OPTIONS
+    file[]: crc = f9edc7a9; size =       417; name = OS.DAT
+    file[]:                                   name = README.TXT
+    file[]: crc = a45349b5; size =     32278; name = SMALLBOX.BMP
+    file[]:                                   name = TROUBLESHOOTING GUIDE.DOC
+    file[]: crc = f0c60a13; size =  79154670; name = DATA\LANG.DAT
+    file[]: crc = 324eff2b; size =    244411; name = DATA\LANGHD.DAT
+    file[]: crc = fef8743b; size = 142667204; name = DATA\MAIN.DAT
+    file[]: crc = 0a413c93; size =    218848; name = DATA\MAINCD.DAT
+    file[]: crc = 96f5b59f; size =   6119730; name = DATA\MAINHD.DAT
+end
+
+//
+// German
+//
+game[pc-1.0-de]:
+    name = German
+    imports = pc-1.0-en
+    REGNAME = Star Wars Erste Schritte
+    file[]: crc = a426c04f; size =    770048; name = Activity Center.exe
+    file[]: crc = dbd5911c; size =    173878; name = BBRD1.BMP
+    file[]: crc = eea3092b; size =    173878; name = BBRD2.BMP
+    file[]: crc = 247c7629; size =    173878; name = BBRD3.BMP
+    file[]: crc = c7fe635a; size =       120; name = DATA.TAG
+    file[]: crc = d80ad52f; size =       469; name = data1.cab
+    file[]: crc = 04524600; size =      5591; name = data1.hdr
+    file[]: crc = 8ef0daef; size =     23541; name = lang.dat
+    file[]: crc = a8c5d158; size =       609; name = layout.bin
+    file[]: crc = 2d71e76e; size =       450; name = os.dat
+    file[]: crc = c89d4337; size =     32278; name = smallbox.bmp
+    file[]: crc = 51ec7b49; size =  67721569; name = Data\Lang.dat
+    file[]: crc = 0e2c686e; size =    267911; name = Data\LangHD.dat
+end
+
+//
+// French
+//
+game[pc-1.0-fr]:
+    name = French
+    imports = pc-1.0-en
+    REGNAME = Star Wars Planète Eveil Atelier d'activités
+    file[]: crc = a968ecb9; size =    770048; name = Activity Center.exe
+    file[]: crc = 186be460; size =       119; name = DATA.TAG
+    file[]: crc = 21686543; size =       469; name = data1.cab
+    file[]: crc = 71a8f569; size =      5586; name = data1.hdr
+    file[]: crc = 8ef0daef; size =     23541; name = lang.dat
+    file[]: crc = b3cb7053; size =       609; name = layout.bin
+    file[]: crc = 2d71e76e; size =       450; name = os.dat
+    file[]: crc = a8ef5fab; size =     32278; name = smallbox.bmp
+    file[]: crc = edb6c742; size =  76639549; name = Data\Lang.dat
+    file[]: crc = 29fb0988; size =    259590; name = Data\LangHD.dat
+end
+
+//
+// Italian
+//
+game[pc-1.0-it]:
+    name = Italian
+    imports = pc-1.0-en
+    REGNAME = Star Wars Prime Scoperte
+    file[]: crc = d78f3d9e; size =    770048; name = Activity Center.exe
+    file[]: crc = 90962458; size =       120; name = DATA.TAG
+    file[]: crc = f56909f3; size =       469; name = data1.cab
+    file[]: crc = 785b5d61; size =      5583; name = data1.hdr
+    file[]: crc = 8ef0daef; size =     23541; name = lang.dat
+    file[]: crc = 19b22346; size =       609; name = layout.bin
+    file[]: crc = 065c22a2; size =     45056; name = LLLUinst.dll
+    file[]: crc = 2d71e76e; size =       450; name = os.dat
+    file[]: crc = 0c7f9109; size =     32278; name = smallbox.BMP
+    file[]: crc = 88dcf668; size =  70362597; name = Data\LANG.DAT
+    file[]: crc = ca7c57db; size =    256768; name = Data\LANGHD.DAT
+    file[]: crc = 5ffed28b; size =   6119730; name = Data\MainHD.dat
+end
+
+end

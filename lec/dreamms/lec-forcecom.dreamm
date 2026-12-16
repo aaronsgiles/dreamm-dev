@@ -1,0 +1,174 @@
+//
+// Star Wars: Force Commander
+//
+desc[lec-forcecom]:
+
+name = Star Wars: Force Commander
+icon = lec-forcecom.png
+machine = pc
+osenv = windows
+TRUE_ROOTPATH = C:\Program Files\LucasArts\Force Commander
+rootpath = $(TRUE_ROOTPATH)\Resource
+launch = "$(rootpath)\focom.exe"
+filter = lucasarts, starwars
+
+//
+// filesystem
+//
+mount[]: vpath = $(TRUE_ROOTPATH); srcpath = $(ifsupgradepath); writable = true; condition = is_upgrader()
+mount[]: vpath = C:\;              srcpath = $(ifsdeltapath); writable = true
+mount[]: vpath = $(TRUE_ROOTPATH); srcpath = $(ifsinstallpath)
+mount[]: vpath = D:\;              srcpath = $(ifsinstallpath)
+
+//
+// registry
+//
+REGISTRY = [[[$(CRLF)
+    REGEDIT4
+    [HKEY_LOCAL_MACHINE\SOFTWARE\LucasArts Entertainment Company LLC\Force Commander]
+    "Version"="1.0"
+
+    [HKEY_LOCAL_MACHINE\SOFTWARE\LucasArts Entertainment Company LLC\Force Commander\v1.0]
+    "CD Path"="D:"
+    "Executable"="$$(TRUE_ROOTPATH)\\Resource\\Focom.exe"
+    "Install Path"="$$(TRUE_ROOTPATH)"
+    "JoystickID"="1"
+    "Launcher"="$$(TRUE_ROOTPATH)\\Force.exe"
+    "Source Dir"="D:\\"
+    "Source Path"="D:"
+    "InstallType"=dword:00000001
+    "Installed"=dword:00000002
+
+    [HKEY_LOCAL_MACHINE\SOFTWARE\LucasArts Entertainment Company LLC\Force Commander\v1.0\Settings]
+
+    [HKEY_LOCAL_MACHINE\SOFTWARE\LucasArts Entertainment Company LLC\Force Commander\v1.0\Settings\Game]
+    "NumSoundChannels"=dword:00000010
+
+    [HKEY_LOCAL_MACHINE\SOFTWARE\LucasArts Entertainment Company LLC\Force Commander\v1.0\Settings\Screen]
+    "Device"=dword:00000000
+    "Size"=dword:00000000
+    "Allow32bpp"=dword:00000001
+    "Allow32zbuf"=dword:00000000
+    "UseSoftwareCursor"=dword:00000000
+    "UseLowQualityTextures"=dword:00000000
+    "Use32BitTextures"=dword:00000001
+]]]
+
+//
+// configuration file
+//
+CONFIG = [[[$(CRLF)
+    CheckAppMutex     FORCE
+    CheckCD           D:\
+    LoadAppFileName   $(TRUE_ROOTPATH)\Resource\appname.ini
+    ShowLoadingPanel
+    InitBase
+    RPKDir            $(TRUE_ROOTPATH)\Resource\forcecommand
+    RPKDir            D:\\Resource\forcecommand
+    Workspace         $(TRUE_ROOTPATH)\Resource\forcecommand\forcecommand.gpl
+    Movies            D:\\Resource\Movies
+    Music             $(TRUE_ROOTPATH)\Resource\Music
+    GameFiles         $(TRUE_ROOTPATH)\Resource\GameFiles
+    Players           $(TRUE_ROOTPATH)\Resource\Players
+    Run               2 1 6
+    HideLoadingPanel
+]]]
+
+//
+// initialization script
+//
+script[init]:
+    code = [[[$(CRLF)
+        // initialize registry
+        code = winregistry_import_raw("$$(REGISTRY)");
+
+        // set volume label
+        drive_set_label("D", "FOCOM_1");
+
+        // write configuration file
+        file_save("$$(TRUE_ROOTPATH)\\Resource\\Focom.ini", "$$(CONFIG)");
+    ]]]
+end
+
+//
+// English
+//
+game[pc-en]:
+    name = English
+    anchorfile = Force.exe
+    file[]: crc = dc43000a; size =    106496; name = Force.exe
+    file[]:                                   name = Readme.txt
+    file[]: crc = f83dbedc; size =       108; name = Resource\appname.ini
+    file[]: crc = ee864f94; size =    135680; name = Resource\DSETUP.DLL
+    file[]: crc = ebe72ae5; size =   4943872; name = Resource\focom.exe
+    file[]: crc = 2b154d99; size =    843776; name = Resource\FocomSetup.dll
+    file[]: crc = ae5c879e; size =    276992; name = Resource\mss16.dll
+    file[]: crc = 9c69df78; size =    328704; name = Resource\mss32.dll
+    file[]: crc = bf0faba2; size =     50176; name = Resource\MSSA3D.M3D
+    file[]: crc = 04f21249; size =      4640; name = Resource\MSSB16.TSK
+    file[]: crc = 2fefa20b; size =     50176; name = Resource\MSSDS3DH.M3D
+    file[]: crc = 518d7383; size =     49664; name = Resource\MSSDS3DS.M3D
+    file[]: crc = 3cec1f1b; size =     52736; name = Resource\MSSEAX.M3D
+    file[]: crc = eb8e4260; size =     59392; name = Resource\MSSFAST.M3D
+    file[]: crc = db4123b9; size =     49152; name = Resource\MSSRSX.M3D
+    file[]: crc = 667d9a74; size =    401462; name = Resource\MSVCP60.DLL
+    file[]: crc = 0d3979a1; size =    147456; name = Resource\Smush.dll
+    file[]: crc = 1bac6199; size =        36; name = Resource\forcecommand\forcecommand.gpl
+    file[]: crc = aa9b088a; size = 274353056; name = Resource\forcecommand\forcecommand.rpk
+    file[]: crc = 1214c503; size =      2206; name = Resource\forcecommand\project.gam
+    file[]: crc = b23c4478; size = 192701100; name = Resource\forcecommand\Voice Lines.rpk
+    file[]: crc = 37a689c6; size =    208816; name = Resource\forcecommand\Focom Translation\focom.txt
+    file[]: crc = ac923196; size =        83; name = Resource\forcecommand\Focom Translation\info.pro
+    file[]: crc = a21ab824; size =       436; name = Resource\forcecommand\Focom Translation\keyboard.txt
+    file[]: crc = f55daf8d; size =    178473; name = Resource\forcecommand\Focom Translation\subtext.txt
+    file[]: crc = 61defd61; size = 112828531; name = Resource\Movies\cutscene01a.znm
+    file[]: crc = e86192a4; size =  10316666; name = Resource\Movies\cutscene01b.znm
+    file[]: crc = 56fb0940; size =   7352476; name = Resource\Movies\cutscene02.znm
+    file[]: crc = 59fbe501; size =   4645058; name = Resource\Movies\cutscene03.znm
+    file[]: crc = 48e87da8; size =  17463361; name = Resource\Movies\cutscene04.znm
+    file[]: crc = edd34751; size =   3243097; name = Resource\Movies\cutscene05.znm
+    file[]: crc = 83e624e1; size =  30963435; name = Resource\Movies\cutscene06.znm
+    file[]: crc = c5abe54a; size =   6734055; name = Resource\Movies\cutscene07.znm
+    file[]: crc = f8a106d4; size =  28344600; name = Resource\Movies\cutscene08.znm
+    file[]: crc = f0c50dbd; size =  33781668; name = Resource\Movies\cutscene09.znm
+    file[]: crc = 7b2eb282; size =   3510180; name = Resource\Movies\cutscene10.znm
+    file[]: crc = 236f620f; size =   5986495; name = Resource\Movies\cutscene11.znm
+    file[]: crc = 1eeab3b9; size =   9023937; name = Resource\Movies\cutscene12.znm
+    file[]: crc = 3e828ae8; size =   7193668; name = Resource\Movies\cutscene13.znm
+    file[]: crc = b8eb93d0; size =  22901181; name = Resource\Movies\cutscene14.znm
+    file[]: crc = 8750441a; size =    232328; name = Resource\Movies\faraway.znm
+    file[]: crc = 40fe4bc8; size =   7839839; name = Resource\Movies\open_tm.znm
+    file[]: crc = 599db923; size =   1436522; name = Resource\Movies\ronin.znm
+    file[]: crc = d44a0280; size =   4356169; name = Resource\Music\0001 - GeeSarge.imu
+    file[]: crc = dd30383d; size =   2275945; name = Resource\Music\0002 - ListenUp.imu
+    file[]: crc = 8571332b; size =   1025169; name = Resource\Music\0004 - EvilOrders.imu
+    file[]: crc = f3ea1433; size =    333253; name = Resource\Music\0005 - Chastened.imu
+    file[]: crc = 24ad3748; size =   1919762; name = Resource\Music\0007 - EmpireHangar.imu
+    file[]: crc = cd180561; size =   1032181; name = Resource\Music\0009 - Vader.imu
+    file[]: crc = 8a804b4c; size =    622839; name = Resource\Music\0010 - Attaboy.imu
+    file[]: crc = 98875c14; size =      6067; name = Resource\Music\0011 - Atrocity.imu
+    file[]: crc = d81c42b3; size =   1524375; name = Resource\Music\0015 - RebelBrief.imu
+    file[]: crc = b87919b4; size =    968876; name = Resource\Music\0016 - Ewoks.imu
+    file[]: crc = 6b47aa76; size =   4924806; name = Resource\Music\1001 - Tatooine1.imu
+    file[]: crc = 2962ed8e; size =   7166466; name = Resource\Music\1003 - Tatooine3.imu
+    file[]: crc = e1ae0cc9; size =   9543386; name = Resource\Music\1021 - Sarapin1.imu
+    file[]: crc = 348a0ed2; size =   5670894; name = Resource\Music\1031 - Yavin.imu
+    file[]: crc = 671cf6fa; size =   5422618; name = Resource\Music\1041 - Hoth.imu
+    file[]: crc = c5b2fd52; size =   4512520; name = Resource\Music\1051 - Endor.imu
+    file[]: crc = 2598b978; size =   5566090; name = Resource\Music\1061 - Abridon1.imu
+    file[]: crc = 3f87a46d; size =   5209447; name = Resource\Music\1071 - Kalaan.imu
+    file[]: crc = 4aa4910d; size =   6855842; name = Resource\Music\1081 - ReturnRuul1.imu
+    file[]: crc = 9e2e849f; size =   5459176; name = Resource\Music\1091 - Trasse1.imu
+    file[]: crc = 14b86621; size =   3428803; name = Resource\Music\1111 - StrikebackEndor.imu
+    file[]: crc = b3f9d6a1; size =   7036915; name = Resource\Music\1121 - Coruscant1.imu
+    file[]: crc = b2553860; size =   7036915; name = Resource\Music\1123 - Coruscant3.imu
+    file[]: crc = dd4abe48; size =   2874955; name = Resource\Music\1201 - OpeningScreen.imu
+    file[]: crc = e00d1767; size =    949496; name = Resource\Music\1202 - MasterScreen.imu
+    file[]: crc = f8adb229; size =   1056396; name = Resource\Music\1209 - Scenario.imu
+    file[]: crc = 5a9cd94b; size =   5285588; name = Resource\Music\Imperial Rage.imu
+    file[]: crc = 96ea33c3; size =   9301777; name = Resource\Music\Imperial Remix.imu
+    file[]: crc = ec834966; size =   2350229; name = Resource\Music\Romans.imu
+    file[]: crc = de7d7deb; size =    572962; name = Resource\Music\Veers.imu
+end
+
+end

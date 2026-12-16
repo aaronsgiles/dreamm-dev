@@ -1,0 +1,60 @@
+//
+// Indiana Jones and the Temple of Doom
+//
+desc[mind-indy2]:
+
+name = Indiana Jones and the Temple of Doom
+icon = mind-indy2.png
+machine = pc
+osenv = dos
+mips = $(MIPS_286_10)
+ramkb = 1024
+rootpath = C:\INDY
+launch = $(rootpath)\INDY.EXE
+audiohw = speaker
+filter = nonlucas, action, indy
+
+//
+// filesystem
+//
+mount[]: vpath = C:\;         srcpath = $(ifsdeltapath); writable = true
+mount[]: vpath = $(rootpath); srcpath = $(ifsinstallpath)
+
+//
+// graphics configuration
+//
+config[graphics]:
+    title = Graphics Configuration
+    option[cga]:   name = $(CGA_NAME);    videohw = cga; CONFIG = CGA
+    option[tandy]: name = $(TVIDEO_NAME); videohw = cga; CONFIG = Tandy; machine = tandy
+    option[ega]:   name = $(EGA_NAME);    videohw = ega; mips = $(MIPS_386SX_20); CONFIG = EGA; priority = 1
+    option[vga]:   name = $(VGA_NAME);    videohw = vga; mips = $(MIPS_386SX_20); CONFIG = EGA
+end
+
+//
+// copy protection script
+//
+$(include cp-indy2.inc)
+
+//
+// English 1989-02-24
+//
+game[pc-en-890224]:
+    name = English 1989-02-24
+    anchorfile = INDY.EGA
+    file[]: crc = 434a4730; size =     32000; name = INDY.EGA
+    file[]: crc = 263f2535; size =    242231; name = INDY.EXE
+end
+
+//
+// English 1989-05-16
+//
+game[pc-en-890516]:
+    name = English 1989-05-16
+    anchorfile = INDY.CGA
+    file[]: crc = 434a4730; size =     32000; name = INDY.CGA
+    file[]: crc = 988cbd8d; size =     32000; name = INDY.EGA
+    file[]: crc = d4f3bd13; size =    242567; name = INDY.EXE
+end
+
+end

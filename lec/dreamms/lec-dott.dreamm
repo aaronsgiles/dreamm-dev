@@ -1,0 +1,995 @@
+//
+// Day of the Tentacle
+//
+desc[lec-dott]:
+
+name = Day of the Tentacle
+icon = lec-dott.png
+machine = pc
+osenv = dos
+mips = $(MIPS_386DX_33)
+ramkb = 4096
+rootpath = C:\DOTT
+EXENAME = TENTACLE
+GMIDI_MISSING = false
+launch = $(rootpath)\$(EXENAME).EXE $(CMDLINE_VIDEO) $(CMDLINE_AUDIO) $(CMDLINE_DIGITAL)
+videohw = vga
+filter = lucasarts, adventure
+
+//
+// filesystem
+//
+mount[]: vpath = C:\DOTT;     srcpath = $(ifsupgradepath); writable = true; condition = is_upgrader()
+mount[]: vpath = C:\;         srcpath = $(ifsdeltapath); writable = true
+mount[]: vpath = $(rootpath); srcpath = $(ifsinstallpath)
+
+//
+// midi sound configuration
+//
+config[sound]:
+    title = Sound Configuration
+    condition = is_dos()
+    option[adlib]: name = $(ADLIB_NAME); audiohw = adlib+sb16; CMDLINE_AUDIO = a; priority = 3
+    option[mt32]:  name = $(MT32_NAME);  audiohw = mt32+sb16;  CMDLINE_AUDIO = r; condition = file_exists("$$(rootpath)\\ROLAND.IMS"); priority = 1
+    option[gmidi]: name = $(GMIDI_NAME); audiohw = gmidi+sb16; CMDLINE_AUDIO = g; condition = file_exists("$$(rootpath)\\GMIDI.IMS") && !$(GMIDI_MISSING); priority = 2
+end
+
+//
+// digital sound configuration
+//
+config[digital]:
+    title = Digital Sound
+    condition = is_dos()
+    option[enabled]:  name = Enabled;  CMDLINE_DIGITAL = s; priority = 1
+    option[disabled]: name = Disabled; CMDLINE_DIGITAL = t
+end
+
+//
+// registry (Windows version)
+//
+REGISTRY = [[[$(CRLF)
+    REGEDIT4
+    [HKEY_CURRENT_USER\Software\LucasArts\Day of the Tentacle]
+    "WindowX"=?dword:00000000
+    "WindowY"=?dword:00000000
+    "WindowWidth"=?dword:00000280
+    "WindowHeight"=?dword:000001e0
+    "WindowFullScreen"=dword:0000000$(FULLSCREEN)
+    "FixAspectRatio"=?dword:00000001
+    "SmoothGraphics"=?dword:00000000
+    "SwitchResolutions"=?dword:00000000
+]]]
+
+//
+// idle loops
+//
+idle[]: match = 8b36(2)|c1ee02|833e(2)00|7403|83c60f|3936(2)|77e9
+idle[]: match = 8b36(2)|c1ee02|833e(2)00|7403(3)|3976fc|77ea
+idle[]: match = 6a(1)|9a(4)|83c402|833e(2)00|7507|833e(2)00|74e8        // pause
+idle[]: match = 6a(1)|90|0e|e8(2)|83c402|833e(2)00|7507|833e(2)00|74e8; // save
+
+//
+// initialization script for Windows
+//
+script[init]:
+    condition = is_windows()
+    code = [[[$(CRLF)
+        winregistry_import_raw("$$(REGISTRY)");
+    ]]]
+end
+
+//
+// autoinstall script
+//
+script[autoinstall]:
+    condition = is_installer() || is_upgrader()
+    code = [[[$(CRLF)
+        if (!prop("noautoinstall"))
+        {
+            input_lockout(true);
+            $(AUTOINSTALL_SCRIPT)
+            input_lockout(false);
+        }
+    ]]]
+end
+
+//
+// mouse handling script
+//
+script[mouse]:
+    condition = (is_game() || is_demo()) && is_dos()
+    code = [[[$(CRLF)
+        detect_count = 5;
+        addrx = addry = 0;
+        hook("int33", "mousepoll", 0x0b);
+
+        func mousepoll()
+        {
+            if (addrx != 0 && addry != 0)
+            {
+                pos = mouse_pos_abs();
+                base = cpu_ds() * 16;
+                cpu_writemem(base + addrx, 2, pos[0] / 2);
+                cpu_writemem(base + addry, 2, pos[1]);
+            }
+            else if (detect_count > 0)
+            {
+                detect_count--;
+                csip = cpu_readmem(cpu_ss() * 16 + (cpu_esp() & 0xffff), 4);
+                code = (csip >> 16) * 16 + (csip & 0xffff);
+                if (cpu_readmem(code + 0x48, 2) == 0x13f) addrx = cpu_readmem(code + 0x46, 2);
+                if (cpu_readmem(code + 0x60, 2) == 0x0c7) addry = cpu_readmem(code + 0x5e, 2);
+                echo("addrx = ", hexstr(addrx), "  addry = ", hexstr(addry));
+                if (addrx != 0 && addry != 0)
+                    mouse_force_relative_zero(true);
+            }
+            else if (detect_count == 0)
+            {
+                detect_count--;
+                overlay_show("mouse", -1, "Unknown SPUTM version; Mouse integration disabled", 3);
+            }
+        }
+    ]]]
+end
+
+//
+// copy protection script
+//
+$(include cp-dott.inc)
+
+//
+// fragment with overrides for Windows versions
+//
+fragment[win32-base]:
+    osenv = windows
+    rootpath = C:\Program Files\LucasArts\Day of the Tentacle
+    launch = "$(rootpath)\Day of the Tentacle.exe"
+    mips = $(MIPS_MAX)
+    audiohw = gmidi
+    anchorfile = Day of the Tentacle.exe
+end
+
+//
+// fragment with overrides for installers
+//
+fragment[install-base]:
+    rootpath = C:\_INSTALL
+    launch = C:\_INSTALL\INSTALL.EXE
+    mips = $(MIPS_MAX)
+    anchorfile = DOTT.006
+    AUTOINSTALL_SCRIPT = [[[$(CRLF)
+        wait("int21", 0x07); keyboard_type("\r");
+        wait("int21", 0x07); keyboard_type("\r");
+    ]]]
+end
+
+//
+// English version 1.5
+//
+game[pc-1.5-en]:
+    name = English v1.5
+    anchorfile = TENTACLE.000
+    file[]: crc = e0fd1053; size =   148149; name = TENTACLE.EXE
+    file[]: crc = 560deaf2; size =     7932; name = TENTACLE.000
+    file[]: crc = 5975b264; size = 10049341; name = TENTACLE.001
+    file[]: crc = a2407c6f; size =    21896; name = ADLIB.IMS
+    file[]: crc = 607ef52a; size =  3830653; name = MONSTER.SOU
+    file[]: crc = b4e9352c; size =    21896; name = NULL.IMS
+    file[]: crc = 6d5aa540; size =     1972; name = MANIAC\00.LFL
+    file[]: crc = 47506d57; size =     8290; name = MANIAC\01.LFL
+    file[]: crc = 95d14e53; size =     2527; name = MANIAC\02.LFL
+    file[]: crc = 84dcae0b; size =     3940; name = MANIAC\03.LFL
+    file[]: crc = 236e7ac2; size =     4125; name = MANIAC\04.LFL
+    file[]: crc = 2ef106cf; size =     8944; name = MANIAC\05.LFL
+    file[]: crc = 2c90fc18; size =     3249; name = MANIAC\06.LFL
+    file[]: crc = b4c44289; size =     5350; name = MANIAC\07.LFL
+    file[]: crc = d88d3af9; size =     4998; name = MANIAC\08.LFL
+    file[]: crc = 65072ac5; size =     2477; name = MANIAC\09.LFL
+    file[]: crc = cfa49691; size =     3628; name = MANIAC\10.LFL
+    file[]: crc = a537df5c; size =     4091; name = MANIAC\11.LFL
+    file[]: crc = ce4b46ee; size =     4253; name = MANIAC\12.LFL
+    file[]: crc = 0c2837d1; size =     4126; name = MANIAC\13.LFL
+    file[]: crc = 92c4f8e2; size =     2153; name = MANIAC\14.LFL
+    file[]: crc = ef355712; size =     2607; name = MANIAC\15.LFL
+    file[]: crc = 9146acb7; size =     4888; name = MANIAC\16.LFL
+    file[]: crc = d82ed42b; size =     8462; name = MANIAC\17.LFL
+    file[]: crc = 41c35c61; size =     5867; name = MANIAC\18.LFL
+    file[]: crc = eeeac2f1; size =     5184; name = MANIAC\19.LFL
+    file[]: crc = 49458249; size =     4803; name = MANIAC\20.LFL
+    file[]: crc = 0530a0f6; size =     4350; name = MANIAC\21.LFL
+    file[]: crc = bc3394a3; size =     3352; name = MANIAC\22.LFL
+    file[]: crc = 09ec3324; size =     1990; name = MANIAC\23.LFL
+    file[]: crc = 0367e346; size =     4343; name = MANIAC\24.LFL
+    file[]: crc = c6c7f9ea; size =     3336; name = MANIAC\25.LFL
+    file[]: crc = 7939be58; size =     7457; name = MANIAC\26.LFL
+    file[]: crc = e40f9d71; size =     4576; name = MANIAC\27.LFL
+    file[]: crc = 2e0b0971; size =     2653; name = MANIAC\28.LFL
+    file[]: crc = eaedb7ed; size =     3522; name = MANIAC\29.LFL
+    file[]: crc = 40e914d4; size =    10569; name = MANIAC\30.LFL
+    file[]: crc = f38ab66a; size =     6191; name = MANIAC\31.LFL
+    file[]: crc = 9a8347bc; size =     3903; name = MANIAC\32.LFL
+    file[]: crc = 7f40d34e; size =    14613; name = MANIAC\33.LFL
+    file[]: crc = 57cd1c80; size =     2441; name = MANIAC\34.LFL
+    file[]: crc = 96a96a4d; size =     1822; name = MANIAC\35.LFL
+    file[]: crc = b3e3e215; size =     1976; name = MANIAC\36.LFL
+    file[]: crc = d596711a; size =     4232; name = MANIAC\37.LFL
+    file[]: crc = c0874144; size =     4616; name = MANIAC\38.LFL
+    file[]: crc = 24043622; size =     1247; name = MANIAC\39.LFL
+    file[]: crc = 9e869963; size =     2613; name = MANIAC\40.LFL
+    file[]: crc = e9d43144; size =     7544; name = MANIAC\41.LFL
+    file[]: crc = f8ea45e1; size =     3164; name = MANIAC\42.LFL
+    file[]: crc = c2079ff9; size =     1774; name = MANIAC\43.LFL
+    file[]: crc = b2a05bc8; size =     9617; name = MANIAC\44.LFL
+    file[]: crc = 9a41a8e2; size =    10986; name = MANIAC\45.LFL
+    file[]: crc = 70168205; size =     2310; name = MANIAC\46.LFL
+    file[]: crc = 921fba59; size =     3006; name = MANIAC\47.LFL
+    file[]: crc = 377f5d45; size =     2009; name = MANIAC\48.LFL
+    file[]: crc = d3182d0f; size =     1909; name = MANIAC\49.LFL
+    file[]: crc = 1b88a699; size =     1589; name = MANIAC\50.LFL
+    file[]: crc = dfdc0354; size =     3831; name = MANIAC\51.LFL
+    file[]: crc = 06bffec2; size =     1763; name = MANIAC\52.LFL
+    file[]: crc = 280f3798; size =    63473; name = MANIAC\MANIAC.OVL
+end
+
+//
+// installer for above
+//
+installer[pc-1.5-en-6x1.4m-install]:
+    name = English v1.5, 6×1.4M Floppy Installer
+    installid = pc-1.5-en
+    imports = install-base
+    file[]: crc = 229e418d; size =  113388; name = INSTALL.EXE
+    file[]: crc = f1055d69; size = 1343400; name = DOTT.001; exactonly = true
+    file[]: crc = 2c1e8b86; size = 1457152; name = DOTT.002; exactonly = true
+    file[]: crc = be0803cc; size = 1457152; name = DOTT.003; exactonly = true
+    file[]: crc = 6e523e0c; size = 1457152; name = DOTT.004; exactonly = true
+    file[]: crc = a9e644a5; size = 1457152; name = DOTT.005; exactonly = true
+    file[]: crc = 63d78001; size = 1437099; name = DOTT.006; exactonly = true
+end
+
+//
+// Roland upgrade for 1.5
+//
+addon[roland]:
+    name = Roland Upgrade
+    upgradeids = pc-1.5-en
+    anchorfile = TENTACLE.002
+    file[]: crc = 39186422; size =     19360; name = GMIDI.IMS
+    file[]: crc = 4c8e8507; size =     20616; name = ROLAND.IMS
+    file[]: crc = 37c17114; size =      7937; name = TENTACLE.000
+    file[]: crc = cf11587d; size =   1911238; name = TENTACLE.002
+end
+
+//
+// installer for above
+//
+upgrader[pc-1.5-en-roland-upgrade-install]:
+    name = Roland Upgrade Installer
+    upgradeids = pc-1.5-en
+    imports = install-base
+    launch = C:\_INSTALL\UPGRADE.EXE
+    anchorfile = UPGRADE.EXE
+    file[]: crc = 1c2d7b6b; size =   1274101; name = UPGRADE.EXE; exactonly = true
+end
+
+//
+// English version 1.6
+//
+game[pc-1.6-en]:
+    name = English v1.6
+    imports = pc-1.5-en
+    file[]: crc = 17fe556b; size =     7932; name = TENTACLE.000
+    file[]: crc = d05b5dfe; size = 11290730; name = TENTACLE.001
+    file[]: crc = 39186422; size =    19360; name = GMIDI.IMS
+    file[]: crc = 4c8e8507; size =    20616; name = ROLAND.IMS
+end
+
+//
+// installer for above
+//
+installer[pc-1.6-en-8x1.2m-install]:
+    name = English v1.6, 8x1.2M Floppy Installer
+    installid = pc-1.6-en
+    imports = install-base
+    file[]: crc = 229e418d; size =  113388; name = INSTALL.EXE
+    file[]: crc = f49c51b8; size = 1099688; name = DOTT.001; exactonly = true
+    file[]: crc = 185adc1b; size = 1213440; name = DOTT.002; exactonly = true
+    file[]: crc = 88663ec4; size = 1213440; name = DOTT.003; exactonly = true
+    file[]: crc = df2324b2; size = 1213440; name = DOTT.004; exactonly = true
+    file[]: crc = 988fea91; size = 1213440; name = DOTT.005; exactonly = true
+    file[]: crc = 5122d376; size = 1213440; name = DOTT.006; exactonly = true
+    file[]: crc = 27d9b6af; size = 1213440; name = DOTT.007; exactonly = true
+    file[]: crc = e0862e7a; size =  981731; name = DOTT.008; exactonly = true
+end
+
+//
+// English version CD 1.6
+//
+game[pc-cd1.6-en]:
+    name = English vCD1.6
+    imports = pc-1.6-en
+    file[]: crc = a354dcfe; size =      7932; name = TENTACLE.000
+    file[]: crc = 7d3c5da3; size =  11358470; name = TENTACLE.001
+    file[]: crc = 6b435b7d; size = 268965339; name = MONSTER.SOU
+    file[]: crc = 6d982a96; size =     63647; name = MANIAC\MANIAC.OVL
+end
+
+//
+// English version CD 1.6 [alternate]
+// from DOTT+SamAndMax PC English [Europe] CD
+//
+game[pc-cd1.6-en-alt]:
+    name = English vCD1.6 [alternate]
+    imports = pc-cd1.6-en
+    file[]: crc = 51d182a7; size =     21896; name = ADLIB.IMS
+    file[]: crc = a0710438; size =     85613; name = TENTACLE.EXE
+end
+
+//
+// German version 1.1
+//
+game[pc-1.1-de]:
+    name = German v1.1
+    anchorfile = TENTACLE.000
+    file[]: crc = 621f23d0; size =   148069; name = TENTACLE.EXE
+    file[]: crc = 2738ad81; size =     7932; name = TENTACLE.000
+    file[]: crc = 8a6b3d45; size = 11303898; name = TENTACLE.001
+    file[]: crc = d4781be5; size =    21880; name = ADLIB.IMS
+    file[]: crc = 5482de98; size =    19280; name = GMIDI.IMS
+    file[]: crc = d09efae8; size =  4808781; name = MONSTER.SOU
+    file[]: crc = d4781be5; size =    21880; name = NULL.IMS
+    file[]: crc = 4728bf13; size =    20536; name = ROLAND.IMS
+    file[]: crc = 381f97e8; size =     1988; name = MANIAC\00.LFL
+    file[]: crc = 10adca0e; size =    20937; name = MANIAC\01.LFL
+    file[]: crc = 9d3031c8; size =     5107; name = MANIAC\02.LFL
+    file[]: crc = f0455628; size =    11364; name = MANIAC\03.LFL
+    file[]: crc = 580b5dc0; size =    23958; name = MANIAC\04.LFL
+    file[]: crc = d0a8ee84; size =    13972; name = MANIAC\05.LFL
+    file[]: crc = 3734b4c2; size =    13235; name = MANIAC\06.LFL
+    file[]: crc = a8aac561; size =    10082; name = MANIAC\07.LFL
+    file[]: crc = e134ea83; size =    12164; name = MANIAC\08.LFL
+    file[]: crc = 0d83ae1d; size =     6885; name = MANIAC\09.LFL
+    file[]: crc = 4a01d494; size =     9689; name = MANIAC\10.LFL
+    file[]: crc = 3ac87feb; size =    12216; name = MANIAC\11.LFL
+    file[]: crc = 0bdc852a; size =    21250; name = MANIAC\12.LFL
+    file[]: crc = 694b090c; size =    16374; name = MANIAC\13.LFL
+    file[]: crc = ddf3d721; size =     4989; name = MANIAC\14.LFL
+    file[]: crc = 2bcfb88e; size =     5802; name = MANIAC\15.LFL
+    file[]: crc = d5f859bf; size =    12265; name = MANIAC\16.LFL
+    file[]: crc = 94f4d5fd; size =    10401; name = MANIAC\17.LFL
+    file[]: crc = 8c7d3a13; size =    11799; name = MANIAC\18.LFL
+    file[]: crc = ca87d673; size =    12042; name = MANIAC\19.LFL
+    file[]: crc = 8b3d4ad4; size =     9548; name = MANIAC\20.LFL
+    file[]: crc = c7a2fc0e; size =     6155; name = MANIAC\21.LFL
+    file[]: crc = 2eddf4c0; size =     7443; name = MANIAC\22.LFL
+    file[]: crc = c4cde9d3; size =     3624; name = MANIAC\23.LFL
+    file[]: crc = 0e82e7c7; size =    10006; name = MANIAC\24.LFL
+    file[]: crc = ae012231; size =     7102; name = MANIAC\25.LFL
+    file[]: crc = f9e7df9f; size =    17687; name = MANIAC\26.LFL
+    file[]: crc = aeb1f9b9; size =    14425; name = MANIAC\27.LFL
+    file[]: crc = c0d39cb9; size =     4709; name = MANIAC\28.LFL
+    file[]: crc = 0b896b13; size =    22438; name = MANIAC\29.LFL
+    file[]: crc = fbd37e84; size =    24887; name = MANIAC\30.LFL
+    file[]: crc = bdbf1d2b; size =    15054; name = MANIAC\31.LFL
+    file[]: crc = e104c7c4; size =     7656; name = MANIAC\32.LFL
+    file[]: crc = b25f7677; size =    11757; name = MANIAC\33.LFL
+    file[]: crc = be065b41; size =     4994; name = MANIAC\34.LFL
+    file[]: crc = 206d4e08; size =    10849; name = MANIAC\35.LFL
+    file[]: crc = 79fba390; size =     7557; name = MANIAC\36.LFL
+    file[]: crc = e6d8ad37; size =    17132; name = MANIAC\37.LFL
+    file[]: crc = 97c649e6; size =    19297; name = MANIAC\38.LFL
+    file[]: crc = 2e496f59; size =     2518; name = MANIAC\39.LFL
+    file[]: crc = a4ba3df0; size =     5255; name = MANIAC\40.LFL
+    file[]: crc = 784b4a71; size =     5632; name = MANIAC\41.LFL
+    file[]: crc = 551a5a6c; size =     6670; name = MANIAC\42.LFL
+    file[]: crc = 84d565be; size =     3051; name = MANIAC\43.LFL
+    file[]: crc = 98d45552; size =    25521; name = MANIAC\44.LFL
+    file[]: crc = 9b067e71; size =    16264; name = MANIAC\45.LFL
+    file[]: crc = f6e00b7a; size =     4609; name = MANIAC\46.LFL
+    file[]: crc = e846a0cc; size =    14250; name = MANIAC\47.LFL
+    file[]: crc = ddb2626f; size =     4050; name = MANIAC\48.LFL
+    file[]: crc = 3f7d2b1e; size =     4710; name = MANIAC\49.LFL
+    file[]: crc = 60c1fb94; size =     6781; name = MANIAC\50.LFL
+    file[]: crc = c9fbabd8; size =     8746; name = MANIAC\51.LFL
+    file[]: crc = 0a983b40; size =     4022; name = MANIAC\52.LFL
+    file[]: crc = 07012ebd; size =    13002; name = MANIAC\53.LFL
+    file[]: crc = 96bfa502; size =    69132; name = MANIAC\MANIAC.OVL
+end
+
+//
+// installer for German version 1.1
+//
+installer[pc-1.1-de-7x1.4m-install]:
+    name = German v1.1, 7×1.4M Floppy Installer
+    installid = pc-1.1-de
+    imports = install-base
+    file[]: crc = 84ec82b0; size =  113635; name = INSTALL.EXE
+    file[]: crc = 80606908; size = 1343400; name = DOTT.001; exactonly = true
+    file[]: crc = 1e137084; size = 1457152; name = DOTT.002; exactonly = true
+    file[]: crc = 78125f15; size = 1457152; name = DOTT.003; exactonly = true
+    file[]: crc = 1b232cc8; size = 1457152; name = DOTT.004; exactonly = true
+    file[]: crc = 58ad5e3b; size = 1457152; name = DOTT.005; exactonly = true
+    file[]: crc = 69a10933; size = 1457152; name = DOTT.006; exactonly = true
+    file[]: crc = ab2269c2; size = 1123346; name = DOTT.007; exactonly = true
+end
+
+//
+// German version 1.1 (alternate)
+// Same as previous except MANIAC.OVL is a different version
+//
+game[pc-1.1-de-alt]:
+    name = German v1.1 [alternate]
+    imports = pc-1.1-de
+    file[]: crc = 61d2064a; size =    69420; name = MANIAC\MANIAC.OVL
+end
+
+//
+// German CD version 1.1
+//
+game[pc-cd1.1-de]:
+    name = German vCD1.1
+    imports = pc-1.1-de-alt
+    file[]: crc = e0fd1053; size =    148149; name = TENTACLE.EXE
+    file[]: crc = f4dacfd7; size =      7932; name = TENTACLE.000
+    file[]: crc = 70ce7738; size =  11373177; name = TENTACLE.001
+    file[]: crc = ba6467a2; size = 238267139; name = MONSTER.SOU
+    file[]: crc = a2407c6f; size =     21896; name = ADLIB.IMS
+    file[]: crc = 39186422; size =     19360; name = GMIDI.IMS
+    file[]: crc = b4e9352c; size =     21896; name = NULL.IMS
+    file[]: crc = 4c8e8507; size =     20616; name = ROLAND.IMS
+end
+
+//
+// French version 1.0
+//
+game[pc-1.0-fr]:
+    name = French v1.0
+    anchorfile = TENTACLE.000
+    file[]: crc = 621f23d0; size =   148069; name = TENTACLE.EXE
+    file[]: crc = 97653d06; size =     7932; name = TENTACLE.000
+    file[]: crc = 64fc2dc6; size = 11298393; name = TENTACLE.001
+    file[]: crc = 607ef52a; size =  3830653; name = MONSTER.SOU
+    file[]: crc = d4781be5; size =    21880; name = ADLIB.IMS
+    file[]: crc = 5482de98; size =    19280; name = GMIDI.IMS
+    file[]: crc = d4781be5; size =    21880; name = NULL.IMS
+    file[]: crc = 4728bf13; size =    20536; name = ROLAND.IMS
+    file[]: crc = 55447960; size =     1988; name = MANIAC\00.LFL
+    file[]: crc = c0934fa3; size =    20996; name = MANIAC\01.LFL
+    file[]: crc = 3173f8ad; size =     5139; name = MANIAC\02.LFL
+    file[]: crc = 9588a9db; size =    11394; name = MANIAC\03.LFL
+    file[]: crc = 01e7e51b; size =    23709; name = MANIAC\04.LFL
+    file[]: crc = 42ae9aa3; size =    13928; name = MANIAC\05.LFL
+    file[]: crc = ce08d927; size =    13273; name = MANIAC\06.LFL
+    file[]: crc = 0af65df1; size =    10067; name = MANIAC\07.LFL
+    file[]: crc = 2f076d46; size =    12170; name = MANIAC\08.LFL
+    file[]: crc = 484665ac; size =     6903; name = MANIAC\09.LFL
+    file[]: crc = a3f69fbb; size =     9715; name = MANIAC\10.LFL
+    file[]: crc = bfcfd572; size =    12235; name = MANIAC\11.LFL
+    file[]: crc = ae81e497; size =    21238; name = MANIAC\12.LFL
+    file[]: crc = 2424a13f; size =    16385; name = MANIAC\13.LFL
+    file[]: crc = 7e54abb9; size =     4959; name = MANIAC\14.LFL
+    file[]: crc = 635d2652; size =     5837; name = MANIAC\15.LFL
+    file[]: crc = 7aa1429a; size =    12334; name = MANIAC\16.LFL
+    file[]: crc = 11954091; size =     7856; name = MANIAC\17.LFL
+    file[]: crc = 5ae05a30; size =    11694; name = MANIAC\18.LFL
+    file[]: crc = c266c240; size =    12028; name = MANIAC\19.LFL
+    file[]: crc = a7565c6d; size =     9649; name = MANIAC\20.LFL
+    file[]: crc = 9904e545; size =     6272; name = MANIAC\21.LFL
+    file[]: crc = a5fdb72a; size =     7415; name = MANIAC\22.LFL
+    file[]: crc = 33147016; size =     3585; name = MANIAC\23.LFL
+    file[]: crc = c4742922; size =    10087; name = MANIAC\24.LFL
+    file[]: crc = e505bbcb; size =     7108; name = MANIAC\25.LFL
+    file[]: crc = ac40ae64; size =    17615; name = MANIAC\26.LFL
+    file[]: crc = 2540715a; size =    14385; name = MANIAC\27.LFL
+    file[]: crc = 894e6d02; size =     4697; name = MANIAC\28.LFL
+    file[]: crc = 4e72f734; size =    22433; name = MANIAC\29.LFL
+    file[]: crc = 9ce5cee6; size =    24925; name = MANIAC\30.LFL
+    file[]: crc = 9486b5a6; size =    15073; name = MANIAC\31.LFL
+    file[]: crc = e104c7c4; size =     7656; name = MANIAC\32.LFL
+    file[]: crc = 7c9ca8fe; size =    11692; name = MANIAC\33.LFL
+    file[]: crc = be065b41; size =     4994; name = MANIAC\34.LFL
+    file[]: crc = 206d4e08; size =    10849; name = MANIAC\35.LFL
+    file[]: crc = 40ce0479; size =     7547; name = MANIAC\36.LFL
+    file[]: crc = 6db1be87; size =    17146; name = MANIAC\37.LFL
+    file[]: crc = 6c3a6ec6; size =    19332; name = MANIAC\38.LFL
+    file[]: crc = 2e496f59; size =     2518; name = MANIAC\39.LFL
+    file[]: crc = 1bc24cde; size =     5303; name = MANIAC\40.LFL
+    file[]: crc = 76ffcec9; size =     5602; name = MANIAC\41.LFL
+    file[]: crc = b56335b1; size =     6707; name = MANIAC\42.LFL
+    file[]: crc = 4f54bb38; size =     3039; name = MANIAC\43.LFL
+    file[]: crc = 6a165d29; size =    25514; name = MANIAC\44.LFL
+    file[]: crc = 6e08a619; size =    16498; name = MANIAC\45.LFL
+    file[]: crc = 416a019c; size =     4563; name = MANIAC\46.LFL
+    file[]: crc = 1bf51759; size =    14230; name = MANIAC\47.LFL
+    file[]: crc = ddb2626f; size =     4050; name = MANIAC\48.LFL
+    file[]: crc = 3f7d2b1e; size =     4710; name = MANIAC\49.LFL
+    file[]: crc = ca2f2b67; size =     6132; name = MANIAC\50.LFL
+    file[]: crc = d9215513; size =     8875; name = MANIAC\51.LFL
+    file[]: crc = ad72d9a9; size =     4018; name = MANIAC\52.LFL
+    file[]: crc = b88507f7; size =    13027; name = MANIAC\53.LFL
+    file[]: crc = 7aeaf310; size =    69180; name = MANIAC\MANIAC.OVL
+end
+
+//
+// installer for above
+//
+installer[pc-1.0-fr-7x1.4m-install]:
+    name = French v1.0, 7×1.4M Floppy Installer
+    installid = pc-1.0-fr
+    imports = install-base
+    file[]: crc = 78aec424; size =  113717; name = INSTALL.EXE
+    file[]: crc = 686ad5a7; size = 1342888; name = DOTT.001; exactonly = true
+    file[]: crc = 8dfa2d82; size = 1457152; name = DOTT.002; exactonly = true
+    file[]: crc = ef10cedb; size = 1457152; name = DOTT.003; exactonly = true
+    file[]: crc = 1d5712af; size = 1457152; name = DOTT.004; exactonly = true
+    file[]: crc = 725af346; size = 1457152; name = DOTT.005; exactonly = true
+    file[]: crc = a3d22406; size = 1457152; name = DOTT.006; exactonly = true
+    file[]: crc = e0b1eb27; size =  918533; name = DOTT.007; exactonly = true
+end
+
+//
+// French version 1.1
+//
+game[pc-1.1-fr]:
+    name = French v1.1
+    imports = pc-1.0-fr
+    file[]: crc = 6fd97ddd; size =     7932; name = TENTACLE.000
+    file[]: crc = 905bd3ee; size = 11300378; name = TENTACLE.001
+end
+
+//
+// installer for above
+//
+installer[pc-1.1-fr-7x1.4m-install]:
+    name = French v1.1, 7×1.4M Floppy Installer
+    installid = pc-1.1-fr
+    imports = install-base
+    file[]: crc = 52a7dd5e; size =  113709; name = INSTALL.EXE
+    file[]: crc = cd2c4e23; size = 1342888; name = DOTT.001; exactonly = true
+    file[]: crc = 2e3307db; size = 1457152; name = DOTT.002; exactonly = true
+    file[]: crc = 4cda2e0a; size = 1457152; name = DOTT.003; exactonly = true
+    file[]: crc = 2590c495; size = 1457152; name = DOTT.004; exactonly = true
+    file[]: crc = 00ad25f0; size = 1457152; name = DOTT.005; exactonly = true
+    file[]: crc = 17f7cf7f; size = 1457152; name = DOTT.006; exactonly = true
+    file[]: crc = 8480178a; size =  918178; name = DOTT.007; exactonly = true
+end
+
+//
+// French CD version 1
+//
+game[pc-cd1-fr]:
+    name = French vCD1
+    imports = pc-1.1-fr
+    file[]: crc = e0fd1053; size =    148149; name = TENTACLE.EXE
+    file[]: crc = 90925500; size =      7932; name = TENTACLE.000
+    file[]: crc = 539a7eaa; size =  11369946; name = TENTACLE.001
+    file[]: crc = 6b435b7d; size = 268965339; name = MONSTER.SOU
+    file[]: crc = a2407c6f; size =     21896; name = ADLIB.IMS
+    file[]: crc = 39186422; size =     19360; name = GMIDI.IMS
+    file[]: crc = b4e9352c; size =     21896; name = NULL.IMS
+    file[]: crc = 4c8e8507; size =     20616; name = ROLAND.IMS
+    file[]: crc = a60256fd; size =     69052; name = MANIAC\MANIAC.OVL
+end
+
+//
+// French CD version 1 [alternate]
+// found on DOTT + Sam & Max combo CD
+//
+game[pc-cd1-fr-alt]:
+    name = French vCD1 [alternate]
+    imports = pc-cd1-fr
+    file[]: crc = 51d182a7; size =     21896; name = ADLIB.IMS
+    file[]: crc = a0710438; size =     85613; name = TENTACLE.EXE
+end
+
+//
+// French CD Windows version
+//
+game[pc-cd1-fr-win]:
+    name = French vCD1 (Windows)
+    imports = win32-base
+    file[]: crc = d15f8ef6; size =    282624; name = Day of the Tentacle.exe
+    file[]: crc = 90925500; size =      7932; name = DOTT\TENTACLE.000
+    file[]: crc = 539a7eaa; size =  11369946; name = DOTT\TENTACLE.001
+    file[]: crc = 6b435b7d; size = 268965339; name = DOTT\MONSTER.SOU
+end
+
+//
+// Italian version 1.0
+//
+game[pc-1.0-it]:
+    name = Italian v1.0
+    anchorfile = TENTACLE.000
+    file[]: crc = 621f23d0; size =   148069; name = TENTACLE.EXE
+    file[]: crc = 19bba99b; size =     7932; name = TENTACLE.000
+    file[]: crc = c22672d3; size = 11301871; name = TENTACLE.001
+    file[]: crc = d4781be5; size =    21880; name = ADLIB.IMS
+    file[]: crc = 5482de98; size =    19280; name = GMIDI.IMS
+    file[]: crc = 607ef52a; size =  3830653; name = MONSTER.SOU
+    file[]: crc = d4781be5; size =    21880; name = NULL.IMS
+    file[]: crc = 4728bf13; size =    20536; name = ROLAND.IMS
+    file[]: crc = 7b5a45fa; size =     1988; name = MANIAC\00.LFL
+    file[]: crc = a9225b7c; size =    20977; name = MANIAC\01.LFL
+    file[]: crc = a2de0dc4; size =     5138; name = MANIAC\02.LFL
+    file[]: crc = 9e77139c; size =    11362; name = MANIAC\03.LFL
+    file[]: crc = 998e04f0; size =    23602; name = MANIAC\04.LFL
+    file[]: crc = ba81a597; size =    13904; name = MANIAC\05.LFL
+    file[]: crc = 513d633c; size =    13205; name = MANIAC\06.LFL
+    file[]: crc = 4861d441; size =    10105; name = MANIAC\07.LFL
+    file[]: crc = 5ac3ae76; size =    12202; name = MANIAC\08.LFL
+    file[]: crc = 74675e37; size =     6894; name = MANIAC\09.LFL
+    file[]: crc = 07aed1f4; size =     9707; name = MANIAC\10.LFL
+    file[]: crc = 689b2942; size =    12225; name = MANIAC\11.LFL
+    file[]: crc = a852e787; size =    21191; name = MANIAC\12.LFL
+    file[]: crc = 1d64a130; size =    16400; name = MANIAC\13.LFL
+    file[]: crc = d27a97fd; size =     4972; name = MANIAC\14.LFL
+    file[]: crc = 1d6b1831; size =     5804; name = MANIAC\15.LFL
+    file[]: crc = 5c909797; size =    12256; name = MANIAC\16.LFL
+    file[]: crc = 412cbef2; size =    10346; name = MANIAC\17.LFL
+    file[]: crc = 2723df75; size =    11881; name = MANIAC\18.LFL
+    file[]: crc = 400f18b2; size =    12007; name = MANIAC\19.LFL
+    file[]: crc = 225053ed; size =     9596; name = MANIAC\20.LFL
+    file[]: crc = 42d04caf; size =     6150; name = MANIAC\21.LFL
+    file[]: crc = 1ee2031f; size =     7380; name = MANIAC\22.LFL
+    file[]: crc = 57031f6b; size =     3588; name = MANIAC\23.LFL
+    file[]: crc = f0b954d5; size =     9957; name = MANIAC\24.LFL
+    file[]: crc = 10ebec18; size =     7130; name = MANIAC\25.LFL
+    file[]: crc = cfb3d3d7; size =    17601; name = MANIAC\26.LFL
+    file[]: crc = c2684fd4; size =    14401; name = MANIAC\27.LFL
+    file[]: crc = f5143d21; size =     4729; name = MANIAC\28.LFL
+    file[]: crc = c4cce986; size =    22468; name = MANIAC\29.LFL
+    file[]: crc = 459a2215; size =    24854; name = MANIAC\30.LFL
+    file[]: crc = 41d40db5; size =    15050; name = MANIAC\31.LFL
+    file[]: crc = e104c7c4; size =     7656; name = MANIAC\32.LFL
+    file[]: crc = 45b9ca5e; size =    11799; name = MANIAC\33.LFL
+    file[]: crc = be065b41; size =     4994; name = MANIAC\34.LFL
+    file[]: crc = 206d4e08; size =    10849; name = MANIAC\35.LFL
+    file[]: crc = 80f2caa4; size =     7542; name = MANIAC\36.LFL
+    file[]: crc = 8a169574; size =    17141; name = MANIAC\37.LFL
+    file[]: crc = 9689b113; size =    19239; name = MANIAC\38.LFL
+    file[]: crc = 2e496f59; size =     2518; name = MANIAC\39.LFL
+    file[]: crc = 779ebf2a; size =     5263; name = MANIAC\40.LFL
+    file[]: crc = 96b8d035; size =     5596; name = MANIAC\41.LFL
+    file[]: crc = 40030426; size =     6646; name = MANIAC\42.LFL
+    file[]: crc = b4b87921; size =     3052; name = MANIAC\43.LFL
+    file[]: crc = 0708fe6a; size =    25519; name = MANIAC\44.LFL
+    file[]: crc = fdaec4fe; size =    11794; name = MANIAC\45.LFL
+    file[]: crc = abad9455; size =     4543; name = MANIAC\46.LFL
+    file[]: crc = e2aebcbb; size =    14284; name = MANIAC\47.LFL
+    file[]: crc = ddb2626f; size =     4050; name = MANIAC\48.LFL
+    file[]: crc = 3f7d2b1e; size =     4710; name = MANIAC\49.LFL
+    file[]: crc = c4e22982; size =     6095; name = MANIAC\50.LFL
+    file[]: crc = 665f831f; size =     8821; name = MANIAC\51.LFL
+    file[]: crc = 3131ebde; size =     4015; name = MANIAC\52.LFL
+    file[]: crc = 9ec3fee3; size =    12993; name = MANIAC\53.LFL
+    file[]: crc = 0eeea908; size =    69420; name = MANIAC\MANIAC.OVL
+end
+
+//
+// installer for above
+//
+installer[pc-1.0-it-7x1.4m-install]:
+    name = Italian v1.0, 7×1.4M Floppy Installer
+    installid = pc-1.0-it
+    imports = install-base
+    AUTOINSTALL_SCRIPT = [[[$(CRLF)
+        wait("int21", 0x07); keyboard_type("c");
+        wait("int21", 0x07); keyboard_type("\r");
+        wait("int21", 0x07); keyboard_type("\r");
+    ]]]
+    file[]: crc = 98faec01; size =  113243; name = INSTALL.EXE
+    file[]: crc = 01814316; size = 1343400; name = DOTT.001; exactonly = true
+    file[]: crc = 92802cd9; size = 1457152; name = DOTT.002; exactonly = true
+    file[]: crc = 66a5db35; size = 1457152; name = DOTT.003; exactonly = true
+    file[]: crc = e568c023; size = 1457152; name = DOTT.004; exactonly = true
+    file[]: crc = 347d286e; size = 1457152; name = DOTT.005; exactonly = true
+    file[]: crc = fdd2dfe2; size = 1457152; name = DOTT.006; exactonly = true
+    file[]: crc = 103dea7a; size =  914330; name = DOTT.007; exactonly = true
+end
+
+INSTALLER_SCRIPT = [[[$(CRLF)
+]]]
+
+//
+// Italian CD version 1
+//
+game[pc-cd1-it]:
+    name = Italian vCD1
+    imports = pc-1.0-it
+    file[]: crc = e0fd1053; size =    148149; name = TENTACLE.EXE
+    file[]: crc = 34f89a97; size =      7932; name = TENTACLE.000
+    file[]: crc = e5f347b5; size =  11371455; name = TENTACLE.001
+    file[]: crc = 6b435b7d; size = 268965339; name = MONSTER.SOU
+    file[]: crc = a2407c6f; size =     21896; name = ADLIB.IMS
+    file[]: crc = 39186422; size =     19360; name = GMIDI.IMS
+    file[]: crc = b4e9352c; size =     21896; name = NULL.IMS
+    file[]: crc = 4c8e8507; size =     20616; name = ROLAND.IMS
+    file[]: crc = d0e9845f; size =     69004; name = MANIAC\MANIAC.OVL
+end
+
+//
+// Spanish version 1.1
+//
+game[pc-1.1-es]:
+    name = Spanish v1.1
+    anchorfile = TENTACLE.000
+    file[]: crc = 621f23d0; size =   148069; name = TENTACLE.EXE
+    file[]: crc = 897c9e01; size =     7932; name = TENTACLE.000
+    file[]: crc = 7e3d061b; size = 11308818; name = TENTACLE.001
+    file[]: crc = d4781be5; size =    21880; name = ADLIB.IMS
+    file[]: crc = 5482de98; size =    19280; name = GMIDI.IMS
+    file[]: crc = 607ef52a; size =  3830653; name = MONSTER.SOU
+    file[]: crc = d4781be5; size =    21880; name = NULL.IMS
+    file[]: crc = 4728bf13; size =    20536; name = ROLAND.IMS
+    file[]: crc = 709c1e1a; size =     1988; name = MANIAC\00.LFL
+    file[]: crc = 0f1cb165; size =    20808; name = MANIAC\01.LFL
+    file[]: crc = 61943ca8; size =     5094; name = MANIAC\02.LFL
+    file[]: crc = c15d23d8; size =    11332; name = MANIAC\03.LFL
+    file[]: crc = 30780f0a; size =    23628; name = MANIAC\04.LFL
+    file[]: crc = d22a3539; size =    13932; name = MANIAC\05.LFL
+    file[]: crc = 85e52321; size =    13206; name = MANIAC\06.LFL
+    file[]: crc = 682abfc3; size =    10024; name = MANIAC\07.LFL
+    file[]: crc = 6541b7f5; size =    12149; name = MANIAC\08.LFL
+    file[]: crc = c6489dcd; size =     6905; name = MANIAC\09.LFL
+    file[]: crc = bf9d92e1; size =     9715; name = MANIAC\10.LFL
+    file[]: crc = a6dc025e; size =    12230; name = MANIAC\11.LFL
+    file[]: crc = bd6eda2a; size =    21235; name = MANIAC\12.LFL
+    file[]: crc = 6138f399; size =    16387; name = MANIAC\13.LFL
+    file[]: crc = 3465ab86; size =     4957; name = MANIAC\14.LFL
+    file[]: crc = 47a64855; size =     5833; name = MANIAC\15.LFL
+    file[]: crc = fcbd1573; size =    12243; name = MANIAC\16.LFL
+    file[]: crc = f93b7d7d; size =    10322; name = MANIAC\17.LFL
+    file[]: crc = 7b983924; size =    11885; name = MANIAC\18.LFL
+    file[]: crc = 3be15afe; size =    12023; name = MANIAC\19.LFL
+    file[]: crc = 02ec3ca6; size =     9500; name = MANIAC\20.LFL
+    file[]: crc = 74a28986; size =     6122; name = MANIAC\21.LFL
+    file[]: crc = 55c613f7; size =     7362; name = MANIAC\22.LFL
+    file[]: crc = 59700c49; size =     3617; name = MANIAC\23.LFL
+    file[]: crc = 9d446f05; size =    10008; name = MANIAC\24.LFL
+    file[]: crc = 8d98c59e; size =     7088; name = MANIAC\25.LFL
+    file[]: crc = 538157bd; size =    17555; name = MANIAC\26.LFL
+    file[]: crc = b038bc25; size =    14392; name = MANIAC\27.LFL
+    file[]: crc = 549ff956; size =     4690; name = MANIAC\28.LFL
+    file[]: crc = f978d479; size =    22437; name = MANIAC\29.LFL
+    file[]: crc = 1d8898ce; size =    24802; name = MANIAC\30.LFL
+    file[]: crc = cfe61992; size =    15025; name = MANIAC\31.LFL
+    file[]: crc = e104c7c4; size =     7656; name = MANIAC\32.LFL
+    file[]: crc = fc956ed6; size =    11693; name = MANIAC\33.LFL
+    file[]: crc = be065b41; size =     4994; name = MANIAC\34.LFL
+    file[]: crc = 206d4e08; size =    10849; name = MANIAC\35.LFL
+    file[]: crc = 5daefed8; size =     7546; name = MANIAC\36.LFL
+    file[]: crc = c9b53d6b; size =    17125; name = MANIAC\37.LFL
+    file[]: crc = c5038e8f; size =    19253; name = MANIAC\38.LFL
+    file[]: crc = 2e496f59; size =     2518; name = MANIAC\39.LFL
+    file[]: crc = f01aafc8; size =     5170; name = MANIAC\40.LFL
+    file[]: crc = b8c2ec7c; size =     5602; name = MANIAC\41.LFL
+    file[]: crc = 39d77d5b; size =     6660; name = MANIAC\42.LFL
+    file[]: crc = 239adb08; size =     3045; name = MANIAC\43.LFL
+    file[]: crc = 1c0934a0; size =    25513; name = MANIAC\44.LFL
+    file[]: crc = 0ed66ee0; size =    16164; name = MANIAC\45.LFL
+    file[]: crc = 33532988; size =     4605; name = MANIAC\46.LFL
+    file[]: crc = 427981d8; size =    14257; name = MANIAC\47.LFL
+    file[]: crc = ddb2626f; size =     4050; name = MANIAC\48.LFL
+    file[]: crc = 3f7d2b1e; size =     4710; name = MANIAC\49.LFL
+    file[]: crc = 46350a6e; size =     6313; name = MANIAC\50.LFL
+    file[]: crc = c90a13fa; size =     8770; name = MANIAC\51.LFL
+    file[]: crc = ec8a184c; size =     4026; name = MANIAC\52.LFL
+    file[]: crc = bfade148; size =    13085; name = MANIAC\53.LFL
+    file[]: crc = cb578007; size =    69084; name = MANIAC\MANIAC.EXE
+    file[]: crc = cb578007; size =    69084; name = MANIAC\MANIAC.OVL
+end
+
+//
+// installer for above
+//
+installer[pc-1.1-es-7x1.4m-install]:
+    name = Spanish v1.1, 7×1.4M Floppy Installer
+    installid = pc-1.1-es
+    imports = install-base
+    AUTOINSTALL_SCRIPT = [[[$(CRLF)
+        wait("int21", 0x07); keyboard_type("c");
+        wait("int21", 0x07); keyboard_type("\r");
+        wait("int21", 0x07); keyboard_type("\r");
+    ]]]
+    file[]: crc = 2a387584; size =  113178; name = INSTALL.EXE
+    file[]: crc = 1cba7ea1; size = 1343400; name = DOTT.001; exactonly = true
+    file[]: crc = 2daa3332; size = 1457152; name = DOTT.002; exactonly = true
+    file[]: crc = 5d1d6da2; size = 1457152; name = DOTT.003; exactonly = true
+    file[]: crc = 59517700; size = 1457152; name = DOTT.004; exactonly = true
+    file[]: crc = 3631f6d5; size = 1457152; name = DOTT.005; exactonly = true
+    file[]: crc = 5c6d5532; size = 1457152; name = DOTT.006; exactonly = true
+    file[]: crc = bd02157e; size =  968983; name = DOTT.007; exactonly = true
+end
+
+//
+// Spanish CD version 1
+//
+game[pc-cd1.1-es]:
+    name = Spanish vCD1.1
+    imports = pc-1.1-es
+    file[]: crc = e0fd1053; size =    148149; name = TENTACLE.EXE
+    file[]: crc = 50fc6a82; size =      7932; name = TENTACLE.000
+    file[]: crc = 58bc51ea; size =  11378198; name = TENTACLE.001
+    file[]: crc = 6b435b7d; size = 268965339; name = MONSTER.SOU
+    file[]: crc = a2407c6f; size =     21896; name = ADLIB.IMS
+    file[]: crc = 39186422; size =     19360; name = GMIDI.IMS
+    file[]: crc = b4e9352c; size =     21896; name = NULL.IMS
+    file[]: crc = 4c8e8507; size =     20616; name = ROLAND.IMS
+end
+
+//
+// English Demo
+// note that the scripts contain no GMIDI music, even though GMIDI.IMS is included
+//
+// Sources:
+//   Redump: Indiana Jones and the Fate of Atlantis (Belgium, Netherlands)
+//   Redump: Indiana Jones and the Fate of Atlantis (Germany) (Rerelease) (1996-02-21)
+//   Redump: Indiana Jones and the Fate of Atlantis (USA) (OEM)
+//   Redump: Indiana Jones and the Fate of Atlantis (USA) (Rerelease) (19950613)
+//   Redump: Indiana Jones and the Fate of Atlantis (USA)
+//   Redump: LucasArts Bonus CD (Belgium, Netherlands)
+//   Redump: Maniac Mansion - Day of the Tentacle (Europe)
+//   Redump: Maniac Mansion - Day of the Tentacle (Italy) (Rerelease)
+//   Redump: Maniac Mansion - Day of the Tentacle (USA, Europe)
+//   Redump: Maniac Mansion - Day of the Tentacle (USA) (Rerelease)
+//   Redump: Sam & Max Hit the Road (Germany) (Rerelease) (1996-02-21)
+//   Redump: Star Wars - Rebel Assault (Belgium, Netherlands)
+//   Redump: Star Wars - Rebel Assault (France)
+//   Redump: Star Wars - Rebel Assault (Italy) (Rerelease) (Alt)
+//   Redump: Star Wars - Rebel Assault (Italy) (Rerelease)
+//   Redump: Star Wars - Rebel Assault (USA, Europe) (v1.7)
+//   Redump: Star Wars - Rebel Assault (USA) (v1.2)
+//   Redump: Star Wars - Rebel Assault (USA) (v1.4)
+//   Redump: Star Wars - Rebel Assault (USA)
+//   Redump: Star Wars - X-Wing - Collector's CD-ROM (Europe) (Alt)
+//   Redump: Star Wars - X-Wing - Collector's CD-ROM (Europe)
+//   Redump: Star Wars - X-Wing - Collector's CD-ROM (Italy) (Rerelease)
+//   Redump: Star Wars - X-Wing - Collector's CD-ROM (USA)
+//   Archive.org: Los Clásicos de LucasArts, https://archive.org/details/los-clasicos-de-lucas-arts
+//   Archive.org: LucasArts DEMO CD, https://archive.org/details/lucasarts-demo-cd
+//
+demo[pc-demo-en]:
+    name = English Demo
+    EXENAME = DOTTDEMO
+    GMIDI_MISSING = true // no GMIDI in the scripts
+    anchorfile = DOTTDEMO.000
+    file[]: crc = 1e59b725; size =  147925; name = DOTTDEMO.EXE
+    file[]: crc = cec8754e; size =    7477; name = DOTTDEMO.000
+    file[]: crc = 0e1348f0; size = 1059078; name = DOTTDEMO.001
+    file[]: crc = 2030be87; size =  564370; name = MONSTER.SOU
+    file[]: crc = d4781be5; size =   21880; name = ADLIB.IMS
+    file[]: crc = 5482de98; size =   19280; name = GMIDI.IMS; optional = true
+    file[]: crc = b4e9352c; size =   21896; name = NULL.IMS; optional = true
+    file[]: crc = 4728bf13; size =   20536; name = ROLAND.IMS
+end
+
+//
+// English Demo (BBS)
+//
+// Sources:
+//   LucasArts FTP: Dottdemo.zip
+//   Archive.org: Game Killer Cheats-Patch-Hints, https://archive.org/details/Game_Killer_Cheats-Patch-Hints_MS-DOS
+//
+demo[pc-demo-en-bbs]:
+    name = English Demo (BBS)
+    EXENAME = DOTTDEMO
+    imports = pc-demo-en
+    file[]: crc = 17990c9f; size =  145911; name = DOTTDEMO.EXE
+    file[]: remove = GMIDI.IMS
+end
+
+//
+// installer for above
+//
+installer[pc-demo-en-bbs-install]:
+    name = English Demo (BBS) Installer
+    installid = pc-demo-en-bbs
+    imports = install-base
+    anchorfile = INSTALL.EXE
+    AUTOINSTALL_SCRIPT = [[[$(CRLF)
+        wait("int21", 0x07); keyboard_type("c");
+        wait("int21", 0x07); keyboard_type("\r");
+        wait("int21", 0x07); keyboard_type("\r");
+        wait("int21", 0x07); keyboard_type("\r");
+    ]]]
+    file[]: crc = fae45d9a; size = 1205338; name = INSTALL.EXE; exactonly = true
+end
+
+//
+// English Demo [UK alternate]
+//
+// Sources:
+//   Redump: Indiana Jones and the Fate of Atlantis (Europe) (Rerelease)
+//
+demo[pc-demo-en-uk]:
+    name = English Demo [UK alternate]
+    EXENAME = DOTTDEMO
+    imports = pc-demo-en
+    file[]: crc = 51d182a7; size =   21896; name = ADLIB.IMS
+end
+
+//
+// English Demo [alternate]
+//
+// Sources needed
+//   Archive.org: Day of the Tentacle Demo (Alternate), https://archive.org/details/dottdemo-640
+//
+demo[pc-demo-alt]:
+    name = English Demo [alternate]
+    EXENAME = DOTTDEMO
+    imports = pc-demo-en
+    file[]: crc = 0f2e38c3; size =  148037; name = DOTTDEMO.EXE
+    file[]: crc = a2407c6f; size =   21896; name = ADLIB.IMS
+    file[]: crc = 39186422; size =   19360; name = GMIDI.IMS; optional = true
+    file[]: crc = 4c8e8507; size =   20616; name = ROLAND.IMS
+end
+
+//
+// French Demo
+//
+// Sources:
+//   Archive.org: Joystick French December 1996, Blue CD, https://archive.org/details/bluecd_202509
+//   Archive.org: Day of the Tentacle Demo (French), https://archive.org/details/dott-demo-fr
+//
+demo[pc-demo-fr]:
+    name = French Demo
+    EXENAME = DOTTDEMO
+    anchorfile = DOTTDEMO.000
+    file[]: crc = 0f2e38c3; size =  148037; name = DOTTDEMO.EXE
+    file[]: crc = 44c6509e; size =    7477; name = DOTTDEMO.000
+    file[]: crc = 5f0eff42; size = 1176012; name = DOTTDEMO.001
+    file[]: crc = 2030be87; size =  564370; name = MONSTER.SOU
+    file[]: crc = a2407c6f; size =   21896; name = ADLIB.IMS
+    file[]: crc = 39186422; size =   19360; name = GMIDI.IMS
+    file[]: crc = b4e9352c; size =   21896; name = NULL.IMS
+    file[]: crc = 4c8e8507; size =   20616; name = ROLAND.IMS
+end
+
+//
+// German Demo
+//
+// Sources:
+//   Redump: Bestseller Games Ausgabe 2 (Germany) (Rerelease)
+//   Redump: Bestseller Games Ausgabe 2 (Germany)
+//   Redump: Indiana Jones und der Letzte Kreuzzug (Germany) (Covermount) (Rerelease) (19960822)
+//   Redump: Indiana Jones und der Letzte Kreuzzug (Germany) (Covermount) (Rerelease) (19970807)
+//   Redump: Indiana Jones und der Letzte Kreuzzug (Germany) (Covermount)
+//   Redump: Monkey Island 2 - LeChuck's Revenge (Germany)
+//   Archive.org: TOPSHOTS Deluxe on CD - Traders, https://archive.org/details/traders-game
+//
+demo[pc-demo-de]:
+    name = German Demo
+    EXENAME = DOTTDEMO
+    anchorfile = DOTTDEMO.000
+    file[]: crc = 0f2e38c3; size =  148037; name = DOTTDEMO.EXE
+    file[]: crc = bf6f4d2b; size =    7477; name = DOTTDEMO.000
+    file[]: crc = a0e55626; size = 1176030; name = DOTTDEMO.001
+    file[]: crc = 2030be87; size =  564370; name = MONSTER.SOU
+    file[]: crc = a2407c6f; size =   21896; name = ADLIB.IMS
+    file[]: crc = 39186422; size =   19360; name = GMIDI.IMS
+    file[]: crc = b4e9352c; size =   21896; name = NULL.IMS
+    file[]: crc = 4c8e8507; size =   20616; name = ROLAND.IMS
+end
+
+//
+// Spanish Demo
+//
+// Sources:
+//   Archive.org: Day of the Tentacle Demo ES, https://archive.org/details/dottdemo-spanish-erbe
+//   Archive.org: PC MAGAZINE (ESP) 1994 Incredible Machine, https://archive.org/details/pc-magazine-esp-1994-incredible-machine.-7z
+//
+demo[pc-demo-es]:
+    name = Spanish Demo
+    EXENAME = DOTTDEMO
+    anchorfile = DOTTDEMO.000
+    file[]: crc = e0fd1053; size =    148149; name = DOTTDEMO.EXE
+    file[]: crc = 5b2c6b52; size =      7712; name = DOTTDEMO.000
+    file[]: crc = d0cc127b; size =   1176485; name = DOTTDEMO.001
+    file[]: crc = 2030be87; size =    564370; name = MONSTER.SOU
+    file[]: crc = a2407c6f; size =     21896; name = ADLIB.IMS
+    file[]: crc = 39186422; size =     19360; name = GMIDI.IMS
+    file[]: crc = b4e9352c; size =     21896; name = NULL.IMS
+    file[]: crc = 4c8e8507; size =     20616; name = ROLAND.IMS
+end
+
+end

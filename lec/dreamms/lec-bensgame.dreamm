@@ -1,0 +1,68 @@
+//
+// Ben's Game
+//
+desc[lec-bensgame]:
+
+name = Ben’s Game
+icon = lec-bensgame.png
+machine = pc
+osenv = windows
+rootpath = C:\BensGame
+launch = "$(rootpath)\BensGame (Windows).exe"
+filter = lucasarts, action
+
+//
+// filesystem
+//
+mount[]: vpath = C:\;          srcpath = $(ifsdeltapath); writable = true
+mount[]: vpath = $(rootpath);  srcpath = $(ifsinstallpath)
+mount[]: vpath = D:\REBELLION; srcpath = $(ifsinstallpath)
+
+//
+// English v1.0
+//
+game[pc-1.0-en]:
+    name = English v1.0
+    anchorfile = BensGame (Windows).exe
+    file[]: crc = 3c7d513d; size =   1085440; name = BensGame (Windows).exe
+    file[]: crc = 6f51b191; size =   4668864; name = data.tsu
+    file[]: crc = eef9dbe2; size =    169984; name = GLUT32.DLL
+    file[]: crc = 17bacbb6; size =     15818; name = textures\board_Blue.jpg
+    file[]: crc = 959b8683; size =      7900; name = textures\board_Blue_mask.jpg
+    file[]: crc = 8ca8de11; size =      5894; name = textures\board_Jet_1.jpg
+    file[]: crc = c739babe; size =      3640; name = textures\board_Jet_1_mask.jpg
+    file[]: crc = 8ca880d2; size =     16048; name = textures\board_Jet_2.jpg
+    file[]: crc = c739babe; size =      3640; name = textures\board_Jet_2_mask.jpg
+    file[]: crc = e46959f0; size =     16278; name = textures\board_Rocket.jpg
+    file[]: crc = 299f349a; size =      5356; name = textures\board_Rocket_mask.jpg
+    file[]: crc = 8376b2b7; size =     10168; name = textures\board_Saucer.jpg
+    file[]: crc = bc38d910; size =      3906; name = textures\board_Saucer_mask.jpg
+    file[]: crc = 6a369fd3; size =     26561; name = textures\player_Astro.jpg
+    file[]: crc = fc5b1e56; size =     17039; name = textures\player_Astro_mask.jpg
+    file[]: crc = f9c4bb64; size =     30591; name = textures\player_Ben.jpg
+    file[]: crc = 2be872bf; size =     14103; name = textures\player_Ben_mask.jpg
+    file[]: crc = 6629f379; size =     21136; name = textures\player_Cheddar.jpg
+    file[]: crc = d128dc1c; size =     14706; name = textures\player_Cheddar_mask.jpg
+    file[]: crc = 9dca9a2c; size =     30167; name = textures\player_Christina.jpg
+    file[]: crc = ff106c5d; size =     17076; name = textures\player_Christina_mask.jpg
+    file[]: crc = 73986263; size =     30454; name = textures\player_Grant.jpg
+    file[]: crc = 8e5f03d8; size =     17442; name = textures\player_Grant_mask.jpg
+    file[]: crc = 83d07815; size =     28573; name = textures\player_Jojo.jpg
+    file[]: crc = 82d18a58; size =     17629; name = textures\player_Jojo_mask.jpg
+    file[]: crc = b01485a0; size =     29041; name = textures\player_Karen.jpg
+    file[]: crc = 395852f0; size =     15934; name = textures\player_Karen_mask.jpg
+    file[]: crc = af6ec6d6; size =     26416; name = textures\player_Kyle.jpg
+    file[]: crc = 762f8d69; size =     17076; name = textures\player_Kyle_mask.jpg
+    file[]: crc = 9cfb7283; size =     32057; name = textures\player_Mai.jpg
+    file[]: crc = 9428b2e3; size =     16817; name = textures\player_Mai_mask.jpg
+    file[]: crc = f89e9da5; size =     33129; name = textures\player_Miriam.jpg
+    file[]: crc = 947b4f8c; size =     16194; name = textures\player_Miriam_mask.jpg
+    file[]: crc = f0a908e8; size =     28368; name = textures\player_Scribble.jpg
+    file[]: crc = 2d74c95a; size =     15666; name = textures\player_Scribble_mask.jpg
+    file[]: crc = e4080623; size =     34515; name = textures\player_Wacky_Ben.jpg
+    file[]: crc = a9403799; size =     17171; name = textures\player_Wacky_Ben_mask.jpg
+    file[]: crc = c11fd222; size =     29018; name = textures\player_Xanthic_Syzygy.jpg
+    file[]: crc = 261fa022; size =     12699; name = textures\player_Xanthic_Syzygy_mask.jpg
+end
+
+end

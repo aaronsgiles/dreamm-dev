@@ -1,0 +1,1094 @@
+//
+// The Dig
+//
+desc[lec-thedig]:
+
+name = The Dig
+icon = lec-thedig.png
+machine = pc
+osenv = dos
+mips = $(MIPS_P75)
+ramkb = 8192
+rootpath = C:\DIG
+launch = $(rootpath)\$(EXENAME).EXE ox
+audiohw = sb16
+videohw = vga
+DIG95 = 0
+filter = lucasarts, adventure
+
+EXENAME = DIG
+MDRV = FM4
+MDINFO = 0x220,7,1,-1,0,0,0,0
+WDRV = SB16
+WDINFO = 0x220,-1,-1,-1,0,0,0,0
+
+//
+// fragment with overrides for Windows versions
+//
+fragment[win32-base]:
+    osenv = windows
+    rootpath = C:\Program Files\LucasArts\The Dig
+    launch = "$(rootpath)\The Dig.exe"
+    mips = $(MIPS_MAX)
+    audiohw = $(NULL)
+    anchorfile = The Dig.exe
+    winres = 640x480
+end
+
+//
+// filesystem
+//
+mount[]: vpath = C:\;             srcpath = $(ifsdeltapath); writable = true
+mount[]: vpath = $(rootpath);     srcpath = $(ifsinstallpath)
+mount[]: vpath = $(rootpath)/Dig; srcpath = $(ifsinstallpath)     // for later Windows versions
+
+//
+// idle skipping
+//
+idle[]: match = f6c301|744f|(79)|6800400000|e8(4)|83c404|837c24(1)00|7404|ff5424(1)|f6c301|7405|(5)|833d(4)00|7481
+idle[]: match = f6c301|744d|(77)|6800400000|e8(4)|83c404|837c24(1)00|7404|ff5424(1)|f6c301|7405|(5)|833d(4)00|7483
+idle[]: match = a1(4)|8b15(4)|c1fa1f|c1e202|1bc2|c1f802|89c3|3b35(4)|740e(14)|e8(4)|a1(4)|0fbf90(4)|39d3|7cbd
+idle[]: match = a1(4)|0fbf80(4)|0305(4)|3b05(4)|77e6
+idle[]: match = 833d(4)02|75f7
+idle[]: match = 3b1d(4)|71&f1.f8
+idle[]: match = e8(2)ffff|85c0|74f7         // comment = pause
+
+//
+// registry (Windows)
+//
+REGISTRY = [[[$(CRLF)
+    REGEDIT4
+    [HKEY_CURRENT_USER\Software\LucasArts\The Dig]
+    "WindowX"=?dword:00000000
+    "WindowY"=?dword:00000000
+    "WindowWidth"=?dword:00000280
+    "WindowHeight"=?dword:000001e0
+    "WindowFullScreen"=dword:0000000$(FULLSCREEN)
+    "FixAspectRatio"=?dword:00000001
+    "SmoothGraphics"=?dword:00000000
+    "SwitchResolutions"=?dword:00000000
+]]]
+
+//
+// initialization script (DOS)
+//
+script[init-dos]:
+    condition = is_dos()
+    code = [[[$(CRLF)
+        // create IMUSE.INI file
+        file_save("$$(rootpath)\\IMUSE.INI",
+            "`s:$(MDRV).MDR`p:14",              // MIDI driver name, padded to 14 bytes
+            "`s:$(WDRV).WDR`p:14",              // wave driver name, padded to 14 bytes
+            "`d:1",                             // 1 entry
+            "`s:$(WDRV).WDR`p:14`d:$(WDINFO)"); // wave driver name, padded to 14 bytes, plus config
+    ]]]
+end
+
+//
+// initialization script (Windows)
+//
+script[init-win]:
+    condition = is_windows()
+    code = [[[$(CRLF)
+        // import registry
+        winregistry_import_raw("$$(REGISTRY)");
+    ]]]
+end
+
+//
+// mouse handling script
+//
+script[mouse]:
+    condition = (is_game() || is_demo()) && is_dos()
+    code = [[[$(CRLF)
+        detect_count = 5;
+        addrx = addry = 0;
+        hook("mouseirq", "mousepoll");
+
+        func mousepoll()
+        {
+            if (addrx != 0 && addry != 0)
+            {
+                pos = mouse_pos_abs();
+                cpu_writemem(addrx, 2, pos[0]);
+                cpu_writemem(addry, 2, pos[1]);
+            }
+            else if (detect_count > 0)
+            {
+                detect_count--;
+                addr = cpu_findmem(0x100000, 0x100000,
+                    0x0f,0xbf,0x05,-4,                 // movsx eax,word [<addrx>]
+                    -3,                                // ...
+                    0x7e,0x0d,                         // jle +0d
+                    0x66,0xa1,-4,                      // mov ax,[<maxx>]
+                    0x48,                              // dec eax
+                    -12,                               // ...
+                    0x0f,0xbf,0x05,-4,                 // movsx eax,word [<addry>]
+                    -3,                                // ...
+                    0x7e,0x0d,                         // jle +0d
+                    0x66,0xa1,-4,                      // mov ax,[<maxy>]
+                    0x48                               // dec eax
+                );
+                if (addr != 0)
+                {
+                    addrx = cpu_readmem(addr + 3, 4);
+                    addry = cpu_readmem(addr + 34, 4);
+                }
+                else
+                {
+                    addr = cpu_findmem(0x100000, 0x100000,
+                        0x0f,0xbf,0x15,-4,                 // movsx edx,word [<addrx>]
+                        -3,                                // ...
+                        0x7e,0x0d,                         // jle +0d
+                        0x66,0xa1,-4,                      // mov ax,[<maxx>]
+                        0x48,                              // dec eax
+                        -11,                               // ...
+                        0x0f,0xbf,0x15,-4,                 // movsx edx,word [<addry>]
+                        -3,                                // ...
+                        0x7e,0x0d,                         // jle +0d
+                        0x66,0xa1,-4,                      // mov ax,[<maxy>]
+                        0x48                               // dec eax
+                    );
+                    if (addr != 0)
+                    {
+                        addrx = cpu_readmem(addr + 3, 4);
+                        addry = cpu_readmem(addr + 33, 4);
+                    }
+                }
+                echo("addrx = ", hexstr(addrx), "  addry = ", hexstr(addry));
+                if (addrx != 0 && addry != 0)
+                    mouse_force_relative_zero(true);
+            }
+            else if (detect_count == 0)
+            {
+                detect_count--;
+                overlay_show("mouse", -1, "Unknown SPUTM version; Mouse integration disabled", 3);
+            }
+        }
+    ]]]
+end
+
+//
+// English v1.0 (SPUTM 7.5.0, iMUSE 1995-11-01)
+//
+game[pc-1.0-sputm7.5.0-imuse951101-en]:
+    name = English v1.0 (SPUTM 7.5.0, iMUSE 1995-11-01)
+    anchorfile = DIG.LA1
+    file[]:                                   name = ALLBOOT.EXE; optional = true
+    file[]: crc = 482ccf72; size =     36804; name = BIGFONT.NUT
+    file[]: crc = 948ac65a; size =    463457; name = DIG.EXE
+    file[]: crc = 1df3c393; size =    164984; name = DIG.FLC
+    file[]: crc = 95af95ad; size =     16304; name = DIG.LA0
+    file[]: crc = 38c765be; size =  88673344; name = DIG.LA1
+    file[]:                                   name = DIG.TRS
+    file[]: crc = 0629a3f4; size = 261585790; name = DIGMUSIC.BUN
+    file[]: crc = 0660e89b; size = 130123511; name = DIGVOICE.BUN
+    file[]: crc = cb214447; size =    265420; name = DOS4GW.EXE // 1.97.2
+    file[]: crc = cc633072; size =    864388; name = IMUSE.EXE
+    file[]: crc = 97bb5528; size =     31744; name = MUSCRIPT.SCR
+    file[]: crc = 0f243340; size =     23564; name = SMLFONT.NUT
+    file[]: crc = 9c222f20; size =   1170698; name = VIDEO\ALCOVE.SAN
+    file[]: crc = 60dcc5ed; size =   3666166; name = VIDEO\ASTTUN.SAN
+    file[]: crc = 55bb5ea5; size =   4458916; name = VIDEO\DARKCAVE.SAN
+    file[]: crc = b9958427; size =     10723; name = VIDEO\DIGTXT.TRS
+    file[]: crc = a2ca250c; size =     34738; name = VIDEO\FONT0.NUT
+    file[]: crc = 50a50c6a; size =     28302; name = VIDEO\FONT1.NUT
+    file[]: crc = 50a50c6a; size =     28302; name = VIDEO\FONT2.NUT
+    file[]: crc = 50a50c6a; size =     28302; name = VIDEO\FONT3.NUT
+    file[]: crc = dd42bb72; size =   1133070; name = VIDEO\M1.SAN
+    file[]: crc = d4675f6b; size =   1048844; name = VIDEO\M2.SAN
+    file[]: crc = a0d10272; size =   1247242; name = VIDEO\NEXUSPAN.SAN
+    file[]: crc = b3df5c69; size =    985958; name = VIDEO\PIGOUT.SAN
+    file[]: crc = e0f58afc; size =   3101990; name = VIDEO\RTRAM1.SAN
+    file[]: crc = 84589794; size =   2487412; name = VIDEO\RTRAM2.SAN
+    file[]: crc = 12c82785; size =   2218278; name = VIDEO\RTRAM3.SAN
+    file[]: crc = 8988ba8c; size =   2216398; name = VIDEO\RTRAM4.SAN
+    file[]: crc = 65d86f53; size =   2498222; name = VIDEO\RTRAM5.SAN
+    file[]: crc = 25b1f908; size =    743506; name = VIDEO\SKY.SAN
+    file[]: crc = f33948b4; size =  50124786; name = VIDEO\SQ1.SAN
+    file[]: crc = daa2c268; size =   3329570; name = VIDEO\SQ10.SAN
+    file[]: crc = 8fe160fb; size =   1293120; name = VIDEO\SQ11.SAN
+    file[]: crc = 5d8002c2; size =    597552; name = VIDEO\SQ12A.SAN
+    file[]: crc = bdf071da; size =   1278822; name = VIDEO\SQ12B.SAN
+    file[]: crc = b7c32778; size =   2442166; name = VIDEO\SQ13.SAN
+    file[]: crc = 9b2d5502; size =   2542932; name = VIDEO\SQ14B.SAN
+    file[]: crc = 9e52792d; size =    250728; name = VIDEO\SQ14SC04.SAN
+    file[]: crc = 39ab05a8; size =    187908; name = VIDEO\SQ14SC07.SAN
+    file[]: crc = 274f27cb; size =    145026; name = VIDEO\SQ14SC11.SAN
+    file[]: crc = aa711db1; size =    127586; name = VIDEO\SQ14SC14.SAN
+    file[]: crc = 53630d09; size =    642050; name = VIDEO\SQ14SC16.SAN
+    file[]: crc = 2decd648; size =    709572; name = VIDEO\SQ14SC19.SAN
+    file[]: crc = 059c5ad9; size =   2564832; name = VIDEO\SQ14SC22.SAN
+    file[]: crc = 4deb68a0; size =    737334; name = VIDEO\SQ15A.SAN
+    file[]: crc = b6f609c0; size =   1258754; name = VIDEO\SQ15B.SAN
+    file[]: crc = 0026a4b5; size =  10069120; name = VIDEO\SQ17.SAN
+    file[]: crc = aa87d6b8; size =   1852134; name = VIDEO\SQ18A.SAN
+    file[]: crc = 11b81ce7; size =   2423836; name = VIDEO\SQ18B.SAN
+    file[]: crc = cd4da815; size =    558258; name = VIDEO\SQ18SC15.SAN
+    file[]: crc = eaa31185; size =    792514; name = VIDEO\SQ19A.SAN
+    file[]: crc = c0cc8409; size =   3913630; name = VIDEO\SQ19B.SAN
+    file[]: crc = 298b7a8d; size =   1116944; name = VIDEO\SQ19C.SAN
+    file[]: crc = 7b2f998c; size =  17759462; name = VIDEO\SQ2.SAN
+    file[]: crc = 9bc6c843; size =  12073682; name = VIDEO\SQ3.SAN
+    file[]: crc = 24f6d2c2; size =   2379498; name = VIDEO\SQ4.SAN
+    file[]: crc = aea7e87e; size =   2488802; name = VIDEO\SQ5.SAN
+    file[]: crc = ce580483; size =    571106; name = VIDEO\SQ6.SAN
+    file[]: crc = 598c86ea; size =    134950; name = VIDEO\SQ6SC3.SAN
+    file[]: crc = 63133e8d; size =   1202256; name = VIDEO\SQ7.SAN
+    file[]: crc = 1e4d6131; size =   2066034; name = VIDEO\SQ8A.SAN
+    file[]: crc = 70cd8644; size =   1451812; name = VIDEO\SQ8A1.SAN
+    file[]: crc = e18f385e; size =    339890; name = VIDEO\SQ8B.SAN
+    file[]: crc = 619930e0; size =    745084; name = VIDEO\SQ8C.SAN
+    file[]: crc = 04ab7a7c; size =   6196368; name = VIDEO\SQ9.SAN
+    file[]: crc = 7d59c0ae; size =   1127536; name = VIDEO\TOMBDWN1.SAN
+    file[]: crc = bec6c667; size =   1141518; name = VIDEO\TOMBDWN2.SAN
+    file[]: crc = 71373a03; size =   2179482; name = VIDEO\TRAM1.SAN
+    file[]: crc = 6269b07f; size =   2287880; name = VIDEO\TRAM2.SAN
+    file[]: crc = f6d1b7e6; size =   2842190; name = VIDEO\TRAM3.SAN
+    file[]: crc = 1f2ed35b; size =   2254998; name = VIDEO\TRAM4.SAN
+    file[]: crc = f0b88a11; size =   3400792; name = VIDEO\TRAM5.SAN
+end
+
+//
+// English v1.0 (SPUTM 7.5.0, iMUSE 1995-12-04)
+//
+game[pc-1.0-sputm7.5.0-imuse951204-en]:
+    name = English v1.0 (SPUTM 7.5.0, iMUSE 1995-12-04)
+    imports = pc-1.0-sputm7.5.0-imuse951101-en
+    file[]: crc = fee8ec43; size =    896600; name = IMUSE.EXE
+end
+
+//
+// English v1.0 (SPUTM 8.0.0, iMUSE 1996-06-03)
+//
+game[pc-1.0-sputm8.0.0-imuse960603-en]:
+    name = English v1.0 (SPUTM 8.0.0, iMUSE 1996-06-03)
+    imports = pc-1.0-sputm7.5.0-imuse951101-en
+    file[]: crc = e78da0a7; size =    501603; name = DIG.EXE
+    file[]:                                   name = DIG.TRS; optional = true
+    file[]: crc = 939f5c9b; size =    918660; name = IMUSE.EXE
+    file[]: crc = 97bb5528; size =     31744; name = MUSCRIPT.SCR
+    file[]: crc = 0f243340; size =     23564; name = SMLFONT.NUT
+    file[]: crc = fa42b5b8; size =     10816; name = VIDEO\DIGTXT.TRS
+    file[]: crc = 2bc6076f; size =     27366; name = VIDEO\FONT1.NUT
+    file[]: crc = 56c43db5; size =     22910; name = VIDEO\FONT2.NUT
+    file[]: crc = a81e05dc; size =     27388; name = VIDEO\FONT3.NUT
+end
+
+//
+// English v1.0 (DIG95)
+//
+game[pc-1.0-en-dig95]:
+    name = English v1.0 (DIG95)
+    imports = pc-1.0-sputm8.0.0-imuse960603-en, win32-base
+    launch = "$(rootpath)\DIG95.EXE"
+    anchorfile = DIG95.EXE
+    DIG95 = 1
+    file[]: crc = c23146f5; size =    401408; name = DIG95.EXE; replace = DIG.EXE
+    file[]: crc = f08902fb; size =      2958; name = JW95LNH.TRS
+    file[]: crc = f08902fb; size =      2958; name = W95LNH.TRS
+    file[]: crc = 1f595530; size =     45840; name = VIDEO\DIG.TRS
+    file[]: remove = DOS4GW.EXE
+    file[]: remove = IMUSE.EXE
+end
+
+//
+// English v1.0 (Windows)
+//
+game[pc-1.0-en-win]:
+    name = English v1.0 (Windows)
+    imports = pc-1.0-sputm8.0.0-imuse960603-en, win32-base
+    file[]: crc = 2583aae9; size =    401408; name = The Dig.exe; replace = DIG.EXE
+    file[]: remove = DOS4GW.EXE
+    file[]: remove = IMUSE.EXE
+end
+
+//
+// French v1.0 (SPUTM 7.5.0, iMUSE 1995-11-28) (text only)
+//
+game[pc-1.0-sputm7.5.0-imuse951128-fr-textonly]:
+    name = French v1.0 (SPUTM 7.5.0, iMUSE 1995-11-28) (text only)
+    imports = pc-1.0-sputm7.5.0-imuse951101-en
+    file[]: crc = a80777f2; size =    468637; name = DIG.EXE
+    file[]:                                   name = DIG.TRS
+    file[]: crc = c06db7b7; size =   1084422; name = IMUSE.EXE
+    file[]: crc = 7a028baa; size =    257420; name = LANGUAGE.BND
+    file[]: crc = 36533d43; size =     12184; name = VIDEO\DIGTXT.TRS
+end
+
+//
+// French v1.0 (SPUTM 7.5.0, iMUSE 1995-11-28)
+//
+game[pc-1.0-sputm7.5.0-imuse951128-fr]:
+    name = French v1.0 (SPUTM 7.5.0, iMUSE 1995-11-28)
+    imports = pc-1.0-sputm7.5.0-imuse951128-fr-textonly
+    file[]: crc = a093c83b; size = 127279161; name = DIGVOICE.BUN
+    file[]: crc = 1a0a181f; size =    257460; name = LANGUAGE.BND
+    file[]: crc = 8f92cecc; size =     12178; name = VIDEO\DIGTXT.TRS
+    file[]: crc = c60c8b70; size =  54400610; name = VIDEO\SQ1.SAN
+    file[]: crc = d99cb7f5; size =    133272; name = VIDEO\SQ14SC14.SAN
+    file[]: crc = 4bd1a908; size =   2581320; name = VIDEO\SQ14SC22.SAN
+    file[]: crc = b4e1555b; size =  10057604; name = VIDEO\SQ17.SAN
+    file[]: crc = f46dba02; size =   2438402; name = VIDEO\SQ18B.SAN
+    file[]: crc = 802de60a; size =    560882; name = VIDEO\SQ18SC15.SAN
+    file[]: crc = 7370eb49; size =  17752710; name = VIDEO\SQ2.SAN
+    file[]: crc = aedc8ba3; size =  12073494; name = VIDEO\SQ3.SAN
+    file[]: crc = 8f2eabda; size =   2610052; name = VIDEO\SQ4.SAN
+    file[]: crc = 02dc9c0b; size =   2057508; name = VIDEO\SQ8A.SAN
+    file[]: crc = c05af1ab; size =    349490; name = VIDEO\SQ8B.SAN
+    file[]: crc = a6c6d138; size =    735408; name = VIDEO\SQ8C.SAN
+    file[]: crc = 5a3de2a0; size =   6242902; name = VIDEO\SQ9.SAN
+end
+
+//
+// French v1.0 (Windows)
+//
+game[pc-1.0-fr-win]:
+    name = French v1.0 (Windows)
+    imports = pc-1.0-sputm7.5.0-imuse951128-fr, win32-base
+    file[]: crc = 2583aae9; size =    401408; name = The Dig.exe; replace = DIG.EXE
+    file[]: remove = DOS4GW.EXE
+    file[]: remove = IMUSE.EXE
+end
+
+//
+// German v1.0 (SPUTM 7.5.0i2, iMUSE 1996-05-15)
+//
+game[pc-1.0-sputm7.5.0i2-imuse960515-de]:
+    name = German v1.0 (SPUTM 7.5.0i2, iMUSE 1996-05-15)
+    imports = pc-1.0-sputm7.5.0-imuse951101-en
+    file[]: crc = 9bc155f9; size =    469313; name = DIG.EXE
+    file[]:                                   name = DIG.TRS
+    file[]: crc = 12073af3; size = 110794618; name = DIGVOICE.BUN
+    file[]: crc = 221ba2b1; size =    965550; name = IMUSE.EXE
+    file[]: crc = 9fb12664; size =    248627; name = LANGUAGE.BND
+    file[]: crc = 5058d80a; size =     11511; name = VIDEO\DIGTXT.TRS
+    file[]: crc = 7576904f; size =  53950122; name = VIDEO\SQ1.SAN
+    file[]: crc = 821dc4bc; size =    138252; name = VIDEO\SQ14SC14.SAN
+    file[]: crc = 3a932336; size =   2622506; name = VIDEO\SQ14SC22.SAN
+    file[]: crc = be112797; size =  10047618; name = VIDEO\SQ17.SAN
+    file[]: crc = 32b4586a; size =   2429722; name = VIDEO\SQ18B.SAN
+    file[]: crc = feefae0f; size =    587384; name = VIDEO\SQ18SC15.SAN
+    file[]: crc = bc54500e; size =  17910846; name = VIDEO\SQ2.SAN
+    file[]: crc = 8e2950ec; size =  12075504; name = VIDEO\SQ3.SAN
+    file[]: crc = 5043c38b; size =   2319314; name = VIDEO\SQ4.SAN
+    file[]: crc = 49e555b8; size =   2062518; name = VIDEO\SQ8A.SAN
+    file[]: crc = 94149f2a; size =    340072; name = VIDEO\SQ8B.SAN
+    file[]: crc = a0db3a10; size =    737438; name = VIDEO\SQ8C.SAN
+    file[]: crc = 1679a517; size =   6059438; name = VIDEO\SQ9.SAN
+end
+
+//
+// Italian v1.0 (SPUTM 7.5.0i2, iMUSE 1995-12-01) (text only)
+//
+game[pc-1.0-sputm7.5.0i2-imuse951201-it-textonly]:
+    name = Italian v1.0 (SPUTM 7.5.0i2, iMUSE 1995-12-01) (text only)
+    imports = pc-1.0-sputm7.5.0-imuse951101-en
+    file[]: crc = 3fd310ab; size =    463929; name = DIG.EXE
+    file[]:                                   name = DIG.TRS
+    file[]: crc = 521853a7; size =   1105975; name = IMUSE.EXE
+    file[]: crc = ea8ec2a4; size =    231720; name = LANGUAGE.BND
+    file[]: crc = 16ac0b72; size =     10113; name = VIDEO\DIGTXT.TRS
+end
+
+//
+// Italian v1.0 (SPUTM 7.5.0i2, iMUSE 1995-12-01)
+//
+game[pc-1.0-sputm7.5.0i2-imuse951201-it]:
+    name = Italian v1.0 (SPUTM 7.5.0i2, iMUSE 1995-12-01)
+    imports = pc-1.0-sputm7.5.0i2-imuse951201-it-textonly
+    file[]: crc = 9bc155f9; size =    469313; name = DIG.EXE
+    file[]:                                   name = DIG.TRS
+    file[]: crc = 302e7cc0; size =  94870448; name = DIGVOICE.BUN
+    file[]: crc = b174716d; size =    231402; name = LANGUAGE.BND
+    file[]: crc = f8fcf10b; size =     10092; name = VIDEO\DIGTXT.TRS
+    file[]: crc = 878c31ad; size =  53826716; name = VIDEO\SQ1.SAN
+    file[]: crc = 2ddd1c69; size =    131030; name = VIDEO\SQ14SC14.SAN
+    file[]: crc = d56defc1; size =   2549938; name = VIDEO\SQ14SC22.SAN
+    file[]: crc = 9c2ee82f; size =   9993408; name = VIDEO\SQ17.SAN
+    file[]: crc = b2f40379; size =   2416206; name = VIDEO\SQ18B.SAN
+    file[]: crc = 2b059f89; size =    565430; name = VIDEO\SQ18SC15.SAN
+    file[]: crc = 3dae2f72; size =  18079340; name = VIDEO\SQ2.SAN
+    file[]: crc = 078508cf; size =  12095178; name = VIDEO\SQ3.SAN
+    file[]: crc = 8c2b5cb7; size =   2352850; name = VIDEO\SQ4.SAN
+    file[]: crc = e2ecd358; size =   2066274; name = VIDEO\SQ8A.SAN
+    file[]: crc = a72c6e73; size =    339866; name = VIDEO\SQ8B.SAN
+    file[]: crc = f583b261; size =    771114; name = VIDEO\SQ8C.SAN
+    file[]: crc = 94fc5282; size =   6156884; name = VIDEO\SQ9.SAN
+end
+
+//
+// Italian v1.0 (Windows)
+//
+game[pc-1.0-it-win]:
+    name = Italian v1.0 (Windows)
+    imports = pc-1.0-sputm7.5.0i2-imuse951201-it, win32-base
+    file[]: crc = 2583aae9; size =    401408; name = The Dig.exe; replace = DIG.EXE
+    file[]: remove = DOS4GW.EXE
+    file[]: remove = IMUSE.EXE
+end
+
+//
+// Spanish v1.0 (SPUTM 7.5.0i2, iMUSE 1995-11-24)
+//
+game[pc-1.0-sputm7.5.0i2-imuse951124-es]:
+    name = Spanish v1.0 (SPUTM 7.5.0i2, iMUSE 1995-11-24)
+    imports = pc-1.0-sputm7.5.0-imuse951101-en
+    file[]: crc = 9bc155f9; size =    469313; name = DIG.EXE
+    file[]:                                   name = DIG.TRS
+    file[]: crc = e738ee9f; size =    919058; name = IMUSE.EXE
+    file[]: crc = 740bd9be; size =  94637770; name = DIGVOICE.BUN
+    file[]: crc = 9916393f; size =    229884; name = LANGUAGE.BND
+    file[]: crc = ddd971d5; size =     11046; name = VIDEO\DIGTXT.TRS
+    file[]: crc = ce96c383; size =  53835986; name = VIDEO\SQ1.SAN
+    file[]: crc = 2322d997; size =    128230; name = VIDEO\SQ14SC14.SAN
+    file[]: crc = e0704321; size =   2581260; name = VIDEO\SQ14SC22.SAN
+    file[]: crc = 93fe93b1; size =  10098840; name = VIDEO\SQ17.SAN
+    file[]: crc = 1addb656; size =   2423766; name = VIDEO\SQ18B.SAN
+    file[]: crc = 3ce3a41e; size =    566058; name = VIDEO\SQ18SC15.SAN
+    file[]: crc = 15c9b169; size =  17882778; name = VIDEO\SQ2.SAN
+    file[]: crc = 43f6c3e3; size =  12091696; name = VIDEO\SQ3.SAN
+    file[]: crc = b8dafd7f; size =   2358002; name = VIDEO\SQ4.SAN
+    file[]: crc = 1afcc4c3; size =   2059520; name = VIDEO\SQ8A.SAN
+    file[]: crc = 5eea8059; size =    340506; name = VIDEO\SQ8B.SAN
+    file[]: crc = d3de423b; size =    817292; name = VIDEO\SQ8C.SAN
+    file[]: crc = 0c7e3411; size =   6141172; name = VIDEO\SQ9.SAN
+end
+
+//
+// Spanish v1.0 (Windows)
+//
+game[pc-1.0-es-win]:
+    name = Spanish v1.0 (Windows)
+    imports = pc-1.0-sputm7.5.0i2-imuse951124-es, win32-base
+    file[]: crc = 2583aae9; size =    401408; name = The Dig.exe; replace = DIG.EXE
+    file[]: remove = DOS4GW.EXE
+    file[]: remove = IMUSE.EXE
+end
+
+//
+// Portuguese (Brazil) v1.0 (SPUTM 7.5.0i2, iMUSE date unknown)
+//
+game[pc-1.0-sputm7.5.0i2-pt]:
+    name = Portuguese (Brazil) v1.0 (SPUTM 7.5.0i2)
+    imports = pc-1.0-sputm7.5.0-imuse951101-en
+    file[]: crc = 1f17a0fa; size =     36812; name = BIGFONT.NUT
+    file[]: crc = 9bc155f9; size =    469313; name = DIG.EXE
+    file[]: crc = b0d21796; size =    934096; name = IMUSE.EXE
+    file[]: crc = d6f6575c; size =    228772; name = LANGUAGE.BND
+    file[]: crc = 63d76734; size =     11098; name = VIDEO\DIGTXT.TRS
+end
+
+//
+// Korean v1.0 (SPUTM 8.0.0, iMUSE 1996-06-03)
+//
+game[pc-1.0-sputm8.0.0-imuse960603-kr]:
+    name = Korean v1.0 (SPUTM 8.0.0, iMUSE 1996-06-03)
+    imports = pc-1.0-sputm8.0.0-imuse960603-en
+    file[]: crc = 84d42912; size =    468941; name = DIG.EXE
+    file[]: crc = ea321b59; size =  89032094; name = DIGVOICE.BUN
+    file[]: crc = 61832b31; size =     10072; name = VIDEO\DIGTXT.TRS
+    file[]: crc = 82429897; size =     42304; name = VIDEO\KOREAN.FNT
+    file[]: crc = 456b2c0a; size =    193471; name = VIDEO\LANGUAGE.BND
+    file[]: crc = c53bd719; size =  54059106; name = VIDEO\SQ1.SAN
+    file[]: crc = cb77b877; size =    124180; name = VIDEO\SQ14SC14.SAN
+    file[]: crc = 20c2ab95; size =   2569752; name = VIDEO\SQ14SC22.SAN
+    file[]: crc = 95659c86; size =   9991462; name = VIDEO\SQ17.SAN
+    file[]: crc = 8315e175; size =   2433112; name = VIDEO\SQ18B.SAN
+    file[]: crc = d001bfed; size =    567482; name = VIDEO\SQ18SC15.SAN
+    file[]: crc = be9cc217; size =  17686524; name = VIDEO\SQ2.SAN
+    file[]: crc = 4224644e; size =  12065416; name = VIDEO\SQ3.SAN
+    file[]: crc = 639d7895; size =   2341134; name = VIDEO\SQ4.SAN
+    file[]: crc = a2225e97; size =   2060246; name = VIDEO\SQ8A.SAN
+    file[]: crc = 2aad42cf; size =    338534; name = VIDEO\SQ8B.SAN
+    file[]: crc = 50811bb2; size =    793076; name = VIDEO\SQ8C.SAN
+    file[]: crc = fd2c744d; size =   6127910; name = VIDEO\SQ9.SAN
+end
+
+//
+// Chinese v1.0 (SPUTM 8.0.0, iMUSE 1996-06-03)
+//
+game[pc-1.0-sputm8.0.0-imuse960603-tw]:
+    name = Chinese v1.0 (SPUTM 8.0.0, iMUSE 1996-06-03)
+    imports = pc-1.0-sputm8.0.0-imuse960603-en
+    file[]: crc = 939f5c9b; size =    918660; name = IMUSE.EXE
+    file[]: crc = 44473cd0; size =    408900; name = VIDEO\CHINESE.FNT
+    file[]: crc = 8ac59a9b; size =      9662; name = VIDEO\DIGTXT.TRS
+    file[]: crc = e9473761; size =    180730; name = VIDEO\LANGUAGE.BND
+end
+
+//
+// Japanese DOS-V (SPUTM 8.0.0, iMUSE 1996-06-03)
+//
+game[pc-1.0-sputm8.0.0-imuse960603-jp]:
+    name = Japanese v1.0 (SPUTM 8.0.0, iMUSE 1996-06-03)
+    imports = pc-1.0-sputm8.0.0-imuse960603-en
+    file[]: crc = ccbc4bca; size =    468881; name = DIG.EXE
+    file[]: crc = c32fc47b; size =     34626; name = VIDEO\DIG.TRS
+    file[]: crc = 99a9d874; size =     10805; name = VIDEO\DIGTXT.TRS
+    file[]: crc = 955c6b75; size =    262144; name = VIDEO\KANJI16.FNT
+    file[]: crc = 55ad1074; size =    223107; name = VIDEO\LANGUAGE.BND
+end
+
+//
+// Japanese v1.0 (Windows)
+//
+game[pc-1.0-jp-win]:
+    name = Japanese v1.0 (Windows)
+    imports = pc-1.0-en-dig95
+    file[]: crc = 84085148; size =    402944; name = DIG95.EXE
+    file[]: crc = 99a9d874; size =     10805; name = VIDEO\DIGTXT.TRS
+    file[]: crc = 955c6b75; size =    262144; name = VIDEO\KANJI16.FNT
+    file[]: crc = 55ad1074; size =    223107; name = VIDEO\LANGUAGE.BND
+    file[]: remove = BIGFONT.NUT
+    file[]: remove = DIG.FLC
+    file[]: remove = JW95LNH.TRS
+    file[]: remove = MUSCRIPT.SCR
+    file[]: remove = SMLFONT.NUT
+    file[]: remove = W95LNH.TRS
+    file[]: remove = VIDEO\DIG.TRS
+end
+
+//
+// English Demo 1995-06-05 (iMUSE 1995-04-07)
+//
+// Sources:
+//   Redump: LucasArts Super Sampler, The (USA)
+//
+demo[pc-demo-sputm950605-imuse950407-en]:
+    name = English Demo 1995-06-05 (iMUSE 1995-04-07)
+    anchorfile = DEMOFRNT.SAN
+    anchordepth = 1
+    file[]: crc = 67555bb0; size =    373137; name = DIG.EXE
+    file[]: crc = c8e3cf7d; size =    244716; name = DOS4GW.EXE // 1.92
+    file[]: crc = 0d806066; size =      3472; name = DIG.LA0
+    file[]: crc = 792615a2; size =  13564378; name = DIG.LA1
+    file[]: crc = 115f430a; size =    833012; name = IMUSE.EXE
+    file[]: crc = 1bff07d1; size =   9972014; name = VIDEO\DEMOEND.SAN
+    file[]: crc = f9bfd9c0; size =  11174342; name = VIDEO\DEMOFRNT.SAN
+    file[]: crc = e635552f; size =     66209; name = AUDIO\CANYON.15\1001.VOC
+    file[]: crc = e6f5c2e2; size =     30753; name = AUDIO\CANYON.15\1002.VOC
+    file[]: crc = 5e7974ba; size =     40737; name = AUDIO\CANYON.15\1003.VOC
+    file[]: crc = d518849e; size =    138913; name = AUDIO\CANYON.15\1004.VOC
+    file[]: crc = 4a3964fc; size =     58017; name = AUDIO\CANYON.15\1005.VOC
+    file[]: crc = ad92be43; size =     28449; name = AUDIO\CANYON.15\1006.VOC
+    file[]: crc = ce3cd2f1; size =     35233; name = AUDIO\CANYON.15\1007.VOC
+    file[]: crc = 37b00664; size =     28833; name = AUDIO\CANYON.15\1008.VOC
+    file[]: crc = e484c9a6; size =    117537; name = AUDIO\CANYON.15\1009.VOC
+    file[]: crc = 80a88eb3; size =     93985; name = AUDIO\CANYON.15\1010.VOC
+    file[]: crc = 8fdffe95; size =     28833; name = AUDIO\CANYON.15\1011.VOC
+    file[]: crc = e042388c; size =     29857; name = AUDIO\CANYON.15\1012.VOC
+    file[]: crc = 1e42bb9b; size =     45601; name = AUDIO\CANYON.15\1013.VOC
+    file[]: crc = 4e4792f3; size =     97057; name = AUDIO\CANYON.15\1014.VOC
+    file[]: crc = 36d339fa; size =    119585; name = AUDIO\CANYON.15\1015.VOC
+    file[]: crc = e90b579c; size =      9377; name = AUDIO\CANYON.15\1016.VOC
+    file[]: crc = 4d64c56d; size =     18593; name = AUDIO\CANYON.15\1017.VOC
+    file[]: crc = f90b9046; size =     13473; name = AUDIO\CANYON.15\1018.VOC
+    file[]: crc = 2dd044bb; size =     71969; name = AUDIO\CANYON.15\1019.VOC
+    file[]: crc = 3844d05b; size =     57761; name = AUDIO\CANYON.15\1020.VOC
+    file[]: crc = 7108fcc9; size =     53665; name = AUDIO\CANYON.15\1021.VOC
+    file[]: crc = f14ec4e9; size =     41377; name = AUDIO\CANYON.15\1022.VOC
+    file[]: crc = 4c40080c; size =     45089; name = AUDIO\CANYON.15\1023.VOC
+    file[]: crc = 8c669200; size =     24353; name = AUDIO\CANYON.15\1024.VOC
+    file[]: crc = 3b62cfd7; size =     52897; name = AUDIO\CANYON.15\1025.VOC
+    file[]: crc = 194b3ab3; size =     39713; name = AUDIO\CANYON.15\1026.VOC
+    file[]: crc = ef989ffe; size =     21409; name = AUDIO\CANYON.15\1027.VOC
+    file[]: crc = 0d78c797; size =     62241; name = AUDIO\CANYON.15\1028.VOC
+    file[]: crc = 33fa5578; size =     24353; name = AUDIO\CANYON.15\1029.VOC
+    file[]: crc = 7c7f933f; size =     48801; name = AUDIO\CANYON.15\1030.VOC
+    file[]: crc = e8324d25; size =     45217; name = AUDIO\CANYON.15\1031.VOC
+    file[]: crc = 210992a1; size =     27937; name = AUDIO\CANYON.15\1032.VOC
+    file[]: crc = 8904e3da; size =    282401; name = AUDIO\CANYON.15\1033.VOC
+    file[]: crc = 02b01ee9; size =     73633; name = AUDIO\CANYON.15\1034.VOC
+    file[]: crc = 9dd02ae1; size =     65313; name = AUDIO\CANYON.15\1035.VOC
+    file[]: crc = 9528dafc; size =    140449; name = AUDIO\CANYON.15\1036.VOC
+    file[]: crc = 04b050c1; size =     45729; name = AUDIO\CANYON.15\1037.VOC
+    file[]: crc = e0f8ea66; size =     32033; name = AUDIO\CANYON.15\1041.VOC
+    file[]: crc = 2850b044; size =     54305; name = AUDIO\CANYON.15\1042.VOC
+    file[]: crc = 54f8ae58; size =     26657; name = AUDIO\CANYON.15\1043.VOC
+    file[]: crc = 32481331; size =     31649; name = AUDIO\CANYON.15\1044.VOC
+    file[]: crc = 440541e2; size =     26529; name = AUDIO\CANYON.15\1045.VOC
+    file[]: crc = ac6cac45; size =     69921; name = AUDIO\CANYON.15\1048.VOC
+    file[]: crc = 81bc25da; size =     55457; name = AUDIO\CANYON.15\1050.VOC
+    file[]: crc = 294051e5; size =     39969; name = AUDIO\CANYON.15\1054.VOC
+    file[]: crc = 4aa89eca; size =     26657; name = AUDIO\CANYON.15\1055.VOC
+    file[]: crc = 19588ae5; size =     45345; name = AUDIO\CANYON.15\1057.VOC
+    file[]: crc = d3fcba40; size =     47521; name = AUDIO\CANYON.15\1058.VOC
+    file[]: crc = 1f4a44ad; size =    105104; name = AUDIO\CANYON.15\1060.VOC
+    file[]: crc = cf957a3b; size =     88545; name = AUDIO\CANYON.15\1061.VOC
+    file[]: crc = b761f99b; size =    103073; name = AUDIO\CANYON.15\1062.VOC
+    file[]: crc = 42d15b82; size =     97825; name = AUDIO\CANYON.15\1063.VOC
+    file[]: crc = 920e1bee; size =     48161; name = AUDIO\DERELICT.18\1001.VOC
+    file[]: crc = 7128d005; size =     45985; name = AUDIO\DERELICT.18\1002.VOC
+    file[]: crc = 5229565e; size =     55073; name = AUDIO\DERELICT.18\1003.VOC
+    file[]: crc = 01472264; size =     90017; name = AUDIO\DERELICT.18\1004.VOC
+    file[]: crc = 92f932e1; size =     36257; name = AUDIO\DERELICT.18\1005.VOC
+    file[]: crc = bc662b42; size =    118817; name = AUDIO\DERELICT.18\1006.VOC
+    file[]: crc = ee453ede; size =     40353; name = AUDIO\DERELICT.18\1007.VOC
+    file[]: crc = 0459b8ad; size =     22305; name = AUDIO\DERELICT.18\1008.VOC
+    file[]: crc = c284f505; size =     50977; name = AUDIO\DERELICT.18\1009.VOC
+    file[]: crc = 74f43181; size =     27425; name = AUDIO\DERELICT.18\1010.VOC
+    file[]: crc = 524e9fe9; size =     44193; name = AUDIO\DERELICT.18\1011.VOC
+    file[]: crc = 9d084b70; size =     78113; name = AUDIO\DERELICT.18\1012.VOC
+    file[]: crc = 0d7de043; size =     63265; name = AUDIO\DERELICT.18\1013.VOC
+    file[]: crc = 4d490f98; size =     74401; name = AUDIO\DERELICT.18\1014.VOC
+    file[]: crc = f2bb15fa; size =     24993; name = AUDIO\DERELICT.18\1015.VOC
+    file[]: crc = a29a6518; size =     58145; name = AUDIO\DERELICT.18\1016.VOC
+    file[]: crc = fe2a93a5; size =     40609; name = AUDIO\DERELICT.18\1021.VOC
+    file[]: crc = e3f1c445; size =     58913; name = AUDIO\DERELICT.18\1022.VOC
+    file[]: crc = a238b3c1; size =     47393; name = AUDIO\DERELICT.18\1024.VOC
+    file[]: crc = cf78ff96; size =     40609; name = AUDIO\DERELICT.18\1026.VOC
+    file[]: crc = e2fd1bff; size =     53665; name = AUDIO\DERELICT.18\1028.VOC
+    file[]: crc = 44c45f94; size =     56737; name = AUDIO\GRAVE.20\1002.VOC
+    file[]: crc = 08281c0f; size =     86945; name = AUDIO\GRAVE.20\1003.VOC
+    file[]: crc = 9364eae2; size =     56225; name = AUDIO\GRAVE.20\1009.VOC
+    file[]: crc = 1938ac92; size =     37793; name = AUDIO\GRAVE.20\1010.VOC
+    file[]: crc = b8f854b5; size =     21153; name = AUDIO\GRAVE.20\1011.VOC
+    file[]: crc = b59cc05c; size =     28193; name = AUDIO\GRAVE.20\1012.VOC
+    file[]: crc = b473f2ca; size =     49697; name = AUDIO\GRAVE.20\1013.VOC
+    file[]: crc = cdad3426; size =     22689; name = AUDIO\GRAVE.20\1015.VOC
+    file[]: crc = 4b7d02cd; size =     26657; name = AUDIO\GRAVE.20\1016A.VOC
+    file[]: crc = 4830177a; size =     26017; name = AUDIO\GRAVE.20\1016B.VOC
+    file[]: crc = 2e5227ce; size =     19873; name = AUDIO\GRAVE.20\1017.VOC
+    file[]: crc = 5e129dfe; size =     40097; name = AUDIO\GRAVE.20\1019.VOC
+    file[]: crc = a2a4497a; size =     34081; name = AUDIO\GRAVE.20\1021.VOC
+    file[]: crc = 8dc40539; size =     27297; name = AUDIO\GRAVE.20\1023.VOC
+    file[]: crc = d09dc280; size =     71073; name = AUDIO\GRAVE.20\1025.VOC
+    file[]: crc = d67205dc; size =     57889; name = AUDIO\LOGO.1\1002.VOC
+    file[]: crc = cad01b38; size =     27937; name = AUDIO\LOGO.1\1003.VOC
+    file[]: crc = 3a006705; size =     23841; name = AUDIO\LOGO.1\1109.VOC
+    file[]: crc = 806422b7; size =     27937; name = AUDIO\LOGO.1\1110.VOC
+    file[]: crc = eadb08c1; size =     36641; name = AUDIO\LOGO.1\1111.VOC
+    file[]: crc = 4dc2c6c4; size =     24609; name = AUDIO\LOGO.1\1112.VOC
+    file[]: crc = 1171327a; size =     23713; name = AUDIO\LOGO.1\1113.VOC
+    file[]: crc = 26ee90bf; size =     23073; name = AUDIO\LOGO.1\1114.VOC
+    file[]: crc = 22b507ca; size =     47649; name = AUDIO\LOGO.1\1115.VOC
+    file[]: crc = 0c50f0fe; size =     34337; name = AUDIO\LOGO.1\1116.VOC
+    file[]: crc = 3a006705; size =     23841; name = AUDIO\LOGO.1\1117.VOC
+    file[]: crc = 4333b4c8; size =     31393; name = AUDIO\LOGO.1\1118.VOC
+    file[]: crc = f9a2fd8e; size =     29857; name = AUDIO\LOGO.1\1119.VOC
+    file[]: crc = e41e33c1; size =     25889; name = AUDIO\LOGO.1\1120.VOC
+    file[]: crc = d79d4fa4; size =     28577; name = AUDIO\LOGO.1\1121.VOC
+    file[]: crc = 038ed491; size =     46497; name = AUDIO\LOGO.1\1122.VOC
+    file[]: crc = 2a059c34; size =     19233; name = AUDIO\LOGO.1\1123.VOC
+    file[]: crc = 699514e9; size =     24609; name = AUDIO\LOGO.1\1124.VOC
+    file[]: crc = b459a51c; size =     26657; name = AUDIO\LOGO.1\1125.VOC
+    file[]: crc = 369eb1a6; size =     32673; name = AUDIO\LOGO.1\2012.VOC
+    file[]: crc = 7ae4af6b; size =    106529; name = AUDIO\LOGO.1\2013.VOC
+    file[]: crc = 98246330; size =     32545; name = AUDIO\LOGO.1\2020.VOC
+    file[]: crc = 316b5028; size =     97185; name = AUDIO\LOGO.1\2021.VOC
+    file[]: crc = 1678d017; size =     34849; name = AUDIO\LOGO.1\2022.VOC
+    file[]: crc = ed08c027; size =     78497; name = AUDIO\LOGO.1\2023.VOC
+    file[]: crc = 0b6870ab; size =     24353; name = AUDIO\LOGO.1\3050.VOC
+    file[]: crc = 4f535526; size =     80545; name = AUDIO\LOGO.1\3051.VOC
+    file[]: crc = 6d1a3018; size =     20513; name = AUDIO\LOGO.1\3052.VOC
+    file[]: crc = 4a579919; size =     64289; name = AUDIO\LOGO.1\3053.VOC
+    file[]: crc = 23a791b2; size =     12193; name = AUDIO\LOGO.1\4001.VOC
+    file[]: crc = 2e5f129e; size =     21793; name = AUDIO\LOGO.1\4002.VOC
+    file[]: crc = aa32e8d5; size =     13089; name = AUDIO\LOGO.1\4003.VOC
+    file[]: crc = c048ed20; size =     14369; name = AUDIO\LOGO.1\4004.VOC
+    file[]: crc = ef81274c; size =     19489; name = AUDIO\LOGO.1\4005.VOC
+    file[]: crc = aa32e8d5; size =     13089; name = AUDIO\LOGO.1\4006.VOC
+    file[]: crc = aa32e8d5; size =     13089; name = AUDIO\LOGO.1\4008.VOC
+    file[]: crc = 43e4fa52; size =     19233; name = AUDIO\LOGO.1\4009.VOC
+    file[]: crc = 75311468; size =      9249; name = AUDIO\LOGO.1\4010.VOC
+    file[]: crc = 6b9552c5; size =     25249; name = AUDIO\LOGO.1\4011.VOC
+    file[]: crc = ac27a7c8; size =     30497; name = AUDIO\LOGO.1\4013.VOC
+    file[]: crc = c876825e; size =     52257; name = AUDIO\LOGO.1\5003.VOC
+    file[]: crc = 607c828a; size =     82465; name = AUDIO\LOGO.1\5004.VOC
+    file[]: crc = fefe4f7e; size =     89249; name = AUDIO\LOGO.1\5005.VOC
+    file[]: crc = 9eee0683; size =     63265; name = AUDIO\LOGO.1\5006.VOC
+    file[]: crc = 5dedeb2b; size =     40609; name = AUDIO\LOGO.1\5007.VOC
+    file[]: crc = 6f1779e1; size =     62433; name = AUDIO\LOGO.1\5008.VOC
+    file[]: crc = c876825e; size =     52257; name = AUDIO\LOGO.1\5009.VOC
+    file[]: crc = 5867b75d; size =     66977; name = AUDIO\LOGO.1\5010.VOC
+    file[]: crc = f20e69b9; size =     47009; name = AUDIO\LOGO.1\5011.VOC
+    file[]: crc = f4cd53d0; size =    124065; name = AUDIO\LOGO.1\5012.VOC
+    file[]: crc = 640221d3; size =     17569; name = AUDIO\LOGO.1\5013.VOC
+    file[]: crc = f74b34ff; size =    142369; name = AUDIO\LOGO.1\5014.VOC
+    file[]: crc = fe4d9639; size =      6817; name = AUDIO\LOGO.1\9001.VOC
+    file[]: crc = ceeab456; size =     10017; name = AUDIO\LOGO.1\9002.VOC
+    file[]: crc = 1b2f10ac; size =     13345; name = AUDIO\LOGO.1\9003.VOC
+    file[]: crc = 26b1ae9d; size =     42529; name = AUDIO\NEWTON.79\1001.VOC
+    file[]: crc = 3c8c811d; size =     40865; name = AUDIO\NEWTON.79\1002.VOC
+    file[]: crc = 4dff8223; size =     33697; name = AUDIO\NEWTON.79\1003.VOC
+    file[]: crc = 7dd9c40a; size =     36513; name = AUDIO\NEWTON.79\1004.VOC
+    file[]: crc = f129fc9c; size =     29857; name = AUDIO\NEWTON.79\1005.VOC
+    file[]: crc = 4a04c161; size =     34977; name = AUDIO\NEWTON.79\1006.VOC
+    file[]: crc = 1655708b; size =     26273; name = AUDIO\NEWTON.79\1007.VOC
+    file[]: crc = 0ee59faa; size =     26977; name = AUDIO\NEWTON.79\1008.VOC
+    file[]: crc = ec69406f; size =     38177; name = AUDIO\NEWTON.79\1009.VOC
+    file[]: crc = 146ee1e5; size =     39585; name = AUDIO\NEWTON.79\1010.VOC
+    file[]: crc = 7d0eb363; size =     37537; name = AUDIO\NEWTON.79\1011.VOC
+    file[]: crc = 74fc3d6a; size =     39713; name = AUDIO\NEWTON.79\1012.VOC
+    file[]: crc = c8c6f9be; size =     27297; name = AUDIO\NEWTON.79\1013.VOC
+    file[]: crc = aed6a9da; size =     28449; name = AUDIO\NEWTON.79\1014.VOC
+    file[]: crc = 6a195a1d; size =     29217; name = AUDIO\NEWTON.79\1015.VOC
+    file[]: crc = 38a5f0f6; size =     22689; name = AUDIO\NEWTON.79\1016.VOC
+    file[]: crc = af9c5633; size =     34977; name = AUDIO\NEWTON.79\1017.VOC
+    file[]: crc = f7b43df9; size =     33057; name = AUDIO\NEWTON.79\1018.VOC
+    file[]: crc = 7b44d2b4; size =     34977; name = AUDIO\NEWTON.79\1019.VOC
+    file[]: crc = 0f86f2aa; size =     39073; name = AUDIO\NEWTON.79\1020.VOC
+    file[]: crc = d748cb51; size =     33313; name = AUDIO\NEWTON.79\1025.VOC
+    file[]: crc = 57192d17; size =     32417; name = AUDIO\NEWTON.79\1026.VOC
+    file[]: crc = b63e370b; size =     32929; name = AUDIO\NEWTON.79\1027.VOC
+    file[]: crc = 8f01474e; size =     35873; name = AUDIO\NEWTON.79\1028.VOC
+    file[]: crc = e5475a00; size =     19233; name = AUDIO\NEWTON.79\1042.VOC
+    file[]: crc = 57d0cc38; size =     24865; name = AUDIO\NEWTON.79\1043.VOC
+    file[]: crc = f15e0494; size =     17953; name = AUDIO\NEWTON.79\1045.VOC
+    file[]: crc = 138aebd4; size =     17697; name = AUDIO\NEWTON.79\1046.VOC
+    file[]: crc = a1eac689; size =     51536; name = AUDIO\NEXUS.23\1002.VOC
+    file[]: crc = 529d61d9; size =     61217; name = AUDIO\NEXUS.23\1004.VOC
+    file[]: crc = 090145e1; size =     40609; name = AUDIO\NEXUS.23\1005.VOC
+    file[]: crc = 3f68d056; size =    110881; name = AUDIO\NEXUS.23\1006.VOC
+    file[]: crc = 4bae02a8; size =     21793; name = AUDIO\NEXUS.23\1007.VOC
+    file[]: crc = afb5ff22; size =     77985; name = AUDIO\NEXUS.23\1008.VOC
+    file[]: crc = 4a1b10f3; size =     38049; name = AUDIO\PIG.17\1006.VOC
+    file[]: crc = 13a41d1d; size =    104097; name = AUDIO\PIG.17\1007.VOC
+    file[]: crc = eda67950; size =     97825; name = AUDIO\PIG.17\1008.VOC
+    file[]: crc = 87882ea3; size =     78433; name = AUDIO\PIG.17\1009.VOC
+    file[]: crc = 5da8b82a; size =     34337; name = AUDIO\PIG.17\1011.VOC
+    file[]: crc = 13a41d1d; size =    104097; name = AUDIO\PIG.17\1012.VOC
+    file[]: crc = eda67950; size =     97825; name = AUDIO\PIG.17\1013.VOC
+    file[]: crc = 87882ea3; size =     78433; name = AUDIO\PIG.17\1014.VOC
+    file[]: crc = 90b0d6e4; size =      2162; name = AUDIO\PIG.17\PIG.ENG; optional = true
+    file[]: crc = 8cae2664; size =     24993; name = AUDIO\WRECK.19\1001.VOC
+    file[]: crc = 2771aa4b; size =     43297; name = AUDIO\WRECK.19\1002.VOC
+    file[]: crc = b0e0c70d; size =     39073; name = AUDIO\WRECK.19\1003.VOC
+    file[]: crc = c228da10; size =     36513; name = AUDIO\WRECK.19\1004.VOC
+    file[]: crc = b734ff98; size =     34465; name = AUDIO\WRECK.19\1005.VOC
+    file[]: crc = 9be17f5e; size =     25633; name = AUDIO\WRECK.19\1006.VOC
+    file[]: crc = e1836324; size =     41633; name = AUDIO\WRECK.19\1007.VOC
+    file[]: crc = d9db9733; size =     47265; name = AUDIO\WRECK.19\1008.VOC
+    file[]: crc = d9db9733; size =     47265; name = AUDIO\WRECK.19\1009.VOC
+    file[]: crc = d9db9733; size =     47265; name = AUDIO\WRECK.19\1010.VOC
+    file[]: crc = d9db9733; size =     47265; name = AUDIO\WRECK.19\1011.VOC
+    file[]: crc = 67beabd5; size =     22049; name = AUDIO\WRECK.19\1012.VOC
+    file[]: crc = d9db9733; size =     47265; name = AUDIO\WRECK.19\1013.VOC
+    file[]: crc = a618650f; size =     53153; name = AUDIO\WRECK.19\1014.VOC
+    file[]: crc = d9db9733; size =     47265; name = AUDIO\WRECK.19\1015.VOC
+    file[]: crc = d9db9733; size =     47265; name = AUDIO\WRECK.19\1016.VOC
+    file[]: crc = d9db9733; size =     47265; name = AUDIO\WRECK.19\1017.VOC
+    file[]: crc = d9db9733; size =     47265; name = AUDIO\WRECK.19\1018.VOC
+    file[]: crc = d9db9733; size =     47265; name = AUDIO\WRECK.19\1019.VOC
+    file[]: crc = b2415935; size =     41889; name = AUDIO\WRECK.19\1021.VOC
+    file[]: crc = 0158d085; size =     17953; name = AUDIO\WRECK.19\1022.VOC
+    file[]: crc = 6928f9d3; size =     18849; name = AUDIO\WRECK.19\1023.VOC
+    file[]: crc = 50579844; size =     23073; name = AUDIO\WRECK.19\1024.VOC
+    file[]: crc = c7004f7e; size =     48545; name = AUDIO\WRECK.19\1025.VOC
+    file[]: crc = 329c2d06; size =     43169; name = AUDIO\WRECK.19\1026.VOC
+    file[]: crc = 171b38c6; size =     34593; name = AUDIO\WRECK.19\1027.VOC
+    file[]: crc = de3f2db2; size =     10913; name = AUDIO\WRECK.19\1028.VOC
+    file[]: crc = 8d2ccd70; size =     82209; name = AUDIO\WRECK.19\1029.VOC
+    file[]: crc = 9344f8f1; size =     25889; name = AUDIO\WRECK.19\1030.VOC
+    file[]: crc = ab6e1b63; size =     21537; name = AUDIO\WRECK.19\1033.VOC
+    file[]: crc = de4d9cde; size =     32929; name = AUDIO\WRECK.19\1036.VOC
+    file[]: crc = 00a42aed; size =     52897; name = AUDIO\WRECK.19\1037.VOC
+    file[]: crc = 0c1c0f87; size =     35873; name = AUDIO\WRECK.19\1038.VOC
+    file[]: crc = b9bbf772; size =     13089; name = AUDIO\WRECK.19\1039.VOC
+    file[]: crc = bb8ae525; size =     18209; name = AUDIO\WRECK.19\1040.VOC
+    file[]: crc = 070ad96f; size =     33953; name = AUDIO\WRECK.19\1041.VOC
+    file[]: crc = 498d9845; size =     43937; name = AUDIO\WRECK.19\1043.VOC
+    file[]: crc = 59beaca9; size =     33825; name = AUDIO\WRECK.19\1044.VOC
+    file[]: crc = b4a9ee81; size =     46241; name = AUDIO\WRECK.19\1046.VOC
+    file[]: crc = 2c057484; size =     51233; name = AUDIO\WRECK.19\1047.VOC
+end
+
+//
+// English Demo 1995-06-05 (iMUSE 1995-04-14)
+//
+// Sources:
+//   Redump: Bestseller Games Gold-Edition Ausgabe 3 (Germany)
+//   Redump: Gamebox - 50 Spiele (Germany)
+//   Redump: LucasArts Bonus CD (Belgium, Netherlands)
+//
+demo[pc-demo-sputm950605-imuse950414-en]:
+    name = English Demo 1995-06-05 (iMUSE 1995-04-14)
+    imports = pc-demo-sputm950605-imuse950407-en
+    file[]: crc = 95d35b4d; size =    254556; name = DOS4GW.EXE // 1.95
+    file[]: crc = 2269905b; size =    833049; name = IMUSE.EXE
+end
+
+//
+// English Demo 1995-09-12 (iMUSE 1995-04-14)
+//
+// Sources:
+//   Archive.org: Chrysler-Plymouth LucasArts Demo CD, https://archive.org/details/chrysler-plymouth-lucasarts-demodisc-1
+//
+demo[pc-demo-sputm950912-imuse950414-en]:
+    name = English Demo 1995-09-12 (iMUSE 1995-04-14)
+    anchorfile = DIG.LA0
+    file[]: crc = e2167994; size =    373137; name = DIG.EXE
+    file[]: crc = 95d35b4d; size =    254556; name = DOS4GW.EXE // 1.95
+    file[]: crc = 0d806066; size =      3472; name = DIG.LA0
+    file[]: crc = 792615a2; size =  13564378; name = DIG.LA1
+    file[]: crc = 2269905b; size =    833049; name = IMUSE.EXE
+    file[]: crc = cf77eabc; size =     57546; name = ALLBOOT.EXE; optional = true
+    file[]: crc = 1bff07d1; size =   9972014; name = VIDEO\DEMOEND.SAN
+    file[]: crc = f9bfd9c0; size =  11174342; name = VIDEO\DEMOFRNT.SAN
+//  file[]: crc = fbc6074f; size =  11174342; name = VIDEO\DEMOFRNT.SAN  // slightly corrupt
+    file[]: crc = d67205dc; size =     57889; name = AUDIO\1\1002.VOC
+    file[]: crc = cad01b38; size =     27937; name = AUDIO\1\1003.VOC
+    file[]: crc = 3a006705; size =     23841; name = AUDIO\1\1109.VOC
+    file[]: crc = 806422b7; size =     27937; name = AUDIO\1\1110.VOC
+    file[]: crc = eadb08c1; size =     36641; name = AUDIO\1\1111.VOC
+    file[]: crc = 4dc2c6c4; size =     24609; name = AUDIO\1\1112.VOC
+    file[]: crc = 1171327a; size =     23713; name = AUDIO\1\1113.VOC
+    file[]: crc = 26ee90bf; size =     23073; name = AUDIO\1\1114.VOC
+    file[]: crc = 22b507ca; size =     47649; name = AUDIO\1\1115.VOC
+    file[]: crc = 0c50f0fe; size =     34337; name = AUDIO\1\1116.VOC
+    file[]: crc = 3a006705; size =     23841; name = AUDIO\1\1117.VOC
+    file[]: crc = 4333b4c8; size =     31393; name = AUDIO\1\1118.VOC
+    file[]: crc = f9a2fd8e; size =     29857; name = AUDIO\1\1119.VOC
+    file[]: crc = e41e33c1; size =     25889; name = AUDIO\1\1120.VOC
+    file[]: crc = d79d4fa4; size =     28577; name = AUDIO\1\1121.VOC
+    file[]: crc = 038ed491; size =     46497; name = AUDIO\1\1122.VOC
+    file[]: crc = 2a059c34; size =     19233; name = AUDIO\1\1123.VOC
+    file[]: crc = 699514e9; size =     24609; name = AUDIO\1\1124.VOC
+    file[]: crc = b459a51c; size =     26657; name = AUDIO\1\1125.VOC
+    file[]: crc = 369eb1a6; size =     32673; name = AUDIO\1\2012.VOC
+    file[]: crc = 7ae4af6b; size =    106529; name = AUDIO\1\2013.VOC
+    file[]: crc = 98246330; size =     32545; name = AUDIO\1\2020.VOC
+    file[]: crc = 316b5028; size =     97185; name = AUDIO\1\2021.VOC
+    file[]: crc = 1678d017; size =     34849; name = AUDIO\1\2022.VOC
+    file[]: crc = ed08c027; size =     78497; name = AUDIO\1\2023.VOC
+    file[]: crc = 0b6870ab; size =     24353; name = AUDIO\1\3050.VOC
+    file[]: crc = 4f535526; size =     80545; name = AUDIO\1\3051.VOC
+    file[]: crc = 6d1a3018; size =     20513; name = AUDIO\1\3052.VOC
+    file[]: crc = 4a579919; size =     64289; name = AUDIO\1\3053.VOC
+    file[]: crc = 23a791b2; size =     12193; name = AUDIO\1\4001.VOC
+    file[]: crc = 2e5f129e; size =     21793; name = AUDIO\1\4002.VOC
+    file[]: crc = aa32e8d5; size =     13089; name = AUDIO\1\4003.VOC
+    file[]: crc = c048ed20; size =     14369; name = AUDIO\1\4004.VOC
+    file[]: crc = ef81274c; size =     19489; name = AUDIO\1\4005.VOC
+    file[]: crc = aa32e8d5; size =     13089; name = AUDIO\1\4006.VOC
+    file[]: crc = aa32e8d5; size =     13089; name = AUDIO\1\4008.VOC
+    file[]: crc = 43e4fa52; size =     19233; name = AUDIO\1\4009.VOC
+    file[]: crc = 75311468; size =      9249; name = AUDIO\1\4010.VOC
+    file[]: crc = 6b9552c5; size =     25249; name = AUDIO\1\4011.VOC
+    file[]: crc = ac27a7c8; size =     30497; name = AUDIO\1\4013.VOC
+    file[]: crc = c876825e; size =     52257; name = AUDIO\1\5003.VOC
+    file[]: crc = 607c828a; size =     82465; name = AUDIO\1\5004.VOC
+    file[]: crc = fefe4f7e; size =     89249; name = AUDIO\1\5005.VOC
+    file[]: crc = 9eee0683; size =     63265; name = AUDIO\1\5006.VOC
+    file[]: crc = 5dedeb2b; size =     40609; name = AUDIO\1\5007.VOC
+    file[]: crc = 6f1779e1; size =     62433; name = AUDIO\1\5008.VOC
+    file[]: crc = c876825e; size =     52257; name = AUDIO\1\5009.VOC
+    file[]: crc = 5867b75d; size =     66977; name = AUDIO\1\5010.VOC
+    file[]: crc = f20e69b9; size =     47009; name = AUDIO\1\5011.VOC
+    file[]: crc = f4cd53d0; size =    124065; name = AUDIO\1\5012.VOC
+    file[]: crc = 640221d3; size =     17569; name = AUDIO\1\5013.VOC
+    file[]: crc = f74b34ff; size =    142369; name = AUDIO\1\5014.VOC
+    file[]: crc = fe4d9639; size =      6817; name = AUDIO\1\9001.VOC
+    file[]: crc = ceeab456; size =     10017; name = AUDIO\1\9002.VOC
+    file[]: crc = 1b2f10ac; size =     13345; name = AUDIO\1\9003.VOC
+    file[]: crc = e635552f; size =     66209; name = AUDIO\15\1001.VOC
+    file[]: crc = e6f5c2e2; size =     30753; name = AUDIO\15\1002.VOC
+    file[]: crc = 5e7974ba; size =     40737; name = AUDIO\15\1003.VOC
+    file[]: crc = d518849e; size =    138913; name = AUDIO\15\1004.VOC
+    file[]: crc = 4a3964fc; size =     58017; name = AUDIO\15\1005.VOC
+    file[]: crc = ad92be43; size =     28449; name = AUDIO\15\1006.VOC
+    file[]: crc = ce3cd2f1; size =     35233; name = AUDIO\15\1007.VOC
+    file[]: crc = 37b00664; size =     28833; name = AUDIO\15\1008.VOC
+    file[]: crc = e484c9a6; size =    117537; name = AUDIO\15\1009.VOC
+    file[]: crc = 80a88eb3; size =     93985; name = AUDIO\15\1010.VOC
+    file[]: crc = 8fdffe95; size =     28833; name = AUDIO\15\1011.VOC
+    file[]: crc = e042388c; size =     29857; name = AUDIO\15\1012.VOC
+    file[]: crc = 1e42bb9b; size =     45601; name = AUDIO\15\1013.VOC
+    file[]: crc = 4e4792f3; size =     97057; name = AUDIO\15\1014.VOC
+    file[]: crc = 36d339fa; size =    119585; name = AUDIO\15\1015.VOC
+    file[]: crc = e90b579c; size =      9377; name = AUDIO\15\1016.VOC
+    file[]: crc = 4d64c56d; size =     18593; name = AUDIO\15\1017.VOC
+    file[]: crc = f90b9046; size =     13473; name = AUDIO\15\1018.VOC
+    file[]: crc = 2dd044bb; size =     71969; name = AUDIO\15\1019.VOC
+    file[]: crc = 3844d05b; size =     57761; name = AUDIO\15\1020.VOC
+    file[]: crc = 7108fcc9; size =     53665; name = AUDIO\15\1021.VOC
+    file[]: crc = f14ec4e9; size =     41377; name = AUDIO\15\1022.VOC
+    file[]: crc = 4c40080c; size =     45089; name = AUDIO\15\1023.VOC
+    file[]: crc = 8c669200; size =     24353; name = AUDIO\15\1024.VOC
+    file[]: crc = 3b62cfd7; size =     52897; name = AUDIO\15\1025.VOC
+    file[]: crc = 194b3ab3; size =     39713; name = AUDIO\15\1026.VOC
+    file[]: crc = ef989ffe; size =     21409; name = AUDIO\15\1027.VOC
+    file[]: crc = 0d78c797; size =     62241; name = AUDIO\15\1028.VOC
+    file[]: crc = 33fa5578; size =     24353; name = AUDIO\15\1029.VOC
+    file[]: crc = 7c7f933f; size =     48801; name = AUDIO\15\1030.VOC
+    file[]: crc = e8324d25; size =     45217; name = AUDIO\15\1031.VOC
+    file[]: crc = 210992a1; size =     27937; name = AUDIO\15\1032.VOC
+    file[]: crc = 8904e3da; size =    282401; name = AUDIO\15\1033.VOC
+    file[]: crc = 02b01ee9; size =     73633; name = AUDIO\15\1034.VOC
+    file[]: crc = 9dd02ae1; size =     65313; name = AUDIO\15\1035.VOC
+    file[]: crc = 9528dafc; size =    140449; name = AUDIO\15\1036.VOC
+    file[]: crc = 04b050c1; size =     45729; name = AUDIO\15\1037.VOC
+    file[]: crc = e0f8ea66; size =     32033; name = AUDIO\15\1041.VOC
+    file[]: crc = 2850b044; size =     54305; name = AUDIO\15\1042.VOC
+    file[]: crc = 54f8ae58; size =     26657; name = AUDIO\15\1043.VOC
+    file[]: crc = 32481331; size =     31649; name = AUDIO\15\1044.VOC
+    file[]: crc = 440541e2; size =     26529; name = AUDIO\15\1045.VOC
+    file[]: crc = ac6cac45; size =     69921; name = AUDIO\15\1048.VOC
+    file[]: crc = 81bc25da; size =     55457; name = AUDIO\15\1050.VOC
+    file[]: crc = 294051e5; size =     39969; name = AUDIO\15\1054.VOC
+    file[]: crc = 4aa89eca; size =     26657; name = AUDIO\15\1055.VOC
+    file[]: crc = 19588ae5; size =     45345; name = AUDIO\15\1057.VOC
+    file[]: crc = d3fcba40; size =     47521; name = AUDIO\15\1058.VOC
+    file[]: crc = 1f4a44ad; size =    105104; name = AUDIO\15\1060.VOC
+    file[]: crc = cf957a3b; size =     88545; name = AUDIO\15\1061.VOC
+    file[]: crc = b761f99b; size =    103073; name = AUDIO\15\1062.VOC
+    file[]: crc = 42d15b82; size =     97825; name = AUDIO\15\1063.VOC
+    file[]: crc = 4a1b10f3; size =     38049; name = AUDIO\17\1006.VOC
+    file[]: crc = 13a41d1d; size =    104097; name = AUDIO\17\1007.VOC
+    file[]: crc = eda67950; size =     97825; name = AUDIO\17\1008.VOC
+    file[]: crc = 87882ea3; size =     78433; name = AUDIO\17\1009.VOC
+    file[]: crc = 5da8b82a; size =     34337; name = AUDIO\17\1011.VOC
+    file[]: crc = 13a41d1d; size =    104097; name = AUDIO\17\1012.VOC
+    file[]: crc = eda67950; size =     97825; name = AUDIO\17\1013.VOC
+    file[]: crc = 87882ea3; size =     78433; name = AUDIO\17\1014.VOC
+    file[]: crc = 920e1bee; size =     48161; name = AUDIO\18\1001.VOC
+    file[]: crc = 7128d005; size =     45985; name = AUDIO\18\1002.VOC
+    file[]: crc = 5229565e; size =     55073; name = AUDIO\18\1003.VOC
+    file[]: crc = 01472264; size =     90017; name = AUDIO\18\1004.VOC
+    file[]: crc = 92f932e1; size =     36257; name = AUDIO\18\1005.VOC
+    file[]: crc = bc662b42; size =    118817; name = AUDIO\18\1006.VOC
+    file[]: crc = ee453ede; size =     40353; name = AUDIO\18\1007.VOC
+    file[]: crc = 0459b8ad; size =     22305; name = AUDIO\18\1008.VOC
+    file[]: crc = c284f505; size =     50977; name = AUDIO\18\1009.VOC
+    file[]: crc = 74f43181; size =     27425; name = AUDIO\18\1010.VOC
+    file[]: crc = 524e9fe9; size =     44193; name = AUDIO\18\1011.VOC
+    file[]: crc = 9d084b70; size =     78113; name = AUDIO\18\1012.VOC
+    file[]: crc = 0d7de043; size =     63265; name = AUDIO\18\1013.VOC
+    file[]: crc = 4d490f98; size =     74401; name = AUDIO\18\1014.VOC
+    file[]: crc = f2bb15fa; size =     24993; name = AUDIO\18\1015.VOC
+    file[]: crc = a29a6518; size =     58145; name = AUDIO\18\1016.VOC
+    file[]: crc = fe2a93a5; size =     40609; name = AUDIO\18\1021.VOC
+    file[]: crc = e3f1c445; size =     58913; name = AUDIO\18\1022.VOC
+    file[]: crc = a238b3c1; size =     47393; name = AUDIO\18\1024.VOC
+    file[]: crc = cf78ff96; size =     40609; name = AUDIO\18\1026.VOC
+    file[]: crc = e2fd1bff; size =     53665; name = AUDIO\18\1028.VOC
+    file[]: crc = 8cae2664; size =     24993; name = AUDIO\19\1001.VOC
+    file[]: crc = 2771aa4b; size =     43297; name = AUDIO\19\1002.VOC
+    file[]: crc = b0e0c70d; size =     39073; name = AUDIO\19\1003.VOC
+    file[]: crc = c228da10; size =     36513; name = AUDIO\19\1004.VOC
+    file[]: crc = b734ff98; size =     34465; name = AUDIO\19\1005.VOC
+    file[]: crc = 9be17f5e; size =     25633; name = AUDIO\19\1006.VOC
+    file[]: crc = e1836324; size =     41633; name = AUDIO\19\1007.VOC
+    file[]: crc = d9db9733; size =     47265; name = AUDIO\19\1008.VOC
+    file[]: crc = d9db9733; size =     47265; name = AUDIO\19\1009.VOC
+    file[]: crc = d9db9733; size =     47265; name = AUDIO\19\1010.VOC
+    file[]: crc = d9db9733; size =     47265; name = AUDIO\19\1011.VOC
+    file[]: crc = 67beabd5; size =     22049; name = AUDIO\19\1012.VOC
+    file[]: crc = d9db9733; size =     47265; name = AUDIO\19\1013.VOC
+    file[]: crc = a618650f; size =     53153; name = AUDIO\19\1014.VOC
+    file[]: crc = d9db9733; size =     47265; name = AUDIO\19\1015.VOC
+    file[]: crc = d9db9733; size =     47265; name = AUDIO\19\1016.VOC
+    file[]: crc = d9db9733; size =     47265; name = AUDIO\19\1017.VOC
+    file[]: crc = d9db9733; size =     47265; name = AUDIO\19\1018.VOC
+    file[]: crc = d9db9733; size =     47265; name = AUDIO\19\1019.VOC
+    file[]: crc = b2415935; size =     41889; name = AUDIO\19\1021.VOC
+    file[]: crc = 0158d085; size =     17953; name = AUDIO\19\1022.VOC
+    file[]: crc = 6928f9d3; size =     18849; name = AUDIO\19\1023.VOC
+    file[]: crc = 50579844; size =     23073; name = AUDIO\19\1024.VOC
+    file[]: crc = c7004f7e; size =     48545; name = AUDIO\19\1025.VOC
+    file[]: crc = 329c2d06; size =     43169; name = AUDIO\19\1026.VOC
+    file[]: crc = 171b38c6; size =     34593; name = AUDIO\19\1027.VOC
+    file[]: crc = de3f2db2; size =     10913; name = AUDIO\19\1028.VOC
+    file[]: crc = 8d2ccd70; size =     82209; name = AUDIO\19\1029.VOC
+    file[]: crc = 9344f8f1; size =     25889; name = AUDIO\19\1030.VOC
+    file[]: crc = ab6e1b63; size =     21537; name = AUDIO\19\1033.VOC
+    file[]: crc = de4d9cde; size =     32929; name = AUDIO\19\1036.VOC
+    file[]: crc = 00a42aed; size =     52897; name = AUDIO\19\1037.VOC
+    file[]: crc = 0c1c0f87; size =     35873; name = AUDIO\19\1038.VOC
+    file[]: crc = b9bbf772; size =     13089; name = AUDIO\19\1039.VOC
+    file[]: crc = bb8ae525; size =     18209; name = AUDIO\19\1040.VOC
+    file[]: crc = 070ad96f; size =     33953; name = AUDIO\19\1041.VOC
+    file[]: crc = 498d9845; size =     43937; name = AUDIO\19\1043.VOC
+    file[]: crc = 59beaca9; size =     33825; name = AUDIO\19\1044.VOC
+    file[]: crc = b4a9ee81; size =     46241; name = AUDIO\19\1046.VOC
+    file[]: crc = 2c057484; size =     51233; name = AUDIO\19\1047.VOC
+    file[]: crc = 44c45f94; size =     56737; name = AUDIO\20\1002.VOC
+    file[]: crc = 08281c0f; size =     86945; name = AUDIO\20\1003.VOC
+    file[]: crc = 9364eae2; size =     56225; name = AUDIO\20\1009.VOC
+    file[]: crc = 1938ac92; size =     37793; name = AUDIO\20\1010.VOC
+    file[]: crc = b8f854b5; size =     21153; name = AUDIO\20\1011.VOC
+    file[]: crc = b59cc05c; size =     28193; name = AUDIO\20\1012.VOC
+    file[]: crc = b473f2ca; size =     49697; name = AUDIO\20\1013.VOC
+    file[]: crc = cdad3426; size =     22689; name = AUDIO\20\1015.VOC
+    file[]: crc = 4b7d02cd; size =     26657; name = AUDIO\20\1016A.VOC
+    file[]: crc = 4830177a; size =     26017; name = AUDIO\20\1016B.VOC
+    file[]: crc = 2e5227ce; size =     19873; name = AUDIO\20\1017.VOC
+    file[]: crc = 5e129dfe; size =     40097; name = AUDIO\20\1019.VOC
+    file[]: crc = a2a4497a; size =     34081; name = AUDIO\20\1021.VOC
+    file[]: crc = 8dc40539; size =     27297; name = AUDIO\20\1023.VOC
+    file[]: crc = d09dc280; size =     71073; name = AUDIO\20\1025.VOC
+    file[]: crc = a1eac689; size =     51536; name = AUDIO\23\1002.VOC
+    file[]: crc = 529d61d9; size =     61217; name = AUDIO\23\1004.VOC
+    file[]: crc = 090145e1; size =     40609; name = AUDIO\23\1005.VOC
+    file[]: crc = 3f68d056; size =    110881; name = AUDIO\23\1006.VOC
+    file[]: crc = 4bae02a8; size =     21793; name = AUDIO\23\1007.VOC
+    file[]: crc = afb5ff22; size =     77985; name = AUDIO\23\1008.VOC
+    file[]: crc = 26b1ae9d; size =     42529; name = AUDIO\79\1001.VOC
+    file[]: crc = 3c8c811d; size =     40865; name = AUDIO\79\1002.VOC
+    file[]: crc = 4dff8223; size =     33697; name = AUDIO\79\1003.VOC
+    file[]: crc = 7dd9c40a; size =     36513; name = AUDIO\79\1004.VOC
+    file[]: crc = f129fc9c; size =     29857; name = AUDIO\79\1005.VOC
+    file[]: crc = 4a04c161; size =     34977; name = AUDIO\79\1006.VOC
+    file[]: crc = 1655708b; size =     26273; name = AUDIO\79\1007.VOC
+    file[]: crc = 0ee59faa; size =     26977; name = AUDIO\79\1008.VOC
+    file[]: crc = ec69406f; size =     38177; name = AUDIO\79\1009.VOC
+    file[]: crc = 146ee1e5; size =     39585; name = AUDIO\79\1010.VOC
+    file[]: crc = 7d0eb363; size =     37537; name = AUDIO\79\1011.VOC
+    file[]: crc = 74fc3d6a; size =     39713; name = AUDIO\79\1012.VOC
+    file[]: crc = c8c6f9be; size =     27297; name = AUDIO\79\1013.VOC
+    file[]: crc = aed6a9da; size =     28449; name = AUDIO\79\1014.VOC
+    file[]: crc = 6a195a1d; size =     29217; name = AUDIO\79\1015.VOC
+    file[]: crc = 38a5f0f6; size =     22689; name = AUDIO\79\1016.VOC
+    file[]: crc = af9c5633; size =     34977; name = AUDIO\79\1017.VOC
+    file[]: crc = f7b43df9; size =     33057; name = AUDIO\79\1018.VOC
+    file[]: crc = 7b44d2b4; size =     34977; name = AUDIO\79\1019.VOC
+    file[]: crc = 0f86f2aa; size =     39073; name = AUDIO\79\1020.VOC
+    file[]: crc = d748cb51; size =     33313; name = AUDIO\79\1025.VOC
+    file[]: crc = 57192d17; size =     32417; name = AUDIO\79\1026.VOC
+    file[]: crc = b63e370b; size =     32929; name = AUDIO\79\1027.VOC
+    file[]: crc = 8f01474e; size =     35873; name = AUDIO\79\1028.VOC
+    file[]: crc = e5475a00; size =     19233; name = AUDIO\79\1042.VOC
+    file[]: crc = 57d0cc38; size =     24865; name = AUDIO\79\1043.VOC
+    file[]: crc = f15e0494; size =     17953; name = AUDIO\79\1045.VOC
+    file[]: crc = 138aebd4; size =     17697; name = AUDIO\79\1046.VOC
+end
+
+//
+// English Demo 1995-11-13 (iMUSE 1995-11-01)
+//
+// Sources:
+//   Redump: Dig, The - Super Sampler (USA)
+//
+demo[pc-demo-sputm7.5.0-imuse951101-en]:
+    name = English Demo 1995-11-13 (iMUSE 1995-11-01)
+    anchorfile = DIG.LA1
+    file[]:                                   name = ALLBOOT.EXE; optional = true
+    file[]: crc = 482ccf72; size =     36804; name = BIGFONT.NUT
+    file[]: crc = 948ac65a; size =    463457; name = DIG.EXE
+    file[]: crc = 26120465; size =    163340; name = DIG.FLC
+    file[]: crc = 970c7db2; size =      3314; name = DIG.LA0
+    file[]: crc = a9d92ba2; size =   6625525; name = DIG.LA1
+    file[]:                                   name = DIG.TRS
+    file[]: crc = 993d706c; size =  30019618; name = DIGMUSIC.BUN
+    file[]: crc = 3ec96f51; size =  51251291; name = DIGVOICE.BUN
+    file[]: crc = cb214447; size =    265420; name = DOS4GW.EXE // 1.97.2
+    file[]: crc = cc633072; size =    864388; name = IMUSE.EXE
+    file[]: crc = 4d3a3408; size =     14848; name = MUSCRIPT.SCR
+    file[]: crc = 0f243340; size =     23564; name = SMLFONT.NUT
+    file[]: crc = 60dcc5ed; size =   3666166; name = VIDEO\ASTTUN.SAN
+    file[]: crc = b9958427; size =     10723; name = VIDEO\DIGTXT.TRS
+    file[]: crc = 6330ca18; size =     10707; name = VIDEO\DIGTXT.TXT
+    file[]: crc = f15627f0; size =     16844; name = VIDEO\FONT0.LBM
+    file[]: crc = a2ca250c; size =     34738; name = VIDEO\FONT0.NUT
+    file[]: crc = f0a4d9c8; size =     13444; name = VIDEO\FONT1.LBM
+    file[]: crc = 50a50c6a; size =     28302; name = VIDEO\FONT1.NUT
+    file[]: crc = 50a50c6a; size =     28302; name = VIDEO\FONT2.NUT
+    file[]: crc = 50a50c6a; size =     28302; name = VIDEO\FONT3.NUT
+    file[]: crc = b3df5c69; size =    985958; name = VIDEO\PIGOUT.SAN
+    file[]: crc = f33948b4; size =  50124786; name = VIDEO\SQ1.SAN
+    file[]: crc = 7b2f998c; size =  17759462; name = VIDEO\SQ2.SAN
+    file[]: crc = 9bc6c843; size =  12073682; name = VIDEO\SQ3.SAN
+end
+
+end

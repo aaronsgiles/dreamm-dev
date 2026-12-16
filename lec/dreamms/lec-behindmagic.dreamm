@@ -1,0 +1,155 @@
+//
+// Star Wars: Behind the Magic
+//
+desc[lec-behindmagic]:
+
+name = Star Wars: Behind the Magic
+icon = lec-behindmagic.png
+machine = pc
+osenv = windows
+rootpath = C:\Program Files\LucasArts\BTM
+launch = "$(rootpath)\btm.exe"
+filter = lucasarts, multimedia, starwars
+
+//
+// filesystem
+//
+mount[]: vpath = C:\; srcpath = $(ifsdeltapath); writable = true
+mount[]: vpath = $(rootpath); srcpath = $(ifsinstallpath)
+mount[]: vpath = $(rootpath); srcpath = $(ifsinstallpath)/DISK1; disc = 1; optional = true
+mount[]: vpath = $(rootpath); srcpath = $(ifsinstallpath)/DISK2; disc = 2; optional = true
+
+//
+// registry
+//
+REGISTRY = [[[$(CRLF)
+    REGEDIT4
+    [HKEY_LOCAL_MACHINE\Software\LucasArts Entertainment Company LLC\Behind the Magic\v1.0]
+    "CD Path"="D:"
+    "Executable"="$$(rootpath)\\BTM.EXE"
+    "Install Path"="$$(rootpath)"
+    "Install Type"=dword:00000009
+    "Source Dir"="D:\\"
+    "Source Path"="D:"
+]]]
+
+//
+// initialization script
+//
+script[init]:
+    code = [[[$(CRLF)
+        // set up the registry
+        winregistry_import_raw("$$(REGISTRY)")
+    ]]]
+end
+
+//
+// warnings
+//
+warning[discs]:
+    condition = is_game()
+    text = This game requires manual disc swapping. You will need to manually change discs when asked. Use the in-game menu or Alt/Cmd+1 to insert disc 1 and Alt/Cmd+2 to insert disc 2.
+end
+
+//
+// English
+//
+game[pc-en]:
+    name = English
+    anchorfile = BTM.EXE
+    anchordepth = 1
+    file[]: crc = 2f421dc1; size =    802816; name = BTM.EXE
+    file[]: crc = 96a631f3; size = 642190729; name = DISK1\BUNDLE.000; exactonly = true
+    file[]: crc = 2bf72bc5; size =    916338; name = DISK1\BUNDLE.001; exactonly = true
+    file[]: crc = 6263e349; size =   1222770; name = DISK2\BUNDLE.000; exactonly = true
+    file[]: crc = fbb68853; size = 617065691; name = DISK2\BUNDLE.001; exactonly = true
+end
+
+//
+// German
+//
+game[pc-de]:
+    name = German
+    anchorfile = BTM.EXE
+    anchordepth = 1
+    file[]: crc = 1df36271; size =    824320; name = BTM.EXE
+    file[]: crc = 475610a7; size = 658913995; name = DISK1\BUNDLE.000; exactonly = true
+    file[]: crc = 60dc0f1c; size =    893910; name = DISK1\BUNDLE.001; exactonly = true
+    file[]: crc = 9f6996b9; size =   1199838; name = DISK2\BUNDLE.000; exactonly = true
+    file[]: crc = 31bdc9af; size = 634288486; name = DISK2\BUNDLE.001; exactonly = true
+end
+
+//
+// French
+//
+game[pc-fr]:
+    name = French
+    anchorfile = BTM.EXE
+    anchordepth = 1
+    file[]: crc = 1df36271; size =    824320; name = BTM.EXE
+    file[]: crc = 7f1088a1; size = 657588570; name = DISK1\BUNDLE.000; exactonly = true
+    file[]: crc = 0502da1d; size =    894414; name = DISK1\BUNDLE.001; exactonly = true
+    file[]: crc = 3722e7f1; size =   1199838; name = DISK2\BUNDLE.000; exactonly = true
+    file[]: crc = faae85d4; size = 634138118; name = DISK2\BUNDLE.001; exactonly = true
+end
+
+//
+// English Special Vehicles Edition Demo
+//
+// Sources:
+//   Redump: Star Wars - Behind the Magic - Vehicles Special Edition (Italy) (Demo)
+//   Redump: Star Wars - Behind the Magic - Vehicles Special Edition (USA)
+//   Redump: Star Wars - Yoda Stories & Star Wars - Behind the Magic - Vehicles Special Edition (USA)
+//   Archive.org: PC Gamer Issue 66 - Star Wars, https://archive.org/details/pc-gamer-issue-66-star-wars
+//
+demo[pc-demo-en]:
+    name = English Vehicles Special Edition Demo
+    anchorfile = btm.exe
+    file[]: crc = 79cdc114; size =    758272; name = btm.exe
+    file[]: crc = 2e2c9458; size = 216313125; name = bundle.000; exactonly = true
+end
+
+//
+// English Preview Version (Pepsi promo)
+//
+// Sources:
+//   Archive.org: Behind the Magic Demo Pepsi Essential Guide to Star Wars Episode I CD-ROM, https://archive.org/details/pepsi-btm-episode-i
+//
+demo[pc-demo-en-pepsi]:
+    name = English Preview Version (Pepsi promo)
+    anchorfile = episodei.exe
+    anchordepth = 1
+    launch = "$(rootpath)\episodei.exe"
+    file[]: crc = 36882c50; size =    849408; name = episodei.exe
+    file[]: crc = bc47b20d; size = 250515637; name = BUNDLE.000; exactonly = true
+end
+
+//
+// German Special Vehicles Edition Demo
+//
+// Sources:
+//   Redump: PC Games Sonderheft 1-99 (Germany) (Best of Star Wars)
+//
+demo[pc-demo-de]:
+    name = German Vehicles Special Edition Demo
+    anchorfile = BTM.EXE
+    file[]: crc = 70ef88b9; size =    826880; name = BTM.EXE
+    file[]: crc = 614d4b33; size = 339339317; name = BUNDLE.000; exactonly = true
+    file[]: crc = 6c610a49; size =    893406; name = BUNDLE.001; exactonly = true
+end
+
+//
+// French Special Vehicles Edition Demo
+//
+// Sources:
+//   Archive.org: BTM_DEMO_FR, https://archive.org/details/btm-demo-fr
+//
+demo[pc-demo-fr]:
+    name = French Vehicles Special Edition Demo
+    anchorfile = BTM.EXE
+    file[]: crc = 70ef88b9; size =    826880; name = BTM.EXE
+    file[]: crc = 5209b856; size = 336819238; name = BUNDLE.000; exactonly = true
+    file[]: crc = 58ee7011; size =    945066; name = BUNDLE.001; exactonly = true
+end
+
+end

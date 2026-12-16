@@ -1,0 +1,607 @@
+//
+// Star Wars: Rebellion
+//
+desc[lec-rebellion]:
+
+SUBTITLE = Rebellion
+name = Star Wars: $(SUBTITLE)
+icon = lec-rebellion.png
+machine = pc
+osenv = windows
+INSTALLROOT = C:\Program Files\LucasArts\Star Wars Rebellion
+rootpath = $(INSTALLROOT)
+EXENAME = REBEXE
+launch = "$(INSTALLROOT)\$(EXENAME).EXE"
+filter = lucasarts, strategy, starwars, netplay
+
+//
+// filesystem
+//
+mount[]: vpath = $(INSTALLROOT); srcpath = $(ifsupgradepath); writable = true; condition = is_upgrader()
+mount[]: vpath = C:\;            srcpath = $(ifsdeltapath); writable = true
+mount[]: vpath = $(rootpath);    srcpath = $(ifsinstallpath)
+mount[]: vpath = D:\REBELLION;   srcpath = $(ifsinstallpath)
+
+//
+// registry
+//
+CDPATH = D:\REBELLION
+REGISTRY = [[[$(CRLF)
+    REGEDIT4
+    [HKEY_LOCAL_MACHINE\Software\LucasArts Entertainment Company LLC\Star Wars Rebellion]
+    "DataLocation"="$$(INSTALLROOT)"
+    "DllLocation"="$$(CDPATH)"
+    "EncyLocation"="$$(INSTALLROOT)\\EData"
+    "EXEPath"="$$(INSTALLROOT)\\$$(EXENAME).EXE"
+    "InstalledLocation"="$$(INSTALLROOT)"
+    "TooBigLocation"="$$(CDPATH)"
+]]]
+
+//
+// initialization script
+//
+script[init]:
+    code = [[[$(CRLF)
+        winregistry_import_raw("$$(REGISTRY)");
+    ]]]
+end
+
+//
+// English v1.0
+//
+game[pc-1.0-en]:
+    name = English v1.0
+    anchorfile = REBDLOG.DLL
+    file[]: crc = 2754fe34; size =   8328192; name = ALBRIEF.DLL
+    file[]: crc = 2964be3a; size =  17189376; name = ALSPRITE.DLL
+    file[]: crc = dcf651a6; size =     44544; name = CDDERR.DLL
+    file[]: crc = 673401a6; size =   2988544; name = COMMON.DLL
+    file[]: crc = 088bffa7; size =   8608256; name = EMBRIEF.DLL
+    file[]: crc = 89e42961; size =  19405312; name = EMSPRITE.DLL
+    file[]: crc = 004f95cc; size =     34816; name = ENCYBMAP.DLL
+    file[]: crc = dd22f728; size =    145920; name = ENCYTEXT.DLL
+    file[]: crc = 6cac4a45; size =   3039744; name = GOKRES.DLL
+    file[]: crc = fc3a2775; size =    296448; name = REBDLOG.DLL
+    file[]: crc = 01390461; size =   2811904; name = REBEXE.EXE
+    file[]: crc = b1a608cb; size =     66560; name = SMACKW32.DLL
+    file[]: crc = 1fb1e235; size =  30767616; name = STRATEGY.DLL
+    file[]: crc = e29d34cf; size =   7843840; name = TACTICAL.DLL
+    file[]: crc = f299f29c; size =     35840; name = TEXTCOMM.DLL
+    file[]: crc = de40d03e; size =    150528; name = TEXTSTRA.DLL
+    file[]: crc = 40d6a8cc; size =     34816; name = TEXTTACT.DLL
+    file[]: crc = 610bca32; size =   4914688; name = VOICEFXA.DLL
+    file[]: crc = 29b90333; size =   4734976; name = VOICEFXE.DLL
+    file[]: crc = d33eb6f6; size =     81080; name = EDATA\EDATA.001
+    file[]: crc = 71ec19fd; size =     81078; name = EDATA\EDATA.002
+    file[]: crc = 0cb2e7c6; size =     81078; name = EDATA\EDATA.003
+    file[]: crc = b254d9c4; size =     81080; name = EDATA\EDATA.004
+    file[]: crc = 2637fb67; size =     81080; name = EDATA\EDATA.005
+    file[]: crc = a3846521; size =     81078; name = EDATA\EDATA.006
+    file[]: crc = ec2b40eb; size =     81078; name = EDATA\EDATA.007
+    file[]: crc = 97b6928c; size =     81080; name = EDATA\EDATA.008
+    file[]: crc = fa16ca3a; size =     81080; name = EDATA\EDATA.009
+    file[]: crc = 14e88f22; size =     81080; name = EDATA\EDATA.010
+    file[]: crc = ccbe4238; size =     81080; name = EDATA\EDATA.011
+    file[]: crc = 7aa5173a; size =     81080; name = EDATA\EDATA.012
+    file[]: crc = b0fd8f76; size =     81078; name = EDATA\EDATA.013
+    file[]: crc = 48c65a0c; size =     81078; name = EDATA\EDATA.014
+    file[]: crc = 2e7b3162; size =     81080; name = EDATA\EDATA.015
+    file[]: crc = 07da9ff4; size =     81078; name = EDATA\EDATA.016
+    file[]: crc = 0fc9ee00; size =     81080; name = EDATA\EDATA.017
+    file[]: crc = ebd022c6; size =     81080; name = EDATA\EDATA.018
+    file[]: crc = 2417fd91; size =     81080; name = EDATA\EDATA.019
+    file[]: crc = de07249e; size =     81078; name = EDATA\EDATA.020
+    file[]: crc = e5509ad7; size =     81078; name = EDATA\EDATA.021
+    file[]: crc = f0232838; size =     81078; name = EDATA\EDATA.022
+    file[]: crc = 77f82fa3; size =     81078; name = EDATA\EDATA.023
+    file[]: crc = f31dbbaf; size =     81080; name = EDATA\EDATA.024
+    file[]: crc = d25b7eef; size =     81080; name = EDATA\EDATA.025
+    file[]: crc = 71bc6b91; size =     81078; name = EDATA\EDATA.026
+    file[]: crc = 0566dd3c; size =     81078; name = EDATA\EDATA.027
+    file[]: crc = 82c6c408; size =     81080; name = EDATA\EDATA.028
+    file[]: crc = 003457df; size =     81080; name = EDATA\EDATA.029
+    file[]: crc = 0236d92c; size =     81078; name = EDATA\EDATA.030
+    file[]: crc = dbb4e14d; size =     81078; name = EDATA\EDATA.031
+    file[]: crc = a12bd3fd; size =     81080; name = EDATA\EDATA.032
+    file[]: crc = c312a2da; size =     81078; name = EDATA\EDATA.033
+    file[]: crc = 0f2b9ab6; size =     81078; name = EDATA\EDATA.034
+    file[]: crc = 5015a4af; size =     81078; name = EDATA\EDATA.035
+    file[]: crc = a8090203; size =     81078; name = EDATA\EDATA.036
+    file[]: crc = 61c60fcb; size =     81078; name = EDATA\EDATA.037
+    file[]: crc = 58ca2d7d; size =     81078; name = EDATA\EDATA.038
+    file[]: crc = cacd48e1; size =     81078; name = EDATA\EDATA.039
+    file[]: crc = 466f78a9; size =     81078; name = EDATA\EDATA.040
+    file[]: crc = 342a3dde; size =     81078; name = EDATA\EDATA.041
+    file[]: crc = 06805eb2; size =     81078; name = EDATA\EDATA.042
+    file[]: crc = e0d472bd; size =     81078; name = EDATA\EDATA.043
+    file[]: crc = e9fccd7b; size =     81080; name = EDATA\EDATA.044
+    file[]: crc = 198a284d; size =     81078; name = EDATA\EDATA.045
+    file[]: crc = 76276603; size =     81078; name = EDATA\EDATA.046
+    file[]: crc = e35e3bd5; size =     81078; name = EDATA\EDATA.047
+    file[]: crc = 983da621; size =     81078; name = EDATA\EDATA.048
+    file[]: crc = ff8576db; size =     81078; name = EDATA\EDATA.049
+    file[]: crc = 48fbcf28; size =     81078; name = EDATA\EDATA.050
+    file[]: crc = 8a35a731; size =     81078; name = EDATA\EDATA.051
+    file[]: crc = fee2ef10; size =     81078; name = EDATA\EDATA.052
+    file[]: crc = d9668092; size =     81078; name = EDATA\EDATA.053
+    file[]: crc = eaf55e5a; size =     81078; name = EDATA\EDATA.054
+    file[]: crc = 04a8d39f; size =     81078; name = EDATA\EDATA.055
+    file[]: crc = 6d435adb; size =     81078; name = EDATA\EDATA.056
+    file[]: crc = 677d4de6; size =     81078; name = EDATA\EDATA.057
+    file[]: crc = 6cc74142; size =     81078; name = EDATA\EDATA.058
+    file[]: crc = 99ed7101; size =     81078; name = EDATA\EDATA.059
+    file[]: crc = 0f6bafe3; size =     81078; name = EDATA\EDATA.060
+    file[]: crc = a352f90e; size =     81078; name = EDATA\EDATA.061
+    file[]: crc = 5d071948; size =     81078; name = EDATA\EDATA.062
+    file[]: crc = 62b4ec05; size =     81078; name = EDATA\EDATA.063
+    file[]: crc = fd3605ca; size =     81078; name = EDATA\EDATA.064
+    file[]: crc = a3b288f8; size =     81078; name = EDATA\EDATA.065
+    file[]: crc = 86bfba49; size =     81078; name = EDATA\EDATA.066
+    file[]: crc = 903494be; size =     81078; name = EDATA\EDATA.067
+    file[]: crc = cda859f3; size =     81078; name = EDATA\EDATA.068
+    file[]: crc = b7426e66; size =     81078; name = EDATA\EDATA.069
+    file[]: crc = f515099c; size =     81078; name = EDATA\EDATA.070
+    file[]: crc = 7599e521; size =     81078; name = EDATA\EDATA.071
+    file[]: crc = 2134b88f; size =     81078; name = EDATA\EDATA.072
+    file[]: crc = 5805d296; size =     81078; name = EDATA\EDATA.073
+    file[]: crc = 98e9e1ac; size =     81078; name = EDATA\EDATA.074
+    file[]: crc = c3973056; size =     81080; name = EDATA\EDATA.075
+    file[]: crc = dff1d406; size =     81078; name = EDATA\EDATA.076
+    file[]: crc = bd378fd1; size =     81078; name = EDATA\EDATA.077
+    file[]: crc = c41c2004; size =     81078; name = EDATA\EDATA.078
+    file[]: crc = d651e2e8; size =     81078; name = EDATA\EDATA.079
+    file[]: crc = 384440af; size =     81078; name = EDATA\EDATA.080
+    file[]: crc = dc49d303; size =     81078; name = EDATA\EDATA.081
+    file[]: crc = 2ec60cf3; size =     81078; name = EDATA\EDATA.082
+    file[]: crc = 6ac33828; size =     81078; name = EDATA\EDATA.083
+    file[]: crc = b31ae312; size =     81078; name = EDATA\EDATA.084
+    file[]: crc = 48662374; size =     81078; name = EDATA\EDATA.085
+    file[]: crc = 5a08a9e9; size =     81078; name = EDATA\EDATA.086
+    file[]: crc = ecd19d5a; size =     81078; name = EDATA\EDATA.087
+    file[]: crc = a32f407e; size =     81078; name = EDATA\EDATA.088
+    file[]: crc = 9ad06607; size =     81078; name = EDATA\EDATA.089
+    file[]: crc = 274851bb; size =     81078; name = EDATA\EDATA.090
+    file[]: crc = 503c0f14; size =     81078; name = EDATA\EDATA.091
+    file[]: crc = 9be1abc7; size =     81078; name = EDATA\EDATA.092
+    file[]: crc = 27e736aa; size =     81078; name = EDATA\EDATA.093
+    file[]: crc = 3b4739bf; size =     81078; name = EDATA\EDATA.094
+    file[]: crc = d753707a; size =     81078; name = EDATA\EDATA.095
+    file[]: crc = 8b14521f; size =     81078; name = EDATA\EDATA.096
+    file[]: crc = d8c1d7c9; size =     81078; name = EDATA\EDATA.097
+    file[]: crc = 9f58ddaa; size =     81078; name = EDATA\EDATA.098
+    file[]: crc = 034847f6; size =     81078; name = EDATA\EDATA.099
+    file[]: crc = 10707315; size =     81078; name = EDATA\EDATA.100
+    file[]: crc = ddbb6e95; size =     81078; name = EDATA\EDATA.101
+    file[]: crc = 73bd9a81; size =     81078; name = EDATA\EDATA.102
+    file[]: crc = ebddf614; size =     81078; name = EDATA\EDATA.103
+    file[]: crc = a2aaf0c0; size =     81078; name = EDATA\EDATA.104
+    file[]: crc = 4eaa51ec; size =     81078; name = EDATA\EDATA.105
+    file[]: crc = 7d9c6d69; size =     81078; name = EDATA\EDATA.106
+    file[]: crc = 99ca9f79; size =     81078; name = EDATA\EDATA.107
+    file[]: crc = ae270a38; size =     81078; name = EDATA\EDATA.108
+    file[]: crc = 1a8fdb18; size =     81078; name = EDATA\EDATA.109
+    file[]: crc = bdf4b022; size =     81078; name = EDATA\EDATA.110
+    file[]: crc = b84b0202; size =     81078; name = EDATA\EDATA.111
+    file[]: crc = f2db05d5; size =     81078; name = EDATA\EDATA.112
+    file[]: crc = 243b4ee8; size =     81078; name = EDATA\EDATA.113
+    file[]: crc = 1c28e30a; size =     81078; name = EDATA\EDATA.114
+    file[]: crc = 64752a04; size =     81078; name = EDATA\EDATA.115
+    file[]: crc = fc18a995; size =     81078; name = EDATA\EDATA.116
+    file[]: crc = 1bf02c09; size =     81078; name = EDATA\EDATA.117
+    file[]: crc = 50a2587c; size =     81078; name = EDATA\EDATA.118
+    file[]: crc = 53a0cc26; size =     81078; name = EDATA\EDATA.119
+    file[]: crc = 694328f3; size =     81078; name = EDATA\EDATA.120
+    file[]: crc = f10951c2; size =     81078; name = EDATA\EDATA.121
+    file[]: crc = 2f4a4193; size =     81078; name = EDATA\EDATA.122
+    file[]: crc = 86780a74; size =     81078; name = EDATA\EDATA.123
+    file[]: crc = 3c18eeb8; size =     81078; name = EDATA\EDATA.124
+    file[]: crc = 9a5b3575; size =     81078; name = EDATA\EDATA.125
+    file[]: crc = f93b3c84; size =     81078; name = EDATA\EDATA.126
+    file[]: crc = b74f8dea; size =     81078; name = EDATA\EDATA.127
+    file[]: crc = 26cb7b0f; size =     81080; name = EDATA\EDATA.128
+    file[]: crc = 8fb6b7ea; size =     81078; name = EDATA\EDATA.129
+    file[]: crc = dd3e07d2; size =     81078; name = EDATA\EDATA.130
+    file[]: crc = 73679e2e; size =     81078; name = EDATA\EDATA.131
+    file[]: crc = c2f9cc76; size =     81078; name = EDATA\EDATA.132
+    file[]: crc = da7ed3ab; size =     81078; name = EDATA\EDATA.133
+    file[]: crc = e825b494; size =     81078; name = EDATA\EDATA.134
+    file[]: crc = f6c3408f; size =     81078; name = EDATA\EDATA.135
+    file[]: crc = ebca670b; size =     81078; name = EDATA\EDATA.136
+    file[]: crc = 8ffdd584; size =     81078; name = EDATA\EDATA.137
+    file[]: crc = 7b9cac99; size =     81080; name = EDATA\EDATA.138
+    file[]: crc = 8043edb5; size =     81080; name = EDATA\EDATA.139
+    file[]: crc = 9f6767dd; size =     81078; name = EDATA\EDATA.140
+    file[]: crc = 559ea9ed; size =     81078; name = EDATA\EDATA.141
+    file[]: crc = b3e0b203; size =     81078; name = EDATA\EDATA.142
+    file[]: crc = 927b26ba; size =     81078; name = EDATA\EDATA.143
+    file[]: crc = 5b215ee4; size =     81078; name = EDATA\EDATA.146
+    file[]: crc = 03d2f652; size =     81078; name = EDATA\EDATA.148
+    file[]: crc = b44a4826; size =     81080; name = EDATA\EDATA.149
+    file[]: crc = 46cf9b9a; size =     81078; name = EDATA\EDATA.150
+    file[]: crc = 3c558fa9; size =     81080; name = EDATA\EDATA.151
+    file[]: crc = ed4a04d2; size =     81078; name = EDATA\EDATA.152
+    file[]: crc = e25458bd; size =     81078; name = EDATA\EDATA.153
+    file[]: crc = 110d2515; size =     81078; name = EDATA\EDATA.154
+    file[]: crc = 1a0dd6a9; size =     81078; name = EDATA\EDATA.155
+    file[]: crc = 4e3a7fad; size =     81078; name = EDATA\EDATA.156
+    file[]: crc = 13f9465d; size =     81078; name = EDATA\EDATA.157
+    file[]: crc = 600b8620; size =     81078; name = EDATA\EDATA.158
+    file[]: crc = 908146d4; size =     81078; name = EDATA\EDATA.160
+    file[]: crc = 47465622; size =     81078; name = EDATA\EDATA.161
+    file[]: crc = 1cf8083f; size =     81078; name = EDATA\EDATA.162
+    file[]: crc = 1f69154c; size =     81080; name = EDATA\EDATA.163
+    file[]: crc = 739ef2c9; size =     81080; name = EDATA\EDATA.164
+    file[]: crc = dab3bc56; size =     81078; name = EDATA\EDATA.166
+    file[]: crc = d45ca85f; size =     81078; name = EDATA\EDATA.167
+    file[]: crc = 87bdd0fe; size =     81078; name = EDATA\EDATA.168
+    file[]: crc = 502a4a89; size =     81078; name = EDATA\EDATA.169
+    file[]: crc = d0c595d9; size =     81078; name = EDATA\EDATA.170
+    file[]: crc = 463310ab; size =     81078; name = EDATA\EDATA.171
+    file[]: crc = 7067bba9; size =     81078; name = EDATA\EDATA.172
+    file[]: crc = e91351ae; size =     81078; name = EDATA\EDATA.173
+    file[]: crc = 8ab64652; size =     81078; name = EDATA\EDATA.174
+    file[]: crc = 325fd1d7; size =     81078; name = EDATA\EDATA.175
+    file[]: crc = d278762a; size =     81078; name = EDATA\EDATA.176
+    file[]: crc = 9bc226ef; size =     81078; name = EDATA\EDATA.177
+    file[]: crc = 8a7605aa; size =     81078; name = EDATA\EDATA.178
+    file[]: crc = 5117195a; size =     81078; name = EDATA\EDATA.179
+    file[]: crc = af0ede78; size =     81078; name = EDATA\EDATA.180
+    file[]: crc = 3b739df2; size =     81078; name = EDATA\EDATA.181
+    file[]: crc = c280cc87; size =     81078; name = EDATA\EDATA.182
+    file[]: crc = ade1c2cc; size =     81078; name = EDATA\EDATA.183
+    file[]: crc = 36e25adf; size =     81078; name = EDATA\EDATA.184
+    file[]: crc = c04c2538; size =     81078; name = EDATA\EDATA.185
+    file[]: crc = 690d1b60; size =     81078; name = EDATA\EDATA.186
+    file[]: crc = f95d9ef0; size =     81078; name = EDATA\EDATA.187
+    file[]: crc = d1a10ddd; size =     81078; name = EDATA\EDATA.188
+    file[]: crc = 2ee36461; size =     81078; name = EDATA\EDATA.189
+    file[]: crc = eaf6c862; size =     81078; name = EDATA\EDATA.190
+    file[]: crc = ef99413e; size =     81078; name = EDATA\EDATA.191
+    file[]: crc = cbecf286; size =     81078; name = EDATA\EDATA.192
+    file[]: crc = b6796ac4; size =       217; name = GDATA\ABDCMSTB.DAT
+    file[]: crc = a2eb12d1; size =       136; name = GDATA\ABODESD.DAT
+    file[]: crc = dbc112b9; size =        68; name = GDATA\ALLFACSD.DAT
+    file[]: crc = 01197406; size =       176; name = GDATA\AO.FDT
+    file[]: crc = e96342bb; size =       217; name = GDATA\ASSNMSTB.DAT
+    file[]: crc = a69612a1; size =       400; name = GDATA\BASICSD.DAT
+    file[]: crc = c2f7ac82; size =      3510; name = GDATA\C3POACT.SPT
+    file[]: crc = 4dc1f0fc; size =      6016; name = GDATA\CAPSHPSD.DAT
+    file[]: crc = c32f9deb; size =       128; name = GDATA\CMUNAFTB.DAT
+    file[]: crc = dac72b58; size =       512; name = GDATA\CMUNALTB.DAT
+    file[]: crc = e8887123; size =       260; name = GDATA\CMUNCRTB.DAT
+    file[]: crc = d52b0ea2; size =       176; name = GDATA\CMUNEFTB.DAT
+    file[]: crc = 06fbd6eb; size =       584; name = GDATA\CMUNEMTB.DAT
+    file[]: crc = 4fa4f493; size =       176; name = GDATA\CMUNHQTB.DAT
+    file[]: crc = 52577285; size =       116; name = GDATA\CMUNYVTB.DAT
+    file[]: crc = 8dff50c5; size =       105; name = GDATA\CSCRHTTB.DAT
+    file[]: crc = 0e9bb7ed; size =       376; name = GDATA\DEFFACSD.DAT
+    file[]: crc = c5d1262b; size =       185; name = GDATA\DIPLMSTB.DAT
+    file[]: crc = c1291608; size =       217; name = GDATA\DSSBMSTB.DAT
+    file[]: crc = 01197406; size =       176; name = GDATA\EO.FDT
+    file[]: crc = dab90836; size =       169; name = GDATA\ESCAPETB.DAT
+    file[]: crc = c1291608; size =       217; name = GDATA\ESPIMSTB.DAT
+    file[]: crc = 76c8b0b8; size =        80; name = GDATA\FACLCRTB.DAT
+    file[]: crc = 817f1f62; size =       164; name = GDATA\FACLHQTB.DAT
+    file[]: crc = 83e3d5fe; size =       249; name = GDATA\FDECOYTB.DAT
+    file[]: crc = 36c12c05; size =      1360; name = GDATA\FIGHTSD.DAT
+    file[]: crc = 9407b547; size =        64; name = GDATA\FLEETSD.DAT
+    file[]: crc = 1ec8c244; size =       249; name = GDATA\FOILTB.DAT
+    file[]: crc = 9e0e024f; size =      9406; name = GDATA\GNPRTB.DAT
+    file[]: crc = ca58436d; size =      3422; name = GDATA\IMP22ACT.SPT
+    file[]: crc = 5346fcad; size =       233; name = GDATA\INCTMSTB.DAT
+    file[]: crc = 7c5a1d52; size =       153; name = GDATA\INFORMTB.DAT
+    file[]: crc = a8b847cc; size =       352; name = GDATA\MANFACSD.DAT
+    file[]: crc = 26117a35; size =        88; name = GDATA\MANMGRSD.DAT
+    file[]: crc = d4ecdfea; size =      2816; name = GDATA\MISSNSD.DAT
+    file[]: crc = 5f755cdf; size =       904; name = GDATA\MJCHARSD.DAT
+    file[]: crc = b558f4c6; size =      8008; name = GDATA\MNCHARSD.DAT
+    file[]: crc = 3b144469; size =       128; name = GDATA\PROFACSD.DAT
+    file[]: crc = 18842134; size =       201; name = GDATA\RCRTMSTB.DAT
+    file[]: crc = c1291608; size =       217; name = GDATA\RESCMSTB.DAT
+    file[]: crc = 88a1b977; size =        89; name = GDATA\RESRCTB.DAT
+    file[]: crc = bfc4c784; size =       249; name = GDATA\RLEVADTB.DAT
+    file[]: crc = c1291608; size =       217; name = GDATA\SBTGMSTB.DAT
+    file[]: crc = 8d566e93; size =      2691; name = GDATA\SDPRTB.DAT
+    file[]: crc = 8da99cc3; size =       736; name = GDATA\SECTORSD.DAT
+    file[]: crc = 6907dc10; size =      1060; name = GDATA\SPECFCSD.DAT
+    file[]: crc = 5346fcad; size =       233; name = GDATA\SUBDMSTB.DAT
+    file[]: crc = abf7165f; size =       154; name = GDATA\SYFCCRTB.DAT
+    file[]: crc = f5aa43d1; size =       138; name = GDATA\SYFCRMTB.DAT
+    file[]: crc = a9b4a96c; size =      8816; name = GDATA\SYSTEMSD.DAT
+    file[]: crc = 83e3d5fe; size =       249; name = GDATA\TDECOYTB.DAT
+    file[]: crc = cd5a3e6b; size =       696; name = GDATA\TROOPSD.DAT
+    file[]: crc = ef608191; size =       160; name = GDATA\UNIQUESD.DAT
+    file[]: crc = 448813cb; size =        73; name = GDATA\UPRIS1TB.DAT
+    file[]: crc = 355a531a; size =        89; name = GDATA\UPRIS2TB.DAT
+    file[]: crc = f5111665; size =   2950688; name = MDATA\MDATA.000
+    file[]: crc = aea53180; size =  41311408; name = MDATA\MDATA.001
+    file[]: crc = 39d20545; size =  16990312; name = MDATA\MDATA.003
+    file[]: crc = f803990d; size =  21368852; name = MDATA\MDATA.004
+    file[]: crc = 4480477b; size =  21230876; name = MDATA\MDATA.005
+    file[]: crc = ba3070fb; size =   6513588; name = MDATA\MDATA.101
+    file[]: crc = 8cfe6300; size =  19754112; name = MDATA\MDATA.102
+    file[]: crc = 6aa4e932; size =  25807236; name = MDATA\MDATA.103
+    file[]: crc = b29fab0e; size =  16265268; name = MDATA\MDATA.104
+    file[]: crc = e060c962; size =  41974856; name = MDATA\MDATA.105
+    file[]: crc = 05c73805; size =  41212404; name = MDATA\MDATA.106
+    file[]: crc = 68fb9530; size =  49289816; name = MDATA\MDATA.107
+    file[]: crc = 2fa507c2; size =  35335912; name = MDATA\MDATA.108
+    file[]: crc = 38d7b5d0; size =  12884020; name = MDATA\MDATA.201
+    file[]: crc = 5da8ea60; size =   8238164; name = MDATA\MDATA.202
+    file[]: crc = eb2fd447; size =    779308; name = MDATA\MDATA.300
+    file[]: crc = d20a4e6f; size =   2566526; name = MDATA\MDATA.301
+    file[]: crc = b4b081da; size =   2438956; name = MDATA\MDATA.302
+    file[]: crc = 8d23b7c4; size =   2435116; name = MDATA\MDATA.303
+    file[]: crc = e7b6433e; size =   2599852; name = MDATA\MDATA.304
+    file[]: crc = 20afd66b; size =   1356972; name = MDATA\MDATA.305
+    file[]: crc = 8ff7881b; size =   3276844; name = MDATA\MDATA.306
+    file[]: crc = cd6e48e8; size =    649260; name = MDATA\MDATA.307
+    file[]: crc = c415195c; size =    649260; name = MDATA\MDATA.308
+    file[]: crc = fa75a853; size =   1380076; name = MDATA\MDATA.309
+    file[]: crc = ebe69976; size =   1056300; name = MDATA\MDATA.310
+    file[]: crc = 96950bcd; size =    825388; name = MDATA\MDATA.311
+    file[]: crc = 914c16bf; size =    697388; name = MDATA\MDATA.312
+    file[]: crc = 83d1d9a0; size =   1091372; name = MDATA\MDATA.313
+    file[]: crc = b5489714; size =    954108; name = MDATA\MDATA.314
+    file[]: crc = 2f97def6; size =   1065196; name = MDATA\MDATA.315
+end
+
+//
+// English v1.01 (upgraded)
+//
+game[pc-1.01-en-up]:
+    name = English v1.01 (upgraded)
+    imports = pc-1.0-en
+    file[]: crc = 5bf97cec; size =   2822656; name = REBEXE.EXE
+end
+
+//
+// English GOG
+//
+game[pc-1.01-en-gog]:
+    name = English v1.01 (GOG)
+    imports = pc-1.0-en
+    CDPATH = $(INSTALLROOT) // GOG requires files to be on a hard disk
+    file[]: crc = 9a5b2d6e; size =   2822656; name = REBEXE.EXE
+end
+
+//
+// Star Wars: Supremacy (UK)
+// English v1.01
+//
+game[pc-1.0-en-uk]:
+    name = English v1.0 (UK)
+    imports = pc-1.0-en
+    SUBTITLE = Supremacy
+    EXENAME = SUPREMACY
+    file[]: crc = 619a037e; size =   8328192; name = ALBRIEF.DLL
+    file[]: crc = f6a78d43; size =  17189376; name = ALSPRITE.DLL
+    file[]: crc = c4218e31; size =   2988544; name = COMMON.DLL
+    file[]: crc = f909aca8; size =   8608256; name = EMBRIEF.DLL
+    file[]: crc = 2a4b3ab1; size =  19405312; name = EMSPRITE.DLL
+    file[]: crc = 3071a975; size =     34816; name = ENCYBMAP.DLL
+    file[]: crc = eb6fc221; size =    145920; name = ENCYTEXT.DLL
+    file[]: crc = b919865b; size =   3039744; name = GOKRES.DLL
+    file[]: crc = d89b5c80; size =   2937588; name = MDATA\MDATA.000
+    file[]: crc = 104dcb2a; size =  50609684; name = MDATA\MDATA.001
+    file[]: crc = 99de32ee; size =    296448; name = REBDLOG.DLL
+    file[]: crc = c68e65ea; size =  30767616; name = STRATEGY.DLL
+    file[]: crc = 1cc64cde; size =   2811904; name = SUPREMACY.EXE; replace = REBEXE.EXE
+    file[]: crc = 2f8ff9c1; size =   7843840; name = TACTICAL.DLL
+    file[]: crc = 0bd02b25; size =     35840; name = TEXTCOMM.DLL
+    file[]: crc = 8ae9b897; size =    150528; name = TEXTSTRA.DLL
+    file[]: crc = 63e1e9c0; size =     34816; name = TEXTTACT.DLL
+    file[]: crc = 7a772a7f; size =   4914688; name = VOICEFXA.DLL
+    file[]: crc = eac45d1c; size =   4734976; name = VOICEFXE.DLL
+end
+
+//
+// English v1.01 (upgraded)
+//
+game[pc-1.01-en-uk-up]:
+    name = English v1.01 (UK, upgraded)
+    imports = pc-1.0-en-uk
+    file[]: crc = a0c79aa1; size =   2822656; name = SUPREMACY.EXE
+end
+
+//
+// French v1.01
+//
+game[pc-1.01-fr]:
+    name = French v1.01
+    imports = pc-1.0-en
+    file[]: crc = af8c74db; size =   8104448; name = ALBRIEF.DLL
+    file[]: crc = cbd1dbbd; size =  15927808; name = ALSPRITE.DLL
+    file[]: crc = 3e58793c; size =   8436224; name = EMBRIEF.DLL
+    file[]: crc = 1121bc56; size =  18014208; name = EMSPRITE.DLL
+    file[]: crc = c1e767b3; size =    162304; name = ENCYTEXT.DLL
+    file[]: crc = d89b5c80; size =   2937588; name = MDATA\MDATA.000
+    file[]: crc = 52009d81; size =  40929436; name = MDATA\MDATA.001
+    file[]: crc = 26043a68; size =   6194372; name = MDATA\MDATA.101
+    file[]: crc = 5c63d1dd; size =  18919452; name = MDATA\MDATA.102
+    file[]: crc = b787e2bf; size =  24816724; name = MDATA\MDATA.103
+    file[]: crc = 8fdf1b11; size =  15575620; name = MDATA\MDATA.104
+    file[]: crc = eb2248f6; size =  39221248; name = MDATA\MDATA.105
+    file[]: crc = dedc45d9; size =  32626140; name = MDATA\MDATA.106
+    file[]: crc = 9d9f123f; size =  43997812; name = MDATA\MDATA.107
+    file[]: crc = 6a870b66; size =  31751032; name = MDATA\MDATA.108
+    file[]: crc = 347f92bb; size =  12266888; name = MDATA\MDATA.201
+    file[]: crc = c161af1c; size =   7913784; name = MDATA\MDATA.202
+    file[]: crc = 734c9d52; size =    296960; name = REBDLOG.DLL
+    file[]: crc = 5bf97cec; size =   2822656; name = REBEXE.EXE
+    file[]: crc = 44f9d212; size =     36352; name = TEXTCOMM.DLL
+    file[]: crc = 2800f6ca; size =    171520; name = TEXTSTRA.DLL
+    file[]: crc = d9964796; size =     35840; name = TEXTTACT.DLL
+    file[]: crc = ae3d9920; size =   9107968; name = VOICEFXA.DLL
+    file[]: crc = bb774c1e; size =   9125376; name = VOICEFXE.DLL
+end
+
+//
+// German v1.01
+//
+game[pc-1.01-de]:
+    name = German v1.01
+    imports = pc-1.0-en
+    file[]: crc = 711745ff; size =   8354304; name = ALBRIEF.DLL
+    file[]: crc = 3d170fee; size =  16061952; name = ALSPRITE.DLL
+    file[]: crc = 7e29eb87; size =   8649216; name = EMBRIEF.DLL
+    file[]: crc = 790b49c8; size =  18710016; name = EMSPRITE.DLL
+    file[]: crc = 78f98155; size =    153088; name = ENCYTEXT.DLL
+    file[]: crc = bcb5312e; size =   2938880; name = MDATA\MDATA.000
+    file[]: crc = 000e1227; size =  43763712; name = MDATA\MDATA.001
+    file[]: crc = 3b5e1de7; size =  16992256; name = MDATA\MDATA.003
+    file[]: crc = 20b6c7f9; size =  21370880; name = MDATA\MDATA.004
+    file[]: crc = ac42d08f; size =  21231616; name = MDATA\MDATA.005
+    file[]: crc = a6483a15; size =   6187008; name = MDATA\MDATA.101
+    file[]: crc = 8ba159a3; size =  18931712; name = MDATA\MDATA.102
+    file[]: crc = 5b8e0354; size =  24805376; name = MDATA\MDATA.103
+    file[]: crc = a189bb95; size =  15597568; name = MDATA\MDATA.104
+    file[]: crc = 824a2cdd; size =  36825088; name = MDATA\MDATA.105
+    file[]: crc = c3e44023; size =  31731712; name = MDATA\MDATA.106
+    file[]: crc = c9009c97; size =  42690560; name = MDATA\MDATA.107
+    file[]: crc = 2cd12ad1; size =  32878592; name = MDATA\MDATA.108
+    file[]: crc = 8fa6b495; size =  12308480; name = MDATA\MDATA.201
+    file[]: crc = 0eabe36c; size =   7911424; name = MDATA\MDATA.202
+    file[]: crc = 21db24f3; size =    780288; name = MDATA\MDATA.300
+    file[]: crc = 36c312e1; size =   2568192; name = MDATA\MDATA.301
+    file[]: crc = 0c7c5d9e; size =   2439168; name = MDATA\MDATA.302
+    file[]: crc = 5d251dce; size =   2437120; name = MDATA\MDATA.303
+    file[]: crc = 92862311; size =   2600960; name = MDATA\MDATA.304
+    file[]: crc = 892d9587; size =   1357824; name = MDATA\MDATA.305
+    file[]: crc = 68e206da; size =   3278848; name = MDATA\MDATA.306
+    file[]: crc = 285f384d; size =    651264; name = MDATA\MDATA.307
+    file[]: crc = 29e29770; size =    651264; name = MDATA\MDATA.308
+    file[]: crc = f39fe318; size =   1380352; name = MDATA\MDATA.309
+    file[]: crc = bba72d56; size =   1056768; name = MDATA\MDATA.310
+    file[]: crc = 6af97249; size =    827392; name = MDATA\MDATA.311
+    file[]: crc = d5f8f19f; size =    698368; name = MDATA\MDATA.312
+    file[]: crc = be266353; size =   1091584; name = MDATA\MDATA.313
+    file[]: crc = c1e174cc; size =    954368; name = MDATA\MDATA.314
+    file[]: crc = 426f950e; size =   1067008; name = MDATA\MDATA.315
+    file[]: crc = 0c07ab23; size =    296960; name = REBDLOG.DLL
+    file[]: crc = 5bf97cec; size =   2822656; name = REBEXE.EXE
+    file[]: crc = 00b63821; size =     35840; name = TEXTCOMM.DLL
+    file[]: crc = 2b7ed805; size =    161792; name = TEXTSTRA.DLL
+    file[]: crc = 97721075; size =     35328; name = TEXTTACT.DLL
+    file[]: crc = af4f07ec; size =   9374208; name = VOICEFXA.DLL
+    file[]: crc = ff83b86b; size =   9084416; name = VOICEFXE.DLL
+end
+
+//
+// German GOG
+//
+game[pc-1.01-de-gog]:
+    name = German v1.01 (GOG)
+    imports = pc-1.01-de
+    CDPATH = $(INSTALLROOT) // GOG requires files to be on a hard disk
+    file[]: crc = 9a5b2d6e; size =   2822656; name = REBEXE.EXE
+end
+
+//
+// Italian v1.01
+//
+game[pc-1.01-it]:
+    name = Italian v1.01
+    imports = pc-1.0-en
+    file[]: crc = b85c9681; size =   8332288; name = ALBRIEF.DLL
+    file[]: crc = 5eddd6ec; size =  17166848; name = ALSPRITE.DLL
+    file[]: crc = 214a3185; size =   8613376; name = EMBRIEF.DLL
+    file[]: crc = 2e64c0ad; size =  19384320; name = EMSPRITE.DLL
+    file[]: crc = b473be14; size =    151552; name = ENCYTEXT.DLL
+    file[]: crc = d89b5c80; size =   2937588; name = MDATA\MDATA.000
+    file[]: crc = 5b542281; size =  45100076; name = MDATA\MDATA.001
+    file[]: crc = 238591ed; size =   6194336; name = MDATA\MDATA.101
+    file[]: crc = 5c02f179; size =  18945664; name = MDATA\MDATA.102
+    file[]: crc = 9d66ad5e; size =  24846020; name = MDATA\MDATA.103
+    file[]: crc = b92f41a9; size =  15596964; name = MDATA\MDATA.104
+    file[]: crc = 64a123cd; size =  38457208; name = MDATA\MDATA.105
+    file[]: crc = 4ec18d7e; size =  33623284; name = MDATA\MDATA.106
+    file[]: crc = 0f3101c7; size =  40386340; name = MDATA\MDATA.107
+    file[]: crc = 394f9bcf; size =  31997744; name = MDATA\MDATA.108
+    file[]: crc = 164fd624; size =  12334000; name = MDATA\MDATA.201
+    file[]: crc = ba7bbdbd; size =   7928736; name = MDATA\MDATA.202
+    file[]: crc = ff5e980b; size =    296448; name = REBDLOG.DLL
+    file[]: crc = 5bf97cec; size =   2822656; name = REBEXE.EXE
+    file[]: crc = 48accfeb; size =     35840; name = TEXTCOMM.DLL
+    file[]: crc = bdd7dfb9; size =    162816; name = TEXTSTRA.DLL
+    file[]: crc = f5d6ef03; size =     35328; name = TEXTTACT.DLL
+    file[]: crc = da4637c0; size =   9496576; name = VOICEFXA.DLL
+    file[]: crc = b462d8e4; size =   9421312; name = VOICEFXE.DLL
+end
+
+//
+// Spanish v1.01
+//
+game[pc-1.01-es]:
+    name = Spanish v1.01
+    imports = pc-1.0-en
+    file[]: crc = c48c4bdd; size =   8203264; name = ALBRIEF.DLL
+    file[]: crc = 09b6f456; size =  16450560; name = ALSPRITE.DLL
+    file[]: crc = 8beb0b34; size =   8462336; name = EMBRIEF.DLL
+    file[]: crc = e4572900; size =  18334208; name = EMSPRITE.DLL
+    file[]: crc = 6a753be2; size =    152064; name = ENCYTEXT.DLL
+    file[]: crc = d89b5c80; size =   2937588; name = MDATA\MDATA.000
+    file[]: crc = a1282ed1; size =  50327960; name = MDATA\MDATA.001
+    file[]: crc = b9c4ab44; size =   6150552; name = MDATA\MDATA.101
+    file[]: crc = 993642fc; size =  18937704; name = MDATA\MDATA.102
+    file[]: crc = db9f5950; size =  24916944; name = MDATA\MDATA.103
+    file[]: crc = 00af8e41; size =  15620584; name = MDATA\MDATA.104
+    file[]: crc = 960f2eb7; size =  38502084; name = MDATA\MDATA.105
+    file[]: crc = 4ca7dc37; size =  33441872; name = MDATA\MDATA.106
+    file[]: crc = 6c48dd63; size =  41119960; name = MDATA\MDATA.107
+    file[]: crc = fa070e7b; size =  31343992; name = MDATA\MDATA.108
+    file[]: crc = 97c7053f; size =  12406952; name = MDATA\MDATA.201
+    file[]: crc = eac004e7; size =   7955352; name = MDATA\MDATA.202
+    file[]: crc = 9d990b32; size =    296448; name = REBDLOG.DLL
+    file[]: crc = 5bf97cec; size =   2822656; name = REBEXE.EXE
+    file[]: crc = 96ebd004; size =     35840; name = TEXTCOMM.DLL
+    file[]: crc = 72177222; size =    161792; name = TEXTSTRA.DLL
+    file[]: crc = efb38931; size =     35328; name = TEXTTACT.DLL
+    file[]: crc = 6a0575a0; size =   8971776; name = VOICEFXA.DLL
+    file[]: crc = 62b57b4f; size =   8691712; name = VOICEFXE.DLL
+end
+
+//
+// Spanish GOG
+//
+game[pc-1.01-es-gog]:
+    name = Spanish v1.01 (GOG)
+    imports = pc-1.01-es
+    CDPATH = $(INSTALLROOT) // GOG requires files to be on a hard disk
+    file[]: crc = 9a5b2d6e; size =   2822656; name = REBEXE.EXE
+end
+
+//
+// autoinstall script for upgraders
+//
+script[autoinstall]:
+    condition = is_upgrader()
+    code = [[[$(CRLF)
+        if (!prop("noautoinstall"))
+        {
+            input_lockout(true);
+            wait("wintitle", "~LucasArts");   // info dialog
+            sleep(250); wincontrol_click(1);  // click ok
+            wait("wintitle", "~LucasArts");   // complete dialog
+            sleep(250); wincontrol_click(1);  // click ok
+            input_lockout(false);
+        }
+    ]]]
+end
+
+//
+// updater
+//
+upgrader[pc-1.01-upgrader]:
+    name = English 1.01 Updater
+    anchorfile = suprdme.txt
+    rootpath = C:\TEMP
+    launch = "$(rootpath)\Setup.exe"
+    upgradeids = pc-1.0-en, pc-1.0-en-uk
+    file[]: crc = 5bf97cec; size =   2822656; name = rebexe.exe
+    file[]: crc = 7c3deaf3; size =       566; name = rebrdme.txt
+    file[]: crc = c6da0e10; size =    158720; name = Setup.exe
+    file[]: crc = b0fce97c; size =       566; name = suprdme.txt
+end
+
+end

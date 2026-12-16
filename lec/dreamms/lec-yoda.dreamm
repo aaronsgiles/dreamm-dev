@@ -1,0 +1,266 @@
+//
+// Star Wars = Yoda Stories
+//
+desc[lec-yoda]:
+
+name = Yoda Stories
+icon = lec-yoda.png
+machine = pc
+osenv = windows
+rootpath = C:\Program Files\LucasArts\Yoda
+launch = "$(rootpath)\$(EXENAME)"
+EXENAME = yodesk.exe
+filter = lucasarts, puzzle, starwars
+wincrop = true
+
+//
+// filesystem
+//
+mount[]: vpath = C:\;         srcpath = $(ifsdeltapath); writable = true
+mount[]: vpath = $(rootpath); srcpath = $(ifsinstallpath)
+
+//
+// registry
+//
+REGISTRY = [[[$(CRLF)
+    REGEDIT4
+    [HKEY_LOCAL_MACHINE\SOFTWARE\LucasArts Entertainment Company\Yoda Stories\1.0]
+    "Install Path"="$$(rootpath)"
+]]]
+
+//
+// initialization script
+//
+script[init]:
+    code = [[[$(CRLF)
+        winregistry_import_raw("$$(REGISTRY)");
+    ]]]
+end
+
+//
+// fragment containing sound effects
+//
+fragment[sfx]:
+    file[]: crc = 8f273311; size =      3494; name = sfx\armed.wav
+    file[]: crc = 20a7032c; size =      7132; name = sfx\armforce.wav
+    file[]: crc = bcdfe772; size =     10668; name = sfx\banghuge.wav
+    file[]: crc = fa0f8883; size =      8128; name = sfx\banglrg.wav
+    file[]: crc = a0ddad85; size =      6804; name = sfx\bangmed.wav
+    file[]: crc = 2617e3fd; size =      5908; name = sfx\blaster.wav
+    file[]: crc = fd41b446; size =      2540; name = sfx\bleepsml.wav
+    file[]: crc = f21c9ab2; size =      1964; name = sfx\blip.wav
+    file[]: crc = 9f22b1d1; size =      6526; name = sfx\bong.wav
+    file[]: crc = be8563c5; size =      8046; name = sfx\buzzhigh.wav
+    file[]: crc = 3c1b0f83; size =      6370; name = sfx\buzzlow.wav
+    file[]: crc = fc34c7bd; size =      7380; name = sfx\buzzmed.wav
+    file[]: crc = fe6b6fc3; size =    147092; name = sfx\cantina.wav
+    file[]: crc = b741c127; size =      3418; name = sfx\chestlrg.wav
+    file[]: crc = fce7737e; size =      3294; name = sfx\chestsml.wav
+    file[]: crc = 14278420; size =      7144; name = sfx\chirp.wav
+    file[]: crc = b58a95cf; size =      6394; name = sfx\crash.wav
+    file[]: crc = 06b12f81; size =      7986; name = sfx\doorelec.wav
+    file[]: crc = 9e3d9638; size =      6360; name = sfx\doorpnum.wav
+    file[]: crc = c4bff67a; size =      2272; name = sfx\eep.wav
+    file[]: crc = f31f045d; size =     80148; name = sfx\emptheme.wav
+    file[]: crc = bf48d829; size =    127518; name = sfx\flourish.wav
+    file[]: crc = e67c045d; size =      8108; name = sfx\force.wav
+    file[]: crc = 65542d08; size =     11956; name = sfx\grenade.wav
+    file[]: crc = f7e7d605; size =      9932; name = sfx\hugedoor.wav
+    file[]: crc = faf1fb0e; size =      2856; name = sfx\hurt.wav
+    file[]: crc = bdcb5a58; size =      6738; name = sfx\impblst.wav
+    file[]: crc = 292295fb; size =      8420; name = sfx\locator.wav
+    file[]: crc = 15bdd42c; size =      2850; name = sfx\mapcls.wav
+    file[]: crc = 52d03db3; size =      3908; name = sfx\moverock.wav
+    file[]: crc = 100237df; size =    127532; name = sfx\mystery.wav
+    file[]: crc = 642803ac; size =      2668; name = sfx\nogo.wav
+    file[]: crc = e0e221eb; size =    522924; name = sfx\opening.wav
+    file[]: crc = 0daeefc9; size =      5908; name = sfx\pistol.wav
+    file[]: crc = 8dd35fe1; size =      6100; name = sfx\push.wav
+    file[]: crc = a46cdc8c; size =      8452; name = sfx\r2d2-1.wav
+    file[]: crc = 3707a43a; size =     11072; name = sfx\r2d2-2.wav
+    file[]: crc = 5fab4e36; size =     15378; name = sfx\riflblst.wav
+    file[]: crc = f0e5a5d6; size =      7792; name = sfx\rifle.wav
+    file[]: crc = f21fc738; size =      5260; name = sfx\saber.wav
+    file[]: crc = 3cda983d; size =      6446; name = sfx\saberout.wav
+    file[]: crc = 71b2f376; size =      7130; name = sfx\saberswg.wav
+    file[]: crc = e560e544; size =      6082; name = sfx\schwing.wav
+    file[]: crc = de5829dd; size =      2468; name = sfx\shpoonk.wav
+    file[]: crc = a00e851e; size =     11920; name = sfx\speeder.wav
+    file[]: crc = e0e974ca; size =      7948; name = sfx\splash.wav
+    file[]: crc = 3213125c; size =      2380; name = sfx\switch-1.wav
+    file[]: crc = c69fb29e; size =      4976; name = sfx\switch-2.wav
+    file[]: crc = 47a77c77; size =      3810; name = sfx\switch-3.wav
+    file[]: crc = a6b46c51; size =      2750; name = sfx\switch-4.wav
+    file[]: crc = e028d69b; size =      4820; name = sfx\switch-5.wav
+    file[]: crc = 50111016; size =      6022; name = sfx\switch-6.wav
+    file[]: crc = 3213125c; size =      2380; name = sfx\switch-7.wav
+    file[]: crc = e5322fc0; size =      4420; name = sfx\switch-8.wav
+    file[]: crc = a2349528; size =     15102; name = sfx\tieby.wav
+    file[]: crc = cdf7ae94; size =     10040; name = sfx\transprt.wav
+    file[]: crc = 70e4b2b3; size =     14444; name = sfx\truckin.wav
+    file[]: crc = 99a0590b; size =     19148; name = sfx\truckout.wav
+    file[]: crc = c93b4a08; size =    402972; name = sfx\tryagain.wav
+    file[]: crc = 31fb7668; size =     17146; name = sfx\vader.wav
+    file[]: crc = caaf1d19; size =      6490; name = sfx\walker.wav
+    file[]: crc = 9c5bc75c; size =     11948; name = sfx\wookie.wav
+    file[]: crc = ac137c74; size =     16524; name = sfx\xwingby.wav
+    file[]: crc = 00a771ff; size =     16406; name = sfx\xwingin.wav
+    file[]: crc = b6639f2e; size =     20918; name = sfx\xwingout.wav
+    file[]: crc = 5ecc382a; size =    205650; name = sfx\youwin.wav
+end
+
+//
+// English 1997-02-14
+// Site for detailed info = https://github.com/LeonisX/yoda-stories-translation-tool/blob/main/documents/summary.md
+//
+game[pc-en-970214]:
+    name = English 1997-02-14
+    anchorfile = yodesk.exe
+    imports = sfx
+    file[]: crc = 822229fa; size =      1159; name = Yodesk.cnt
+    file[]: crc = 1a8764fb; size =   4601994; name = yodesk.dta
+    file[]: crc = 7e7250c9; size =    454656; name = Yodesk.exe
+    file[]: crc = 1a0e11ec; size =     98247; name = Yodesk.hlp
+    file[]: crc = 97f738d1; size =    326656; name = MSVCRT40.DLL
+    file[]:                                   name = wavmix32.dll
+end
+
+//
+// English 1997-02-18
+// This is version 1.1 according to site above
+//
+game[pc-en-970218]:
+    name = English 1997-02-18
+    imports = pc-en-970214
+    file[]: crc = b4e9d59f; size =    454656; name = Yodesk.exe
+    file[]: crc = b0fe9c2a; size =   4602236; name = yodesk.dta
+end
+
+//
+// English 1997-02-18 (Behind the Magic version)
+// This is version 1.2 according to site above
+//
+game[pc-en-970218-btm]:
+    name = English 1997-02-18 (Behind the Magic version)
+    imports = pc-en-970218
+    file[]: crc = 1ff48fc6; size =      1203; name = Yodesk.cnt
+    file[]: crc = 6b79555b; size =   4603252; name = yodesk.dta
+    file[]: crc = d5629eb3; size =     55722; name = Yodesk.hlp
+end
+
+//
+// French
+//
+game[pc-fr]:
+    name = French
+    anchorfile = yodesk.exe
+    imports = sfx
+    file[]: crc = 65600d67; size =      1210; name = Yodesk.cnt
+    file[]: crc = 1d3b09fc; size =   4642599; name = yodesk.dta
+    file[]: crc = 7cab4a78; size =    458240; name = Yodesk.exe
+    file[]: crc = d62965b2; size =     99489; name = Yodesk.hlp
+    file[]: crc = 97f738d1; size =    326656; name = MSVCRT40.DLL
+    file[]:                                   name = wavmix32.dll
+end
+
+//
+// German
+//
+game[pc-de]:
+    name = German
+    anchorfile = yodesk.exe
+    imports = sfx
+    file[]: crc = 47bc474c; size =      1127; name = Yodesk.cnt
+    file[]: crc = e7db255d; size =   4626222; name = yodesk.dta
+    file[]: crc = 3ad6ef74; size =    455680; name = Yodesk.exe
+    file[]: crc = 68f23e02; size =     96176; name = Yodesk.hlp
+    file[]: crc = 97f738d1; size =    326656; name = MSVCRT40.DLL
+    file[]:                                   name = wavmix32.dll
+end
+
+//
+// Italian
+//
+game[pc-it]:
+    name = Italian
+    anchorfile = yodesk.exe
+    imports = sfx
+    file[]: crc = 2405bca4; size =      1308; name = Yodesk.cnt
+    file[]: crc = e196f1be; size =   4624421; name = yodesk.dta
+    file[]: crc = 50a8c77e; size =    455680; name = Yodesk.exe
+    file[]: crc = e164fa13; size =     96276; name = Yodesk.hlp
+    file[]: crc = 97f738d1; size =    326656; name = MSVCRT40.DLL
+    file[]:                                   name = wavmix32.dll
+end
+
+//
+// Spanish
+//
+game[pc-es]:
+    name = Spanish
+    anchorfile = yodesk.exe
+    imports = sfx
+    file[]: crc = 4ef34f84; size =      1376; name = Yodesk.cnt
+    file[]: crc = a0ce2095; size =   4621935; name = yodesk.dta
+    file[]: crc = 82cfc2e8; size =    456704; name = Yodesk.exe
+    file[]: crc = d77a08de; size =     99641; name = Yodesk.hlp
+    file[]: crc = 97f738d1; size =    326656; name = MSVCRT40.DLL
+    file[]:                                   name = wavmix32.dll
+end
+
+//
+// Portuguese (Brazil)
+//
+game[pc-pt]:
+    name = Portuguese (Brazil)
+    anchorfile = yodesk.exe
+    imports = sfx
+    file[]: crc = 08a023bf; size =      1325; name = Yodesk.cnt
+    file[]: crc = 2180282a; size =   4639150; name = yodesk.dta
+    file[]: crc = ac18d97b; size =    456704; name = Yodesk.exe
+    file[]: crc = e9ddc1c7; size =     92417; name = Yodesk.hlp
+    file[]: crc = 97f738d1; size =    326656; name = MSVCRT40.DLL
+    file[]:                                   name = wavmix32.dll
+end
+
+//
+// Japanese
+//
+game[pc-jp]:
+    name = Japanese
+    anchorfile = yodesk.exe
+    locale = ja-jp
+    imports = sfx
+    file[]: crc = 5ac79b1a; size =      1300; name = Yodesk.cnt
+    file[]: crc = fe515426; size =   4609633; name = yodesk.dta
+    file[]: crc = c2bca5b5; size =    448512; name = Yodesk.exe
+    file[]: crc = ea192d6c; size =     92046; name = Yodesk.hlp
+    file[]: crc = 97f738d1; size =    326656; name = MSVCRT40.DLL
+    file[]:                                   name = wavmix32.dll
+end
+
+//
+// English Demo
+//
+// Sources:
+//   Redump: LucasArts Super Sampler 2 (USA)
+//   Redump: LucasArts Super Sampler, The (USA) (1997)
+//   Redump: PC Games Sonderheft 1-99 (Germany) (Best of Star Wars)
+//   Redump: Shamrock's Fall '97 CD-ROM (USA)
+//   Archive.org: PC Gamer Issue 66 - Star Wars, https://archive.org/details/pc-gamer-issue-66-star-wars
+//   Archive.org: PC Games Best of Star Wars, https://archive.org/details/BestOfStarWars
+//
+demo[pc-demo-en]:
+    name = English Demo
+    anchorfile = yodademo.exe
+    imports = sfx
+    EXENAME = yodademo.exe
+    file[]: crc = 4ad26d59; size =       800; name = YodaDemo.cnt
+    file[]: crc = f9543f00; size =   4587113; name = YodaDemo.dta
+    file[]: crc = e89d0eb1; size =    454144; name = YodaDemo.exe
+    file[]: crc = 6254749b; size =     83339; name = YodaDemo.hlp
+    file[]: crc = 97f738d1; size =    326656; name = MSVCRT40.DLL
+    file[]:                                   name = wavmix32.dll
+end
+
+end

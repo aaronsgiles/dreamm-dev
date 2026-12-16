@@ -1,0 +1,685 @@
+//
+// Maniac Mansion
+//
+desc[lec-maniac]:
+
+name = Maniac Mansion
+icon = lec-maniac.png
+machine = pc
+osenv = dos
+mips = $(MIPS_286_10)
+ramkb = 1024
+rootpath = C:\MANIAC
+launch = $(rootpath)\$(EXENAME).EXE$(DEMOMODE) p
+EXENAME = maniac
+ENHANCED = false
+BROKENVGA = false
+DEMOMODE = $(NULL)
+filter = lucasfilm, adventure
+
+//
+// filesystem
+//
+mount[]: vpath = C:\;         srcpath = $(ifsdeltapath); writable = true
+mount[]: vpath = $(rootpath); srcpath = $(ifsinstallpath)
+
+//
+// graphics configuration (original)
+//
+COMPOSITE = OFF
+config[ographics]:
+    condition = !$(ENHANCED)
+    title = Graphics Configuration
+    option[hercules]: name = $(HERCULES_NAME);      videohw = hercules; CPID = ORG_HERC; VIDEO_CONFIG = HERC
+    option[cga]:      name = $(CGA_NAME);           videohw = cga;      CPID = ORG_XGA;  VIDEO_CONFIG = CGA
+    option[cgacomp]:  name = $(CGA_COMPOSITE_NAME); videohw = cga;      CPID = ORG_XGA;  VIDEO_CONFIG = CGA; COMPOSITE = ON; composite = newcga
+    option[tandy]:    name = $(TVIDEO_NAME);        videohw = cga;      CPID = ORG_XGA;  VIDEO_CONFIG = TANDY; machine = tandy; condition = !$(BROKENVGA)
+    option[ega]:      name = $(EGA_NAME);           videohw = ega;      CPID = ORG_XGA;  VIDEO_CONFIG = EGA; priority = 2; condition = !$(BROKENVGA)
+    option[mcga]:     name = $(MCGA_NAME);          videohw = mcga;     CPID = ORG_XGA;  VIDEO_CONFIG = MCGA; priority = 1
+    option[vga]:      name = $(VGA_NAME);           videohw = vga;      CPID = ORG_XGA;  VIDEO_CONFIG = VGA; condition = !$(BROKENVGA)
+end
+
+//
+// graphics configuration (enhanced)
+//
+config[egraphics]:
+    condition = $(ENHANCED)
+    title = Graphics Configuration
+    option[hercules]: name = $(HERCULES_NAME);      videohw = hercules; CPID = ENH_HERC; VIDEO_CONFIG = HERC
+    option[cga]:      name = $(CGA_NAME);           videohw = cga;      CPID = ENH_XGA;  VIDEO_CONFIG = CGA
+    option[tandy]:    name = $(TVIDEO_NAME);        videohw = cga;      CPID = ENH_XGA;  VIDEO_CONFIG = TANDY; machine = tandy
+    option[ega]:      name = $(EGA_NAME);           videohw = ega;      CPID = ENH_XGA;  VIDEO_CONFIG = EGA; priority = 2
+    option[mcga]:     name = $(MCGA_NAME);          videohw = mcga;     CPID = ENH_XGA;  VIDEO_CONFIG = MCGA; priority = 1
+    option[vga]:      name = $(VGA_NAME);           videohw = vga;      CPID = ENH_XGA;  VIDEO_CONFIG = VGA
+end
+
+//
+// sound configuration
+//
+config[sound]:
+    title = Sound Configuration
+    option[speaker]: name = $(SPEAKER_NAME); audiohw = speaker
+    option[tandy]:   name = $(TAUDIO_NAME);  audiohw = speaker; machine = tandy; priority = 1; condition = "$(COMPOSITE)"=="OFF"
+end
+
+//
+// demo mode
+//
+config[demo]:
+    title = Demo Mode
+    condition = !$(ENHANCED) && !is_demo()
+    option[yes]: name = Enabled;  DEMOMODE = $(SPACE)demo
+    option[no]:  name = Disabled; DEMOMODE = $(NULL); priority = 1
+end
+
+//
+// idle catchers
+//
+idle[]: match = a1(2)|8bc8|d1e0|03c1|a3(2)|3906(2)|77ee
+idle[]: match = e8(2)|a3(2)|3d2000|75f5                                         // pause
+idle[]: match = a1(2)|d1e8|d1e8|a3(2)|803e(2)00|7406(6)|a1(2)|3906(2)|72&fa.e0  // enhanced
+idle[]: match = a1(2)|050300|3b06(2)|77f4                                       // enhanced
+idle[]: match = e8(2)|a3(2)|3d2000|75f5                                         // enhanced pause
+
+//
+// initialization script
+//
+script[init]:
+    code = [[[$(CRLF)
+        file_save("$$(rootpath)\\PREFS", "MOUSE ON$(CRLF)$(VIDEO_CONFIG) ON$(CRLF)COMPOSITE $(COMPOSITE)$(CRLF)");
+    ]]]
+end
+
+//
+// copy protection
+//
+
+// keypad regions
+KEYPAD_MATCH_RGN = $(KEYPAD_MATCH_RGN_$(CPID))
+KEYPAD_MATCH_RGN_ORG_HERC = BeOJNnSxe
+KEYPAD_MATCH_RGN_ORG_XGA  = BaAK4kNtc
+KEYPAD_MATCH_RGN_ENH_HERC = BbYJYkuv0
+KEYPAD_MATCH_RGN_ENH_XGA  = BaAK4kNsK
+
+// keypad fingerprints
+KEYPAD_MATCH_FP = [[[,
+    sY5RGetT8BH1e6qLQ8##SQz1vTe#n5Nd746MbPpsx#@SiEv5#k0ihS // original Hercules
+    T8Gs#dqlcv31ZnJS8@fpW#D2v9@nj5X3kTuPuD0wp#uFrF751Uc35Q // original CGA
+    SGEtmejjZcn1sER4c8aTdaz1znWQX5tf1@SMmTL25#q3dN@5FWAlxT // original CGA composite
+    cT63OWNLbun9CuXbU0Mm03jyfafvXxXe9mCLWvidl#N6hkXxC@1KlU // original Tandy
+    aUDV#WUAkSr9Zne#c0T23nryAU5G@xgwJD2Ldk755#YSW8bxxxYopU // original EGA/MCGA/VGA
+    ci3KWe2muoj1sGm608Hdcor1STb4r5c0h2OMaHMtN#gvecj5lLYuRT // enhanced Hercules (early release)
+    YEFA2eaS5@z1tz9LU8KKE4n1VEwHT5WL7E2MfXXVF#G@YsT5AY7T9T // enhanced Hercules (later releases)
+    AR@cCfq4L8T2DLnSU9sPzy32L6Cqz694to#PszXCt#83mjT60#g#tT // enhanced CGA (early release)
+    qVBUieE2w5r3hVaZA8mTwqv1p#nNT7xLWFyMkkkUN9E1hMf71mIKlQ // enhanced CGA (later releases)
+    #byASfYvWhnyKfTyw9wswi3yWhsub#C8UrCLvnYCZ4yiHdj#atEupV // enhanced Tandy/EGA/MCGA/VGA (early release)
+    QaFyOexzAdTzKKiQk8GVGD7zw2d2L@s2kW6KuN3Nt5U12Fz@PtBr5U // enhanced Tandy/EGA/MCGA/VGA (later releases)
+]]]
+
+// magic values used in CP calculation
+CPMAGIC1 = 19
+CPMAGIC2 = 13
+CPINVERT = (substr("$(CPID)", 0, 3) == "ORG")
+CPPOSFUNC = [[[$(CRLF)
+    func code_to_pos(code)
+    {
+        x = 288 + 48 * (code % 2);
+        y = 38 + 16 * (code / 2);
+        return x + y * 1024;
+    }
+]]]
+
+$(include cp-maniac-zak.inc)
+
+//
+// English Original
+//
+game[pc-orig-en]:
+    name = English Original
+    anchorfile = 21.LFL
+    file[]: crc = 8610c3c8; size =     70389; name = MANIAC.EXE
+    file[]: crc = 6d5aa540; size =      1972; name = 00.LFL
+    file[]: crc = 47506d57; size =      8290; name = 01.LFL
+    file[]: crc = 95d14e53; size =      2527; name = 02.LFL
+    file[]: crc = 84dcae0b; size =      3940; name = 03.LFL
+    file[]: crc = 236e7ac2; size =      4125; name = 04.LFL
+    file[]: crc = 2ef106cf; size =      8944; name = 05.LFL
+    file[]: crc = 2c90fc18; size =      3249; name = 06.LFL
+    file[]: crc = b4c44289; size =      5350; name = 07.LFL
+    file[]: crc = d88d3af9; size =      4998; name = 08.LFL
+    file[]: crc = 65072ac5; size =      2477; name = 09.LFL
+    file[]: crc = cfa49691; size =      3628; name = 10.LFL
+    file[]: crc = a537df5c; size =      4091; name = 11.LFL
+    file[]: crc = ce4b46ee; size =      4253; name = 12.LFL
+    file[]: crc = 0c2837d1; size =      4126; name = 13.LFL
+    file[]: crc = 92c4f8e2; size =      2153; name = 14.LFL
+    file[]: crc = ef355712; size =      2607; name = 15.LFL
+    file[]: crc = 9146acb7; size =      4888; name = 16.LFL
+    file[]: crc = d82ed42b; size =      8462; name = 17.LFL
+    file[]: crc = 41c35c61; size =      5867; name = 18.LFL
+    file[]: crc = eeeac2f1; size =      5184; name = 19.LFL
+    file[]: crc = 49458249; size =      4803; name = 20.LFL
+    file[]: crc = 0530a0f6; size =      4350; name = 21.LFL
+    file[]: crc = bc3394a3; size =      3352; name = 22.LFL
+    file[]: crc = 09ec3324; size =      1990; name = 23.LFL
+    file[]: crc = 0367e346; size =      4343; name = 24.LFL
+    file[]: crc = c6c7f9ea; size =      3336; name = 25.LFL
+    file[]: crc = 7939be58; size =      7457; name = 26.LFL
+    file[]: crc = e40f9d71; size =      4576; name = 27.LFL
+    file[]: crc = 2e0b0971; size =      2653; name = 28.LFL
+    file[]: crc = eaedb7ed; size =      3522; name = 29.LFL
+    file[]: crc = 40e914d4; size =     10569; name = 30.LFL
+    file[]: crc = f38ab66a; size =      6191; name = 31.LFL
+    file[]: crc = 9a8347bc; size =      3903; name = 32.LFL
+    file[]: crc = 7f40d34e; size =     14613; name = 33.LFL
+    file[]: crc = 57cd1c80; size =      2441; name = 34.LFL
+    file[]: crc = 96a96a4d; size =      1822; name = 35.LFL
+    file[]: crc = b3e3e215; size =      1976; name = 36.LFL
+    file[]: crc = d596711a; size =      4232; name = 37.LFL
+    file[]: crc = c0874144; size =      4616; name = 38.LFL
+    file[]: crc = 24043622; size =      1247; name = 39.LFL
+    file[]: crc = 9e869963; size =      2613; name = 40.LFL
+    file[]: crc = e9d43144; size =      7544; name = 41.LFL
+    file[]: crc = f8ea45e1; size =      3164; name = 42.LFL
+    file[]: crc = c2079ff9; size =      1774; name = 43.LFL
+    file[]: crc = b2a05bc8; size =      9617; name = 44.LFL
+    file[]: crc = 9a41a8e2; size =     10986; name = 45.LFL
+    file[]: crc = 70168205; size =      2310; name = 46.LFL
+    file[]: crc = 921fba59; size =      3006; name = 47.LFL
+    file[]: crc = 377f5d45; size =      2009; name = 48.LFL
+    file[]: crc = d3182d0f; size =      1909; name = 49.LFL
+    file[]: crc = 1b88a699; size =      1589; name = 50.LFL
+    file[]: crc = dfdc0354; size =      3831; name = 51.LFL
+    file[]: crc = 06bffec2; size =      1763; name = 52.LFL
+end
+
+//
+// English Original (DOTT EXE)
+//
+game[pc-orig-en-dott]:
+    name = English Original (DOTT EXE)
+    imports = pc-orig-en
+    BROKENVGA = true
+    file[]: crc = 6d982a96; size =     63647; name = MANIAC.EXE
+end
+
+//
+// English Enhanced 1989-08-03 (1x720k Floppy)
+//
+game[pc-enh-890803-en-1x720k]:
+    name = English Enhanced 1989-08-03 (1×720k Floppy)
+    ENHANCED = true
+    anchorfile = 21.LFL
+    file[]: crc = b2199b55; size =     72899; name = MANIAC.EXE
+    file[]: crc = 03fa0abb; size =      1988; name = 00.LFL
+    file[]: crc = cca5b31c; size =     20833; name = 01.LFL
+    file[]: crc = b826fcf7; size =      5103; name = 02.LFL
+    file[]: crc = 706fd455; size =     11332; name = 03.LFL
+    file[]: crc = 91704146; size =     23596; name = 04.LFL
+    file[]: crc = ea6c76e4; size =     13931; name = 05.LFL
+    file[]: crc = 4d8c00c3; size =     13210; name = 06.LFL
+    file[]: crc = a63eeaa3; size =      9999; name = 07.LFL
+    file[]: crc = 70ed76be; size =     12069; name = 08.LFL
+    file[]: crc = a368a6a7; size =      6875; name = 09.LFL
+    file[]: crc = d74e7fbc; size =      9708; name = 10.LFL
+    file[]: crc = cb633b72; size =     12199; name = 11.LFL
+    file[]: crc = 8958f7ff; size =     21208; name = 12.LFL
+    file[]: crc = b79c4ae0; size =     16369; name = 13.LFL
+    file[]: crc = 35137172; size =      4966; name = 14.LFL
+    file[]: crc = 9dfaa84d; size =      5781; name = 15.LFL
+    file[]: crc = 6e205f2f; size =     12192; name = 16.LFL
+    file[]: crc = a431c907; size =      7850; name = 17.LFL
+    file[]: crc = 4662d111; size =     11656; name = 18.LFL
+    file[]: crc = a2279a44; size =     11990; name = 19.LFL
+    file[]: crc = 0ce91f7d; size =      9461; name = 20.LFL
+    file[]: crc = 822378f9; size =      6063; name = 21.LFL
+    file[]: crc = 49aedf85; size =      7355; name = 22.LFL
+    file[]: crc = e28c4ce9; size =      3543; name = 23.LFL
+    file[]: crc = 75074293; size =      9989; name = 24.LFL
+    file[]: crc = 585b02ff; size =      7082; name = 25.LFL
+    file[]: crc = 78212811; size =     17456; name = 26.LFL
+    file[]: crc = fafc11b3; size =     14373; name = 27.LFL
+    file[]: crc = 6ccb5663; size =      4672; name = 28.LFL
+    file[]: crc = fdd6b9f9; size =     22429; name = 29.LFL
+    file[]: crc = e3b58436; size =     21912; name = 30.LFL
+    file[]: crc = 9003e742; size =     15006; name = 31.LFL
+    file[]: crc = e104c7c4; size =      7656; name = 32.LFL
+    file[]: crc = 3eeb63a2; size =     11699; name = 33.LFL
+    file[]: crc = be065b41; size =      4994; name = 34.LFL
+    file[]: crc = 206d4e08; size =     10849; name = 35.LFL
+    file[]: crc = 0a6e7c86; size =      7534; name = 36.LFL
+    file[]: crc = 78940444; size =     17128; name = 37.LFL
+    file[]: crc = d2ce57d2; size =     19278; name = 38.LFL
+    file[]: crc = 2e496f59; size =      2518; name = 39.LFL
+    file[]: crc = 5b53e5f1; size =      5177; name = 40.LFL
+    file[]: crc = 630a2cf2; size =      5564; name = 41.LFL
+    file[]: crc = a04094aa; size =      6625; name = 42.LFL
+    file[]: crc = e02b7d94; size =      3038; name = 43.LFL
+    file[]: crc = d27491c8; size =     25508; name = 44.LFL
+    file[]: crc = fea89761; size =     16209; name = 45.LFL
+    file[]: crc = 2ecc4c9f; size =      4539; name = 46.LFL
+    file[]: crc = 8dc884b1; size =     14190; name = 47.LFL
+    file[]: crc = ddb2626f; size =      4050; name = 48.LFL
+    file[]: crc = 3f7d2b1e; size =      4710; name = 49.LFL
+    file[]: crc = 4a0753e8; size =      6325; name = 50.LFL
+    file[]: crc = 9edf77c0; size =      8840; name = 51.LFL
+    file[]: crc = 978ddc33; size =      4014; name = 52.LFL
+    file[]: crc = 0c0e08e9; size =     12995; name = 53.LFL
+end
+
+//
+// English Enhanced 1989-08-03 (2x360k Floppy)
+//
+game[pc-enh-890803-en-2x360k]:
+    name = English Enhanced 1989-08-03 (2×360k Floppy)
+    imports = pc-enh-890803-en-1x720k
+    file[]: crc = 620425f5; size =      1988; name = 00.LFL
+end
+
+//
+// English Enhanced 1989-10-31 (1x720k Floppy)
+//
+game[pc-enh-891031-en-1x720k]:
+    name = English Enhanced 1989-10-31 (1×720k Floppy)
+    imports = pc-enh-890803-en-1x720k
+    file[]: crc = 9be3c79b; size =      1988; name = 00.LFL
+    file[]: crc = 60d77cb1; size =      6871; name = 09.LFL
+    file[]: crc = 7c7960d0; size =     10342; name = 17.LFL
+    file[]: crc = bc81b99c; size =     11656; name = 18.LFL
+    file[]: crc = 54847759; size =     11990; name = 19.LFL
+    file[]: crc = 9feda81e; size =     24719; name = 30.LFL
+    file[]: crc = bf91f724; size =      6625; name = 42.LFL
+    file[]: crc = a67f7f5a; size =      3038; name = 43.LFL
+    file[]: crc = d1902b3e; size =     25510; name = 44.LFL
+    file[]: crc = 12f6ecc0; size =     16172; name = 45.LFL
+    file[]: crc = 2370ae23; size =      4607; name = 46.LFL
+    file[]: crc = 7c964c82; size =     14239; name = 47.LFL
+    file[]: crc = fa9932e0; size =      8753; name = 51.LFL
+    file[]: crc = 66d42dc2; size =     12995; name = 53.LFL
+end
+
+//
+// English Enhanced 1989-10-31 (2x360k Floppy)
+//
+game[pc-enh-891031-en-2x360k]:
+    name = English Enhanced 1989-10-31 (2×360k Floppy)
+    imports = pc-enh-891031-en-1x720k
+    file[]: crc = 5af93fe4; size =      1988; name = 00.LFL
+end
+
+//
+// French Enhanced (1x720k Floppy)
+//
+game[pc-enh-fr-1x720k]:
+    name = French Enhanced (1x720k Floppy)
+    ENHANCED = true
+    anchorfile = 21.LFL
+    file[]: crc = f2950a24; size =     72883; name = MANIAC.EXE
+    file[]: crc = 55447960; size =      1988; name = 00.LFL
+    file[]: crc = c0934fa3; size =     20996; name = 01.LFL
+    file[]: crc = 3173f8ad; size =      5139; name = 02.LFL
+    file[]: crc = 9588a9db; size =     11394; name = 03.LFL
+    file[]: crc = 01e7e51b; size =     23709; name = 04.LFL
+    file[]: crc = 42ae9aa3; size =     13928; name = 05.LFL
+    file[]: crc = ce08d927; size =     13273; name = 06.LFL
+    file[]: crc = 0af65df1; size =     10067; name = 07.LFL
+    file[]: crc = 2f076d46; size =     12170; name = 08.LFL
+    file[]: crc = 484665ac; size =      6903; name = 09.LFL
+    file[]: crc = a3f69fbb; size =      9715; name = 10.LFL
+    file[]: crc = bfcfd572; size =     12235; name = 11.LFL
+    file[]: crc = ae81e497; size =     21238; name = 12.LFL
+    file[]: crc = 2424a13f; size =     16385; name = 13.LFL
+    file[]: crc = 7e54abb9; size =      4959; name = 14.LFL
+    file[]: crc = 635d2652; size =      5837; name = 15.LFL
+    file[]: crc = 7aa1429a; size =     12334; name = 16.LFL
+    file[]: crc = 11954091; size =      7856; name = 17.LFL
+    file[]: crc = 5ae05a30; size =     11694; name = 18.LFL
+    file[]: crc = c266c240; size =     12028; name = 19.LFL
+    file[]: crc = a7565c6d; size =      9649; name = 20.LFL
+    file[]: crc = 9904e545; size =      6272; name = 21.LFL
+    file[]: crc = a5fdb72a; size =      7415; name = 22.LFL
+    file[]: crc = 33147016; size =      3585; name = 23.LFL
+    file[]: crc = c4742922; size =     10087; name = 24.LFL
+    file[]: crc = e505bbcb; size =      7108; name = 25.LFL
+    file[]: crc = ac40ae64; size =     17615; name = 26.LFL
+    file[]: crc = 2540715a; size =     14385; name = 27.LFL
+    file[]: crc = 894e6d02; size =      4697; name = 28.LFL
+    file[]: crc = 4e72f734; size =     22433; name = 29.LFL
+    file[]: crc = 9ce5cee6; size =     24925; name = 30.LFL
+    file[]: crc = 9486b5a6; size =     15073; name = 31.LFL
+    file[]: crc = e104c7c4; size =      7656; name = 32.LFL
+    file[]: crc = 7c9ca8fe; size =     11692; name = 33.LFL
+    file[]: crc = be065b41; size =      4994; name = 34.LFL
+    file[]: crc = 206d4e08; size =     10849; name = 35.LFL
+    file[]: crc = 40ce0479; size =      7547; name = 36.LFL
+    file[]: crc = 6db1be87; size =     17146; name = 37.LFL
+    file[]: crc = 6c3a6ec6; size =     19332; name = 38.LFL
+    file[]: crc = 2e496f59; size =      2518; name = 39.LFL
+    file[]: crc = 1bc24cde; size =      5303; name = 40.LFL
+    file[]: crc = 76ffcec9; size =      5602; name = 41.LFL
+    file[]: crc = b56335b1; size =      6707; name = 42.LFL
+    file[]: crc = 4f54bb38; size =      3039; name = 43.LFL
+    file[]: crc = 6a165d29; size =     25514; name = 44.LFL
+    file[]: crc = 6e08a619; size =     16498; name = 45.LFL
+    file[]: crc = 416a019c; size =      4563; name = 46.LFL
+    file[]: crc = 1bf51759; size =     14230; name = 47.LFL
+    file[]: crc = ddb2626f; size =      4050; name = 48.LFL
+    file[]: crc = 3f7d2b1e; size =      4710; name = 49.LFL
+    file[]: crc = ca2f2b67; size =      6132; name = 50.LFL
+    file[]: crc = d9215513; size =      8875; name = 51.LFL
+    file[]: crc = ad72d9a9; size =      4018; name = 52.LFL
+    file[]: crc = b88507f7; size =     13027; name = 53.LFL
+end
+
+//
+// French Enhanced (2x360k Floppy)
+//
+game[pc-enh-fr-2x360k]:
+    name = French Enhanced (2x360k Floppy)
+    imports = pc-enh-fr-1x720k
+    file[]: crc = 34ba562e; size =      1988; name = 00.LFL
+end
+
+//
+// French Enhanced (DOTT EXE)
+//
+game[pc-enh-fr-dott]:
+    name = French Enhanced (DOTT EXE)
+    imports = pc-enh-fr-1x720k
+    file[]: crc = 7aeaf310; size =     69180; name = MANIAC.EXE
+end
+
+//
+// German Enhanced (2x360k Floppy)
+//
+game[pc-enh-de-2x360k]:
+    name = German Enhanced (2x360k Floppy)
+    ENHANCED = true
+    anchorfile = 21.LFL
+    file[]: crc = 7dff4999; size =     72659; name = MANIAC.EXE
+    file[]: crc = 381f97e8; size =      1988; name = 00.LFL
+    file[]: crc = 10adca0e; size =     20937; name = 01.LFL
+    file[]: crc = 9d3031c8; size =      5107; name = 02.LFL
+    file[]: crc = f0455628; size =     11364; name = 03.LFL
+    file[]: crc = 580b5dc0; size =     23958; name = 04.LFL
+    file[]: crc = d0a8ee84; size =     13972; name = 05.LFL
+    file[]: crc = 3734b4c2; size =     13235; name = 06.LFL
+    file[]: crc = a8aac561; size =     10082; name = 07.LFL
+    file[]: crc = e134ea83; size =     12164; name = 08.LFL
+    file[]: crc = 0d83ae1d; size =      6885; name = 09.LFL
+    file[]: crc = 4a01d494; size =      9689; name = 10.LFL
+    file[]: crc = 3ac87feb; size =     12216; name = 11.LFL
+    file[]: crc = 0bdc852a; size =     21250; name = 12.LFL
+    file[]: crc = 694b090c; size =     16374; name = 13.LFL
+    file[]: crc = ddf3d721; size =      4989; name = 14.LFL
+    file[]: crc = 2bcfb88e; size =      5802; name = 15.LFL
+    file[]: crc = d5f859bf; size =     12265; name = 16.LFL
+    file[]: crc = 94f4d5fd; size =     10401; name = 17.LFL
+    file[]: crc = 8c7d3a13; size =     11799; name = 18.LFL
+    file[]: crc = ca87d673; size =     12042; name = 19.LFL
+    file[]: crc = 8b3d4ad4; size =      9548; name = 20.LFL
+    file[]: crc = c7a2fc0e; size =      6155; name = 21.LFL
+    file[]: crc = 2eddf4c0; size =      7443; name = 22.LFL
+    file[]: crc = c4cde9d3; size =      3624; name = 23.LFL
+    file[]: crc = 0e82e7c7; size =     10006; name = 24.LFL
+    file[]: crc = ae012231; size =      7102; name = 25.LFL
+    file[]: crc = f9e7df9f; size =     17687; name = 26.LFL
+    file[]: crc = aeb1f9b9; size =     14425; name = 27.LFL
+    file[]: crc = c0d39cb9; size =      4709; name = 28.LFL
+    file[]: crc = 0b896b13; size =     22438; name = 29.LFL
+    file[]: crc = fbd37e84; size =     24887; name = 30.LFL
+    file[]: crc = bdbf1d2b; size =     15054; name = 31.LFL
+    file[]: crc = e104c7c4; size =      7656; name = 32.LFL
+    file[]: crc = b25f7677; size =     11757; name = 33.LFL
+    file[]: crc = be065b41; size =      4994; name = 34.LFL
+    file[]: crc = 206d4e08; size =     10849; name = 35.LFL
+    file[]: crc = 79fba390; size =      7557; name = 36.LFL
+    file[]: crc = e6d8ad37; size =     17132; name = 37.LFL
+    file[]: crc = 97c649e6; size =     19297; name = 38.LFL
+    file[]: crc = 2e496f59; size =      2518; name = 39.LFL
+    file[]: crc = a4ba3df0; size =      5255; name = 40.LFL
+    file[]: crc = 784b4a71; size =      5632; name = 41.LFL
+    file[]: crc = 551a5a6c; size =      6670; name = 42.LFL
+    file[]: crc = 84d565be; size =      3051; name = 43.LFL
+    file[]: crc = 98d45552; size =     25521; name = 44.LFL
+    file[]: crc = 9b067e71; size =     16264; name = 45.LFL
+    file[]: crc = f6e00b7a; size =      4609; name = 46.LFL
+    file[]: crc = e846a0cc; size =     14250; name = 47.LFL
+    file[]: crc = ddb2626f; size =      4050; name = 48.LFL
+    file[]: crc = 3f7d2b1e; size =      4710; name = 49.LFL
+    file[]: crc = 60c1fb94; size =      6781; name = 50.LFL
+    file[]: crc = c9fbabd8; size =      8746; name = 51.LFL
+    file[]: crc = 0a983b40; size =      4022; name = 52.LFL
+    file[]: crc = 07012ebd; size =     13002; name = 53.LFL
+end
+
+//
+// installer for above
+//
+installer[pc-enh-de-2x360k-install]:
+    name = German Topshots Installer
+    installid = pc-enh-de-2x360k
+    mips = $(MIPS_MAX)
+    anchorfile = PMANIAC.EXE
+    launch = $(rootpath)\PMANIAC.EXE
+    file[]: crc = a421cb4a; size =    383226; name = PMANIAC.EXE; exactonly = true
+end
+
+//
+// German Enhanced (Zehn Adventures)
+// Found on LucasArts Classic Adventures (Germany); Zehn Adventures CD
+//
+game[pc-enh-de-za]:
+    name = German Enhanced (Zehn Adventures)
+    EXENAME = MANIACEX
+    imports = pc-enh-de-2x360k
+    file[]: crc = 52592ffe; size =     69420; name = MANIACEX.EXE; replace = MANIAC.EXE
+end
+
+//
+// Italian Enhanced (2x360k Floppy)
+//
+game[pc-enh-it-2x360k]:
+    name = Italian Enhanced (2x360k Floppy)
+    ENHANCED = true
+    anchorfile = 21.LFL
+    file[]: crc = 1a98a44a; size =     71859; name = MANIAC.exe
+    file[]: crc = 7b5a45fa; size =      1988; name = 00.LFL
+    file[]: crc = a9225b7c; size =     20977; name = 01.LFL
+    file[]: crc = a2de0dc4; size =      5138; name = 02.LFL
+    file[]: crc = 9e77139c; size =     11362; name = 03.LFL
+    file[]: crc = 998e04f0; size =     23602; name = 04.LFL
+    file[]: crc = ba81a597; size =     13904; name = 05.LFL
+    file[]: crc = 513d633c; size =     13205; name = 06.LFL
+    file[]: crc = 4861d441; size =     10105; name = 07.LFL
+    file[]: crc = 5ac3ae76; size =     12202; name = 08.LFL
+    file[]: crc = 74675e37; size =      6894; name = 09.LFL
+    file[]: crc = 07aed1f4; size =      9707; name = 10.LFL
+    file[]: crc = 689b2942; size =     12225; name = 11.LFL
+    file[]: crc = a852e787; size =     21191; name = 12.LFL
+    file[]: crc = 1d64a130; size =     16400; name = 13.LFL
+    file[]: crc = d27a97fd; size =      4972; name = 14.LFL
+    file[]: crc = 1d6b1831; size =      5804; name = 15.LFL
+    file[]: crc = 5c909797; size =     12256; name = 16.LFL
+    file[]: crc = 412cbef2; size =     10346; name = 17.LFL
+    file[]: crc = 2723df75; size =     11881; name = 18.LFL
+    file[]: crc = 400f18b2; size =     12007; name = 19.LFL
+    file[]: crc = 225053ed; size =      9596; name = 20.LFL
+    file[]: crc = 42d04caf; size =      6150; name = 21.LFL
+    file[]: crc = 1ee2031f; size =      7380; name = 22.LFL
+    file[]: crc = 57031f6b; size =      3588; name = 23.LFL
+    file[]: crc = f0b954d5; size =      9957; name = 24.LFL
+    file[]: crc = 10ebec18; size =      7130; name = 25.LFL
+    file[]: crc = cfb3d3d7; size =     17601; name = 26.LFL
+    file[]: crc = c2684fd4; size =     14401; name = 27.LFL
+    file[]: crc = f5143d21; size =      4729; name = 28.LFL
+    file[]: crc = c4cce986; size =     22468; name = 29.LFL
+    file[]: crc = 459a2215; size =     24854; name = 30.LFL
+    file[]: crc = 41d40db5; size =     15050; name = 31.LFL
+    file[]: crc = e104c7c4; size =      7656; name = 32.LFL
+    file[]: crc = 45b9ca5e; size =     11799; name = 33.LFL
+    file[]: crc = be065b41; size =      4994; name = 34.LFL
+    file[]: crc = 206d4e08; size =     10849; name = 35.LFL
+    file[]: crc = 80f2caa4; size =      7542; name = 36.LFL
+    file[]: crc = 8a169574; size =     17141; name = 37.LFL
+    file[]: crc = 9689b113; size =     19239; name = 38.LFL
+    file[]: crc = 2e496f59; size =      2518; name = 39.LFL
+    file[]: crc = 779ebf2a; size =      5263; name = 40.LFL
+    file[]: crc = 96b8d035; size =      5596; name = 41.LFL
+    file[]: crc = 40030426; size =      6646; name = 42.LFL
+    file[]: crc = b4b87921; size =      3052; name = 43.LFL
+    file[]: crc = 0708fe6a; size =     25519; name = 44.LFL
+    file[]: crc = fdaec4fe; size =     11794; name = 45.LFL
+    file[]: crc = abad9455; size =      4543; name = 46.LFL
+    file[]: crc = e2aebcbb; size =     14284; name = 47.LFL
+    file[]: crc = ddb2626f; size =      4050; name = 48.LFL
+    file[]: crc = 3f7d2b1e; size =      4710; name = 49.LFL
+    file[]: crc = c4e22982; size =      6095; name = 50.LFL
+    file[]: crc = 665f831f; size =      8821; name = 51.LFL
+    file[]: crc = 3131ebde; size =      4015; name = 52.LFL
+    file[]: crc = 9ec3fee3; size =     12993; name = 53.LFL
+end
+
+//
+// Italian Enhanced (DOTT EXE)
+//
+game[pc-enh-it-dott]:
+    name = Italian Enhanced (DOTT EXE)
+    imports = pc-enh-it-2x360k
+    file[]: crc = d0e9845f; size =     69004; name = MANIAC.exe
+end
+
+//
+// Spanish Enhanced (2x360k Floppy)
+//
+game[pc-enh-es-2x360k]:
+    name = Spanish Enhanced (2x360k Floppy)
+    ENHANCED = true
+    anchorfile = 21.LFL
+    file[]: crc = 4c6f1461; size =     72899; name = MANIAC.EXE
+    file[]: crc = 709c1e1a; size =      1988; name = 00.LFL
+    file[]: crc = 0f1cb165; size =     20808; name = 01.LFL
+    file[]: crc = 61943ca8; size =      5094; name = 02.LFL
+    file[]: crc = c15d23d8; size =     11332; name = 03.LFL
+    file[]: crc = 30780f0a; size =     23628; name = 04.LFL
+    file[]: crc = d22a3539; size =     13932; name = 05.LFL
+    file[]: crc = 85e52321; size =     13206; name = 06.LFL
+    file[]: crc = 682abfc3; size =     10024; name = 07.LFL
+    file[]: crc = 6541b7f5; size =     12149; name = 08.LFL
+    file[]: crc = c6489dcd; size =      6905; name = 09.LFL
+    file[]: crc = bf9d92e1; size =      9715; name = 10.LFL
+    file[]: crc = a6dc025e; size =     12230; name = 11.LFL
+    file[]: crc = bd6eda2a; size =     21235; name = 12.LFL
+    file[]: crc = 6138f399; size =     16387; name = 13.LFL
+    file[]: crc = 3465ab86; size =      4957; name = 14.LFL
+    file[]: crc = 47a64855; size =      5833; name = 15.LFL
+    file[]: crc = fcbd1573; size =     12243; name = 16.LFL
+    file[]: crc = f93b7d7d; size =     10322; name = 17.LFL
+    file[]: crc = 7b983924; size =     11885; name = 18.LFL
+    file[]: crc = 3be15afe; size =     12023; name = 19.LFL
+    file[]: crc = 02ec3ca6; size =      9500; name = 20.LFL
+    file[]: crc = 74a28986; size =      6122; name = 21.LFL
+    file[]: crc = 55c613f7; size =      7362; name = 22.LFL
+    file[]: crc = 59700c49; size =      3617; name = 23.LFL
+    file[]: crc = 9d446f05; size =     10008; name = 24.LFL
+    file[]: crc = 8d98c59e; size =      7088; name = 25.LFL
+    file[]: crc = 538157bd; size =     17555; name = 26.LFL
+    file[]: crc = b038bc25; size =     14392; name = 27.LFL
+    file[]: crc = 549ff956; size =      4690; name = 28.LFL
+    file[]: crc = f978d479; size =     22437; name = 29.LFL
+    file[]: crc = 1d8898ce; size =     24802; name = 30.LFL
+    file[]: crc = cfe61992; size =     15025; name = 31.LFL
+    file[]: crc = e104c7c4; size =      7656; name = 32.LFL
+    file[]: crc = fc956ed6; size =     11693; name = 33.LFL
+    file[]: crc = be065b41; size =      4994; name = 34.LFL
+    file[]: crc = 206d4e08; size =     10849; name = 35.LFL
+    file[]: crc = 5daefed8; size =      7546; name = 36.LFL
+    file[]: crc = c9b53d6b; size =     17125; name = 37.LFL
+    file[]: crc = c5038e8f; size =     19253; name = 38.LFL
+    file[]: crc = 2e496f59; size =      2518; name = 39.LFL
+    file[]: crc = f01aafc8; size =      5170; name = 40.LFL
+    file[]: crc = b8c2ec7c; size =      5602; name = 41.LFL
+    file[]: crc = 39d77d5b; size =      6660; name = 42.LFL
+    file[]: crc = 239adb08; size =      3045; name = 43.LFL
+    file[]: crc = 1c0934a0; size =     25513; name = 44.LFL
+    file[]: crc = 0ed66ee0; size =     16164; name = 45.LFL
+    file[]: crc = 33532988; size =      4605; name = 46.LFL
+    file[]: crc = 427981d8; size =     14257; name = 47.LFL
+    file[]: crc = ddb2626f; size =      4050; name = 48.LFL
+    file[]: crc = 3f7d2b1e; size =      4710; name = 49.LFL
+    file[]: crc = 46350a6e; size =      6313; name = 50.LFL
+    file[]: crc = c90a13fa; size =      8770; name = 51.LFL
+    file[]: crc = ec8a184c; size =      4026; name = 52.LFL
+    file[]: crc = bfade148; size =     13085; name = 53.LFL
+end
+
+//
+// Spanish Enhanced (DOTT EXE)
+//
+game[pc-enh-es-dott]:
+    name = Spanish Enhanced (DOTT EXE)
+    imports = pc-enh-es-2x360k
+    file[]: crc = cb578007; size =     69084; name = MANIAC.EXE
+end
+
+//
+// English Original Demo
+//
+// Sources:
+//   Digitoxin: Zak McKracken and the Alien Mindbenders (1988) (v1.0) (720K).zip
+//   Digitoxin: Zak McKracken and the Alien Mindbenders (1988) (v1.1) (360K) [!].zip
+//   Digitoxin: Zak McKracken and the Alien Mindbenders (1988) (v1.1) (720K) [!].zip
+//
+demo[pc-orig-demo-en]:
+    name = English Original Demo
+    anchorfile = 05.MAN
+    file[]: crc = 42ebf136; size =     70389; name = MANIAC.EXE
+    file[]: crc = 6d5aa540; size =      1972; name = 00.MAN
+    file[]: crc = 47506d57; size =      8290; name = 01.MAN
+    file[]: crc = 84dcae0b; size =      3940; name = 03.MAN
+    file[]: crc = 236e7ac2; size =      4125; name = 04.MAN
+    file[]: crc = 2ef106cf; size =      8944; name = 05.MAN
+    file[]: crc = b4c44289; size =      5350; name = 07.MAN
+    file[]: crc = d88d3af9; size =      4998; name = 08.MAN
+    file[]: crc = 65072ac5; size =      2477; name = 09.MAN
+    file[]: crc = cfa49691; size =      3628; name = 10.MAN
+    file[]: crc = ce4b46ee; size =      4253; name = 12.MAN
+    file[]: crc = d82ed42b; size =      8462; name = 17.MAN
+    file[]: crc = eeeac2f1; size =      5184; name = 19.MAN
+    file[]: crc = 7939be58; size =      7457; name = 26.MAN
+    file[]: crc = f38ab66a; size =      6191; name = 31.MAN
+    file[]: crc = 7f40d34e; size =     14613; name = 33.MAN
+    file[]: crc = b2a05bc8; size =      9617; name = 44.MAN
+    file[]: crc = 9a41a8e2; size =     10986; name = 45.MAN
+    file[]: crc = d3182d0f; size =      1909; name = 49.MAN
+end
+
+//
+// English Enhanced Demo
+//
+// Sources needed
+//
+demo[pc-enh-demo-en]:
+    name = English Enhanced Demo
+    ENHANCED = true
+    anchorfile = 05.LFL
+    file[]: crc = badefbab; size =     73744; name = MANIAC.EXE
+    file[]: crc = 56aa2be8; size =      1988; name = 00.LFL
+    file[]: crc = cca5b31c; size =     20833; name = 01.LFL
+    file[]: crc = 706fd455; size =     11332; name = 03.LFL
+    file[]: crc = 91704146; size =     23596; name = 04.LFL
+    file[]: crc = ea6c76e4; size =     13931; name = 05.LFL
+    file[]: crc = 70ed76be; size =     12069; name = 08.LFL
+    file[]: crc = d74e7fbc; size =      9708; name = 10.LFL
+    file[]: crc = 8958f7ff; size =     21208; name = 12.LFL
+    file[]: crc = 54847759; size =     11990; name = 19.LFL
+    file[]: crc = 78212811; size =     17456; name = 26.LFL
+    file[]: crc = 9003e742; size =     15006; name = 31.LFL
+    file[]: crc = 459accb2; size =     11715; name = 33.LFL
+    file[]: crc = d1902b3e; size =     25510; name = 44.LFL
+    file[]: crc = 0dfbe709; size =     16229; name = 45.LFL
+    file[]: crc = 3f7d2b1e; size =      4710; name = 49.LFL
+    file[]: crc = 66d42dc2; size =     12995; name = 53.LFL
+end
+
+end

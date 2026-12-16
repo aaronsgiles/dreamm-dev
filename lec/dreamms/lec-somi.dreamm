@@ -1,0 +1,1130 @@
+//
+// The Secret of Monkey Island
+//
+desc[lec-somi]:
+
+name = The Secret of Monkey Island
+icon = lec-somi.png
+machine = pc
+osenv = dos
+mips = $(MIPS_386SX_20)
+ramkb = 1024
+fixdivover = true
+rootpath = C:\MONKEY
+launch = $(rootpath)\$(EXENAME).EXE $(CMDLINE_VIDEO) $(CMDLINE_AUDIO)
+EXENAME = MONKEY
+VGA = false
+CD = false
+UTALKIE = false
+CMSDIABLE = false
+filter = lucasfilm, adventure
+
+//
+// fragment with overrides for installers
+//
+fragment[install-base]:
+    rootpath = A:\
+    launch = A:\INSTALL.EXE
+    mips = $(MIPS_MAX)
+end
+
+//
+// fragment with overrides for EGA
+//
+fragment[ega-base]:
+    mips = $(MIPS_386SX_20)
+end
+
+//
+// fragment with overrides for VGA
+//
+fragment[vga-base]:
+    mips = $(MIPS_386DX_33)
+    VGA = true
+end
+
+//
+// fragment with overrides for VGA CD
+//
+fragment[vgacd-base]:
+    mips = $(MIPS_386DX_33)
+    VGA = true
+    CD = true
+    rootpath = D:\
+end
+
+//
+// fragment with overrides for FM Towns
+//
+fragment[fmtowns-base]:
+    machine = fmtowns
+    osenv = fmtowns
+    mips = $(MIPS_FMTOWNS_LATER)
+    nothrottle = 20
+    ramkb = 2048
+    rootpath = D:\
+end
+
+//
+// filesystem
+//
+mount[]: vpath = C:\;         srcpath = $(ifsdeltapath); writable = true; condition = !is_fmtowns()
+mount[]: vpath = A:\;         srcpath = $(ifsdeltapath); writable = true; condition = is_fmtowns()  // Game saves to the D: drive for some reason?
+mount[]: vpath = D:\;         srcpath = $(ifsdeltapath); writable = true; condition = is_fmtowns()  // Game saves to the D: drive for some reason?
+mount[]: vpath = $(rootpath); srcpath = ram; writable = true; condition = is_installer() && ("$$(INSTALL_BATCH)" != "")
+mount[]: vpath = $(rootpath); srcpath = $(ifsinstallpath)
+
+//
+// graphics configuration (EGA)
+//
+config[egraphics]:
+    title = Graphics Configuration
+    condition = (is_game() || is_demo()) && is_dos() && !$(VGA)
+    option[hercules]: name = $(HERCULES_NAME); videohw = hercules; CPID = HRC16; CMDLINE_VIDEO = h
+    option[cga]:      name = $(CGA_NAME);      videohw = cga;      CPID = CGA16; CMDLINE_VIDEO = c
+    option[tandy]:    name = $(TVIDEO_NAME);   videohw = cga;      CPID = TAN16; CMDLINE_VIDEO = t; machine = tandy
+    option[ega]:      name = $(EGA_NAME);      videohw = ega;      CPID = TAN16; CMDLINE_VIDEO = e; priority = 1
+    option[mcga]:     name = $(MCGA_NAME);     videohw = mcga;     CPID = TAN16; CMDLINE_VIDEO = m
+    option[vga]:      name = $(VGA_NAME);      videohw = vga;      CPID = TAN16; CMDLINE_VIDEO = v
+end
+
+//
+// graphics configuration (VGA)
+//
+config[vgraphics]:
+    title = Graphics Configuration
+    condition = (is_game() || is_demo()) && is_dos() && $(VGA)
+    option[ega]:      name = $(EGA_NAME);      videohw = ega;      CPID = EGA256; CMDLINE_VIDEO = e; condition = !$(UTALKIE)
+    option[mcga]:     name = $(MCGA_NAME);     videohw = mcga;     CPID = VGA256; CMDLINE_VIDEO = m; condition = !$(UTALKIE)
+    option[vga]:      name = $(VGA_NAME);      videohw = vga;      CPID = VGA256; CMDLINE_VIDEO = v; priority = 1
+end
+
+//
+// sound configuration
+//
+config[sound]:
+    title = Sound Configuration
+    condition = (is_game() || is_demo()) && is_dos() && !$(UTALKIE)
+    option[speaker]: name = $(SPEAKER_NAME); audiohw = speaker; CMDLINE_AUDIO = i; condition = !$(CD)
+    option[tandy]:   name = $(TAUDIO_NAME);  audiohw = speaker; CMDLINE_AUDIO = ts; machine = tandy; condition = !$(CD)
+    option[cms]:     name = $(CMS_NAME);     audiohw = cms;     CMDLINE_AUDIO = g; condition = !$(CD) && !$(CMSDIABLE)
+    option[adlib]:   name = $(ADLIB_NAME);   audiohw = adlib;   CMDLINE_AUDIO = a; priority = 2
+    option[sb16]:    name = $(SB16_NAME);    audiohw = sb16;    CMDLINE_AUDIO = s; condition = $(CD); priority = 3
+    option[mt32]:    name = $(MT32_NAME);    audiohw = mt32;    CMDLINE_AUDIO = r; condition = $(VGA) && !$(CD) || file_exists("$$(rootpath)\\DISK09.LEC"); priority = 1
+end
+
+//
+// sound configuration (ultimate talkie)
+//
+config[usound]:
+    title = Sound Configuration
+    condition = $(UTALKIE)
+    option[speaker]: name = $(SPEAKER_NAME); audiohw = speaker+sb16; CMDLINE_AUDIO = i
+    option[adlib]:   name = $(ADLIB_NAME);   audiohw = adlib+sb16;   CMDLINE_AUDIO = a
+    option[sb16]:    name = $(SB16_NAME);    audiohw = sb16;         CMDLINE_AUDIO = s; priority = 3
+    option[mt32]:    name = $(MT32_NAME);    audiohw = mt32+sb16;    CMDLINE_AUDIO = r1; priority = 2
+    option[gmidi]:   name = $(GMIDI_NAME);   audiohw = gmidi+sb16;   CMDLINE_AUDIO = r; priority = 1
+end
+
+//
+// idle skipping
+//
+idle[]: match = 8b3e(2)|d1ef|d1ef|803e(2)00|7403|83c70f|393e(2)|77e8
+idle[]: match = b8(1)00|50|9a(4)|83c402|833e(2)00|7507|833e(2)00|74e6           // pause
+idle[]: match = 2bc0|50|90|0e|e8(2)|83c402|833e(2)00|7507|833e(2)00|74e7        // save
+idle[]: match = 8b36(2)|c1ee02|833e(2)00|7403|(3)|3936(2)|77e9                  // ultimate talkie
+idle[]: match = a1(2)|3946b0|77f8                                               // ultimate talkie
+idle[]: match = 6a(1)|9a(4)|83c402|833e(2)00|7507|833e(2)00|74e8                // ultimate talkie pause
+idle[]: match = 6a(1)|90|0e|e8(2)|83c402|833e(2)00|7507|833e(2)00|74e8          // ultimate talkie save
+idle[]: match = 0fb735(4)|c1ee02|833d(4)00|7404|(4)|0fb7f6|0fbf05(4)|3bc6|7fdb  // FM Towns
+idle[]: match = 6a(1)|e8(4)|83c404|66833d(4)00|750a|66833d(4)00|74e2            // FM Towns Pause
+idle[]: match = 6a(1)|e8(4)|83c404|0fb705(4)|2500ff0000|3d00ff0000|7509|(9)|66833d(4)00|750a|66833d(4)00|74c6 // FM Towns Save
+
+//
+// installer batch file
+//
+INSTALL_BATCH = $(NULL)
+script[batch]:
+    condition = ("$$(INSTALL_BATCH)" != "")
+    code = file_save("$$(rootpath)\\_INSTALL.BAT", "$$(INSTALL_BATCH)");
+end
+
+//
+// autoinstall script
+//
+AUTOINSTALL_SCRIPT = $(NULL)
+script[autoinstall]:
+    condition = is_installer()
+    code = [[[$(CRLF)
+        if (!prop("noautoinstall"))
+        {
+            input_lockout(true);
+            $(AUTOINSTALL_SCRIPT)
+            input_lockout(false);
+        }
+    ]]]
+end
+
+//
+// mouse handling script
+//
+script[mouse]:
+    condition = (is_game() || is_demo()) && is_dos()
+    code = [[[$(CRLF)
+        detect_count = 5;
+        addrx = addry = 0;
+        hook("int33", "mousepoll", 0x0b);
+
+        func mousepoll()
+        {
+            if (addrx != 0 && addry != 0)
+            {
+                pos = mouse_pos_abs();
+                base = cpu_ds() * 16;
+                cpu_writemem(base + addrx, 2, pos[0] / 2);
+                cpu_writemem(base + addry, 2, pos[1]);
+            }
+            else if (detect_count > 0)
+            {
+                detect_count--;
+                csip = cpu_readmem(cpu_ss() * 16 + (cpu_esp() & 0xffff) + (($(CD) || $(UTALKIE)) ? 0 : 0x18), 4);
+                code = (csip >> 16) * 16 + (csip & 0xffff);
+                if (cpu_readmem(code + 0x51, 2) == 0x13f) addrx = cpu_readmem(code + 0x4f, 2);      // EGA
+                else if (cpu_readmem(code + 0x48, 2) == 0x13f) addrx = cpu_readmem(code + 0x46, 2); // VGA
+                else if (cpu_readmem(code + 0x51, 2) == 0x13f) addrx = cpu_readmem(code + 0x4f, 2); // UTalkie
+                if (cpu_readmem(code + 0x69, 2) == 0x0c7) addry = cpu_readmem(code + 0x67, 2);      // EGA
+                else if (cpu_readmem(code + 0x60, 2) == 0x0c7) addry = cpu_readmem(code + 0x5e, 2); // VGA
+                else if (cpu_readmem(code + 0x69, 2) == 0x0c7) addry = cpu_readmem(code + 0x67, 2); // UTalkie
+                echo("addrx = ", hexstr(addrx), "  addry = ", hexstr(addry));
+                if (addrx != 0 && addry != 0)
+                    mouse_force_relative_zero(true);
+            }
+            else if (detect_count == 0)
+            {
+                detect_count--;
+                overlay_show("mouse", -1, "Unknown SPUTM version; Mouse integration disabled", 3);
+            }
+        }
+    ]]]
+end
+
+//
+// copy protection script
+//
+$(include cp-somi.inc)
+
+//
+// Roland upgrade add-on
+//
+addon[roland]:
+    name = Roland Upgrade
+    anchorfile = DISK09.LEC
+    upgradeids = [[[,
+        pc-ega-sputm4.0.62-en-4x720k
+        pc-ega-sputm4.0.62-en-8x360k
+        pc-ega-sputm4.0.64-en-8x360k
+        pc-ega-sputm4.0.67-en-4x720k
+        pc-ega-de-4x720k
+        pc-ega-de-8x360k
+        // pc-ega-fr-4x720k -- doesn't work with this version
+        // pc-ega-fr-8x360k
+        pc-ega-es-910401-4x720k
+        pc-ega-es-910401-8x360k
+        // pc-ega-es-910430-4x720k -- bad sound error with this version
+        pc-ega-it-4x720k
+        pc-ega-it-8x360k
+    ]]]
+    file[]: crc = 5d94da00; size =    119435; name = DISK09.LEC
+end
+
+//
+// English EGA (SPUTM 4.0.62) (4x720k Floppy)
+//
+game[pc-ega-sputm4.0.62-en-4x720k]:
+    name = English EGA (SPUTM$(NBSP)4.0.62) (4×720k$(NBSP)Floppy)
+    imports = ega-base
+    anchorfile = DISK04.LEC
+    file[]: crc = c3f213ef; size =     71809; name = MONKEY.EXE
+    file[]: crc = 3390ce86; size =      8357; name = 000.LFL
+    file[]: crc = 94539b31; size =      2264; name = 901.LFL
+    file[]: crc = 7f36e7ac; size =      3335; name = 902.LFL
+    file[]: crc = c1ebb5b3; size =      2019; name = 903.LFL
+    file[]: crc = 8e69a5d8; size =      4368; name = 904.LFL
+    file[]: crc = b971a9ee; size =    619295; name = DISK01.LEC
+    file[]: crc = d316ad1a; size =    707976; name = DISK02.LEC
+    file[]: crc = b7b029ff; size =    707833; name = DISK03.LEC
+    file[]: crc = 5a929e25; size =    642947; name = DISK04.LEC
+end
+
+//
+// English EGA (SPUTM 4.0.62) (8x360k Floppy)
+//
+game[pc-ega-sputm4.0.62-en-8x360k]:
+    name = English EGA (SPUTM$(NBSP)4.0.62) (8×360k$(NBSP)Floppy)
+    imports = ega-base
+    anchorfile = DISK08.LEC
+    file[]: crc = c3f213ef; size =     71809; name = MONKEY.EXE
+    file[]: crc = 18ec619b; size =      8357; name = 000.LFL
+    file[]: crc = 94539b31; size =      2264; name = 901.LFL
+    file[]: crc = 7f36e7ac; size =      3335; name = 902.LFL
+    file[]: crc = c1ebb5b3; size =      2019; name = 903.LFL
+    file[]: crc = 8e69a5d8; size =      4368; name = 904.LFL
+    file[]: crc = 6cb917b8; size =    260714; name = DISK01.LEC
+    file[]: crc = b834c8cb; size =    358594; name = DISK02.LEC
+    file[]: crc = 59cd81a4; size =    349555; name = DISK03.LEC
+    file[]: crc = 2c259737; size =    353010; name = DISK04.LEC
+    file[]: crc = 10495d1d; size =    326517; name = DISK05.LEC
+    file[]: crc = d4913543; size =    355426; name = DISK06.LEC
+    file[]: crc = 5d9fc237; size =    326374; name = DISK07.LEC
+    file[]: crc = 2e260ef4; size =    347913; name = DISK08.LEC
+end
+
+//
+// English EGA (SPUTM 4.0.64) (8x360k Floppy)
+// found on Spanish "Monkey Island Jogos TV Guia"
+//
+game[pc-ega-sputm4.0.64-en-8x360k]:
+    name = English EGA (SPUTM$(NBSP)4.0.64) (8×360k$(NBSP)Floppy)
+    imports = pc-ega-sputm4.0.62-en-8x360k
+    file[]: crc = 7c8a75e2; size =     71680; name = MONKEY.EXE
+end
+
+//
+// English EGA (SPUTM 4.0.67) (4x720k Floppy)
+//
+game[pc-ega-sputm4.0.67-en-4x720k]:
+    name = English EGA (SPUTM$(NBSP)4.0.67) (4×720k$(NBSP)Floppy)
+    imports = pc-ega-sputm4.0.62-en-4x720k
+    file[]: crc = 6f11e4f1; size =     71861; name = MONKEY.EXE
+end
+
+//
+// installer for above
+//
+// this is a set of 3 LHA archives, but with DISK02.LEC split across 2; we let
+// DREAMM extract the parts, then run a batch script to assemble DISK02.LEC for
+// final detection
+//
+installer[pc-ega-en-3x720k-install]:
+    name = English EGA (3×720k$(NBSP)Floppy) Installer
+    imports = pc-ega-sputm4.0.67-en-4x720k
+    installid = pc-ega-sputm4.0.67-en-4x720k
+    INSTALL_BATCH = [[[$(CRLF)
+        copy DISK02_A.LEC+DISK02_B.LEC DISK02.LEC
+    ]]]
+    launch = $(rootpath)\_INSTALL.BAT
+    anchorfile = DISK02_A.LEC
+    file[]: crc = 7aaba029; size =    353237; name = DISK02_A.LEC; exactonly = true; replace = DISK02.LEC
+    file[]: crc = fdd8b3bb; size =    354739; name = DISK02_B.LEC; exactonly = true
+end
+
+//
+// English VGA v1.0 (SPUTM 5.0.12) (8x720k Floppy)
+//
+game[pc-vga-1.0-sputm5.0.12-en-8x720k]:
+    name = English VGA v1.0 (SPUTM$(NBSP)5.0.12) (8x720k$(NBSP)Floppy)
+    imports = vga-base
+    anchorfile = DISK08.LEC
+    file[]: crc = f14950a0; size =     69557; name = MONKEY.EXE
+    file[]: crc = b3ddfccd; size =      8357; name = 000.LFL
+    file[]: crc = 94539b31; size =      2264; name = 901.LFL
+    file[]: crc = 7f36e7ac; size =      3335; name = 902.LFL
+    file[]: crc = c1ebb5b3; size =      2019; name = 903.LFL
+    file[]: crc = 8e69a5d8; size =      4368; name = 904.LFL
+    file[]: crc = 58fb27b1; size =    414613; name = DISK01.LEC
+    file[]: crc = 24599ed3; size =    555642; name = DISK02.LEC
+    file[]: crc = dedd7d04; size =    583140; name = DISK03.LEC
+    file[]: crc = 207e46f1; size =    531060; name = DISK04.LEC
+    file[]: crc = a8841eda; size =    608594; name = DISK05.LEC
+    file[]: crc = e6667520; size =    575735; name = DISK06.LEC
+    file[]: crc = e7c825a6; size =    553436; name = DISK07.LEC
+    file[]: crc = 6c5f80dd; size =    619833; name = DISK08.LEC
+end
+
+//
+// English VGA v1.0 (SPUTM 5.0.15) (4x1.2M Floppy)
+//
+game[pc-vga-1.0-sputm5.0.15-en-4x1.2m]:
+    name = English VGA v1.0 (SPUTM$(NBSP)5.0.15) (4×1.2M$(NBSP)Floppy)
+    imports = vga-base
+    anchorfile = DISK04.LEC
+    file[]: crc = 530f20d3; size =     69589; name = MONKEY.EXE
+    file[]: crc = da6aa41d; size =      8357; name = 000.LFL
+    file[]: crc = 94539b31; size =      2264; name = 901.LFL
+    file[]: crc = 7f36e7ac; size =      3335; name = 902.LFL
+    file[]: crc = c1ebb5b3; size =      2019; name = 903.LFL
+    file[]: crc = 8e69a5d8; size =      4368; name = 904.LFL
+    file[]: crc = d2fa12d6; size =   1099338; name = DISK01.LEC
+    file[]: crc = c2dafabb; size =   1114187; name = DISK02.LEC
+    file[]: crc = 64d7f4a2; size =   1181719; name = DISK03.LEC
+    file[]: crc = c325f5f4; size =   1046757; name = DISK04.LEC
+end
+
+//
+// English VGA v1.0 (SPUTM 5.0.16) (4x1.2M Floppy)
+//
+game[pc-vga-1.0-sputm5.0.16-en-4x1.2m]:
+    name = English VGA v1.0 (SPUTM$(NBSP)5.0.16) (4×1.2M$(NBSP)Floppy)
+    imports = pc-vga-1.0-sputm5.0.15-en-4x1.2m
+    file[]: crc = e1df5a34; size =     69589; name = MONKEY.EXE
+end
+
+//
+// installer for above
+//
+installer[pc-vga-1.0-sputm5.0.16-en-4x1.2m-install]:
+    name = English VGA v1.0 (SPUTM$(NBSP)5.0.16) (3×1.4M$(NBSP)Floppy) Installer
+    imports = install-base
+    installid = pc-vga-1.0-sputm5.0.16-en-4x1.2m
+    anchorfile = PCV10__A.MI1
+    AUTOINSTALL_SCRIPT = [[[$(CRLF)
+        wait("int21", 0x0b); keyboard_type("\r");
+        wait("int21", 0x0b); keyboard_type("\r");
+        wait("int21", 0x3b);
+        wait("int21", 0x0b); keyboard_type("\r");
+    ]]]
+    file[]: crc = 471e9a46; size =     23448; name = INSTALL.EXE
+    file[]: crc = 3bfb6724; size =   1426088; name = PCV10__A.MI1; exactonly = true
+    file[]: crc = 163beb52; size =   1454088; name = PCV10__B.MI1; exactonly = true
+    file[]: crc = 5b9768f6; size =    655455; name = PCV10__C.MI1; exactonly = true
+end
+
+//
+// English VGA v1.0 (SPUTM 5.0.16) (8x720k Floppy)
+//
+game[pc-vga-1.0-sputm5.0.16-en-8x720k]:
+    name = English VGA v1.0 (SPUTM$(NBSP)5.0.16) (8×720k$(NBSP)Floppy)
+    imports = pc-vga-1.0-sputm5.0.12-en-8x720k
+    file[]: crc = e1df5a34; size =     69589; name = MONKEY.EXE
+end
+
+//
+// English VGA v1.0 (SPUTM 5.0.19) (4x1.2M Floppy)
+//
+game[pc-vga-1.0-sputm5.0.19-en-4x1.2m]:
+    name = English VGA v1.0 (SPUTM$(NBSP)5.0.19) (4×1.2M$(NBSP)Floppy)
+    imports = pc-vga-1.0-sputm5.0.16-en-4x1.2m
+    file[]: crc = b9fc21db; size =     69781; name = MONKEY.EXE
+end
+
+//
+// English VGA v1.1 (SPUTM 5.0.15) (7x720k Floppy)
+//
+game[pc-vga-1.1-sputm5.0.15-en-7x720k]:
+    name = English VGA v1.1 (SPUTM$(NBSP)5.0.15) (7×720k$(NBSP)Floppy)
+    imports = vga-base
+    anchorfile = DISK07.LEC
+    file[]: crc = 530f20d3; size =     69589; name = MONKEY.EXE
+    file[]: crc = 88872747; size =      8357; name = 000.LFL
+    file[]: crc = 94539b31; size =      2264; name = 901.LFL
+    file[]: crc = 7f36e7ac; size =      3335; name = 902.LFL
+    file[]: crc = c1ebb5b3; size =      2019; name = 903.LFL
+    file[]: crc = 8e69a5d8; size =      4368; name = 904.LFL
+    file[]: crc = 490dbedb; size =    599209; name = DISK01.LEC
+    file[]: crc = 02ef5896; size =    655465; name = DISK02.LEC
+    file[]: crc = c49390c9; size =    641088; name = DISK03.LEC
+    file[]: crc = e166ec1c; size =    689124; name = DISK04.LEC
+    file[]: crc = e6667520; size =    575735; name = DISK05.LEC
+    file[]: crc = b98a16ba; size =    615087; name = DISK06.LEC
+    file[]: crc = 54c4ff6e; size =    666332; name = DISK07.LEC
+end
+
+//
+// English VGA v1.1 (SPUTM 5.0.16) (7x720k Floppy)
+//
+game[pc-vga-1.1-sputm5.0.16-en-7x720k]:
+    name = English VGA v1.1 (SPUTM$(NBSP)5.0.16) (7×720k$(NBSP)Floppy)
+    imports = pc-vga-1.1-sputm5.0.15-en-7x720k
+    file[]: crc = e1df5a34; size =     69589; name = MONKEY.EXE
+end
+
+//
+// English VGA v1.1 (SPUTM 5.0.18i) (7x720k Floppy)
+//
+game[pc-vga-1.1-sputm5.0.18i-en-7x720k]:
+    name = English VGA v1.1 (SPUTM$(NBSP)5.0.18i) (7×720k$(NBSP)Floppy)
+    imports = pc-vga-1.1-sputm5.0.15-en-7x720k
+    file[]: crc = ee833990; size =     69637; name = MONKEY.EXE
+end
+
+//
+// English VGA v1.1 (SPUTM 5.0.19) (7x720k Floppy)
+//
+game[pc-vga-1.1-sputm5.0.19-en-7x720k]:
+    name = English VGA v1.1 (SPUTM$(NBSP)5.0.19) (7×720k$(NBSP)Floppy)
+    imports = pc-vga-1.1-sputm5.0.15-en-7x720k
+    file[]: crc = b9fc21db; size =     69781; name = MONKEY.EXE
+end
+
+//
+// English VGA CD (SPUTM 5.3.02CD)
+//
+game[pc-vgacd-sputm5.3.02cd-en]:
+    name = English VGA CD (SPUTM$(NBSP)5.3.02CD)
+    imports = vgacd-base
+    anchorfile = MONKEY.000
+    file[]: crc = 3a5b0d54; size =    113345; name = MONKEY.EXE
+    file[]: crc = 5a1a5f3e; size =      8955; name = MONKEY.000
+    file[]: crc = 376a8a7b; size =   4779713; name = MONKEY.001
+    file[]: crc = 9e74edec; size =     20736; name = ADLIB.IMS
+    file[]: crc = 3f89f7f5; size =     18976; name = ROLAND.IMS
+    file[]: crc = d9fa717a; size =     24904; name = SOUNBLAS.IMS
+    file[]: crc = 4fb49af3; size =     20062; name = SPEAKER.IMS
+    file[]: name = CDDA.SOU; cdda = 120/127/126/117/128/13/72/140/124/93/140/124/19/158/150/220/161/156/18/16/136/145/136/153
+end
+
+//
+// English VGA CD (SPUTM 5.3.06CD)
+// Found on Monkey Island Madness CD
+//
+game[pc-vgacd-sputm5.3.06cd-en]:
+    name = English VGA CD (SPUTM$(NBSP)5.3.06CD)
+    imports = pc-vgacd-sputm5.3.02cd-en
+    file[]: crc = 176b32bc; size =    113359; name = MONKEY.EXE
+    file[]: crc = de961111; size =     20736; name = ADLIB.IMS
+    file[]: crc = ab14b477; size =     24904; name = SOUNBLAS.IMS
+    file[]: name = CDDA.SOU; cdda = 119/122/122/114/125/10/68/137/122/92/137/121/16/156/147/220/160/156/16/15/133/140/120/146
+end
+
+//
+// English VGA CD (SPUTM 5.3.06CD) (combo)
+// Found on Monkey 1/2 Combo CD
+//
+game[pc-vgacd-sputm5.3.06cd-en-combo]:
+    name = English VGA CD (SPUTM$(NBSP)5.3.06CD) (combo)
+    imports = pc-vgacd-sputm5.3.06cd-en
+    EXENAME = MONKEY1
+    anchorfile = MONKEY1.000
+    file[]: crc = 176b32bc; size =    113359; name = MONKEY1.EXE; replace = MONKEY.EXE
+    file[]: crc = 5a1a5f3e; size =      8955; name = MONKEY1.000; replace = MONKEY.000
+    file[]: crc = 376a8a7b; size =   4779713; name = MONKEY1.001; replace = MONKEY.001
+    file[]: name = CDDA.SOU; cdda = 119/122/122/114/125/10/68/137/122/92/137/121/16/156/147/220/160/156/16/15/133/140/120/144
+end
+
+//
+// English Ultimate Talkie Edition
+//
+game[pc-en-utalkie]:
+    name = English Ultimate Talkie Edition
+    VGA = true
+    UTALKIE = true
+    mips = $(MIPS_386DX_33)
+    ramkb = 4096
+    launch = $(rootpath)\$(EXENAME).EXE $(CMDLINE_AUDIO)
+    anchorfile = monkey.000
+    file[]: crc = 9994b3a5; size =     76525; name = monkey.exe
+    file[]: crc = 787431cb; size =      9135; name = monkey.000
+    file[]: crc = 5174f3fc; size =   6653379; name = monkey.001
+    file[]: crc = 9e74edec; size =     20736; name = ADLIB.IMS
+    file[]: crc = 5482de98; size =     19280; name = gmidi.ims
+    file[]: crc = 3f89f7f5; size =     18976; name = ROL_330.IMS
+    file[]: crc = 21d0bd5e; size =     18976; name = ROL_332.IMS
+    file[]: crc = e29b1790; size =     18976; name = ROL_334.IMS
+    file[]: crc = e8cf61a6; size =     18976; name = ROL_336.IMS
+    file[]: crc = 4fb49af3; size =     20062; name = SPEAKER.IMS
+    file[]: crc = 80f8b7b1; size = 196689623; name = monster.sou
+end
+
+//
+// English FM Towns
+//
+game[fmtowns-en]:
+    name = English FM$(NBSP)Towns
+    imports = fmtowns-base
+    launch = D:\MONKEY.EXP
+    anchorfile = MONKEY.EXP
+    anchordepth = 1
+    file[]: crc = 9155bb20; size =     71376; name = RUN386.EXE
+    file[]: crc = 0b3cf1b8; size =    196931; name = MONKEY.EXP
+    file[]: crc = a2e72949; size =      9925; name = MONKEY.000
+    file[]: crc = 8eca290b; size =   5088251; name = MONKEY.001
+    file[]: name = CDDA.SOU; cdda = 120/126/127/116/128/13/72/140/124/93/140/123/19/158/150/225/162/158/23/20/136/144/138/119
+end
+
+//
+// German EGA (4x720k Floppy)
+//
+game[pc-ega-de-4x720k]:
+    name = German EGA (4×720k$(NBSP)Floppy)
+    imports = ega-base
+    anchorfile = DISK04.LEC
+    file[]: crc = 7c8a75e2; size =     71680; name = MONKEY.EXE
+    file[]: crc = 25f3a7c7; size =      8357; name = 000.LFL
+    file[]: crc = 9d8f072d; size =      2333; name = 901.LFL
+    file[]: crc = 807f0cfc; size =      3480; name = 902.LFL
+    file[]: crc = c1ebb5b3; size =      2019; name = 903.LFL
+    file[]: crc = 2b5b7a57; size =      4007; name = 904.LFL
+    file[]: crc = abaef4fa; size =    622597; name = DISK01.LEC
+    file[]: crc = 58b1c9ef; size =    712153; name = DISK02.LEC
+    file[]: crc = 6b1b58e0; size =    709606; name = DISK03.LEC
+    file[]: crc = e0c986c2; size =    644916; name = DISK04.LEC
+end
+
+//
+// German EGA (8x360k Floppy)
+//
+game[pc-ega-de-8x360k]:
+    name = German EGA (8×360k$(NBSP)Floppy)
+    imports = ega-base
+    anchorfile = DISK08.LEC
+    file[]: crc = 7c8a75e2; size =     71680; name = MONKEY.EXE
+    file[]: crc = 4092113a; size =      8367; name = 000.LFL
+    file[]: crc = 9d8f072d; size =      2333; name = 901.LFL
+    file[]: crc = 807f0cfc; size =      3480; name = 902.LFL
+    file[]: crc = c1ebb5b3; size =      2019; name = 903.LFL
+    file[]: crc = 2b5b7a57; size =      4007; name = 904.LFL
+    file[]: crc = ef9ef463; size =    261822; name = DISK01.LEC
+    file[]: crc = 58ccc234; size =    360788; name = DISK02.LEC
+    file[]: crc = 0c21e322; size =    351177; name = DISK03.LEC
+    file[]: crc = 648521e4; size =    355390; name = DISK04.LEC
+    file[]: crc = 44481f2d; size =    328178; name = DISK05.LEC
+    file[]: crc = 239bf826; size =    355686; name = DISK06.LEC
+    file[]: crc = 22a05c71; size =    327321; name = DISK07.LEC
+    file[]: crc = 1d5e8fc2; size =    348962; name = DISK08.LEC
+end
+
+//
+// German VGA v1.1 (SPUTM 5.0.16) (4x1.4M Floppy)
+//
+game[pc-vga-1.1-sputm5.0.16-de-4x1.4m]:
+    name = German VGA v1.1 (SPUTM$(NBSP)5.0.16) (4×1.4M$(NBSP)Floppy)
+    imports = vga-base
+    anchorfile = DISK01.LEC
+    file[]: crc = e1df5a34; size =     69589; name = MONKEY.EXE
+    file[]: crc = 480d0e33; size =      8357; name = 000.LFL
+    file[]: crc = 8c96d60d; size =      2572; name = 901.LFL
+    file[]: crc = a865fcef; size =      4023; name = 902.LFL
+    file[]: crc = 025a3bac; size =      2572; name = 903.LFL
+    file[]: crc = 9963e542; size =      4782; name = 904.LFL
+    file[]: crc = 8e1b619b; size =   1101583; name = DISK01.LEC
+    file[]: crc = 01f78f8c; size =   1118422; name = DISK02.LEC
+    file[]: crc = af9748da; size =   1176753; name = DISK03.LEC
+    file[]: crc = 0962668d; size =   1048787; name = DISK04.LEC
+end
+
+//
+// German VGA v1.1 (SPUTM 5.0.16) (CD)
+// Found on LucasArts Classic Adventures (Germany)
+//
+game[pc-vga-1.1-sputm5.0.16-de-cd]:
+    name = German VGA v1.1 (SPUTM$(NBSP)5.0.16) (CD)
+    EXENAME = MONKEYEX
+    imports = pc-vga-1.1-sputm5.0.16-de-4x1.4m
+    file[]: crc = 9314dafc; size =    114169; name = MONKEYEX.EXE; replace = MONKEY.EXE
+end
+
+//
+// German VGA v1.1 (SPUTM 5.0.18)
+// Found on Zehn Adventures CD
+//
+game[pc-vga-1.1-sputm5.0.18-de]:
+    name = German VGA v1.1 (SPUTM$(NBSP)5.0.18)
+    imports = pc-vga-1.1-sputm5.0.16-de-4x1.4m
+    file[]: crc = ee833990; size =     69637; name = MONKEY.EXE
+end
+
+//
+// German VGA v1.1 (SPUTM 5.0.19)
+// found here: https://archive.org/details/monkey-1_202307
+//
+game[pc-vga-1.1-sputm5.0.19-de]:
+    name = German VGA v1.0 (SPUTM$(NBSP)5.0.19)
+    imports = pc-vga-1.1-sputm5.0.16-de-4x1.4m
+    file[]: crc = b9fc21db; size =     69781; name = MONKEY.EXE
+end
+
+//
+// German VGA CD (SPUTM 5.3.02CD)
+//
+game[pc-vgacd-sputm5.3.02cd-de]:
+    name = German VGA CD (SPUTM$(NBSP)5.3.02CD)
+    imports = vgacd-base
+    anchorfile = MONKEY.000
+    file[]: crc = 3a5b0d54; size =    113345; name = MONKEY.EXE
+    file[]: crc = 70b3e13b; size =      8955; name = MONKEY.000
+    file[]: crc = 9c2e5c34; size =   4790965; name = MONKEY.001
+    file[]: crc = 9e74edec; size =     20736; name = ADLIB.IMS
+    file[]: crc = 3f89f7f5; size =     18976; name = ROLAND.IMS
+    file[]: crc = d9fa717a; size =     24904; name = SOUNBLAS.IMS
+    file[]: crc = 4fb49af3; size =     20062; name = SPEAKER.IMS
+    file[]: name = CDDA.SOU; cdda = 120/127/126/117/128/13/72/140/124/93/140/124/19/158/150/220/161/156/18/16/136/145/136/153
+end
+
+//
+// French EGA (4x720k Floppy)
+//
+game[pc-ega-fr-4x720k]:
+    name = French EGA (4×720k$(NBSP)Floppy)
+    imports = ega-base
+    anchorfile = DISK04.LEC
+    file[]: crc = 6f11e4f1; size =     71861; name = MONKEY.EXE
+    file[]: crc = ab70c963; size =      8357; name = 000.LFL
+    file[]: crc = 1b41ff56; size =      2400; name = 901.LFL
+    file[]: crc = b5b68f97; size =      3645; name = 902.LFL
+    file[]: crc = c1ebb5b3; size =      2019; name = 903.LFL
+    file[]: crc = 7e84f0e6; size =      4861; name = 904.LFL
+    file[]: crc = b3b7b078; size =    627836; name = DISK01.LEC
+    file[]: crc = 11686d79; size =    715285; name = DISK02.LEC
+    file[]: crc = 3144d512; size =    716032; name = DISK03.LEC
+    file[]: crc = 099b5e8f; size =    646803; name = DISK04.LEC
+end
+
+//
+// installer for above (same pattern as pc-ega-en-3x720k-install above)
+//
+installer[pc-ega-fr-3x720k-install]:
+    name = French EGA (3×720k$(NBSP)Floppy) Installer
+    imports = pc-ega-fr-4x720k
+    installid = pc-ega-fr-4x720k
+    INSTALL_BATCH = [[[$(CRLF)
+        copy DISK02_A.LEC+DISK02_B.LEC DISK02.LEC
+    ]]]
+    launch = $(rootpath)\_INSTALL.BAT
+    anchorfile = DISK02_A.LEC
+    file[]: crc = c40dda23; size =    357642; name = DISK02_A.LEC; exactonly = true; replace = DISK02.LEC
+    file[]: crc = 529680bf; size =    357643; name = DISK02_B.LEC; exactonly = true
+end
+
+//
+// French EGA (8x360k Floppy)
+//
+game[pc-ega-fr-8x360k]:
+    name = French EGA (8×360k$(NBSP)Floppy)
+    imports = ega-base
+    anchorfile = DISK08.LEC
+    file[]: crc = 6f11e4f1; size =     71861; name = MONKEY.EXE
+    file[]: crc = ef94b209; size =      8357; name = 000.LFL
+    file[]: crc = 1b41ff56; size =      2400; name = 901.LFL
+    file[]: crc = b5b68f97; size =      3645; name = 902.LFL
+    file[]: crc = c1ebb5b3; size =      2019; name = 903.LFL
+    file[]: crc = 7e84f0e6; size =      4861; name = 904.LFL
+    file[]: crc = 3014ce3c; size =    248828; name = DISK01.LEC
+    file[]: crc = 3857271e; size =    340426; name = DISK02.LEC
+    file[]: crc = 258ce13d; size =    353029; name = DISK03.LEC
+    file[]: crc = 163fc5f4; size =    354003; name = DISK04.LEC
+    file[]: crc = 8a79a1cc; size =    353824; name = DISK05.LEC
+    file[]: crc = 27d8cc0e; size =    352372; name = DISK06.LEC
+    file[]: crc = 0ca81974; size =    352777; name = DISK07.LEC
+    file[]: crc = 1158d202; size =    350749; name = DISK08.LEC
+end
+
+installer[pc-ega-fr-8x360k-install]:
+    name = French EGA (8×360k$(NBSP)Floppy) Installer
+    imports = install-base
+    installid = pc-ega-fr-8x360k
+    launch = $(rootpath)\_INSTALL.BAT
+    anchorfile = INSTALL.5
+    INSTALL_BATCH = [[[$(CRLF)
+        c:
+        mkdir MONKEY
+        cd MONKEY
+        copy A:\INSTALL.1+A:\INSTALL.2+A:\INSTALL.3+A:\INSTALL.4+A:\INSTALL.5 INSTALL.EXE
+        INSTALL.EXE
+    ]]]
+    file[]: crc = edb84033; size =    360000; name = INSTALL.1; exactonly = true
+    file[]: crc = 41f7ce5a; size =    360000; name = INSTALL.2; exactonly = true
+    file[]: crc = 7644fc05; size =    360000; name = INSTALL.3; exactonly = true
+    file[]: crc = 9388279f; size =    360000; name = INSTALL.4; exactonly = true
+    file[]: crc = 9e8415ff; size =    225901; name = INSTALL.5; exactonly = true
+end
+
+//
+// French VGA v1.0 (SPUTM 5.0.16) (4x1.4M Floppy)
+//
+game[pc-vga-1.0-sputm5.0.16-fr-4x1.4m]:
+    name = French VGA v1.0 (SPUTM$(NBSP)5.0.16) (4×1.4M$(NBSP)Floppy)
+    imports = vga-base
+    anchorfile = DISK04.LEC
+    file[]: crc = e1df5a34; size =     69589; name = MONKEY.EXE
+    file[]: crc = 5c5e7158; size =      8357; name = 000.LFL
+    file[]: crc = 1b41ff56; size =      2400; name = 901.LFL
+    file[]: crc = b5b68f97; size =      3645; name = 902.LFL
+    file[]: crc = c1ebb5b3; size =      2019; name = 903.LFL
+    file[]: crc = 7e84f0e6; size =      4861; name = 904.LFL
+    file[]: crc = 53d2bf68; size =   1009768; name = DISK01.LEC
+    file[]: crc = def40fc3; size =   1211577; name = DISK02.LEC
+    file[]: crc = 2a9e86d9; size =   1178985; name = DISK03.LEC
+    file[]: crc = 1a4fc2fb; size =   1047646; name = DISK04.LEC
+end
+
+//
+// French VGA v1.0 (SPUTM 5.0.18) (4x1.4M Floppy)
+//
+game[pc-vga-1.0-sputm5.0.18-fr-4x1.4m]:
+    name = French VGA v1.0 (SPUTM$(NBSP)5.0.18) (4×1.4M$(NBSP)Floppy)
+    imports = pc-vga-1.0-sputm5.0.16-fr-4x1.4m
+    file[]: crc = ee833990; size =     69637; name = MONKEY.EXE
+end
+
+//
+// French VGA v1.0 (SPUTM 5.0.16) (8x720k Floppy)
+//
+game[pc-vga-1.0-sputm5.0.16-fr-8x720k]:
+    name = French VGA v1.0 (SPUTM$(NBSP)5.0.18) (8×720k$(NBSP)Floppy)
+    imports = vga-base
+    anchorfile = DISK08.LEC
+    file[]: crc = e1df5a34; size =     69589; name = MONKEY.EXE
+    file[]: crc = b08fb64c; size =      8347; name = 000.LFL
+    file[]: crc = 1b41ff56; size =      2400; name = 901.LFL
+    file[]: crc = b5b68f97; size =      3645; name = 902.LFL
+    file[]: crc = c1ebb5b3; size =      2019; name = 903.LFL
+    file[]: crc = 7e84f0e6; size =      4861; name = 904.LFL
+    file[]: crc = 4b2ae4cb; size =    414158; name = DISK01.LEC
+    file[]: crc = 11c26fb8; size =    559315; name = DISK02.LEC
+    file[]: crc = b5a9d6d7; size =    541819; name = DISK03.LEC
+    file[]: crc = 29af988e; size =    544140; name = DISK04.LEC
+    file[]: crc = bec6e8b0; size =    603413; name = DISK05.LEC
+    file[]: crc = d0f0f4f0; size =    687382; name = DISK06.LEC
+    file[]: crc = 46234cdc; size =    471184; name = DISK07.LEC
+    file[]: crc = 17bc6da5; size =    506045; name = DISK08.LEC
+end
+
+//
+// French VGA CD (SPUTM 5.3.02CD)
+//
+game[pc-vgacd-sputm5.3.02cd-fr]:
+    name = French VGA CD (SPUTM$(NBSP)5.3.02CD)
+    imports = vgacd-base
+    anchorfile = MONKEY.000
+    file[]: crc = 3a5b0d54; size =    113345; name = MONKEY.EXE
+    file[]: crc = 0950886e; size =      8955; name = MONKEY.000
+    file[]: crc = 9f2d5384; size =   4794979; name = MONKEY.001
+    file[]: crc = 9e74edec; size =     20736; name = ADLIB.IMS
+    file[]: crc = 3f89f7f5; size =     18976; name = ROLAND.IMS
+    file[]: crc = d9fa717a; size =     24904; name = SOUNBLAS.IMS
+    file[]: crc = 4fb49af3; size =     20062; name = SPEAKER.IMS
+    file[]: name = CDDA.SOU; cdda = 120/127/126/117/128/13/72/140/124/93/140/124/19/158/150/220/161/156/18/16/136/145/136/153
+end
+
+//
+// French VGA CD (SPUTM 5.3.06CD)
+//
+game[pc-vgacd-sputm5.3.06cd-fr]:
+    name = French VGA CD (SPUTM$(NBSP)5.3.06CD)
+    imports = pc-vgacd-sputm5.3.02cd-fr
+    anchorfile = MONKEY1.000
+    EXENAME = MONKEY1
+    file[]: crc = 176b32bc; size =    113359; name = MONKEY1.EXE; replace = MONKEY.EXE
+    file[]: crc = 0950886e; size =      8955; name = MONKEY1.000; replace = MONKEY.000
+    file[]: crc = 9f2d5384; size =   4794979; name = MONKEY1.001; replace = MONKEY.001
+    file[]: crc = de961111; size =     20736; name = ADLIB.IMS
+    file[]: crc = ab14b477; size =     24904; name = SOUNBLAS.IMS
+    file[]: name = CDDA.SOU; cdda = 119/122/122/114/125/10/68/137/122/92/137/121/16/156/147/220/160/156/16/15/133/140/120/144; optional = true
+end
+
+//
+// Spanish EGA 1991-04-01 (4x720k Floppy)
+//
+game[pc-ega-es-910401-4x720k]:
+    name = Spanish EGA 1991-04-01 (4×720k$(NBSP)Floppy)
+    imports = ega-base
+    anchorfile = DISK04.LEC
+    file[]: crc = 7c8a75e2; size =     71680; name = MONKEY.EXE
+    file[]: crc = 1f6bd414; size =      8357; name = 000.LFL
+    file[]: crc = 8c96d60d; size =      2572; name = 901.LFL
+    file[]: crc = d560c840; size =      4012; name = 902.LFL
+    file[]: crc = 025a3bac; size =      2572; name = 903.LFL
+    file[]: crc = 9963e542; size =      4782; name = 904.LFL
+    file[]: crc = 42d15a9e; size =    620272; name = DISK01.LEC
+    file[]: crc = 0abd1c60; size =    708030; name = DISK02.LEC
+    file[]: crc = c4f9f3eb; size =    709110; name = DISK03.LEC
+    file[]: crc = 9cdb903a; size =    643192; name = DISK04.LEC
+end
+
+//
+// Spanish EGA 1991-04-01 (8x360k Floppy)
+//
+game[pc-ega-es-910401-8x360k]:
+    name = Spanish EGA 1991-04-01 (8×360k$(NBSP)Floppy)
+    imports = ega-base
+    anchorfile = DISK08.LEC
+    file[]: crc = 7c8a75e2; size =     71680; name = MONKEY.EXE
+    file[]: crc = 7a0a62e9; size =      8367; name = 000.LFL
+    file[]: crc = 8c96d60d; size =      2572; name = 901.LFL
+    file[]: crc = d560c840; size =      4012; name = 902.LFL
+    file[]: crc = 025a3bac; size =      2572; name = 903.LFL
+    file[]: crc = 9963e542; size =      4782; name = 904.LFL
+    file[]: crc = 2244004a; size =    261034; name = DISK01.LEC
+    file[]: crc = bfc45973; size =    359251; name = DISK02.LEC
+    file[]: crc = 867cbf37; size =    349638; name = DISK03.LEC
+    file[]: crc = 90ad59b7; size =    353304; name = DISK04.LEC
+    file[]: crc = 60c9413a; size =    326515; name = DISK05.LEC
+    file[]: crc = f53fb2c1; size =    356353; name = DISK06.LEC
+    file[]: crc = 40e26e54; size =    326579; name = DISK07.LEC
+    file[]: crc = c9ad9483; size =    347982; name = DISK08.LEC
+end
+
+//
+// Spanish EGA 1991-04-30 (4x720k Floppy)
+//
+game[pc-ega-es-910430-4x720k]:
+    name = Spanish EGA 1991-04-30 (4×720k$(NBSP)Floppy)
+    imports = ega-base
+    anchorfile = DISK04.LEC
+    file[]: crc = 6f11e4f1; size =     71861; name = MONKEY.EXE
+    file[]: crc = ba483c42; size =      8357; name = 000.LFL
+    file[]: crc = 8c96d60d; size =      2572; name = 901.LFL
+    file[]: crc = d560c840; size =      4012; name = 902.LFL
+    file[]: crc = 025a3bac; size =      2572; name = 903.LFL
+    file[]: crc = 9963e542; size =      4782; name = 904.LFL
+    file[]: crc = 81731f66; size =    622991; name = DISK01.LEC
+    file[]: crc = 34ad29db; size =    710214; name = DISK02.LEC
+    file[]: crc = 362ffb9f; size =    711366; name = DISK03.LEC
+    file[]: crc = 691e91a0; size =    644864; name = DISK04.LEC
+end
+
+//
+// Spanish VGA v1.0 (SPUTM 5.0.16) (4x1.4M Floppy)
+//
+game[pc-vga-1.0-sputm5.0.16-es-4x1.4m]:
+    name = Spanish VGA v1.0 (SPUTM 5.0.16) (4×1.4M$(NBSP)Floppy)
+    imports = vga-base
+    anchorfile = DISK04.LEC
+    file[]: crc = e1df5a34; size =     69589; name = MONKEY.EXE
+    file[]: crc = 79dcb5c8; size =      8357; name = 000.LFL
+    file[]: crc = 8c96d60d; size =      2572; name = 901.LFL
+    file[]: crc = a865fcef; size =      4023; name = 902.LFL
+    file[]: crc = 025a3bac; size =      2572; name = 903.LFL
+    file[]: crc = 9963e542; size =      4782; name = 904.LFL
+    file[]: crc = 9b583e8c; size =   1098484; name = DISK01.LEC
+    file[]: crc = a603e36a; size =   1114240; name = DISK02.LEC
+    file[]: crc = 5981ad38; size =   1176686; name = DISK03.LEC
+    file[]: crc = fd4a221f; size =   1047054; name = DISK04.LEC
+end
+
+//
+// Spanish VGA v1.0 (SPUTM 5.0.16) (8x720k Floppy)
+//
+game[pc-vga-1.0-sputm5.0.16-es-8x720k]:
+    name = Spanish VGA v1.0 (SPUTM 5.0.16) (8×720k$(NBSP)Floppy)
+    imports = vga-base
+    anchorfile = DISK07.LEC
+    file[]: crc = e1df5a34; size =     69589; name = MONKEY.EXE
+    file[]: crc = 106bed18; size =      8357; name = 000.LFL
+    file[]: crc = 8c96d60d; size =      2572; name = 901.LFL
+    file[]: crc = a865fcef; size =      4023; name = 902.LFL
+    file[]: crc = 025a3bac; size =      2572; name = 903.LFL
+    file[]: crc = 9963e542; size =      4782; name = 904.LFL
+    file[]: crc = 3d8799a1; size =    413020; name = DISK01.LEC
+    file[]: crc = be6b10f7; size =    556294; name = DISK02.LEC
+    file[]: crc = dd0b86df; size =    583429; name = DISK03.LEC
+    file[]: crc = fb7e763b; size =    530824; name = DISK04.LEC
+    file[]: crc = 6026e620; size =    607287; name = DISK05.LEC
+    file[]: crc = 9ed0ffc3; size =    573521; name = DISK06.LEC
+    file[]: crc = 0af94598; size =    552219; name = DISK07.LEC
+    file[]: crc = f9de2d15; size =    619922; name = DISK08.LEC
+end
+
+//
+// Spanish VGA v1.0 (SPUTM 5.0.18) (4x1.4M Floppy)
+//
+game[pc-vga-1.0-sputm5.0.18-es-4x1.4m]:
+    name = Spanish VGA v1.0 (SPUTM 5.0.18) (4×1.4M$(NBSP)Floppy)
+    imports = pc-vga-1.0-sputm5.0.16-es-4x1.4m
+    file[]: crc = 0424df3b; size =    114265; name = MONKEY.EXE
+end
+
+//
+// Spanish VGA CD (SPUTM 5.3.02CD)
+//
+game[pc-vgacd-sputm5.3.02cd-es]:
+    name = Spanish VGA CD (SPUTM$(NBSP)5.3.02CD)
+    imports = vgacd-base
+    anchorfile = MONKEY.000
+    file[]: crc = 3a5b0d54; size =    113345; name = MONKEY.EXE
+    file[]: crc = 5092187f; size =      8955; name = MONKEY.000
+    file[]: crc = 0ce0b11c; size =   4782166; name = MONKEY.001
+    file[]: crc = 9e74edec; size =     20736; name = ADLIB.IMS
+    file[]: crc = 3f89f7f5; size =     18976; name = ROLAND.IMS
+    file[]: crc = d9fa717a; size =     24904; name = SOUNBLAS.IMS
+    file[]: crc = 4fb49af3; size =     20062; name = SPEAKER.IMS
+    file[]: name = CDDA.SOU; cdda = 120/127/126/117/128/13/72/140/124/93/140/124/19/158/150/220/161/156/18/16/136/145/136/153
+end
+
+//
+// Spanish VGA CD (SPUTM 5.3.06CD) [MONKEY]
+// found on Spanish Monkey Madness CD
+//
+game[pc-vgacd-sputm5.3.06cd-es]:
+    name = Spanish VGA CD (SPUTM$(NBSP)5.3.06CD) [MONKEY]
+    imports = pc-vgacd-sputm5.3.02cd-es
+    file[]: crc = 176b32bc; size =    113359; name = MONKEY.EXE
+    file[]: crc = 5092187f; size =      8955; name = MONKEY.000
+    file[]: crc = 0ce0b11c; size =   4782166; name = MONKEY.001
+    file[]: crc = de961111; size =     20736; name = ADLIB.IMS
+    file[]: crc = ab14b477; size =     24904; name = SOUNBLAS.IMS
+    file[]: name = CDDA.SOU; cdda = 119/122/122/114/125/10/68/137/122/92/137/121/16/156/147/220/160/156/16/15/133/140/120/144; optional = true
+end
+
+//
+// Spanish VGA CD (SPUTM 5.3.06CD) [MONKEY1]
+// found on multi-language CD
+// same as above, but MONKEY -> MONKEY1
+//
+game[pc-vgacd-sputm5.3.06cd-es-alt]:
+    name = Spanish VGA CD (SPUTM$(NBSP)5.3.06CD) [MONKEY1]
+    imports = pc-vgacd-sputm5.3.06cd-es
+    EXENAME = MONKEY1
+    anchorfile = MONKEY1.000
+    file[]: crc = 176b32bc; size =    113359; name = MONKEY1.EXE; replace = MONKEY.EXE
+    file[]: crc = 5092187f; size =      8955; name = MONKEY1.000; replace = MONKEY.000
+    file[]: crc = 0ce0b11c; size =   4782166; name = MONKEY1.001; replace = MONKEY.001
+end
+
+//
+// Italian EGA (4x720k Floppy)
+//
+game[pc-ega-it-4x720k]:
+    name = Italian EGA (4×720k$(NBSP)Floppy)
+    imports = ega-base
+    anchorfile = DISK04.LEC
+    file[]: crc = 7c8a75e2; size =     71680; name = MONKEY.EXE
+    file[]: crc = 33de3871; size =      8357; name = 000.LFL
+    file[]: crc = 8c96d60d; size =      2572; name = 901.LFL
+    file[]: crc = d560c840; size =      4012; name = 902.LFL
+    file[]: crc = 025a3bac; size =      2572; name = 903.LFL
+    file[]: crc = 9963e542; size =      4782; name = 904.LFL
+    file[]: crc = af70504b; size =    621438; name = DISK01.LEC
+    file[]: crc = faa46b6a; size =    709847; name = DISK02.LEC
+    file[]: crc = 338d403d; size =    709717; name = DISK03.LEC
+    file[]: crc = 6802e980; size =    644003; name = DISK04.LEC
+end
+
+//
+// Italian EGA (8x360k Floppy)
+//
+game[pc-ega-it-8x360k]:
+    name = Italian EGA (8×360k$(NBSP)Floppy)
+    imports = ega-base
+    anchorfile = DISK08.LEC
+    file[]: crc = 7c8a75e2; size =     71680; name = MONKEY.EXE
+    file[]: crc = 56bf8e8c; size =      8367; name = 000.LFL
+    file[]: crc = 8c96d60d; size =      2572; name = 901.LFL
+    file[]: crc = d560c840; size =      4012; name = 902.LFL
+    file[]: crc = 025a3bac; size =      2572; name = 903.LFL
+    file[]: crc = 9963e542; size =      4782; name = 904.LFL
+    file[]: crc = 3fa41a6c; size =    261334; name = DISK01.LEC
+    file[]: crc = 34026f3e; size =    360117; name = DISK02.LEC
+    file[]: crc = 7549715a; size =    350384; name = DISK03.LEC
+    file[]: crc = 1d178ac2; size =    354184; name = DISK04.LEC
+    file[]: crc = 78641319; size =    327300; name = DISK05.LEC
+    file[]: crc = 89f697c0; size =    356345; name = DISK06.LEC
+    file[]: crc = 8b687987; size =    326860; name = DISK07.LEC
+    file[]: crc = a456440b; size =    348533; name = DISK08.LEC
+end
+
+//
+// Italian VGA v1.0 (4x1.4M Floppy)
+//
+game[pc-vga-1.0-it-4x1.4m]:
+    name = Italian VGA v1.0 (4×1.4M$(NBSP)Floppy)
+    imports = vga-base
+    anchorfile = DISK04.LEC
+    file[]: crc = e1df5a34; size =     69589; name = MONKEY.EXE
+    file[]: crc = 1dfd9a8b; size =      8357; name = 000.LFL
+    file[]: crc = 8c96d60d; size =      2572; name = 901.LFL
+    file[]: crc = a865fcef; size =      4023; name = 902.LFL
+    file[]: crc = 025a3bac; size =      2572; name = 903.LFL
+    file[]: crc = 9963e542; size =      4782; name = 904.LFL
+    file[]: crc = 4a199710; size =   1099841; name = DISK01.LEC
+    file[]: crc = e9f76b56; size =   1116125; name = DISK02.LEC
+    file[]: crc = 2b009cba; size =   1177158; name = DISK03.LEC
+    file[]: crc = 67478435; size =   1047892; name = DISK04.LEC
+end
+
+//
+// Italian VGA CD (SPUTM 5.3.02CD)
+//
+game[pc-vgacd-sputm5.3.02cd-it]:
+    name = Italian VGA CD (SPUTM$(NBSP)5.3.02CD)
+    imports = vgacd-base
+    anchorfile = MONKEY.000
+    file[]: crc = 3a5b0d54; size =    113345; name = MONKEY.EXE
+    file[]: crc = 704f5922; size =      8955; name = MONKEY.000
+    file[]: crc = 45490c34; size =   4786822; name = MONKEY.001
+    file[]: crc = 9e74edec; size =     20736; name = ADLIB.IMS
+    file[]: crc = 3f89f7f5; size =     18976; name = ROLAND.IMS
+    file[]: crc = d9fa717a; size =     24904; name = SOUNBLAS.IMS
+    file[]: crc = 4fb49af3; size =     20062; name = SPEAKER.IMS
+    file[]: name = CDDA.SOU; cdda = 120/127/126/117/128/13/72/140/124/93/140/124/19/158/150/220/161/156/18/16/136/145/136/153
+end
+
+//
+// Italian VGA CD (SPUTM 5.3.04CD)
+//
+game[pc-vgacd-sputm5.3.04cd-it]:
+    name = Italian VGA CD (SPUTM$(NBSP)5.3.04CD)
+    imports = pc-vgacd-sputm5.3.02cd-it
+    file[]: crc = 9b978ae3; size =     70580; name = MONKEY.EXE
+    file[]: name = CDDA.SOU; cdda = 120/124/123/115/126/11/71/138/123/93/138/122/18/156/149/221/158/157/16/18/133/143/8/11/61/56/155
+end
+
+//
+// Japanese FM Towns
+//
+game[fmtowns-jp]:
+    name = Japanese FM$(NBSP)Towns
+    imports = fmtowns-base
+    launch = D:\MONKEYK.EXP
+    anchorfile = MONKEYK.EXP
+    anchordepth = 1
+    file[]: crc = 9155bb20; size =     71376; name = RUN386.EXE
+    file[]: crc = 0b3cf1b8; size =    196931; name = MONKEYK.EXP
+    file[]: crc = 789e99f3; size =      9925; name = MONKEYK.000
+    file[]: crc = 26a09d83; size =   5069331; name = MONKEYK.001
+    file[]: name = CDDA.SOU; cdda = 120/126/127/116/128/13/72/140/124/93/140/123/19/158/150/225/162/158/23/20/136/144/138/119
+end
+
+//
+// English EGA Demo 1990-08-23
+//
+// Sources:
+//   Archive.org: https://archive.org/details/secret-of-monkey-island-the-demo-v-2.0-1990-lucasfilm-games-llc-adventure
+//
+demo[pc-ega-demo-900823-en]:
+    name = English EGA Demo 1990-08-23
+    EXENAME = MIDEMO
+    CMSDIABLE = true
+    anchorfile = midemo.exe
+    file[]: crc = dbea0148; size =     69573; name = midemo.exe
+    file[]: crc = 719585d5; size =      7607; name = 000.lfl
+    file[]: crc = 94539b31; size =      2264; name = 901.lfl
+    file[]: crc = 754bd683; size =      3319; name = 902.lfl
+    file[]: crc = fce17199; size =      3385; name = 904.lfl
+    file[]: crc = 2afb1b41; size =    266281; name = disk01.lec
+end
+
+//
+// English EGA Demo 1990-08-27
+//
+// Sources:
+//   Archive.org: https://archive.org/details/msdos_MIDEMO_shareware
+//
+demo[pc-ega-demo-900827-en]:
+    name = English EGA Demo 1990-08-27
+    imports = pc-ega-demo-900823-en
+    file[]: crc = 1336a599; size =      7607; name = 000.lfl
+    file[]: crc = d9428de7; size =    265547; name = disk01.lec
+end
+
+//
+// German EGA Demo
+//
+// Sources:
+//   Archive.org: https://archive.org/details/secret-of-monkey-island-the-demo-de-1990-sybex-verlag-gmb-h-lucasfilm-games-llc-adventure
+//
+demo[pc-ega-demo-de]:
+    name = German EGA Demo
+    EXENAME = MIDEMO
+    CMSDIABLE = true
+    anchorfile = midemo.exe
+    file[]: crc = dbea0148; size =     69573; name = MIDEMO.EXE
+    file[]: crc = ead371d6; size =      7607; name = 000.LFL
+    file[]: crc = 9d8f072d; size =      2333; name = 901.LFL
+    file[]: crc = 807f0cfc; size =      3480; name = 902.LFL
+    file[]: crc = 2b5b7a57; size =      4007; name = 904.LFL
+    file[]: crc = f25a44f1; size =    268331; name = DISK01.LEC
+end
+
+
+end

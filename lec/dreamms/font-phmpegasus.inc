@@ -1,0 +1,30 @@
+charset[phmpegasus]:
+    height = 8
+    char[?]: bits = 60`e0`80`8a`9a`f0`60
+    char[D]: bits = 82`fe`fe`82`c6`7c`38
+    char[H]: bits = fe`fe`10`10`fe`fe
+    char[R]: bits = 82`fe`fe`98`9c`f6`62
+    char[T]: bits = c0`82`fe`fe`82`c0
+    char[W]: bits = fc`fe`0c`18`0c`fe`fc
+    char[a]: bits = 04`2e`2a`2a`3c`1e`02
+    char[c]: bits = 1c`3e`22`22`36`14
+    char[d]: bits = 0c`1e`12`92`fc`fe`02
+    char[e]: bits = 1c`3e`2a`2a`3a`18
+    char[f]: bits = 10`12`7e`fe`92`d0`40
+    char[g]: bits = 18`3d`25`25`1f`3e`20
+    char[h]: bits = 82`fe`fe`10`20`3e`1e
+    char[i]: bits = 22`be`be`02
+    char[l]: bits = 82`fe`fe`02
+    char[m]: bits = 3e`3e`18`1e`38`3e`1e
+    char[n]: bits = 3e`1e`20`20`3e`1e
+    char[o]: bits = 1c`3e`22`22`3e`1c
+    char[p]: bits = 21`3f`1f`25`24`3c`18
+    char[r]: bits = 22`3e`1e`32`20`30`10
+    char[s]: bits = 12`3a`2a`2a`2e`24
+    char[t]: bits = 20`20`fc`fe`22`24
+    char[u]: bits = 3c`3e`02`02`3c`3e`02
+    char[v]: bits = 38`3c`06`06`3c`38
+    char[w]: bits = 3c`3e`06`1c`06`3e`3c
+    char[x]: bits = 22`36`1c`08`1c`36`22
+    char[y]: bits = 38`3d`05`05`3f`3e
+end

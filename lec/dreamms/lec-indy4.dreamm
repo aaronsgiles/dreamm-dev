@@ -1,0 +1,804 @@
+//
+// Indiana Jones and the Fate of Atlantis
+//
+desc[lec-indy4]:
+
+name = Indiana Jones and the Fate of Atlantis
+icon = lec-indy4.png
+machine = pc
+osenv = dos
+mips = $(MIPS_386DX_33)
+ramkb = 4096
+rootpath = C:\ATLANTIS
+launch = $(rootpath)\$(EXENAME).EXE $(CMDLINE_VIDEO) $(CMDLINE_AUDIO)
+VIDCONFIG = 1
+EXENAME = ATLANTIS
+NOSOUND = 0
+filter = lucasarts, adventure, indy
+
+//
+// filesystem
+//
+mount[]: vpath = C:\;         srcpath = $(ifsdeltapath); writable = true; condition = !is_fmtowns()
+mount[]: vpath = A:\;         srcpath = $(ifsdeltapath); writable = true; condition = is_fmtowns()
+mount[]: vpath = D:\;         srcpath = $(ifsdeltapath); writable = true; condition = is_fmtowns() // Game saves to the D: drive for some reason?
+mount[]: vpath = $(rootpath); srcpath = $(ifsinstallpath)
+mount[]: vpath = Q:\;         srcpath = $(ifsinstallpath); condition = is_fmtowns() // Game looks for INDY4.SOU specifically on this CD drive letter
+
+//
+// graphics configuration (DOS only, and only for non-talkie editions)
+//
+config[graphics]:
+    title = Graphics Configuration
+    condition = (is_game() || is_demo()) && is_dos() && $(VIDCONFIG)
+    option[ega]:  name = $(EGA_NAME);  videohw = ega;  CPID = EGA; CMDLINE_VIDEO = e; mips = $(MIPS_486DX2_66)
+    option[mcga]: name = $(MCGA_NAME); videohw = mcga; CPID = VGA; CMDLINE_VIDEO = m
+    option[vga]:  name = $(VGA_NAME);  videohw = vga;  CPID = VGA; CMDLINE_VIDEO = v; priority = 1
+end
+
+//
+// sound configuration (DOS and Windows MT32 only)
+//
+config[sound]:
+    title = Sound Configuration
+    condition = (is_game() || is_demo()) && !is_fmtowns() && !$(NOSOUND)
+    option[speaker]: name = $(SPEAKER_NAME); audiohw = speaker+sb16; CMDLINE_AUDIO = i; condition = is_dos()
+    option[adlib]:   name = $(ADLIB_NAME);   audiohw = adlib+sb16;   CMDLINE_AUDIO = a; condition = is_dos()
+    option[sb16]:    name = $(SB16_NAME);    audiohw = sb16;         CMDLINE_AUDIO = s; priority = 2; condition = is_dos()
+    option[mt32]:    name = $(MT32_NAME);    audiohw = mt32+sb16;    CMDLINE_AUDIO = r; priority = 1; condition = is_dos()
+    option[gmidi]:   name = $(GMIDI_NAME);   audiohw = gmidi;        CMDLINE_AUDIO = r; priority = 1; condition = !is_dos()
+end
+
+//
+// registry (Windows version)
+//
+REGISTRY = [[[$(CRLF)
+    REGEDIT4
+    [HKEY_CURRENT_USER\Software\LucasArts\Indiana Jones and the Fate of Atlantis]
+    "WindowX"=?dword:00000000
+    "WindowY"=?dword:00000000
+    "WindowWidth"=?dword:00000280
+    "WindowHeight"=?dword:000001e0
+    "WindowFullScreen"=dword:0000000$(FULLSCREEN)
+    "FixAspectRatio"=?dword:00000001
+    "SmoothGraphics"=?dword:00000000
+    "SwitchResolutions"=?dword:00000000
+]]]
+
+//
+// idle skipping
+//
+idle[]: match = 8b36(2)|c1ee02|833e(2)00|7403|83c60f|3936(2)|77e9
+idle[]: match = 6a(1)|9a(4)|83c402|833e(2)00|7507|833e(2)00|74e8                // pause
+idle[]: match = 6a(1)|90|0e|e8(2)|83c402|833e(2)00|7507|833e(2)00|74e8;         // save
+idle[]: match = 0fb735(4)|c1ee02|833d(4)00|7404|(4)|0fb7f6|0fbf05(4)|3bc6|7fdb                                  // FM Towns
+idle[]: match = 6a(1)|e8(4)|83c404|66833d(4)00|750a|66833d(4)00|74e2                                            // FM Towns pause
+idle[]: match = 6a(1)|e8(4)|83c404|0fb705(4)|2500ff0000|3d00ff0000|7509|(9)|66833d(4)00|750a|66833d(4)00|74c6   // FM Towns save
+
+//
+// intialization script
+//
+script[init]:
+    condition = is_windows() && (is_game() || is_demo())
+    code = [[[$(CRLF)
+        winregistry_import_raw("$$(REGISTRY)");
+    ]]]
+end
+
+//
+// autoinstall script
+//
+script[autoinstall]:
+    condition = is_installer()
+    code = [[[$(CRLF)
+        if (!prop("noautoinstall"))
+        {
+            input_lockout(true);
+            $(AUTOINSTALL_SCRIPT)
+            input_lockout(false);
+        }
+    ]]]
+end
+
+//
+// mouse handling script
+//
+script[mouse]:
+    condition = (is_game() || is_demo()) && is_dos()
+    code = [[[$(CRLF)
+        detect_count = 5;
+        addrx = addry = 0;
+        hook("int33", "mousepoll", 0x0b);
+
+        func mousepoll()
+        {
+            if (addrx != 0 && addry != 0)
+            {
+                pos = mouse_pos_abs();
+                base = cpu_ds() * 16;
+                cpu_writemem(base + addrx, 2, pos[0] / 2);
+                cpu_writemem(base + addry, 2, pos[1]);
+            }
+            else if (detect_count > 0)
+            {
+                detect_count--;
+                csip = cpu_readmem(cpu_ss() * 16 + (cpu_esp() & 0xffff), 4);
+                code = (csip >> 16) * 16 + (csip & 0xffff);
+                if (cpu_readmem(code + 0x48, 2) == 0x13f) addrx = cpu_readmem(code + 0x46, 2);
+                if (cpu_readmem(code + 0x60, 2) == 0x0c7) addry = cpu_readmem(code + 0x5e, 2);
+                echo("addrx = ", hexstr(addrx), "  addry = ", hexstr(addry));
+                if (addrx != 0 && addry != 0)
+                    mouse_force_relative_zero(true);
+            }
+            else if (detect_count == 0)
+            {
+                detect_count--;
+                overlay_show("mouse", -1, "Unknown SPUTM version; Mouse integration disabled", 3);
+            }
+        }
+    ]]]
+end
+
+//
+// copy protection
+//
+$(include cp-indy4.inc)
+
+//
+// fragment with overrides for Windows versions
+//
+fragment[win32-base]:
+    osenv = windows
+    rootpath = C:\Program Files\LucasArts\Indiana Jones and the Fate of Atlantis
+    launch = "$(rootpath)\Indiana Jones and the Fate of Atlantis.exe"
+    mips = $(MIPS_MAX)
+    audiohw = mt32
+    anchorfile = Indiana Jones and the Fate of Atlantis.exe
+end
+
+//
+// fragment with overrides for FM Towns
+//
+fragment[fmtowns-base]:
+    machine = fmtowns
+    osenv = fmtowns
+    mips = $(MIPS_FMTOWNS_LATER)
+    nothrottle = 20
+    ramkb = 2048
+    rootpath = D:\
+    launch = D:\$(EXENAME).EXP
+end
+
+//
+// fragment with overrides for installers
+//
+fragment[install-base]:
+    rootpath = A:\
+    launch = A:\INSTALL.EXE
+    mips = $(MIPS_P100)
+    anchorfile = PCVIQA_E.ND4
+    AUTOINSTALL_SCRIPT = [[[$(CRLF)
+        wait("int21", 0x0b); keyboard_type("\r");
+        wait("int21", 0x0b); keyboard_type("\r");
+        wait("int21", 0x3b);
+        wait("int21", 0x0b); keyboard_type("\r");
+    ]]]
+end
+
+//
+// English v1.0 (SPUTM 5.2.20)
+//
+game[pc-1.0-sputm5.2.20-en]:
+    name = English v1.0 (SPUTM$(NBSP)5.2.20)
+    anchorfile = ATLANTIS.001
+    file[]: crc = 0c2c9361; size =    112565; name = ATLANTIS.EXE
+    file[]: crc = 89ac8949; size =     12030; name = ATLANTIS.000
+    file[]: crc = 1719048f; size =   9679627; name = ATLANTIS.001
+    file[]: crc = 9e74edec; size =     20736; name = ADLIB.IMS
+    file[]: crc = 3f89f7f5; size =     18976; name = ROLAND.IMS
+    file[]: crc = 9e74edec; size =     20736; name = SOUNBLAS.IMS
+    file[]: crc = 4fb49af3; size =     20062; name = SPEAKER.IMS
+end
+
+//
+// installer for above on 1.4M floppies
+//
+installer[pc-1.0-sputm5.2.20-en-5x1.4m-install]:
+    name = English v1.0 (SPUTM$(NBSP)5.2.20) (5×1.4M$(NBSP)Floppy) Installer
+    imports = install-base
+    installid = pc-1.0-sputm5.2.20-en
+    file[]: crc = a8f84f6b; size =     34647; name = INSTALL.EXE
+    file[]: crc = 25cc1887; size =   1419388; name = PCVIQA_A.ND4; exactonly = true
+    file[]: crc = 79eff6dc; size =   1454088; name = PCVIQA_B.ND4; exactonly = true
+    file[]: crc = 940f5f7d; size =   1454088; name = PCVIQA_C.ND4; exactonly = true
+    file[]: crc = eb109d39; size =   1454088; name = PCVIQA_D.ND4; exactonly = true
+    file[]: crc = a212c048; size =   1451010; name = PCVIQA_E.ND4; exactonly = true
+end
+
+//
+// installer for above on 1.2M floppies
+//
+installer[pc-1.0-sputm5.2.20-en-6x1.2m-install]:
+    name = English v1.0 (SPUTM$(NBSP)5.2.20) (6×1.2M$(NBSP)Floppy) Installer
+    imports = install-base
+    installid = pc-1.0-sputm5.2.20-en
+    file[]: crc = a8f84f6b; size =     34647; name = INSTALL.EXE
+    file[]: crc = f169d790; size =   1178448; name = PCVIQA_A.ND4; exactonly = true
+    file[]: crc = 04fa7771; size =   1213448; name = PCVIQA_B.ND4; exactonly = true
+    file[]: crc = 11db20c3; size =   1213448; name = PCVIQA_C.ND4; exactonly = true
+    file[]: crc = d232b77f; size =   1213448; name = PCVIQA_D.ND4; exactonly = true
+    file[]: crc = a0809ccf; size =   1213448; name = PCVIQA_E.ND4; exactonly = true
+    file[]: crc = f1c5a89e; size =   1200430; name = PCVIQA_F.ND4; exactonly = true
+end
+
+//
+// English v1.0 (SPUTM 5.2.21)
+// found on Tien Adventures Compilation CD IBM PC (Netherlands)
+//
+game[pc-1.0-sputm5.2.21-en]:
+    name = English (SPUTM$(NBSP)5.2.21)
+    imports = pc-1.0-sputm5.2.20-en
+    file[]: crc = 19c2791c; size =     70006; name = ATLANTIS.EXE
+end
+
+//
+// English v1.0 (SPUTM 5.2.22)
+// found on LA Heroes compilation CD
+//
+game[pc-1.0-sputm5.2.22-en]:
+    name = English v1.0 (SPUTM$(NBSP)5.2.22)
+    imports = pc-1.0-sputm5.2.20-en
+    file[]: crc = c4b28457; size =    112759; name = ATLANTIS.EXE
+    file[]: crc = 178fac5a; size =     20736; name = ADLIB.IMS
+    file[]: crc = edc7f11f; size =     18976; name = ROLAND.IMS
+    file[]: crc = 178fac5a; size =     20736; name = SOUNBLAS.IMS
+    file[]: crc = 30390c69; size =     20078; name = SPEAKER.IMS
+end
+
+//
+// English Talkie v1.0 (SPUTM 5.5.00)
+//
+game[pc-1.0-sputm5.5.00-en]:
+    name = English Talkie v1.0 (SPUTM$(NBSP)5.5.00)
+    anchorfile = ATLANTIS.001
+    VIDCONFIG = 0
+    launch = $(rootpath)\$(EXENAME).EXE $(CMDLINE_AUDIO)
+    file[]: crc = a803103f; size =    128283; name = ATLANTIS.EXE
+    file[]: crc = 60e9988f; size =     12035; name = ATLANTIS.000
+    file[]: crc = 90db9c30; size =   9823920; name = ATLANTIS.001
+    file[]: crc = 028ad944; size = 149867609; name = MONSTER.SOU
+    file[]: crc = 9e74edec; size =     20736; name = ADLIB.IMS
+    file[]: crc = 3f89f7f5; size =     18976; name = ROLAND.IMS
+    file[]: crc = 4fb49af3; size =     20062; name = SPEAKER.IMS
+end
+
+//
+// English Talkie v1.0 (SPUTM 5.5.00) (rerelease)
+// This is idential to above, but the EXE and data files are named 'FATE'
+//
+game[pc-1.0-sputm5.5.00-en-rr]:
+    name = English Talkie v1.0 (SPUTM$(NBSP)5.5.00) (rerelease)
+    anchorfile = FATE.001
+    EXENAME = FATE
+    VIDCONFIG = 0
+    launch = $(rootpath)\$(EXENAME).EXE $(CMDLINE_AUDIO)
+    file[]: crc = a803103f; size =    128283; name = FATE.EXE
+    file[]: crc = 60e9988f; size =     12035; name = FATE.000
+    file[]: crc = 90db9c30; size =   9823920; name = FATE.001
+    file[]: crc = 028ad944; size = 149867609; name = MONSTER.SOU
+    file[]: crc = 9e74edec; size =     20736; name = ADLIB.IMS
+    file[]: crc = 3f89f7f5; size =     18976; name = ROLAND.IMS
+    file[]: crc = 4fb49af3; size =     20062; name = SPEAKER.IMS
+end
+
+//
+// English Talkie v1.0 (SPUTM 5.5.00) (UK)
+// same as above but different IMS files including one for soundblaster
+//
+game[pc-1.0-sputm5.5.00-en-uk]:
+    name = English Talkie v1.0 (SPUTM$(NBSP)5.5.00) (UK)
+    imports = pc-1.0-sputm5.5.00-en
+    file[]: crc = de961111; size =     20736; name = ADLIB.IMS
+    file[]: crc = edc7f11f; size =     18976; name = ROLAND.IMS
+    file[]: crc = de961111; size =     20736; name = SOUNBLAS.IMS
+    file[]: crc = 30390c69; size =     20078; name = SPEAKER.IMS
+end
+
+//
+// English FM Towns
+//
+game[fmtowns-en]:
+    name = English FM$(NBSP)Towns
+    imports = fmtowns-base
+    anchorfile = INDY4.EXP
+    anchordepth = 1
+    drivetypes = FFHC............C
+    EXENAME = INDY4
+    file[]: crc = 9155bb20; size =     71376; name = RUN386.EXE
+    file[]: crc = f0a762be; size =    286327; name = INDY4.EXP
+    file[]: crc = a49c0b7b; size =     12030; name = INDY4.000
+    file[]: crc = 5767d26b; size =   9158557; name = INDY4.001
+    file[]: crc = 028ad944; size = 149867609; name = INDY4.SOU
+end
+
+//
+// German v1.0 (SPUTM 5.2.20)
+// Found on Zehn Adventures CD
+//
+game[pc-1.0-sputm5.2.20-de]:
+    name = German v1.0 (SPUTM$(NBSP)5.2.20)
+    anchorfile = ATLANTIS.001
+    file[]: crc = 0c2c9361; size =    112565; name = ATLANTIS.EXE
+    file[]: crc = 22003c90; size =     12030; name = ATLANTIS.000
+    file[]: crc = 7139b56e; size =   9711182; name = ATLANTIS.001
+    file[]: crc = 178fac5a; size =     20736; name = ADLIB.IMS
+    file[]: crc = edc7f11f; size =     18976; name = ROLAND.IMS
+    file[]: crc = 178fac5a; size =     20736; name = SOUNBLAS.IMS
+    file[]: crc = 30390c69; size =     20078; name = SPEAKER.IMS
+end
+
+//
+// installer for above on 1.4M floppies
+//
+installer[pc-1.0-sputm5.2.20-de-5x1.4m-install]:
+    name = German v1.0 (SPUTM$(NBSP)5.2.20) (5×1.4M$(NBSP)Floppy) Installer
+    imports = install-base
+    installid = pc-1.0-sputm5.2.20-de
+    file[]: crc = 084f0e4b; size =     34677; name = INSTALL.EXE
+    file[]: crc = c29f5bf9; size =   1422160; name = PCVIQA_A.ND4; exactonly = true
+    file[]: crc = 01d1a996; size =   1457160; name = PCVIQA_B.ND4; exactonly = true
+    file[]: crc = 28bb5cf4; size =   1457160; name = PCVIQA_C.ND4; exactonly = true
+    file[]: crc = d7ae9680; size =   1457160; name = PCVIQA_D.ND4; exactonly = true
+    file[]: crc = 5f3851ae; size =   1448196; name = PCVIQA_E.ND4; exactonly = true
+end
+
+//
+// installer for above on 1.2M floppies
+//
+installer[pc-1.0-sputm5.2.20-de-6x1.2m-install]:
+    name = German v1.0 (SPUTM$(NBSP)5.2.20) (6×1.2M$(NBSP)Floppy) Installer
+    imports = install-base
+    installid = pc-1.0-sputm5.2.20-de
+    file[]: crc = 084f0e4b; size =     34677; name = INSTALL.EXE
+    file[]: crc = 41c24ade; size =   1178448; name = PCVIQA_A.ND4; exactonly = true
+    file[]: crc = ff556701; size =   1213448; name = PCVIQA_B.ND4; exactonly = true
+    file[]: crc = aeb6a206; size =   1213448; name = PCVIQA_C.ND4; exactonly = true
+    file[]: crc = 0fc9cbe1; size =   1213448; name = PCVIQA_D.ND4; exactonly = true
+    file[]: crc = d90129bc; size =   1213448; name = PCVIQA_E.ND4; exactonly = true
+    file[]: crc = 40a30b61; size =   1209604; name = PCVIQA_F.ND4; exactonly = true
+end
+
+//
+// French v2.0 (SPUTM 5.2.22)
+//
+game[pc-2.0-sputm5.2.22-fr]:
+    name = French v2.0 (SPUTM$(NBSP)5.2.22)
+    anchorfile = ATLANTIS.001
+    file[]: crc = c4b28457; size =    112759; name = ATLANTIS.EXE
+    file[]: crc = e2837671; size =     12030; name = ATLANTIS.000
+    file[]: crc = 20da0911; size =   9705940; name = ATLANTIS.001
+    file[]: crc = 178fac5a; size =     20736; name = ADLIB.IMS
+    file[]: crc = edc7f11f; size =     18976; name = ROLAND.IMS
+    file[]: crc = 178fac5a; size =     20736; name = SOUNBLAS.IMS
+    file[]: crc = 30390c69; size =     20078; name = SPEAKER.IMS
+end
+
+//
+// French v2.0 (SPUTM 5.2.22) GOG/Steam
+//
+game[pc-2.0-sputm5.2.22-fr-gog]:
+    name = French v2.0 (GOG/Steam)
+    imports = pc-2.0-sputm5.2.22-fr
+    file[]: crc = e2e5a39c; size =   9705940; name = ATLANTIS.001  // 3 minor byte diffs
+end
+
+//
+// installer for above on 1.4M floppies
+//
+installer[pc-2.0-sputm5.2.22-fr-5x1.4m-install]:
+    name = French v2.0 (SPUTM$(NBSP)5.2.22) (5×1.4M$(NBSP)Floppy) Installer
+    imports = install-base
+    installid = pc-2.0-sputm5.2.22-fr
+    file[]: crc = ba9cae89; size =     34768; name = INSTALL.EXE
+    file[]: crc = 8ba3dfe1; size =   1422160; name = PCVIQA_A.ND4; exactonly = true
+    file[]: crc = a0e3301b; size =   1457160; name = PCVIQA_B.ND4; exactonly = true
+    file[]: crc = 0a9b921e; size =   1457160; name = PCVIQA_C.ND4; exactonly = true
+    file[]: crc = 1723d347; size =   1457160; name = PCVIQA_D.ND4; exactonly = true
+    file[]: crc = 5551c8fa; size =   1442681; name = PCVIQA_E.ND4; exactonly = true
+end
+
+//
+// French v2.0 (SPUTM 5.2.22X)
+//
+game[pc-2.0-sputm5.2.22x-fr]:
+    name = French v2.0 (SPUTM$(NBSP)5.2.22X)
+    imports = pc-2.0-sputm5.2.22-fr
+    file[]: crc = a0c7949b; size =    112763; name = ATLANTIS.EXE
+end
+
+//
+// installer for above on 1.4M floppies
+//
+installer[pc-2.0-sputm5.2.22x-fr-5x1.4m-install]:
+    name = French v2.0 (SPUTM$(NBSP)5.2.22x) (5×1.4M$(NBSP)Floppy) Installer
+    imports = install-base
+    installid = pc-2.0-sputm5.2.22x-fr
+    file[]: crc = ba9cae89; size =     34768; name = INSTALL.EXE
+    file[]: crc = 3415ad73; size =   1420388; name = PCVIQA_A.ND4; exactonly = true
+    file[]: crc = 5b0259ea; size =   1454088; name = PCVIQA_B.ND4; exactonly = true
+    file[]: crc = 78bd8bba; size =   1454088; name = PCVIQA_C.ND4; exactonly = true
+    file[]: crc = 1803f9bc; size =   1454088; name = PCVIQA_D.ND4; exactonly = true
+    file[]: crc = 3ae61342; size =   1453695; name = PCVIQA_E.ND4; exactonly = true
+end
+
+//
+// Italian v1.0 (SPUTM 5.2.20)
+//
+game[pc-1.0-sputm5.2.20-it]:
+    name = Italian v1.0 (SPUTM$(NBSP)5.2.20)
+    anchorfile = ATLANTIS.001
+    file[]: crc = 0c2c9361; size =    112565; name = ATLANTIS.EXE
+    file[]: crc = d33981b3; size =     12030; name = ATLANTIS.000
+    file[]: crc = c2d175ab; size =   9705021; name = ATLANTIS.001
+    file[]: crc = 178fac5a; size =     20736; name = ADLIB.IMS
+    file[]: crc = edc7f11f; size =     18976; name = ROLAND.IMS
+    file[]: crc = 178fac5a; size =     20736; name = SOUNBLAS.IMS
+    file[]: crc = 30390c69; size =     20078; name = SPEAKER.IMS
+end
+
+//
+// installer for above on 1.4M floppies
+//
+installer[pc-1.0-sputm5.2.20-it-5x1.4m-install]:
+    name = Italian v1.0 (SPUTM$(NBSP)5.2.20) (5×1.4M$(NBSP)Floppy) Installer
+    imports = install-base
+    installid = pc-1.0-sputm5.2.20-it
+    file[]: crc = e789f072; size =     34734; name = INSTALL.EXE
+    file[]: crc = 267ab49f; size =   1419388; name = PCVIQA_A.ND4; exactonly = true
+    file[]: crc = efc5c42d; size =   1454088; name = PCVIQA_B.ND4; exactonly = true
+    file[]: crc = 992fb6e8; size =   1454088; name = PCVIQA_C.ND4; exactonly = true
+    file[]: crc = e3b64d7d; size =   1454088; name = PCVIQA_D.ND4; exactonly = true
+    file[]: crc = 1cc75b07; size =   1453968; name = PCVIQA_E.ND4; exactonly = true
+end
+
+//
+// Italian v1.0 (SPUTM 5.2.23cd)
+//
+game[pc-1.0-sputm5.2.23cd-it]:
+    name = Italian v1.0 (SPUTM$(NBSP)5.2.23cd)
+    anchorfile = ATLANTIS.001
+    file[]: crc = f4c3be16; size =     70785; name = ATLANTIS.EXE
+    file[]: crc = d33981b3; size =     12030; name = ATLANTIS.000
+    file[]: crc = c2d175ab; size =   9705021; name = ATLANTIS.001
+    file[]: crc = 9e74edec; size =     20736; name = ADLIB.IMS
+    file[]: crc = 3f89f7f5; size =     18976; name = ROLAND.IMS
+    file[]: crc = d9fa717a; size =     24904; name = SOUNBLAS.IMS; optional = true
+    file[]: crc = 4fb49af3; size =     20062; name = SPEAKER.IMS
+end
+
+//
+// Spanish v1.0 (SPUTM 5.2.20)
+//
+game[pc-1.0-sputm5.2.20-es]:
+    name = Spanish v1.0 (SPUTM$(NBSP)5.2.20)
+    anchorfile = ATLANTIS.001
+    file[]: crc = 0c2c9361; size =    112565; name = ATLANTIS.EXE
+    file[]: crc = 27270b36; size =     12030; name = ATLANTIS.000
+    file[]: crc = 7a8ccb05; size =   9677678; name = ATLANTIS.001
+    file[]: crc = 178fac5a; size =     20736; name = ADLIB.IMS
+    file[]: crc = edc7f11f; size =     18976; name = ROLAND.IMS
+    file[]: crc = 178fac5a; size =     20736; name = SOUNBLAS.IMS
+    file[]: crc = 30390c69; size =     20078; name = SPEAKER.IMS
+end
+
+//
+// Spanish v1.0 (GOG)
+//
+game[pc-1.0-sputm5.2.20-es-gog]:
+    name = Spanish v1.0 (GOG)
+    imports = pc-1.0-sputm5.2.20-es
+    file[]: crc = d767d695; size =   9677678; name = ATLANTIS.001
+end
+
+//
+// installer for above on 1.4M floppies
+//
+installer[pc-1.0-sputm5.2.20-es-5x1.4m-install]:
+    name = Spanish v1.0 (SPUTM$(NBSP)5.2.20) (5×1.4M$(NBSP)Floppy) Installer
+    imports = install-base
+    installid = pc-1.0-sputm5.2.20-es
+    file[]: crc = 99d7b641; size =     34649; name = INSTALL.EXE
+    file[]: crc = cf8c8582; size =   1419388; name = PCVIQA_A.ND4; exactonly = true
+    file[]: crc = 2f47f818; size =   1454088; name = PCVIQA_B.ND4; exactonly = true
+    file[]: crc = 5e04e1cb; size =   1454088; name = PCVIQA_C.ND4; exactonly = true
+    file[]: crc = a3d1445f; size =   1454088; name = PCVIQA_D.ND4; exactonly = true
+    file[]: crc = d4b194da; size =   1444773; name = PCVIQA_E.ND4; exactonly = true
+end
+
+//
+// Spanish v1.0 (SPUTM 5.2.24cd)
+//
+game[pc-1.0-sputm5.2.24cd-es]:
+    name = Spanish v1.0 (SPUTM$(NBSP)5.2.24cd)
+    anchorfile = ATLANTIS.001
+    file[]: crc = 28509718; size =    114189; name = ATLANTIS.EXE
+    file[]: crc = 27270b36; size =     12030; name = ATLANTIS.000
+    file[]: crc = 7a8ccb05; size =   9677678; name = ATLANTIS.001
+    file[]: crc = de961111; size =     20736; name = ADLIB.IMS
+    file[]: crc = edc7f11f; size =     18976; name = ROLAND.IMS
+    file[]: crc = de961111; size =     20736; name = SOUNBLAS.IMS
+    file[]: crc = 30390c69; size =     20078; name = SPEAKER.IMS
+end
+
+//
+// Spanish Windows version
+// Included on the Spanish re-release with pc-1.0-sputm5.2.24cd-es
+//
+game[pc-1.0-es-win]:
+    name = Spanish v1.0 (Windows)
+    imports = win32-base
+    anchorfile = Indiana Jones and the Fate of Atlantis.exe
+    file[]: crc = b3e7ce61; size =  266240; name = Indiana Jones and the Fate of Atlantis.exe
+    file[]: crc = 27270b36; size =   12030; name = ATLANTIS\ATLANTIS.000
+    file[]: crc = 7a8ccb05; size = 9677678; name = ATLANTIS\ATLANTIS.001
+end
+
+//
+// Japanese Talkie v1.0 (SPUTM 5.5.00J)
+//
+game[pc-1.0-sputm5.5.00j-jp]:
+    name = Japanese Talkie v1.0 (SPUTM$(NBSP)5.5.00J)
+    imports = pc-1.0-sputm5.5.00-en
+    file[]: crc = 062c1802; size =     78412; name = ATLANTIS.EXE
+    file[]: crc = 47724f6b; size =     11915; name = ATLANTIS.000
+    file[]: crc = e0488878; size =   9976946; name = ATLANTIS.001
+end
+
+//
+// Japanese FM Towns
+//
+game[fmtowns-jp]:
+    name = Japanese FM$(NBSP)Towns
+    imports = fmtowns-base
+    anchorfile = INDY4.EXP
+    anchordepth = 1
+    drivetypes = FFHC............C
+    EXENAME = INDY4
+    file[]: crc = 9155bb20; size =     71376; name = RUN386.EXE
+    file[]: crc = f0a762be; size =    286327; name = INDY4.EXP
+    file[]: crc = 2ba54743; size =     12030; name = INDY4.000
+    file[]: crc = 4875f10a; size =   9125299; name = INDY4.001
+    file[]: crc = 028ad944; size = 149867609; name = INDY4.SOU
+end
+
+//
+// English Demo 1991-10-08
+//
+// Sources needed
+//
+demo[pc-demo-911008]:
+    name = English Demo 1991-10-08
+    launch = $(rootpath)\INDYDEMO.BAT
+    anchorfile = IDM.EXE
+    NOSOUND = 1
+    file[]: crc = 51e3c2e6; size =    157019; name = IDM.EXE
+    file[]: crc = 99a54f43; size =     39890; name = DEMO.REC
+    file[]: crc = c6ee30eb; size =     35869; name = DEMO1.REC
+    file[]: crc = 7b6b1235; size =     39442; name = DEMO2.REC
+    file[]: crc = 48343133; size =     36444; name = DEMO3.REC
+    file[]: crc = 2b0082fb; size =     42466; name = DEMO4.REC
+    file[]: crc = ba408caf; size =     39524; name = DEMO5.REC
+    file[]: crc = a3071194; size =     55549; name = DEMO6.REC
+    file[]: crc = 37bc9856; size =     44673; name = DEMO7.REC
+    file[]: crc = 912b7875; size =     39794; name = DEMO8.REC
+    file[]: crc = 79da3b4b; size =     11430; name = IDM.000
+    file[]: crc = 333525c0; size =   1381001; name = IDM.001
+    file[]: crc = c2eafa85; size =   1375156; name = IDM.002
+    file[]: crc = 022386c3; size =       107; name = INDYDEMO.BAT
+    file[]: crc = 1b45f784; size =       896; name = NULL.IMS
+end
+
+//
+// English Demo 1992-04-10
+//
+// Sources needed
+//
+demo[pc-demo-en-920410]:
+    name = English Demo 1992-04-10
+    EXENAME = PLAYFATE
+    anchorfile = PLAYFATE.000
+    file[]: crc = 3493bbb4; size =    112475; name = PLAYFATE.EXE
+    file[]: crc = ff19fa0b; size =     12030; name = PLAYFATE.000
+    file[]: crc = 6a102dea; size =    925262; name = PLAYFATE.001
+    file[]: crc = 178fac5a; size =     20736; name = ADLIB.IMS
+    file[]: crc = edc7f11f; size =     18976; name = ROLAND.IMS
+    file[]: crc = 6916c083; size =     24920; name = SOUNBLAS.IMS
+    file[]: crc = 30390c69; size =     20078; name = SPEAKER.IMS
+end
+
+//
+// installer for above
+//
+installer[pc-demo-en-920410-install]:
+    name = English Demo 1992-04-10 Installer
+    imports = install-base
+    installid = pc-demo-en-920410
+    anchorfile = PLAFAT_A
+    AUTOINSTALL_SCRIPT = [[[$(CRLF)
+        wait("int21", 0x0b); keyboard_type("\r");
+        wait("int21", 0x0b); keyboard_type("\r");
+        wait("int21", 0x0b); keyboard_type("`01");
+    ]]]
+    file[]: crc = dadc8255; size =     34629; name = INSTALL.EXE
+    file[]: crc = bad471a6; size =    763876; name = PLAFAT_A; exactonly = true
+end
+
+//
+// English Demo 1992-04-24
+//
+// Sources:
+//   Bestseller Games 02, https://archive.org/download/bestseller-games-02
+//   Archive.org: Game Killer Cheats-Patch-Hints, https://archive.org/details/Game_Killer_Cheats-Patch-Hints_MS-DOS
+//
+demo[pc-demo-en-920424]:
+    name = English Demo 1992-04-24
+    imports = pc-demo-en-920410
+    file[]: crc = 0c2c9361; size =    112565; name = PLAYFATE.EXE
+    file[]: crc = dbef6cd3; size =     12030; name = PLAYFATE.000
+    file[]: crc = 044b3e6f; size =    929852; name = PLAYFATE.001
+end
+
+//
+// installer for above
+//
+installer[pc-demo-en-920424-install]:
+    name = English Demo 1992-04-24 Installer
+    imports = install-base
+    installid = pc-demo-en-920424
+    anchorfile = PLAFAT_A
+    file[]: crc = 699b9afd; size =     34627; name = INSTALL.EXE
+    file[]: crc = 53300bb4; size =    766455; name = PLAFAT_A; exactonly = true
+end
+
+//
+// English Demo 1992-06-18
+//
+// Sources needed
+//
+demo[pc-demo-en-920618]:
+    name = English Demo 1992-06-18
+    EXENAME = PLAYFATE
+    anchorfile = PLAYFATE.000
+    file[]: crc = 0c2c9361; size =    112565; name = PLAYFATE.EXE
+    file[]: crc = 46cbbe4c; size =     12030; name = PLAYFATE.000
+    file[]: crc = 3bc43424; size =    978462; name = PLAYFATE.001
+    file[]: crc = 9e74edec; size =     20736; name = ADLIB.IMS
+    file[]: crc = 3f89f7f5; size =     18976; name = ROLAND.IMS
+    file[]: crc = d9fa717a; size =     24904; name = SOUNBLAS.IMS
+    file[]: crc = 4fb49af3; size =     20062; name = SPEAKER.IMS
+end
+
+//
+// installer for above
+//
+installer[pc-demo-en-920618-install]:
+    name = English Demo 1992-06-18 Installer
+    imports = install-base
+    installid = pc-demo-en-920618
+    anchorfile = PLAFAT_A
+    AUTOINSTALL_SCRIPT = [[[$(CRLF)
+        wait("int21", 0x0b); keyboard_type("\r");
+        wait("int21", 0x0b); keyboard_type("\r");
+        wait("int21", 0x0b); keyboard_type("`01");
+    ]]]
+    file[]: crc = 699b9afd; size =     34627; name = INSTALL.EXE
+    file[]: crc = 07e13d45; size =    806322; name = PLAFAT_A; exactonly = true
+end
+
+//
+// English Talkie demo
+//
+// Sources:
+//   Redump: Bestseller Games Gold-Edition Ausgabe 1 (Germany)
+//   Redump: Indiana Jones and the Fate of Atlantis (Belgium, Netherlands)
+//   Redump: Indiana Jones and the Fate of Atlantis (Europe) (Rerelease)
+//   Redump: Indiana Jones and the Fate of Atlantis (USA) (OEM)
+//   Redump: Indiana Jones and the Fate of Atlantis (USA) (Rerelease) (19950613)
+//   Redump: Indiana Jones and the Fate of Atlantis (USA)
+//   Redump: Maniac Mansion - Day of the Tentacle (Europe)
+//   Redump: Maniac Mansion - Day of the Tentacle (Germany) (Alt)
+//   Redump: Maniac Mansion - Day of the Tentacle (Germany)
+//   Redump: Maniac Mansion - Day of the Tentacle (Italy) (Rerelease)
+//   Redump: Maniac Mansion - Day of the Tentacle (USA, Europe)
+//   Redump: Maniac Mansion - Day of the Tentacle (USA) (Rerelease)
+//   Redump: Sam & Max Hit the Road (Germany) (Rerelease) (1996-02-21)
+//   Redump: Star Wars - Rebel Assault (Belgium, Netherlands)
+//   Redump: Star Wars - Rebel Assault (France)
+//   Redump: Star Wars - Rebel Assault (Italy) (Rerelease) (Alt)
+//   Redump: Star Wars - Rebel Assault (Italy) (Rerelease)
+//   Redump: Star Wars - Rebel Assault (USA, Europe) (v1.7)
+//   Redump: Star Wars - Rebel Assault (USA) (v1.2)
+//   Redump: Star Wars - Rebel Assault (USA) (v1.4)
+//   Redump: Star Wars - Rebel Assault (USA)
+//   Redump: Star Wars - X-Wing - Collector's CD-ROM (Europe) (Alt)
+//   Redump: Star Wars - X-Wing - Collector's CD-ROM (Europe)
+//   Redump: Star Wars - X-Wing - Collector's CD-ROM (Italy) (Rerelease)
+//   Redump: Star Wars - X-Wing - Collector's CD-ROM (USA)
+//   Archive.org: Los Clásicos de LucasArts, https://archive.org/details/los-clasicos-de-lucas-arts
+//   Archive.org: CD Powerplay (Europress) Disc 1 - Spring '94, https://archive.org/details/cdpowerplayeuropressdisc1spring94
+//
+demo[pc-demo-en-talkie]:
+    name = English Talkie Demo
+    EXENAME = FATE
+    VIDCONFIG = 0
+    anchorfile = FATE.000
+    file[]: crc = 24b1f1a5; size =    128283; name = FATE.EXE
+    file[]: crc = 8a19ca9e; size =     11105; name = FATE.000
+    file[]: crc = 1b5e80ff; size =    380822; name = FATE.001
+    file[]: crc = 9e74edec; size =     20736; name = ADLIB.IMS
+    file[]: crc = cb7d2105; size =    942384; name = MONSTER.SOU
+    file[]: crc = 3f89f7f5; size =     18976; name = ROLAND.IMS
+    file[]: crc = 3f89f7f5; size =     18976; name = ROL_330.IMS; optional = true
+    file[]: crc = 21d0bd5e; size =     18976; name = ROL_332.IMS; optional = true
+    file[]: crc = e29b1790; size =     18976; name = ROL_334.IMS; optional = true
+    file[]: crc = e8cf61a6; size =     18976; name = ROL_336.IMS; optional = true
+    file[]: crc = 4fb49af3; size =     20062; name = SPEAKER.IMS
+end
+
+//
+// English Talkie demo (UK)
+//
+// Sources:
+//   Redump: Indiana Jones and the Fate of Atlantis (Europe) (Rerelease)
+//
+demo[pc-demo-en-talkie-uk]:
+    name = English Talkie Demo (UK)
+    imports = pc-demo-en-talkie
+    file[]: crc = dd3b94c2; size =     76509; name = FATE.EXE
+    file[]: crc = de961111; size =     20736; name = ADLIB.IMS
+end
+
+//
+// Japanese Talkie demo
+//
+// Sources:
+//   Redump: Star Wars - Dark Forces (Japan)
+//
+demo[pc-demo-jp-talkie]:
+    name = Japanese Talkie Demo
+    anchorfile = ATLANTIS.001
+    VIDCONFIG = 0
+    file[]: crc = 4ed6febd; size =     78395; name = ATLANTIS.EXE
+    file[]: crc = 680def98; size =     11425; name = ATLANTIS.000
+    file[]: crc = 43294301; size =   4819178; name = ATLANTIS.001
+    file[]: crc = 9e74edec; size =     20736; name = ADLIB.IMS
+    file[]: crc = e2842cc3; size = 149867609; name = MONSTER.SOU
+    file[]: crc = 3f89f7f5; size =     18976; name = ROLAND.IMS
+    file[]: crc = 3f89f7f5; size =     18976; name = ROL_330.IMS; optional = true
+    file[]: crc = 21d0bd5e; size =     18976; name = ROL_332.IMS; optional = true
+    file[]: crc = e29b1790; size =     18976; name = ROL_334.IMS; optional = true
+    file[]: crc = e8cf61a6; size =     18976; name = ROL_336.IMS; optional = true
+    file[]: crc = 4fb49af3; size =     20062; name = SPEAKER.IMS
+end
+
+//
+// Japanese FM Towns demo
+//
+// Sources:
+//   Redump: Monkey Island 2 - LeChuck's Revenge (Japan) (En,Ja)
+//
+demo[fmtowns-demo-jp]:
+    name = Japanese FM$(NBSP)Towns Demo
+    imports = fmtowns-base
+    anchorfile = INDYDEMO.EXP
+    anchordepth = 1
+    drivetypes = FFHC............C
+    EXENAME = INDYDEMO
+    file[]: crc = 9155bb20; size =     71376; name = RUN386.EXE
+    file[]: crc = 7414e8a9; size =    285699; name = INDYDEMO.EXP
+    file[]: crc = 5a27e78a; size =     11170; name = INDYDEMO.000
+    file[]: crc = 18ad4351; size =    833690; name = INDYDEMO.001
+    file[]: crc = 7624a598; size =   3140163; name = INDYDEMO.SOU
+end
+
+end

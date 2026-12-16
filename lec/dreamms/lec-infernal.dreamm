@@ -1,0 +1,634 @@
+//
+// Indiana Jones and the Infernal Machine
+//
+desc[lec-infernal]:
+
+name = Indiana Jones and the Infernal Machine
+icon = lec-infernal.png
+machine = pc
+osenv = windows
+rootpath = C:\Program Files\LucasArts\The Infernal Machine
+launch = "$(rootpath)\RESOURCE\INDY3D.EXE"
+kludge = infernal
+MAGIC = 000927d8
+filter = lucasarts, action, indy
+
+//
+// filesystem
+//
+mount[]: vpath = $(rootpath); srcpath = $(ifsupgradepath); writable = true; condition = is_upgrader()
+mount[]: vpath = C:\;         srcpath = $(ifsdeltapath); writable = true
+mount[]: vpath = $(rootpath); srcpath = $(ifsinstallpath)
+mount[]: vpath = $(rootpath); srcpath = $(ifsinstallpath)/RESOURCE; condition = !is_upgrader()
+mount[]: vpath = D:\;         srcpath = $(ifsinstallpath)
+
+//
+// startup mode configuration
+//
+config[start]:
+    title = Start Mode
+    option[new]:  name = Start New Game; STARTMODE = 00000000; priority = 1
+    option[load]: name = Load Save Game; STARTMODE = 00000001
+end
+
+//
+// registry
+//
+REGROOT = HKEY_LOCAL_MACHINE
+REGVER = v1.0
+STARTMODE = 00000000
+REGISTRY = [[[$(CRLF)
+    REGEDIT4
+    [$(REGROOT)\Software\LucasArts Entertainment Company LLC\Indiana Jones and the Infernal Machine\$(REGVER)]
+    "CD Path"="D:"
+    "Executable"="$$(rootpath)\\Resource\\Indy3d.exe"
+    "Install Path"="$$(rootpath)"
+    "Installed"=dword:00000002
+    "Joystick ID"="1"
+    "Launcher"="$$(rootpath)\\Jones3d.exe"
+    "Magic"=dword:$(MAGIC)
+    "Source Dir"="D:\\"
+    "Source Path"="D:"
+    "Start Mode"=dword:$(STARTMODE)
+]]]
+
+//
+// initialization script
+//
+script[init]:
+    code = [[[$(CRLF)
+        winregistry_import_raw("$$(REGISTRY)");
+    ]]]
+end
+
+//
+// upgrader script
+//
+script[autoinstall]:
+    condition = is_upgrader()
+    code = [[[$(CRLF)
+        if (!prop("noautoinstall"))
+        {
+            input_lockout(true);
+            wait("wintitle", "~LucasArts");   // info dialog
+            sleep(250); wincontrol_click(1);  // click ok
+            wait("wintitle", "~LucasArts");   // progress
+            wait("wintitle", "~LucasArts");   // complete dialog
+            sleep(250); wincontrol_click(1);  // click ok
+            input_lockout(false);
+        }
+    ]]]
+end
+
+//
+// warnings
+//
+V1_WARNING = true
+warning[v1]:
+    condition = is_game() && $(V1_WARNING)
+    text = LucasArts has released an update for this version of the game. You are strongly encouraged to *[download it here~900$(SEMI)https://appsupport.disney.com/hc/en-us/articles/360000760746-Where-can-I-find-updates-and-patches-for-Lucasfilm-games-]*. To apply the patch, drag the downloaded EXE onto this window.
+end
+
+SECUROM_WARNING = false
+warning[securom]:
+    condition = is_game() && $(SECUROM_WARNING)
+    text = This release was packaged with SecuROM copy protection, which isn’t currently supported in DREAMM. It will either crash or hang at a black screen upon launch.
+end
+
+//
+// fragment containing files updated by the upgrader program
+//
+fragment[updated-files]:
+    file[]: crc = 5bd3192d; size =      7745; name = RESOURCE\Cog\00_CYN_Opening.cog
+    file[]: crc = 3927b86e; size =     27672; name = RESOURCE\Cog\01_BAB_Cinematic_4.cog
+    file[]: crc = 04e2918f; size =      3732; name = RESOURCE\Cog\06_VOL_Opening.cog
+    file[]: crc = c2451dae; size =     13401; name = RESOURCE\Cog\10_SEA_Vol_Frets.cog
+    file[]: crc = 29d94045; size =     24954; name = RESOURCE\Cog\14_INF_Cinematic_Exit.cog
+    file[]: crc = 3bf60404; size =     35936; name = RESOURCE\Cog\14_INF_Cinematic_Trap.cog
+    file[]: crc = 53fcd33d; size =      1905; name = RESOURCE\Cog\actor_AITurner.cog
+    file[]: crc = 531f816c; size =     15075; name = RESOURCE\Cog\aet_Escape.cog
+    file[]: crc = 87028ac8; size =      8239; name = RESOURCE\Cog\aet_OpenCut.cog
+    file[]: crc = 5700b467; size =      6885; name = RESOURCE\Cog\BAB_Introscene.cog
+    file[]: crc = 793c2c06; size =     11879; name = RESOURCE\Cog\INF_ElevCall.cog
+    file[]: crc = 6f1a1f58; size =     12479; name = RESOURCE\Cog\INF_FlyingRobot.cog
+    file[]: crc = bb00e4f8; size =     10796; name = RESOURCE\Cog\INF_IMP1_Pistons.cog
+    file[]: crc = 0be326ba; size =     26768; name = RESOURCE\Cog\INF_IMPswitcher.cog
+    file[]: crc = bd9fe745; size =      5145; name = RESOURCE\Cog\INF_Introscene.cog
+    file[]: crc = f030f0f4; size =      3662; name = RESOURCE\Cog\INF_SpinnerBots.cog
+    file[]: crc = 47c620dc; size =     15062; name = RESOURCE\Cog\INF_TurnerHunt.cog
+    file[]: crc = 5ca83962; size =      7873; name = RESOURCE\Cog\INF_TurnersLast.cog
+    file[]: crc = c125db53; size =      3536; name = RESOURCE\Cog\jep_intro.cog
+    file[]: crc = 17b16707; size =      4123; name = RESOURCE\Cog\lag_intro.cog
+    file[]: crc = 9722db3d; size =      5383; name = RESOURCE\Cog\nub_BullButt.cog
+    file[]: crc = e405b02c; size =     20191; name = RESOURCE\Cog\nub_CatchVolodnikov.cog
+    file[]: crc = 36955155; size =     22606; name = RESOURCE\Cog\nub_ElevGear.cog
+    file[]: crc = 22b15042; size =     13024; name = RESOURCE\Cog\NUB_hint2.cog
+    file[]: crc = 96fb6e0d; size =      3750; name = RESOURCE\Cog\nub_OpenCutScene.cog
+    file[]: crc = 877b4a69; size =     14900; name = RESOURCE\Cog\nub_VolCutScene.cog
+    file[]: crc = c1044595; size =      2683; name = RESOURCE\Cog\olv_intro.cog
+    file[]: crc = 079c97bc; size =      6211; name = RESOURCE\Cog\PRU_arrivalCS.cog
+    file[]: crc = 95e123f6; size =      2743; name = RESOURCE\Cog\PRU_FallingDebris.cog
+    file[]: crc = 2614650c; size =      5842; name = RESOURCE\Cog\PRU_hints.cog
+    file[]: crc = eccae40d; size =     19701; name = RESOURCE\Cog\PRU_rollingboulder.cog
+    file[]: crc = 79b6fbe2; size =     10808; name = RESOURCE\Cog\pyr_bucketpuzzle.cog
+    file[]: crc = 93979bb0; size =      8099; name = RESOURCE\Cog\pyr_hint.cog
+    file[]: crc = 32cdc848; size =     11134; name = RESOURCE\Cog\pyr_openingcutscene.cog
+    file[]: crc = 0ac4782b; size =      6967; name = RESOURCE\Cog\Riv_Parachute.cog
+    file[]: crc = 7e456d02; size =     28923; name = RESOURCE\Cog\sea_BrigDoor.cog
+    file[]: crc = 1b21e5c8; size =      5072; name = RESOURCE\Cog\sea_intro.cog
+    file[]: crc = ebc7e46c; size =      2256; name = RESOURCE\Cog\shs_dlog_cistern.cog
+    file[]: crc = cc7cd97d; size =      4581; name = RESOURCE\Cog\shs_intro.cog
+    file[]: crc = e60db8f3; size =      5168; name = RESOURCE\Cog\shs_Intro_Commie.cog
+    file[]: crc = fa6b7987; size =      4969; name = RESOURCE\Cog\shs_TreasureGate.cog
+    file[]: crc = 1c421511; size =     18324; name = RESOURCE\Cog\SHW_BossCinematic.cog
+    file[]: crc = 3f7252a4; size =      3745; name = RESOURCE\Cog\SOL_IntroCut.cog
+    file[]: crc = daf014ca; size =     12193; name = RESOURCE\Cog\TEM_IntroCut.cog
+    file[]: crc = d0256575; size =      7016; name = RESOURCE\Cog\TEO_Introscene.cog
+    file[]: crc = 52241fc8; size =     13707; name = RESOURCE\Cog\TEO_MirrorGod.cog
+    file[]: crc = 1672383e; size =      4701; name = RESOURCE\Cog\weap_IMP1.cog
+    file[]: crc = 13dbb1d4; size =      4313; name = RESOURCE\Cog\weap_IMP2.cog
+    file[]: crc = c06220b6; size =      4236; name = RESOURCE\Cog\weap_IMP3.cog
+    file[]: crc = 42b27ce0; size =      4325; name = RESOURCE\Cog\weap_IMP4.cog
+    file[]: crc = 20067f53; size =      4490; name = RESOURCE\Cog\weap_IMP5.cog
+end
+
+//
+// English v1.0
+//
+game[pc-1.0-en]:
+    name = English v1.0
+    anchorfile = INDY3D.EXE
+    anchordepth = 1
+    file[]: crc = 73ea5344; size =      5080; name = JONES3D.CNT
+    file[]:                                   name = JONES3D.EXE
+    file[]: crc = 8ef02845; size =      1960; name = KEYSETS\Gravis GamePad Pro.kfg
+    file[]: crc = b935a553; size =      2193; name = KEYSETS\Gravis Xterminator Digital GamePad.kfg
+    file[]: crc = cb8befa7; size =      2176; name = KEYSETS\InterAct HammerHead Fx.kfg
+    file[]: crc = 28bca7c9; size =      2125; name = KEYSETS\Logitech WingMan Extreme Digital 3D.kfg
+    file[]: crc = 3232a32a; size =      2074; name = KEYSETS\Logitech WingMan Gamepad Extreme.kfg
+    file[]: crc = 6230eb6c; size =      2193; name = KEYSETS\Mad Catz Panther DX.kfg
+    file[]: crc = 31f9ea81; size =      2227; name = KEYSETS\Mad Catz Panther XL.kfg
+    file[]: crc = 3232a32a; size =      2074; name = KEYSETS\Microsoft SideWinder game pad.kfg
+    file[]: crc = c0afeee7; size =      2159; name = KEYSETS\Microsoft SideWinder Precision Pro.kfg
+    file[]: crc = 279eaba7; size =      1960; name = KEYSETS\MS SideWinder game pad.kfg
+    file[]: crc = 99b6f6f7; size =      2035; name = KEYSETS\MS SideWinder Precision Pro.kfg
+    file[]: crc = df688e5b; size = 353488544; name = RESOURCE\CD1.GOB
+    file[]: crc = d739c205; size = 438468652; name = RESOURCE\CD2.GOB
+    file[]: crc = 16df3839; size =   1539072; name = RESOURCE\INDY3D.EXE
+    file[]: crc = 65d0e787; size =  49305685; name = RESOURCE\JONES3D.GOB
+    file[]: crc = b2d4c194; size =  14451896; name = RESOURCE\JONESOPN.SNM
+    file[]: crc = 1114b6a2; size =   7550476; name = RESOURCE\jonesopn_3.snm
+    file[]: crc = c05b6835; size =   9112480; name = RESOURCE\jonesopn_4.snm
+    file[]: crc = 7ca768cb; size =  11410752; name = RESOURCE\jonesopn_5.snm
+    file[]: crc = 39780d87; size =  19349746; name = RESOURCE\jonesopn_8.snm
+end
+
+//
+// English v1.1 (1999-11-09, updated)
+//
+game[pc-1.1-991109-en-up]:
+    name = English v1.1 (1999-11-09, updated)
+    imports = pc-1.0-en
+    V1_WARNING = false
+    file[]: crc = e405b02c; size =     20191; name = RESOURCE\Cog\nub_CatchVolodnikov.cog
+    file[]: crc = 0b3f1354; size =   1539072; name = RESOURCE\INDY3D.EXE
+end
+
+//
+// English v1.1 (1999-11-22, updated)
+//
+game[pc-1.1-991122-en-up]:
+    name = English v1.1 (1999-11-22, updated)
+    imports = pc-1.0-en
+    V1_WARNING = false
+    file[]: crc = e405b02c; size =     20191; name = RESOURCE\Cog\nub_CatchVolodnikov.cog
+    file[]: crc = 6b00a7c1; size =   1539072; name = RESOURCE\INDY3D.EXE
+end
+
+//
+// English v1.2 (updated)
+//
+game[pc-1.2-en-up]:
+    name = English v1.2 (updated)
+    imports = pc-1.0-en, updated-files
+    V1_WARNING = false
+    file[]: crc = 7d658a39; size =   1539072; name = RESOURCE\INDY3D.EXE
+end
+
+//
+// English v1.2 (Steam)
+//
+game[pc-1.2-en-steam]:
+    name = English v1.2 (Steam)
+    imports = pc-1.2-en-up
+    file[]: crc = 66574eeb; size =   1545152; name = RESOURCE\INDY3D.EXE
+    file[]: crc = 5466b38f; size =      7818; name = RESOURCE\Cog\00_CYN_Opening.cog
+end
+
+//
+// English v1.2
+//
+game[pc-1.2-en]:
+    name = English v1.2
+    imports = pc-1.0-en
+    V1_WARNING = false
+    file[]:                                   name = JONES3D.EXE
+    file[]: crc = fb491f4e; size = 353666116; name = RESOURCE\CD1.GOB
+    file[]: crc = 1cc9c5d5; size = 438485064; name = RESOURCE\CD2.GOB
+    file[]: crc = 7d658a39; size =   1539072; name = RESOURCE\INDY3D.EXE
+    file[]: crc = b5edff1c; size =  49306051; name = RESOURCE\JONES3D.GOB
+end
+
+//
+// English GOG version
+//
+game[pc-gog-en]:
+    name = English (GOG)
+    anchorfile = INDY3D.EXE
+    REGROOT = HKEY_CURRENT_USER
+    V1_WARNING = false
+    anchordepth = 1
+    file[]:                                   name = JONES3D.EXE
+    file[]: crc = 8ef02845; size =      1960; name = KEYSETS\Gravis GamePad Pro.kfg
+    file[]: crc = b935a553; size =      2193; name = KEYSETS\Gravis Xterminator Digital GamePad.kfg
+    file[]: crc = cb8befa7; size =      2176; name = KEYSETS\InterAct HammerHead Fx.kfg
+    file[]: crc = 28bca7c9; size =      2125; name = KEYSETS\Logitech WingMan Extreme Digital 3D.kfg
+    file[]: crc = 3232a32a; size =      2074; name = KEYSETS\Logitech WingMan Gamepad Extreme.kfg
+    file[]: crc = 6230eb6c; size =      2193; name = KEYSETS\Mad Catz Panther DX.kfg
+    file[]: crc = 31f9ea81; size =      2227; name = KEYSETS\Mad Catz Panther XL.kfg
+    file[]: crc = 3232a32a; size =      2074; name = KEYSETS\Microsoft SideWinder game pad.kfg
+    file[]: crc = c0afeee7; size =      2159; name = KEYSETS\Microsoft SideWinder Precision Pro.kfg
+    file[]: crc = 279eaba7; size =      1960; name = KEYSETS\MS SideWinder game pad.kfg
+    file[]: crc = 99b6f6f7; size =      2035; name = KEYSETS\MS SideWinder Precision Pro.kfg
+    file[]: crc = e101a2b0; size = 353666116; name = RESOURCE\CD1.GOB
+    file[]: crc = 0fe29c41; size = 438468652; name = RESOURCE\CD2.GOB
+    file[]: crc = fb494c6b; size =   1539072; name = RESOURCE\INDY3D.EXE
+    file[]: crc = 65d0e787; size =  49305685; name = RESOURCE\JONES3D.GOB
+    file[]: crc = b2d4c194; size =  14451896; name = RESOURCE\JONESOPN.SNM
+    file[]: crc = 1114b6a2; size =   7550476; name = RESOURCE\jonesopn_3.snm
+    file[]: crc = c05b6835; size =   9112480; name = RESOURCE\jonesopn_4.snm
+    file[]: crc = 7ca768cb; size =  11410752; name = RESOURCE\jonesopn_5.snm
+    file[]: crc = 39780d87; size =  19349746; name = RESOURCE\jonesopn_8.snm
+end
+
+//
+// German v1.0
+//
+game[pc-1.0-de]:
+    name = German v1.0
+    imports = pc-1.0-en
+    file[]: crc = 7e3ca037; size =      5743; name = JONES3D.CNT
+    file[]: crc = 22c1d3ce; size = 354811054; name = RESOURCE\CD1.GOB
+    file[]: crc = 38a0049b; size = 439727366; name = RESOURCE\CD2.GOB
+    file[]: crc = 2a478c5a; size =   1539072; name = RESOURCE\INDY3D.EXE
+    file[]: crc = d0bc4a98; size =  49423117; name = RESOURCE\JONES3D.GOB
+    file[]: crc = 185a976e; size =  11779030; name = RESOURCE\JONESOPN.SNM
+    file[]: crc = 8f737a80; size =   7702970; name = RESOURCE\jonesopn_3.snm
+    file[]: crc = 0eae18e6; size =   9396026; name = RESOURCE\jonesopn_4.snm
+    file[]: crc = 185a976e; size =  11779030; name = RESOURCE\jonesopn_5.snm
+    file[]: crc = 8cafe76e; size =  20161068; name = RESOURCE\jonesopn_8.snm
+end
+
+//
+// German v1.1 (1999-11-09, updated)
+//
+game[pc-1.1-991109-de-up]:
+    name = German v1.1 (1999-11-09, updated)
+    imports = pc-1.0-de
+    V1_WARNING = false
+    file[]: crc = e405b02c; size =     20191; name = RESOURCE\Cog\nub_CatchVolodnikov.cog
+    file[]: crc = 0b3f1354; size =   1539072; name = RESOURCE\INDY3D.EXE
+end
+
+//
+// German v1.1 (1999-11-22, updated)
+//
+game[pc-1.1-991122-de-up]:
+    name = German v1.1 (1999-11-22, updated)
+    imports = pc-1.0-de
+    V1_WARNING = false
+    file[]: crc = e405b02c; size =     20191; name = RESOURCE\Cog\nub_CatchVolodnikov.cog
+    file[]: crc = 6b00a7c1; size =   1539072; name = RESOURCE\INDY3D.EXE
+end
+
+//
+// German v1.2 (updated)
+//
+game[pc-1.2-de-up]:
+    name = German v1.2 (updated)
+    imports = pc-1.0-de, updated-files
+    V1_WARNING = false
+    file[]: crc = 7d658a39; size =   1539072; name = RESOURCE\INDY3D.EXE
+end
+
+//
+// French v1.0
+//
+game[pc-1.0-fr]:
+    name = French v1.0
+    imports = pc-1.0-en
+    file[]:                                   name = JONES3D.CNT // two releases that differ only in JONES3D.CNT and JONES3D.EXE
+    file[]: crc = febf23c5; size = 438752909; name = RESOURCE\CD1.GOB
+    file[]: crc = 2e18f3f2; size = 439185287; name = RESOURCE\CD2.GOB
+    file[]: crc = 2a478c5a; size =   1539072; name = RESOURCE\INDY3D.EXE
+    file[]: crc = 8b0888b8; size =  49386256; name = RESOURCE\JONES3D.GOB
+    file[]: crc = a7a17d74; size =  11743660; name = RESOURCE\JONESOPN.SNM
+    file[]: crc = 1d05e753; size =   7687380; name = RESOURCE\jonesopn_3.snm
+    file[]: crc = 84d4e134; size =   9352382; name = RESOURCE\jonesopn_4.snm
+    file[]: crc = a7a17d74; size =  11743660; name = RESOURCE\jonesopn_5.snm
+    file[]: crc = 50d0b7a1; size =  20061354; name = RESOURCE\jonesopn_8.snm
+end
+
+//
+// French v1.1 (1999-11-09, updated)
+//
+game[pc-1.1-991109-fr-up]:
+    name = French v1.1 (1999-11-09, updated)
+    imports = pc-1.0-fr
+    V1_WARNING = false
+    file[]: crc = e405b02c; size =     20191; name = RESOURCE\Cog\nub_CatchVolodnikov.cog
+    file[]: crc = 0b3f1354; size =   1539072; name = RESOURCE\INDY3D.EXE
+end
+
+//
+// French v1.1 (1999-11-22, updated)
+//
+game[pc-1.1-991122-fr-up]:
+    name = French v1.1 (1999-11-22, updated)
+    imports = pc-1.0-fr
+    V1_WARNING = false
+    file[]: crc = e405b02c; size =     20191; name = RESOURCE\Cog\nub_CatchVolodnikov.cog
+    file[]: crc = 6b00a7c1; size =   1539072; name = RESOURCE\INDY3D.EXE
+end
+
+//
+// French v1.2 (updated)
+//
+game[pc-1.2-fr-up]:
+    name = French v1.2 (updated)
+    imports = pc-1.0-fr, updated-files
+    V1_WARNING = false
+    file[]: crc = 7d658a39; size =   1539072; name = RESOURCE\INDY3D.EXE
+end
+
+//
+// Italian v1.0
+//
+game[pc-1.0-it]:
+    name = Italian v1.0
+    imports = pc-1.0-en
+    SECUROM_WARNING = true
+    file[]: crc = aebbd6f8; size =      5010; name = JONES3D.CNT
+    file[]: crc = 5a5ee0e7; size = 440964747; name = RESOURCE\CD1.GOB
+    file[]: crc = a5e5841d; size = 526491535; name = RESOURCE\CD2.GOB
+    file[]: crc = 47a7d200; size =   1769307; name = RESOURCE\INDY3D.EXE
+    file[]: crc = 18573445; size =  49608242; name = RESOURCE\JONES3D.GOB
+    file[]: crc = bf04b9bb; size =  11704730; name = RESOURCE\JONESOPN.SNM
+    file[]: crc = 1ee22df6; size =   7664146; name = RESOURCE\jonesopn_3.snm
+    file[]: crc = fad294d4; size =   9296696; name = RESOURCE\jonesopn_4.snm
+    file[]: crc = bf04b9bb; size =  11704730; name = RESOURCE\jonesopn_5.snm
+    file[]: crc = 77529989; size =  19910218; name = RESOURCE\jonesopn_8.snm
+end
+
+//
+// Italian v1.1 (1999-11-09, updated)
+//
+game[pc-1.1-991109-it-up]:
+    name = Italian v1.1 (1999-11-09, updated)
+    imports = pc-1.0-it
+    V1_WARNING = false
+    SECUROM_WARNING = false
+    file[]: crc = e405b02c; size =     20191; name = RESOURCE\Cog\nub_CatchVolodnikov.cog
+    file[]: crc = 0b3f1354; size =   1539072; name = RESOURCE\INDY3D.EXE
+end
+
+//
+// Italian v1.1 (1999-11-22, updated)
+//
+game[pc-1.1-991122-it-up]:
+    name = Italian v1.1 (1999-11-22, updated)
+    imports = pc-1.0-it
+    V1_WARNING = false
+    SECUROM_WARNING = false
+    file[]: crc = e405b02c; size =     20191; name = RESOURCE\Cog\nub_CatchVolodnikov.cog
+    file[]: crc = 6b00a7c1; size =   1539072; name = RESOURCE\INDY3D.EXE
+end
+
+//
+// Italian v1.2 (updated)
+//
+game[pc-1.2-it-up]:
+    name = Italian v1.2 (updated)
+    imports = pc-1.0-it, updated-files
+    V1_WARNING = false
+    SECUROM_WARNING = false
+    file[]: crc = 7d658a39; size =   1539072; name = RESOURCE\INDY3D.EXE
+end
+
+//
+// Spanish v1.0
+//
+game[pc-1.0-es]:
+    name = Spanish v1.0
+    imports = pc-1.0-en
+    file[]: crc = 1d53f230; size =      6299; name = JONES3D.CNT
+    file[]: crc = 08b45aac; size = 354874264; name = RESOURCE\CD1.GOB
+    file[]: crc = c59b5fb3; size = 440233424; name = RESOURCE\CD2.GOB
+    file[]: crc = 2a478c5a; size =   1539072; name = RESOURCE\INDY3D.EXE
+    file[]: crc = a86c09ec; size =  49393094; name = RESOURCE\JONES3D.GOB
+    file[]: crc = ef2e3c75; size =  11746890; name = RESOURCE\JONESOPN.SNM
+    file[]: crc = fa37350f; size =   7694108; name = RESOURCE\jonesopn_3.snm
+    file[]: crc = 9ca38e9f; size =   9384824; name = RESOURCE\jonesopn_4.snm
+    file[]: crc = ef2e3c75; size =  11746890; name = RESOURCE\jonesopn_5.snm
+    file[]: crc = ea1f3b19; size =  20130146; name = RESOURCE\jonesopn_8.snm
+end
+
+//
+// Spanish v1.1 (1999-11-09, updated)
+//
+game[pc-1.1-991109-es-up]:
+    name = Spanish v1.1 (1999-11-09, updated)
+    imports = pc-1.0-es
+    V1_WARNING = false
+    file[]: crc = e405b02c; size =     20191; name = RESOURCE\Cog\nub_CatchVolodnikov.cog
+    file[]: crc = 0b3f1354; size =   1539072; name = RESOURCE\INDY3D.EXE
+end
+
+//
+// Spanish v1.1 (1999-11-22, updated)
+//
+game[pc-1.1-991122-es-up]:
+    name = Spanish v1.1 (1999-11-22, updated)
+    imports = pc-1.0-es
+    V1_WARNING = false
+    file[]: crc = e405b02c; size =     20191; name = RESOURCE\Cog\nub_CatchVolodnikov.cog
+    file[]: crc = 6b00a7c1; size =   1539072; name = RESOURCE\INDY3D.EXE
+end
+
+//
+// Spanish v1.2 (updated)
+//
+game[pc-1.2-es-up]:
+    name = Spanish v1.2 (updated)
+    imports = pc-1.0-es, updated-files
+    V1_WARNING = false
+    file[]: crc = 7d658a39; size =   1539072; name = RESOURCE\INDY3D.EXE
+end
+
+//
+// Universal 1.1 updater (1999-11-09)
+//
+upgrader[pc-1.1-991109-update]:
+    name = Universal v1.1 Updater (1999-11-09)
+    upgradeids = [[[,
+        pc-1.0-en
+        pc-1.0-de
+        pc-1.0-it
+        pc-1.0-es
+        pc-1.0-fr
+    ]]]
+    anchorfile = j3dupdate1.1.exe
+    launch = "$(rootpath)\J3DUpdate1.1.exe"
+    MAGIC = 00092000
+    file[]: crc = f99ec99a; size =    797362; name = j3dupdate1.1.exe; exactonly = true
+end
+
+//
+// Universal 1.1 updater (1999-11-22)
+//
+upgrader[pc-1.1-991122-update]:
+    name = Universal v1.1 Updater (1999-11-22)
+    upgradeids = [[[,
+        pc-1.0-en
+        pc-1.0-de
+        pc-1.0-it
+        pc-1.0-es
+        pc-1.0-fr
+    ]]]
+    anchorfile = j3dupdate1.1.exe
+    launch = "$(rootpath)\J3DUpdate1.1.exe"
+    MAGIC = 00092000
+    file[]: crc = 0b36edc1; size =    797356; name = j3dupdate1.1.exe; exactonly = true
+end
+
+//
+// Universal 1.2 updater
+//
+upgrader[pc-1.2-update]:
+    name = Universal v1.2 Updater
+    upgradeids = [[[,
+        pc-1.0-en
+        pc-1.1-991109-en-up
+        pc-1.1-991122-en-up
+        pc-1.0-de
+        pc-1.1-991109-de-up
+        pc-1.1-991122-de-up
+        pc-1.0-it
+        pc-1.1-991109-it-up
+        pc-1.1-991122-it-up
+        pc-1.0-es
+        pc-1.1-991109-es-up
+        pc-1.1-991122-es-up
+        pc-1.0-fr
+        pc-1.1-991109-fr-up
+        pc-1.1-991122-fr-up
+    ]]]
+    anchorfile = J3DUpdate1.2.exe
+    launch = "$(rootpath)\J3DUpdate1.2.exe"
+    MAGIC = 00092774
+    file[]: crc = 71ceba95; size = 1017322; name = J3DUpdate1.2.exe; exactonly = true
+end
+
+//
+// English Demo
+//
+// Sources needed
+//
+demo[pc-en-demo]:
+    name = English Preview
+    anchorfile = INDY3D.EXE
+    anchordepth = 1
+    launch = "$(rootpath)\RESOURCE\indy3d.exe"
+    REGVER = Preview
+    file[]: crc = e2f6a2f1; size =      5005; name = jones3d.cnt
+    file[]: crc = aa76008c; size =     94273; name = jones3d.exe
+    file[]: crc = 62b175d4; size =    845328; name = jones3d.hlp
+    file[]: crc = 477c9dde; size =   1529856; name = RESOURCE\indy3d.exe
+    file[]: crc = 16cc5c24; size =  66727866; name = RESOURCE\preview.gob
+end
+
+//
+// German Demo
+//
+// Sources needed
+//
+demo[pc-de-demo]:
+    name = German Preview
+    anchorfile = INDY3D.EXE
+    anchordepth = 1
+    launch = "$(rootpath)\RESOURCE\indy3d.exe"
+    REGVER = Preview
+    file[]: crc = 7bbe382f; size =      5534; name = Jones3D.cnt
+    file[]: crc = 4a857f07; size =     94273; name = Jones3D.exe
+    file[]: crc = 0c23f1ce; size =    633856; name = Jones3D.hlp
+    file[]: crc = 477c9dde; size =   1529856; name = RESOURCE\Indy3D.exe
+    file[]: crc = 141fd75c; size =  80005964; name = RESOURCE\Preview.GOB
+end
+
+//
+// French Demo
+//
+// Sources:
+//   Archive.org: [Gallimard Jeunesse] [Credit Mutuel] - Rayman [Edition Rouge], https://archive.org/details/gj-cm-r-red
+//
+demo[pc-fr-demo]:
+    name = French Preview
+    anchorfile = INDY3D.EXE
+    anchordepth = 1
+    launch = "$(rootpath)\RESOURCE\indy3d.exe"
+    REGVER = Preview
+    file[]: crc = 2157c0d0; size =      5253; name = Jones3D.cnt
+    file[]: crc = 794e3c6f; size =     94273; name = Jones3D.exe
+    file[]: crc = c333be2c; size =    614862; name = Jones3D.hlp
+    file[]: crc = 477c9dde; size =   1529856; name = RESOURCE\Indy3D.exe
+    file[]: crc = 8b34f7f9; size =  79914269; name = RESOURCE\Preview.GOB
+end
+
+//
+// Italian Demo
+//
+// Sources needed
+//
+demo[pc-it-demo]:
+    name = Italian Preview
+    anchorfile = INDY3D.EXE
+    anchordepth = 1
+    launch = "$(rootpath)\RESOURCE\indy3d.exe"
+    REGVER = Preview
+    file[]: crc = 12f1bfb1; size =      4898; name = JONES3D.CNT
+    file[]: crc = 4a857f07; size =     94273; name = JONES3D.EXE
+    file[]: crc = 59ba21f1; size =    121233; name = JONES3D.HLP
+    file[]: crc = 477c9dde; size =   1529856; name = RESOURCE\INDY3D.EXE
+    file[]: crc = 91ba2e6f; size =  80480064; name = RESOURCE\PREVIEW.GOB
+end
+
+//
+// Spanish Demo
+//
+// Sources:
+//   Archive.org: Xtreme PC 26 - Xtreme CD 2 - Diciembre 1999, https://archive.org/details/26-xtreme-cd-2-diciembre-1999
+//
+demo[pc-es-demo]:
+    name = Spanish Preview
+    anchorfile = INDY3D.EXE
+    anchordepth = 1
+    launch = "$(rootpath)\RESOURCE\indy3d.exe"
+    REGVER = Preview
+    file[]: crc = d655d924; size =      6205; name = Jones3D.cnt
+    file[]: crc = 794e3c6f; size =     94273; name = Jones3D.exe
+    file[]: crc = 8c1ebb1a; size =    617997; name = Jones3D.hlp
+    file[]: crc = 477c9dde; size =   1529856; name = RESOURCE\Indy3D.exe
+    file[]: crc = c157eea9; size =  79886788; name = RESOURCE\Preview.GOB
+end
+
+end

@@ -1,0 +1,578 @@
+//
+// Star Wars: Episode I The Phantom Menace
+//
+desc[lec-phantom]:
+
+name = Star Wars: Episode I The Phantom Menace
+icon = lec-phantom.png
+machine = pc
+osenv = windows
+rootpath = C:\Program Files\LucasArts\The Phantom Menace
+launch = "$(rootpath)\WMAIN.EXE"
+filter = lucasarts, action, starwars
+
+//
+// filesystem
+//
+mount[]: vpath = $(rootpath);  srcpath = $(ifsupgradepath); writable = true; condition = is_upgrader()
+mount[]: vpath = C:\;          srcpath = $(ifsdeltapath); writable = true
+mount[]: vpath = $(rootpath);  srcpath = $(ifsinstallpath)
+mount[]: vpath = D:\GAMEDATA;  srcpath = $(ifsinstallpath)
+mount[]: vpath = D:\;          srcpath = $(ifsinstallpath)
+
+//
+// registry
+//
+REGVER = v1.0
+REGISTRY = [[[$(CRLF)
+    REGEDIT4
+    [HKEY_LOCAL_MACHINE\Software\LucasArts Entertainment Company LLC\The Phantom Menace\$(REGVER)]
+    "CD Path"="D:"
+    "Executable"="$$(rootpath)\\WMAIN.EXE"
+    "Install Path"="$$(rootpath)"
+    "InstallType"=dword:00000001
+    "JoystickID"="1"
+    "SoundCard"="TRUE"
+    "Source Dir"="D:\\"
+    "Source Path"="D:"
+]]]
+
+//
+// initialization script
+//
+script[init]:
+    code = [[[$(CRLF)
+        // import registry
+        winregistry_import_raw("$$(REGISTRY)");
+
+        // set CD volume label
+        drive_set_label("D", "THEPHANTOMMENACE");
+    ]]]
+end
+
+//
+// warning messages
+//
+SECUROM_WARNING = false
+warning[securom]:
+    condition = is_game() && $(SECUROM_WARNING)
+    text = This release was packaged with SecuROM copy protection, which isn’t currently supported in DREAMM. It will either crash or hang at a black screen upon launch.
+end
+
+//
+// English
+//
+game[pc-1.0-en]:
+    name = English
+    anchorfile = LOCALIZE.LAB
+    anchordepth = 1
+    file[]: crc = 8d3163e1; size =    172032; name = BINKW32.DLL
+    file[]: crc = 28c60540; size =    130048; name = IMUSE.DLL
+    file[]: crc = d118e46a; size =    279552; name = MSS16.DLL
+    file[]: crc = 800e4ef3; size =    331776; name = MSS32.DLL
+    file[]: crc = 23f3fc4d; size =     49152; name = MSSA3D.M3D
+    file[]: crc = 04f21249; size =      4640; name = MSSB16.TSK
+    file[]: crc = f1b6fc6c; size =     61440; name = MSSDOLBY.M3D
+    file[]: crc = c4f15e37; size =     49152; name = MSSDS3DH.M3D
+    file[]: crc = 3a56ef13; size =     49152; name = MSSEAX.M3D
+    file[]: crc = d6256589; size =     57344; name = MSSFAST.M3D
+    file[]: crc = 343bf87d; size =    219288; name = SS0.BIK
+    file[]: crc = 41e8c78a; size =    849160; name = SS1.BIK
+    file[]: crc = dec3c3b3; size =    501812; name = SS2.BIK
+    file[]: crc = 77c8199c; size =    379132; name = SS3.BIK
+    file[]: crc = ec41d479; size =    829952; name = WMAIN.EXE
+    file[]: crc = dfa5947e; size = 120859357; name = GOBS\big.lab
+    file[]: crc = b96ef58d; size =    705209; name = GOBS\LOCALIZE.LAB
+    file[]: crc = cc11f38a; size = 114199347; name = GOBS\VOICE.LAB
+    file[]: crc = b2a99f85; size =       230; name = JCG\OJOY0.JCG
+    file[]: crc = 229b7f20; size =       230; name = JCG\OJOY1.JCG
+    file[]: crc = 2e90816a; size =       230; name = JCG\OJOY2.JCG
+    file[]: crc = 9a0942df; size =       230; name = JCG\OJOY3.JCG
+    file[]: crc = 300c0ec4; size =       230; name = JCG\OJOY4.JCG
+    file[]: crc = c1eda531; size =       230; name = JCG\OJOY5.JCG
+    file[]: crc = 0806fb75; size =       230; name = JCG\OJOY6.JCG
+    file[]: crc = 70bbea81; size =       230; name = JCG\OJOY7.JCG
+    file[]: crc = 32161624; size =       230; name = JCG\OJOY8.JCG
+    file[]: crc = 36e08609; size =   2369216; name = LEVEL\ASSAULT.B3D
+    file[]: crc = 2905d8cb; size =   1853777; name = LEVEL\BIGCITY.B3D
+    file[]: crc = 7685880c; size =   2460856; name = LEVEL\ESPA.B3D
+    file[]: crc = 6b30321c; size =   1445045; name = LEVEL\FEDSHIP.B3D
+    file[]: crc = ab53a0ae; size =   2140018; name = LEVEL\FINAL.B3D
+    file[]: crc = 445636b2; size =   1877779; name = LEVEL\GARDEN.B3D
+    file[]: crc = a1c59de8; size =   1969043; name = LEVEL\GUNGA.B3D
+    file[]: crc = 03662df3; size =   1078398; name = LEVEL\MAUL.B3D
+    file[]: crc = ab6dfc67; size =   2520952; name = LEVEL\QUEEN.B3D
+    file[]: crc = fb620cf0; size =   2567529; name = LEVEL\RACE.B3D
+    file[]: crc = d693dac6; size =   2015504; name = LEVEL\SWAMP.B3D
+    file[]: crc = c9bc7ca8; size =   6441988; name = MOVIE\ARENA.BIK
+    file[]: crc = 6da6971a; size =   2521584; name = MOVIE\ARENA.BIL
+    file[]: crc = fe5d69a9; size =   1102432; name = MOVIE\BIGAPE.BIK
+    file[]: crc = 9c29b328; size =    493384; name = MOVIE\BIGAPE.BIL
+    file[]: crc = 283fea08; size =   2010556; name = MOVIE\LOGO.BIK
+    file[]: crc = 97f4d11c; size =    908592; name = MOVIE\LOGO.BIL
+    file[]: crc = 2dd9d0b6; size =  24620164; name = MOVIE\SCENE1.BIK
+    file[]: crc = fe64cc5d; size =  10810996; name = MOVIE\SCENE1.BIL
+    file[]: crc = b10c16b6; size =   6223048; name = MOVIE\SCENE2.BIK
+    file[]: crc = eec178e4; size =   2455464; name = MOVIE\SCENE2.BIL
+    file[]: crc = 2bdbb9f3; size =   7212852; name = MOVIE\SCENE3.BIK
+    file[]: crc = 96730835; size =   2885812; name = MOVIE\SCENE3.BIL
+    file[]: crc = bff3a64a; size =  16676500; name = MOVIE\SCENE4.BIK
+    file[]: crc = a28e1f90; size =   6686568; name = MOVIE\SCENE4.BIL
+    file[]: crc = 8a423c83; size =  10020316; name = MOVIE\SCENE5.BIK
+    file[]: crc = 5391e3a1; size =   3943472; name = MOVIE\SCENE5.BIL
+    file[]: crc = f5751568; size =   8254912; name = MOVIE\SCENE6.BIK
+    file[]: crc = a4f6fbe0; size =   3237440; name = MOVIE\SCENE6.BIL
+    file[]: crc = 3719df63; size =  24042880; name = MOVIE\SCENE7.BIK
+    file[]: crc = 91c9b9ec; size =   9497916; name = MOVIE\SCENE7.BIL
+    file[]: crc = 1a0cc6b4; size =  12349824; name = MOVIE\SCENE8.BIK
+    file[]: crc = 2835625b; size =   4884792; name = MOVIE\SCENE8.BIL
+    file[]: crc = 8a0fe50f; size =   1584032; name = MUSIC\BIGCITY01SKYDOCK.IMC
+    file[]: crc = 92784758; size =   1468242; name = MUSIC\BIGCITY02CRATEROOF.IMC
+    file[]: crc = 4b170890; size =   1162135; name = MUSIC\BIGCITY03ENERGYROOF.IMC
+    file[]: crc = f5105172; size =    724931; name = MUSIC\BIGCITY04LOBBY.IMC
+    file[]: crc = b4e13346; size =    675504; name = MUSIC\BIGCITY05COMPUTERROOM.IMC
+    file[]: crc = 915f3d1d; size =   1346754; name = MUSIC\BIGCITY06MALL.IMC
+    file[]: crc = 777b9120; size =    728865; name = MUSIC\BIGCITY07POWERCHAMBER.IMC
+    file[]: crc = a93ea957; size =    576215; name = MUSIC\BIGCITY08SUBQUIET.IMC
+    file[]: crc = 80dc8fdf; size =   1062729; name = MUSIC\BIGCITY09SUBQUIETWIND.IMC
+    file[]: crc = 680546a7; size =   1003625; name = MUSIC\BIGCITY10SUBMEDIUM.IMC
+    file[]: crc = 20771e1d; size =   1576179; name = MUSIC\BIGCITY11SUBMEDIUMWIND.IMC
+    file[]: crc = 99f30d48; size =   1400057; name = MUSIC\BIGCITY12SUBLOUD.IMC
+    file[]: crc = d6e97b59; size =   1301176; name = MUSIC\ESPA01DESERT.IMC
+    file[]: crc = e1b0cb1f; size =   1231680; name = MUSIC\ESPA02DESERTGULLEYS.IMC
+    file[]: crc = 6c5d8c12; size =   1960929; name = MUSIC\ESPA03WATTOSHOP.IMC
+    file[]: crc = 91dc7588; size =   3006606; name = MUSIC\ESPA04BAR.IMC
+    file[]: crc = b4dfd652; size =   2216630; name = MUSIC\ESPA05JUNKYARD.IMC
+    file[]: crc = 51c6df85; size =    949274; name = MUSIC\ESPA06MARKETROOM.IMC
+    file[]: crc = d56bf678; size =   1091956; name = MUSIC\ESPA07BATHHOUSE.IMC
+    file[]: crc = 36b4c599; size =   1770063; name = MUSIC\ESPA08GHETTOSTREET.IMC
+    file[]: crc = 9dd65b0c; size =   4007085; name = MUSIC\ESPA09MARKETBIG.IMC
+    file[]: crc = b6650eb0; size =   1190025; name = MUSIC\ESPA10MARKETSMALL.IMC
+    file[]: crc = f4d36e75; size =   2102469; name = MUSIC\ESPA11MARKETBIGALLEY.IMC
+    file[]: crc = 9102a634; size =   1569352; name = MUSIC\ESPA12GHETTOALLEY.IMC
+    file[]: crc = 0453dfdd; size =   1517917; name = MUSIC\ESPA13ROOFTOPSQUIET.IMC
+    file[]: crc = b3879214; size =   1537513; name = MUSIC\ESPA14BACKALLEYSQUIET.IMC
+    file[]: crc = df350ab4; size =    715822; name = MUSIC\FEDSHIP01CONFERENCEROOM.IMC
+    file[]: crc = bacac59c; size =   1436205; name = MUSIC\FEDSHIP02GENERICHALLWAY.IMC
+    file[]: crc = 39c91f1f; size =   1603300; name = MUSIC\FEDSHIP03SMALLHANGAR.IMC
+    file[]: crc = 846be439; size =   3271306; name = MUSIC\FEDSHIP04LARGEHANGAR.IMC
+    file[]: crc = 222919c3; size =   1446994; name = MUSIC\FEDSHIP05HANGARHALLWAY.IMC
+    file[]: crc = 60c4ac08; size =    400988; name = MUSIC\FEDSHIP06STORAGEROOM1.IMC
+    file[]: crc = e4c7d0a7; size =   1655389; name = MUSIC\FINAL01MAINHALL.IMC
+    file[]: crc = b0c4098e; size =   1213393; name = MUSIC\FINAL02OUTDOORCONTROLVISTA.IMC
+    file[]: crc = e69aafe4; size =   1438902; name = MUSIC\FINAL03CELLBLOCK.IMC
+    file[]: crc = ccb1084c; size =    752393; name = MUSIC\FINAL04AIRSHAFT.IMC
+    file[]: crc = 7a2ac8a3; size =   1959439; name = MUSIC\FINAL05REACTORCORE.IMC
+    file[]: crc = 43683e66; size =    942105; name = MUSIC\FINAL06FORCEFIELDHALLWAY.IMC
+    file[]: crc = 99bab222; size =   1529812; name = MUSIC\FINAL07BIGSHAFTROOM.IMC
+    file[]: crc = ccf10f27; size =   1078742; name = MUSIC\FINAL08GENERATORROOM.IMC
+    file[]: crc = 70ef566d; size =   1302535; name = MUSIC\GARDEN01BRIDGE.IMC
+    file[]: crc = 21b2a250; size =    492676; name = MUSIC\GARDEN02WATERFALL.IMC
+    file[]: crc = 3bb32307; size =   1941296; name = MUSIC\GARDEN03REFLECTINGPOOL.IMC
+    file[]: crc = 252e11c6; size =    864273; name = MUSIC\GARDEN04COURTYARD.IMC
+    file[]: crc = 7e768bb2; size =   1626793; name = MUSIC\GARDEN05DESERTEDTOWN.IMC
+    file[]: crc = e70790f5; size =    897242; name = MUSIC\GARDEN06PIAZZA.IMC
+    file[]: crc = 5b9b6c32; size =    891660; name = MUSIC\GARDEN08GARDENPATH.IMC
+    file[]: crc = e1e6ba01; size =    761501; name = MUSIC\GARDEN09GARDENPATHROOM.IMC
+    file[]: crc = b01c9ca0; size =   1018017; name = MUSIC\GUNGA01GENERICPOD.IMC
+    file[]: crc = 11493c3d; size =   1634326; name = MUSIC\GUNGA02INTERESTINGPOD1.IMC
+    file[]: crc = a7f2b4e4; size =   1606185; name = MUSIC\GUNGA03POOLPOD.IMC
+    file[]: crc = aac71e3a; size =    344713; name = MUSIC\GUNGA04GENERICHALLSELEVS.IMC
+    file[]: crc = cb82d654; size =    775400; name = MUSIC\GUNGA05SPECIALHALLELEV.IMC
+    file[]: crc = f1db3faa; size =   1240467; name = MUSIC\GUNGA06INTERESTINGPOD2.IMC
+    file[]: crc = 6eb5eaf0; size =   1206806; name = MUSIC\GUNGA07COUNTDOWNPOD.IMC
+    file[]: crc = ad100420; size =   1434508; name = MUSIC\GUNGA08LIFTROOMPRISON.IMC
+    file[]: crc = ba7d18f0; size =    620696; name = MUSIC\GUNGA09BONGOBAY.IMC
+    file[]: crc = 529613ec; size =    947084; name = MUSIC\QUEEN03WATERFALLGARDEN.IMC
+    file[]: crc = efd75423; size =   1625429; name = MUSIC\QUEEN04UPPERWALL.IMC
+    file[]: crc = a87dfa9d; size =    653281; name = MUSIC\QUEEN05SMALLROOM.IMC
+    file[]: crc = 02b8997c; size =    998427; name = MUSIC\QUEEN06SMALLWALKWAY.IMC
+    file[]: crc = 378d3a2d; size =   3107022; name = MUSIC\QUEEN07CITYSTREETS.IMC
+    file[]: crc = 9539295e; size =    807930; name = MUSIC\QUEEN08MEDIUMROOM.IMC
+    file[]: crc = 7b60908b; size =   2775689; name = MUSIC\QUEEN09VISTA.IMC
+    file[]: crc = f9d6147e; size =   1897722; name = MUSIC\QUEEN10BORINGROOM.IMC
+    file[]: crc = 059e039b; size =   2969091; name = MUSIC\QUEEN11TANKPLAZA.IMC
+    file[]: crc = 90b083be; size =    730111; name = MUSIC\QUEEN12TELEMETRYROOM1.IMC
+    file[]: crc = d95c4c82; size =    493501; name = MUSIC\QUEEN13TELEMETRYROOM2.IMC
+    file[]: crc = 03589a17; size =    450388; name = MUSIC\QUEEN14TELEMETRYROOM3.IMC
+    file[]: crc = 292666bb; size =   1044226; name = MUSIC\QUEEN15HANGAR.IMC
+    file[]: crc = 6e144eb8; size =   2890161; name = MUSIC\QUEEN16DOCKSIDE.IMC
+    file[]: crc = cf34ec7d; size =   2425189; name = MUSIC\RACE01STADIUMBLEECHERS.IMC
+    file[]: crc = ef75d610; size =   1842462; name = MUSIC\RACE02STADIUMARENA.IMC
+    file[]: crc = 36c2f1ea; size =   1716964; name = MUSIC\RACE03STADIUMSTREETS.IMC
+    file[]: crc = 91fa524c; size =   1165417; name = MUSIC\RACE04BARBAND.IMC
+    file[]: crc = da4962f4; size =   1616358; name = MUSIC\RACE05MECHANICSPIT.IMC
+    file[]: crc = 83fd1bdf; size =   1695440; name = MUSIC\RACE06STADIUMALLEYS.IMC
+    file[]: crc = 909b4988; size =   1149654; name = MUSIC\RACE07BARBAR.IMC
+    file[]: crc = af7dcc68; size =   1052557; name = MUSIC\RACE08BARBACK.IMC
+    file[]: crc = 39b69c83; size =    995810; name = MUSIC\RACE09BARWAYBACK.IMC
+    file[]: crc = 0dd74740; size =   1299390; name = MUSIC\SQAIRSHAFTS.IMC
+    file[]: crc = 65111f42; size =    556579; name = MUSIC\SQASSAULTINTRO.IMC
+    file[]: crc = 4d0253ae; size =   2867757; name = MUSIC\SQBIGCITY.IMC
+    file[]: crc = afd211f4; size =   1180354; name = MUSIC\SQBIGCITYINTROCS.IMC
+    file[]: crc = 06ea1dba; size =    928150; name = MUSIC\SQBIGCITYSTALK1.IMC
+    file[]: crc = 7a2417fb; size =   1762501; name = MUSIC\SQBIGCITYSTALK2.IMC
+    file[]: crc = e59dfa51; size =    279476; name = MUSIC\SQDANGER1.IMC
+    file[]: crc = 31e9c58d; size =    228532; name = MUSIC\SQDANGER2.IMC
+    file[]: crc = 39e3cb6b; size =    591814; name = MUSIC\SQDROIDFIGHTEND.IMC
+    file[]: crc = 8741ea98; size =   3080283; name = MUSIC\SQDROIDFIGHTLOOP.IMC
+    file[]: crc = b12e687c; size =    924776; name = MUSIC\SQEERIE1.IMC
+    file[]: crc = 42dac480; size =    532304; name = MUSIC\SQELEVATORSFX1.IMC
+    file[]: crc = 7366b434; size =    450969; name = MUSIC\SQELEVATORSFX2.IMC
+    file[]: crc = 6b7867f9; size =   2284980; name = MUSIC\SQESPA1.IMC
+    file[]: crc = f8c3bcd1; size =    887136; name = MUSIC\SQESPA2.IMC
+    file[]: crc = 744a332a; size =    915630; name = MUSIC\SQESPAINTRO.IMC
+    file[]: crc = 234a08fe; size =   1278524; name = MUSIC\SQESPAINTROCS.IMC
+    file[]: crc = 672f3157; size =   1294701; name = MUSIC\SQESPATROUBLE.IMC
+    file[]: crc = ac191810; size =   1153617; name = MUSIC\SQFEDANNOUNCE.IMC
+    file[]: crc = 9deddc91; size =   2325207; name = MUSIC\SQFEDERATION.IMC
+    file[]: crc = 651b8237; size =    638497; name = MUSIC\SQFEDINTRO.IMC
+    file[]: crc = b54eb0a9; size =    596909; name = MUSIC\SQFEDSHIPCLOSECS.IMC
+    file[]: crc = 98b0e66a; size =   1357367; name = MUSIC\SQFEDSHIPINTROCS.IMC
+    file[]: crc = 880dda3c; size =   1366252; name = MUSIC\SQFIGHT1.IMC
+    file[]: crc = 4910ed63; size =    462802; name = MUSIC\SQFIGHT1END.IMC
+    file[]: crc = 84648e5a; size =   1851168; name = MUSIC\SQFIGHT2.IMC
+    file[]: crc = 9f7ba9d9; size =    165147; name = MUSIC\SQFIGHT2END.IMC
+    file[]: crc = dfa6b61f; size =   1715736; name = MUSIC\SQFIGHT3.IMC
+    file[]: crc = 73c39a55; size =    932530; name = MUSIC\SQFIGHT4.IMC
+    file[]: crc = baf5730e; size =    318687; name = MUSIC\SQFIGHT4END.IMC
+    file[]: crc = 5c6348f3; size =   1108473; name = MUSIC\SQFIGHT5.IMC
+    file[]: crc = baeb3cc1; size =    206080; name = MUSIC\SQFIGHT5END.IMC
+    file[]: crc = e6205422; size =   1928389; name = MUSIC\SQFIGHTMAUL1.IMC
+    file[]: crc = 21cd4d3c; size =    385752; name = MUSIC\SQFIGHTMAUL1END.IMC
+    file[]: crc = dce0756a; size =   1919585; name = MUSIC\SQFIGHTMAUL2.IMC
+    file[]: crc = b3bed33d; size =    403735; name = MUSIC\SQFIGHTMAUL2END.IMC
+    file[]: crc = 72b4149e; size =   2066370; name = MUSIC\SQFIGHTRESCUE.IMC
+    file[]: crc = 26beae48; size =   3333943; name = MUSIC\SQGARDEN.IMC
+    file[]: crc = 6e7d85cf; size =    802101; name = MUSIC\SQGARDENINTROCS.IMC
+    file[]: crc = d3c45981; size =   1506207; name = MUSIC\SQGRIPPING1.IMC
+    file[]: crc = d7c4f758; size =    881551; name = MUSIC\SQGRIPPING2.IMC
+    file[]: crc = f5c30d65; size =   3317645; name = MUSIC\SQGUNGA1.IMC
+    file[]: crc = f8f53439; size =    605907; name = MUSIC\SQGUNGAINTRO.IMC
+    file[]: crc = c896d6f7; size =    673079; name = MUSIC\SQGUNGAPRISON.IMC
+    file[]: crc = 5d10a97a; size =   1196168; name = MUSIC\SQJARJAR1.IMC
+    file[]: crc = 6e7d1e1b; size =   1157949; name = MUSIC\SQJARJAR2.IMC
+    file[]: crc = f650d321; size =    413311; name = MUSIC\SQMAJESTY.IMC
+    file[]: crc = 024471c8; size =    612979; name = MUSIC\SQMAULDEATHLOOP.IMC
+    file[]: crc = 27e21d5c; size =    393992; name = MUSIC\SQMAULDUELSTART.IMC
+    file[]: crc = aa447e68; size =   1270285; name = MUSIC\SQMAULINTROCS.IMC
+    file[]: crc = 01d58470; size =   1487347; name = MUSIC\SQPALPATINE.IMC
+    file[]: crc = 1c3e4cf6; size =    168497; name = MUSIC\SQPLAYERDEATH.IMC
+    file[]: crc = d4cf58df; size =    625700; name = MUSIC\SQQSHIPTAKEOFF.IMC
+    file[]: crc = 7e4d84cc; size =    582787; name = MUSIC\SQQUEENINTRO.IMC
+    file[]: crc = c9d7fde3; size =   1747341; name = MUSIC\SQQUEENINTROCS.IMC
+    file[]: crc = 3a9f7678; size =   1370460; name = MUSIC\SQQUIGONDEATH.IMC
+    file[]: crc = b675fc27; size =   2445874; name = MUSIC\SQRACECLOSECS.IMC
+    file[]: crc = 306049cf; size =    715065; name = MUSIC\SQRACEINTRO.IMC
+    file[]: crc = e8d5c042; size =    722287; name = MUSIC\SQRACEINTROCS.IMC
+    file[]: crc = d6f018f8; size =   2857947; name = MUSIC\SQREACTOR.IMC
+    file[]: crc = a58a7c6b; size =    436801; name = MUSIC\SQSCARY1.IMC
+    file[]: crc = 72fce220; size =    541132; name = MUSIC\SQSCARY2.IMC
+    file[]: crc = 99567371; size =   2314422; name = MUSIC\SQSIDIOUSMOOD.IMC
+    file[]: crc = 85f69840; size =    910354; name = MUSIC\SQSTALK1.IMC
+    file[]: crc = 2485da5a; size =     96964; name = MUSIC\SQSTALK1END.IMC
+    file[]: crc = 9310bc30; size =   1715820; name = MUSIC\SQSTALK2.IMC
+    file[]: crc = 09f5ee0f; size =    342862; name = MUSIC\SQSTALK2END.IMC
+    file[]: crc = b4927141; size =    505308; name = MUSIC\SQSUCCESS1.IMC
+    file[]: crc = bc82965d; size =    612176; name = MUSIC\SQSUCCESS2.IMC
+    file[]: crc = 256eece6; size =    164049; name = MUSIC\SQSUCCESS4.IMC
+    file[]: crc = 80a5b107; size =   2806605; name = MUSIC\SQSWAMP1.IMC
+    file[]: crc = 0a66fde0; size =   1594090; name = MUSIC\SQSWAMP2.IMC
+    file[]: crc = 79c18d64; size =   1914957; name = MUSIC\SQTENSE1.IMC
+    file[]: crc = d7371ebb; size =   4234285; name = MUSIC\SQTENSE2.IMC
+    file[]: crc = d50a1247; size =   4091954; name = MUSIC\SQTHEED.IMC
+    file[]: crc = 44f00e37; size =   1398844; name = MUSIC\SQTHEEDATTACK.IMC
+    file[]: crc = 1b32471c; size =   2116127; name = MUSIC\SQTHEEDSTALK.IMC
+    file[]: crc = 095261d1; size =    119078; name = MUSIC\SQTHEEDSTALKEND.IMC
+    file[]: crc = ac5c8da4; size =    723032; name = MUSIC\SQWATTO.IMC
+    file[]: crc = 073f8e83; size =    785213; name = MUSIC\SQWATTORACE.IMC
+    file[]: crc = f031cd5e; size =    463864; name = MUSIC\SQYAY1.IMC
+    file[]: crc = 6208b959; size =    238787; name = MUSIC\SQYAY2.IMC
+    file[]: crc = 6db66db4; size =   1790657; name = MUSIC\SWAMP01POND.IMC
+    file[]: crc = f7410270; size =   1820592; name = MUSIC\SWAMP02CORRIDOR.IMC
+    file[]: crc = 0daa1fcd; size =   3361215; name = MUSIC\SWAMP03BLOCKMAZE.IMC
+    file[]: crc = 7d7b659f; size =   1876978; name = MUSIC\SWAMP04PRETREEMAZE.IMC
+    file[]: crc = 2b80f0a7; size =   4932045; name = MUSIC\SWAMP05TREEMAZE.IMC
+    file[]: crc = eae6c720; size =   1809785; name = MUSIC\SWAMP06GULLEYS.IMC
+end
+
+//
+// German
+//
+game[pc-1.0-de]:
+    name = German
+    imports = pc-1.0-en
+    file[]: crc = a014d318; size =    933682; name = GOBS\LOCALIZE.LAB
+//    file[]: crc = 8d0eb993; size =  35977645; name = GOBS\MENACE.DAT
+    file[]: crc = 3cc8c88c; size = 131641909; name = GOBS\VOICE.LAB
+    file[]: crc = 053b75ac; size =       230; name = JCG\OJOY0.JCG
+    file[]: crc = fe9f2772; size =   2741616; name = MOVIE\LOGO.BIK
+    file[]: crc = 4f1c5a87; size =   1325124; name = MOVIE\LOGO.BIL
+    file[]: crc = 355891a3; size =  25837352; name = MOVIE\SCENE1.BIK
+    file[]: crc = 9ab28af0; size =  10518836; name = MOVIE\SCENE1.BIL
+    file[]: crc = 4863b4b4; size =  24044108; name = MOVIE\SCENE7.BIK
+    file[]: crc = 67eb8eaa; size =   9494960; name = MOVIE\SCENE7.BIL
+end
+
+//
+// French
+//
+game[pc-1.0-fr]:
+    name = French
+    imports = pc-1.0-en
+    file[]: crc = ef7f4e33; size =    958335; name = GOBS\LOCALIZE.LAB
+//    file[]: crc = 45083a47; size =  44601644; name = GOBS\MENACE.DAT
+    file[]: crc = 0d3c8d13; size = 114966420; name = GOBS\VOICE.LAB
+    file[]: crc = 88fafbfd; size =       230; name = JCG\OJOY0.JCG
+    file[]: crc = fe9f2772; size =   2741616; name = MOVIE\LOGO.BIK
+    file[]: crc = 4f1c5a87; size =   1325124; name = MOVIE\LOGO.BIL
+    file[]: crc = d556622a; size =  26616132; name = MOVIE\SCENE1.BIK
+    file[]: crc = 7ffbbf6a; size =  10861488; name = MOVIE\SCENE1.BIL
+    file[]: crc = a71fd828; size =  24044072; name = MOVIE\SCENE7.BIK
+    file[]: crc = 9c0225bd; size =   9494952; name = MOVIE\SCENE7.BIL
+end
+
+//
+// Italian
+//
+game[pc-1.0-it]:
+    name = Italian
+    imports = pc-1.0-en
+    SECUROM_WARNING = true
+    file[]: crc = 3dbcfb47; size =    566489; name = WMAIN.EXE   // secu-rom protected
+    file[]: crc = d67ba1fc; size =    957772; name = GOBS\LOCALIZE.LAB
+    file[]: crc = 1c8ef98f; size = 128129848; name = GOBS\VOICE.LAB
+    file[]: crc = 5a4f3b4f; size =       230; name = JCG\OJOY0.JCG
+    file[]: crc = fe9f2772; size =   2741616; name = MOVIE\LOGO.BIK
+    file[]: crc = 4f1c5a87; size =   1325124; name = MOVIE\LOGO.BIL
+    file[]: crc = e3451524; size =  25900260; name = MOVIE\SCENE1.BIK
+    file[]: crc = 34a004b9; size =  10509960; name = MOVIE\SCENE1.BIL
+    file[]: crc = e4567cb8; size =  24044088; name = MOVIE\SCENE7.BIK
+    file[]: crc = 12a2e46f; size =   9494980; name = MOVIE\SCENE7.BIL
+    file[]: crc = 4910ed63; size =    462802; name = MUSIC\SQFIGHT2.IMC
+end
+
+//
+// Italian (Re-release without SecuROM)
+//
+game[pc-1.0-it-rr]:
+    name = Italian (Re-release)
+    imports = pc-1.0-it
+    SECUROM_WARNING = false
+    file[]: crc = ec41d479; size =    829952; name = WMAIN.EXE
+end
+
+//
+// Spanish
+//
+game[pc-1.0-es]:
+    name = Spanish
+    imports = pc-1.0-en
+    file[]: crc = c240f2ed; size =    902330; name = GOBS\LOCALIZE.LAB
+    file[]: crc = 15e2162d; size = 105515856; name = GOBS\VOICE.LAB
+    file[]: crc = 50f09142; size =       230; name = JCG\OJOY0.JCG
+    file[]: crc = fe9f2772; size =   2741616; name = MOVIE\LOGO.BIK
+    file[]: crc = 4f1c5a87; size =   1325124; name = MOVIE\LOGO.BIL
+    file[]: crc = 2e9fc87f; size =  25887752; name = MOVIE\SCENE1.BIK
+    file[]: crc = 62081118; size =  10496420; name = MOVIE\SCENE1.BIL
+    file[]: crc = c5dadbb9; size =  24127684; name = MOVIE\SCENE7.BIK
+    file[]: crc = ea2e613f; size =   9528604; name = MOVIE\SCENE7.BIL
+end
+
+//
+// Japanese
+//
+game[pc-1.0-jp]:
+    name = Japanese
+    imports = pc-1.0-en
+    locale = ja-jp
+    file[]: crc = 6bbf6863; size =    651692; name = SS0.BIK
+    file[]: crc = e3240ce1; size =   2498428; name = SS1.BIK
+    file[]: crc = b48502c0; size =    995692; name = SS2.BIK
+    file[]: crc = e016bfc8; size =    733592; name = SS3.BIK
+    file[]: crc = 4849ae4b; size =     32520; name = SYSFONT.GCF
+    file[]: crc = a18c3384; size =      5380; name = SYSFONT.NDX
+    file[]: crc = 1211d456; size =    263292; name = SYSFONT.SPR
+    file[]: crc = 6141c936; size =    833024; name = WMAIN.EXE
+    file[]: crc = c76742de; size = 121051325; name = GOBS\big.lab
+    file[]: crc = 1ff3b9dd; size =   1553223; name = GOBS\LOCALIZE.LAB
+    file[]: crc = fec21b3d; size =   2369456; name = LEVEL\ASSAULT.B3D
+    file[]: crc = 34961225; size =   1853729; name = LEVEL\BIGCITY.B3D
+    file[]: crc = b3a0b02f; size =   2460840; name = LEVEL\ESPA.B3D
+    file[]: crc = 1449638c; size =   2140035; name = LEVEL\FINAL.B3D
+    file[]: crc = 1d68eb35; size =   1877778; name = LEVEL\GARDEN.B3D
+    file[]: crc = adb98222; size =   2451832; name = LEVEL\QUEEN.B3D
+    file[]: crc = 87c6a022; size =   2633849; name = LEVEL\RACE.B3D
+    file[]: crc = 02205fc7; size =   2015514; name = LEVEL\SWAMP.B3D
+    file[]: crc = 24921c7e; size =   1115752; name = MOVIE\BIGAPE.BIK
+    file[]: crc = fe9f2772; size =   2741616; name = MOVIE\LOGO.BIK
+    file[]: crc = 4f1c5a87; size =   1325124; name = MOVIE\LOGO.BIL
+    file[]: crc = cb6f64d4; size =  25866320; name = MOVIE\SCENE1.BIK
+    file[]: crc = 2248d320; size =  10617712; name = MOVIE\SCENE1.BIL
+    file[]: crc = 4d50f687; size =   2454296; name = MOVIE\SCENE2.BIL
+    file[]: crc = 2c3bda0f; size =   2890448; name = MOVIE\SCENE3.BIL
+    file[]: crc = b3a3bf31; size =   6687320; name = MOVIE\SCENE4.BIL
+    file[]: crc = a6ca0445; size =   3941160; name = MOVIE\SCENE5.BIL
+    file[]: crc = 9d3d8d00; size =   3236172; name = MOVIE\SCENE6.BIL
+    file[]: crc = 1128eee6; size =  24061592; name = MOVIE\SCENE7.BIK
+    file[]: crc = 8e9915de; size =   9501836; name = MOVIE\SCENE7.BIL
+    file[]: crc = f9bd27ea; size =  38138012; name = MOVIE\SCENE8.BIK
+    file[]:                                   remove = MOVIE\SCENE8.BIL // missing?
+end
+
+//
+// English Naboo Missions
+//
+// Sources:
+//   Redump: Star Wars - Episode I - The Phantom Menace - Naboo Missions (USA)
+//
+demo[pc-naboo-en]:
+    name = English Naboo Missions
+    imports = pc-1.0-en
+    REGVER = oem
+    file[]: crc = 4f5226f2; size =    829952; name = wmain.exe
+    file[]: remove = LEVEL\ASSAULT.B3D
+    file[]: remove = LEVEL\BIGCITY.B3D
+    file[]: remove = LEVEL\ESPA.B3D
+    file[]: remove = LEVEL\FINAL.B3D
+    file[]: remove = LEVEL\GARDEN.B3D
+    file[]: remove = LEVEL\MAUL.B3D
+    file[]: remove = LEVEL\QUEEN.B3D
+    file[]: remove = LEVEL\RACE.B3D
+    file[]: remove = MOVIE\ARENA.BIK
+    file[]: remove = MOVIE\ARENA.BIL
+    file[]: remove = MOVIE\SCENE4.BIK
+    file[]: remove = MOVIE\SCENE4.BIL
+    file[]: remove = MOVIE\SCENE5.BIK
+    file[]: remove = MOVIE\SCENE5.BIL
+    file[]: remove = MOVIE\SCENE6.BIK
+    file[]: remove = MOVIE\SCENE6.BIL
+    file[]: remove = MOVIE\SCENE7.BIK
+    file[]: remove = MOVIE\SCENE7.BIL
+    file[]: remove = MOVIE\SCENE8.BIK
+    file[]: remove = MOVIE\SCENE8.BIL
+end
+
+//
+// English Demo
+//
+// Sources:
+//   Archive.org: Pepsi Phantom Menace Demo, https://archive.org/details/sw-tpm-demo_202412
+//
+demo[pc-demo-en]:
+    name = English Demo
+    imports = pc-naboo-en
+    REGVER = cd_demo
+    file[]: crc = b6499cff; size =    829952; name = wmain.exe
+    file[]: remove = LEVEL\GUNGA.B3D
+    file[]: remove = LEVEL\SWAMP.B3D
+end
+
+//
+// English web demo
+//
+// Sources:
+//   Archive.org: PC Games Best of Star Wars, https://archive.org/details/BestOfStarWars
+//
+demo[pc-demo-web-en]:
+    name = English Webdemo
+    anchorfile = TPM.EXE
+    file[]: crc = 2e2bb067; size =  36576137; name = big.lab
+    file[]: crc = 8d3163e1; size =    172032; name = BINKW32.DLL
+    file[]: crc = 28c60540; size =    130048; name = IMUSE.DLL
+    file[]: crc = e38fdc0e; size =        49; name = launcher.ini
+    file[]:                                   name = license.txt; optional = true
+    file[]: crc = b96ef58d; size =    705209; name = localize.lab
+    file[]: crc = d118e46a; size =    279552; name = mss16.dll
+    file[]: crc = 800e4ef3; size =    331776; name = mss32.dll
+    file[]: crc = 23f3fc4d; size =     49152; name = MSSA3D.M3D
+    file[]: crc = 04f21249; size =      4640; name = mssb16.tsk
+    file[]: crc = f1b6fc6c; size =     61440; name = MSSDOLBY.M3D
+    file[]: crc = c4f15e37; size =     49152; name = MSSDS3DH.M3D
+    file[]: crc = 3a56ef13; size =     49152; name = MSSEAX.M3D
+    file[]: crc = d6256589; size =     57344; name = MSSFAST.M3D
+    file[]: crc = 464b0413; size =       307; name = obi.ini
+    file[]:                                   name = Phantom.rtf; optional = true
+    file[]:                                   name = Readme.rtf; optional = true
+    file[]:                                   name = README.TXT; optional = true
+    file[]: crc = 343bf87d; size =    219288; name = ss0.bik
+    file[]: crc = 41e8c78a; size =    849160; name = ss1.bik
+    file[]: crc = dec3c3b3; size =    501812; name = ss2.bik
+    file[]: crc = 77c8199c; size =    379132; name = ss3.bik
+    file[]: crc = 00409094; size =    823296; name = TPM.EXE; optional = true
+    file[]: crc = 2a1c5183; size =   3422828; name = voice.lab
+    file[]: crc = 74e3873e; size =    828928; name = wmain.exe
+    file[]: crc = b2a99f85; size =       230; name = jcg\ojoy0.jcg
+    file[]: crc = 229b7f20; size =       230; name = jcg\ojoy1.jcg
+    file[]: crc = 2e90816a; size =       230; name = jcg\ojoy2.jcg
+    file[]: crc = 9a0942df; size =       230; name = jcg\ojoy3.jcg
+    file[]: crc = 300c0ec4; size =       230; name = jcg\ojoy4.jcg
+    file[]: crc = c1eda531; size =       230; name = jcg\ojoy5.jcg
+    file[]: crc = 0806fb75; size =       230; name = jcg\ojoy6.jcg
+    file[]: crc = 70bbea81; size =       230; name = jcg\ojoy7.jcg
+    file[]: crc = 32161624; size =       230; name = jcg\ojoy8.jcg
+    file[]: crc = 96999325; size =       230; name = jcg\ojoy9.jcg
+    file[]: crc = 1b9928b2; size =   6904849; name = level\fedship.b3d
+    file[]: crc = 0ad4a45c; size =    179810; name = music\FEDSHIP01CONFERENCEROOM.IMC
+    file[]: crc = 8563876b; size =    372006; name = music\FEDSHIP02GENERICHALLWAY.IMC
+    file[]: crc = 7b8c17e8; size =    455852; name = music\FEDSHIP03SMALLHANGAR.IMC
+    file[]: crc = 85af0a27; size =    861739; name = music\FEDSHIP04LARGEHANGAR.IMC
+    file[]: crc = 2bf116a4; size =    377072; name = music\FEDSHIP05HANGARHALLWAY.IMC
+    file[]: crc = 1bb8050f; size =     99264; name = music\FEDSHIP06STORAGEROOM1.IMC
+    file[]: crc = b43ff9fd; size =    215444; name = music\FINAL04AIRSHAFT.IMC
+    file[]: crc = 39e3cb6b; size =    591814; name = music\SQDROIDFIGHTEND.IMC
+    file[]: crc = 8741ea98; size =   3080283; name = music\SQDROIDFIGHTLOOP.IMC
+    file[]: crc = b54eb0a9; size =    596909; name = music\SQFEDSHIPCLOSECS.IMC
+    file[]: crc = 98b0e66a; size =   1357367; name = music\SQFEDSHIPINTROCS.IMC
+    file[]: crc = 99567371; size =   2314422; name = music\SQSIDIOUSMOOD.IMC
+    file[]: crc = b4927141; size =    505308; name = music\SQSUCCESS1.IMC
+end
+
+//
+// French demo
+//
+// Source:
+//   Archive.org: Hits 99, https://archive.org/details/hits-99
+//
+demo[pc-demo-web-fr]:
+    name = French Webdemo
+    imports = pc-demo-web-en
+    file[]: crc = 937cc814; size =    230456; name = Launcher.BMP; optional = true
+    file[]: crc = 88e40c35; size =        48; name = launcher.ini
+    file[]: crc = d59f8f2a; size =     17152; name = launcher.tab
+    file[]: crc = ef7f4e33; size =    958335; name = localize.lab
+    file[]: crc = 00409094; size =    823296; name = TPM.EXE; optional = true
+    file[]: crc = e6554971; size =   3375106; name = voice.lab
+    file[]: crc = 203bf75f; size =     16896; name = WEBSITE.EXE; optional = true
+end
+
+//
+// German demo
+//
+// Sources:
+//   Redump: PC Games Sonderheft 1-99 (Germany) (Best of Star Wars)
+//
+demo[pc-demo-web-de]:
+    name = German Webdemo
+    imports = pc-demo-web-en
+    file[]: crc = 6b976081; size =        51; name = launcher.ini
+    file[]: crc = e37b4067; size =     17844; name = launcher.tab
+    file[]: crc = a014d318; size =    933682; name = localize.lab
+    file[]: crc = fdb60c36; size =   3999818; name = voice.lab
+    file[]: crc = 203bf75f; size =     16896; name = WEBSITE.EXE; optional = true
+end
+
+//
+// Upgrader
+// not supported because it only impacts the launcher
+//
+upgrader[pc-1.1-upgrade]:
+    name = Version 1.1 Upgrader
+    test = true
+    anchorfile = Tpmupd11.exe
+    launch = "$(rootpath)\Tpmupd11.exe"
+    upgradeids = pc-1.0-en
+    file[]: crc = a62e48eb; size =    788537; name = Tpmupd11.exe; exactonly = true
+end
+
+end

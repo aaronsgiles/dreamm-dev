@@ -1,0 +1,65 @@
+//
+// Indiana Jones and the Fate of Atlantis: The Action Game
+//
+desc[lec-indy4-action]:
+
+name = Indiana Jones and the Fate of Atlantis: The Action Game
+icon = lec-indy4-action.png
+machine = pc
+osenv = dos
+mips = $(MIPS_386DX_33)
+ramkb = 4096
+rootpath = C:\INDY4A
+launch = $(rootpath)\INDY4A.EXE $(CMDLINE_VIDEO) $(CMDLINE_AUDIO)
+filter = lucasarts, action, indy
+
+//
+// filesystem
+//
+mount[]: vpath = C:\;         srcpath = $(ifsdeltapath); writable = true
+mount[]: vpath = $(rootpath); srcpath = $(ifsinstallpath)
+
+//
+// graphics configuration
+//
+config[graphics]:
+    title = Graphics Configuration
+    option[ega]:  name = $(EGA_NAME);  videohw = ega;  CMDLINE_VIDEO = EGA
+    option[mcga]: name = $(MCGA_NAME); videohw = mcga; CMDLINE_VIDEO = MCGA
+    option[vga]:  name = $(VGA_NAME);  videohw = vga;  CMDLINE_VIDEO = VGA; priority = 1
+end
+
+//
+// sound configuration
+//
+config[sound]:
+    title = Sound Configuration
+    option[speaker]: name = $(SPEAKER_NAME); audiohw = speaker; CMDLINE_AUDIO = i
+    option[sb16]:    name = $(SB16_NAME);    audiohw = sb16;    CMDLINE_AUDIO = $(NULL); priority = 1
+end
+
+//
+// copy protection
+//
+$(include cp-indy4-action.inc)
+
+//
+// English
+//
+game[pc-1.0-en]:
+    name = English v1.0
+    anchorfile = EPILOAD.GT
+    file[]:                                  name = HISCORES
+    file[]: crc = e3018bf0; size =    48846; name = INDY4A.EXE
+    file[]: crc = b5388dfb; size =   128512; name = INDYLOOP.GT
+    file[]:                                  name = KEYDEFNS
+    file[]: crc = ae5ec6f3; size =   145990; name = PRELOAD.GT
+    file[]: crc = 66cdaed5; size =   124103; name = EPILOAD.GT
+    file[]: crc = b25b2c75; size =    87970; name = LEVEL_1.GT
+    file[]: crc = 8a9b5a40; size =   121284; name = LEVEL_2.GT
+    file[]: crc = 72ef432e; size =    84995; name = LEVEL_3.GT
+    file[]: crc = e9d5dc42; size =    92648; name = LEVEL_4.GT
+    file[]: crc = 5d822837; size =    86142; name = LEVEL_5.GT
+end
+
+end

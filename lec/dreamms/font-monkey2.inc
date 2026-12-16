@@ -1,0 +1,33 @@
+charset[monkey2]:
+    height = 9
+    char[']: bits = e00`c00
+    char[,]: bits = 008`018`010
+    char[.]: bits = 018`018
+    char[:]: bits = 220`660`440
+    char[A]: bits = 008`038`4e0`1a0`320`1a0`4e0`038`008
+    char[A]: bits = 018`078`1e0`7a0`e20`7a0`1e0`078`018
+    char[B]: bits = ff8`ff8`888`888`d90`6f0`060
+    char[C]: bits = 0e0`3f0`618`408`c08`c08`008
+    char[D]: bits = ff8`ff8`808`808`810`430`7e0`3c0
+    char[E]: bits = 7f8`7f8`c98`910`910
+    char[F]: bits = 7f8`7f8`c80`900`900
+    char[G]: bits = 0e0`3f0`618`408`c08`c08`078`078
+    char[H]: bits = ff8`ff8`040`040`0c0`080`080`ff8`ff8
+    char[I]: bits = ff8`ff8
+    char[J]: bits = 008`018`ff0`fe0
+    char[K]: bits = ff8`ff8`180`3c0`660`c30`418`010
+    char[L]: bits = ff8`ff8`018`010`010
+    char[M]: bits = 010`078`1f0`780`f00`3c0`0f0`3c0`f00`780`1e0`078`010
+    char[N]: bits = 038`ff8`fc0`700`380`1c0`0e0`070`ff8`f80
+    char[O]: bits = 3e0`7f0`630`c18`808`808`c18`630`7f0`3e0
+    char[P]: bits = ff8`ff8`840`840`480`780`300
+    char[R]: bits = ff8`ff8`800`840`ce0`fb8`718
+    char[S]: bits = 310`798`598`cd0`cf0`460
+    char[T]: bits = c00`c00`800`ff8`ff8`800`c00`c00
+    char[U]: bits = 3c0`bf0`830`018`018`018`830`bf0`3c0
+    char[U]: bits = fc0`ff0`030`018`018`018`030`ff0`fc0
+    char[V]: bits = 600`f80`1e0`070`018`070`1e0`f80`600
+    char[X]: bits = 410`c18`630`360`1c0`1c0`360`630`c18`410
+    char[Y]: bits = 800`800`c00`600`3f8`3f8`600`c00`800`800
+    char[Z]: bits = 418`c38`8e8`9c8`b08`e18`c18`010
+end

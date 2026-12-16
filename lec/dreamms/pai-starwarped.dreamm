@@ -1,0 +1,201 @@
+//
+// Star Warped
+//
+desc[pai-starwarped]:
+
+name = Star Warped
+icon = pai-starwarped.png
+machine = pc
+osenv = windows
+ROOTPATH16 = C:\STARWARP
+ROOTPATH32 = C:\Program Files\Parroty Interactive\Star Warped
+rootpath = $(ROOTPATH32)
+EXENAME = StarW32
+launch = "$(rootpath)\$(EXENAME).exe"
+filter = nonlucas, multimedia, starwars
+winres = 640x480x8
+
+//
+// filesystem
+//
+mount[]: vpath = C:\;           srcpath = $(ifsdeltapath); writable = true
+mount[]: vpath = $(ROOTPATH16); srcpath = $(ifsinstallpath)
+mount[]: vpath = $(ROOTPATH32); srcpath = $(ifsinstallpath)
+mount[]: vpath = D:\;           srcpath = $(ifsinstallpath)
+
+//
+// registry
+//
+REGISTRY = [[[$(CRLF)
+    REGEDIT4
+    [HKEY_LOCAL_MACHINE\SOFTWARE\Parroty Interactive\Star Warped]
+    [HKEY_LOCAL_MACHINE\SOFTWARE\Parroty Interactive\Star Warped\1.00.000]
+]]]
+
+//
+// initialization script
+//
+script[init]:
+    code = [[[$(CRLF)
+        winregistry_import_raw("$$(REGISTRY)");
+    ]]]
+end
+
+//
+// options
+//
+config[version]:
+    title = Version
+    option[16bit]: name = 16-Bit; EXENAME = StarW16; rootpath = $(ROOTPATH16)
+    option[32bit]: name = 32-Bit; priority = 1; EXENAME = StarW32; rootpath = $(ROOTPATH32)
+end
+
+//
+// English
+//
+game[pc-1.0-en]:
+    name = English
+    anchorfile = StarW32.exe
+    // installed to rootpath
+//    file[]: crc = b509ed71; size =    205824; name = BrSetup.exe
+    file[]: crc = 678e9c4e; size =        27; name = code.ini
+    file[]: crc = cd03654c; size =    896180; name = cpxxsf2z.aif
+    file[]: crc = dfb33aee; size =   1464207; name = Driven32.exe
+    file[]: crc = 228c0086; size =     12597; name = Driven32.ini
+    file[]: crc = e13b2a61; size =   2758841; name = DSD32.exe
+    file[]: crc = bfa2eb25; size =    313228; name = DSDArt.cst
+    file[]: crc = 7b22e5c5; size =     72192; name = FILEIO.x32
+    file[]: crc = 04d00188; size =     15120; name = NPAUTH16.dll
+    file[]: crc = 53e5bc68; size =     44544; name = NPAUTH32.dll
+    file[]: crc = 287002d4; size =      1078; name = Pyst.ico
+    file[]:                                   name = Readme.txt
+    file[]:                                   name = Readme2.txt
+    file[]: crc = 67cc79b4; size =    141312; name = reg32.exe
+    file[]: crc = 137213a5; size =   1863971; name = StarW32.exe
+    file[]: crc = 228c0086; size =     12597; name = StarW32.ini
+    file[]: crc = 56e98dc9; size =    983178; name = vaxxambz.aif
+    file[]: crc = cec73e18; size =       766; name = W16icon.ico
+    file[]: crc = 8a1f3a80; size =       766; name = Xman.ico
+    file[]: crc = c8823d85; size =   1701371; name = Xman32.exe
+    file[]: crc = 228c0086; size =     12597; name = Xman32.ini
+
+    // on CD
+    file[]: crc = 7fe31b7a; size =     51760; name = ADMIN16.EXE
+    file[]: crc = 67f9bd9d; size =    136704; name = ADMIN32.EXE
+    file[]: crc = b8a5bdc5; size =        59; name = AUTORUN.INF
+    file[]: crc = 903c7a2c; size =   2135566; name = B1XXAMBZ.AIF
+    file[]: crc = 96af22d5; size =    103568; name = BSETUP16.EXE
+    file[]: crc = b509ed71; size =    205824; name = BSETUP32.EXE
+    file[]: crc = 61a3f75d; size =    620974; name = BUNGEE.MOV
+    file[]: crc = 00000000; size =         0; name = CDID.IDZ
+    file[]: crc = d7306734; size =       111; name = DATA.TAG
+    file[]: crc = 2de7ff98; size =      2224; name = DATA1.CAB
+    file[]: crc = 528eb933; size =       760; name = DEFAULT.MDA
+    file[]: crc = 58d4361e; size =   2318130; name = DF2.DXR
+    file[]: crc = 87d535c6; size =   2080082; name = DORKF.DXR
+    file[]: crc = 1bec8117; size =  32259698; name = DRIVEN.DXR
+    file[]: crc = 777c26af; size =    986045; name = DRIVEN16.EXE
+    file[]: crc = 228c0086; size =     12597; name = DRIVEN16.INI
+    file[]: crc = 7fdac19b; size =    413906; name = DRLOGO.MOV
+    file[]: crc = a95a97f6; size =   2280679; name = DSD16.EXE
+    file[]: crc = 4c49df86; size =    276050; name = DSDART.CXT
+    file[]: crc = 1a4e1b7d; size =   1357168; name = DSDEXE.DXR
+    file[]: crc = 91dd92ac; size =   4828036; name = DSTAR.DXR
+    file[]: crc = fcc419a6; size =   6468710; name = EWOK.DXR
+    file[]: crc = cec73e18; size =       766; name = EWOK.ICO
+    file[]: crc = 228c0086; size =     12597; name = EWOK16.INI
+    file[]: crc = 228c0086; size =     12597; name = EWOK32.INI
+    file[]: crc = 2e2667fc; size =   5796608; name = FIGHT.DXR
+    file[]: crc = 771ee3ff; size =     38528; name = FILEIO.X16
+    file[]: crc = a3394c04; size =   7678658; name = GENE.DXR
+    file[]: crc = f507f4db; size =  23646160; name = ININXXXZ.MOV
+    file[]: crc = d4ccf84a; size =   6836704; name = INTRO2.AIF
+    file[]: crc = fa8a0128; size =    481750; name = INTRO2.DXR
+    file[]: crc = 4eca42dd; size =     12620; name = JEDFIN.TXT
+    file[]: crc = 187181be; size =      4245; name = JEDIM.TXT
+    file[]: crc = d167de3a; size =     31425; name = JEDIQ.TXT
+    file[]: crc = f7cb6e47; size =   7094650; name = JEDITEST.DXR
+    file[]: crc = 7aee019c; size =       352; name = LANG.DAT
+    file[]: crc = 4ef67c2f; size =       334; name = LAYOUT.BIN
+    file[]: crc = d9932f9f; size =     17408; name = LOOKFOR.EXE
+    file[]: crc = 1ddd198f; size =  59378182; name = MAIN.DXR
+    file[]: crc = 1541a96b; size =   4650408; name = MAINMUS.AIF
+    file[]: crc = 6e672cf2; size =       419; name = OS.DAT
+    file[]: crc = 5175ecfc; size =  13644669; name = OTJEDI1.MOV
+    file[]: crc = e6b89221; size =   6862036; name = OTJEDI2.MOV
+    file[]: crc = 69c44769; size =   7342048; name = OTRC000.MOV
+    file[]: crc = ee7950d6; size =  11882848; name = OTRC011.MOV
+    file[]: crc = d03c0a70; size =   6649876; name = OTRC012.MOV
+    file[]: crc = f5b2ece9; size =   5683060; name = OTRC013.MOV
+    file[]: crc = 0fe21e48; size =   7712368; name = OTRC014.MOV
+    file[]: crc = 0d9c001e; size =  10199360; name = OTRC021.MOV
+    file[]: crc = 627c3128; size =   4726676; name = OTRC022.MOV
+    file[]: crc = 5984a7af; size =  11460352; name = OTRC023.MOV
+    file[]: crc = d509f7fe; size =   9001428; name = OTRC024.MOV
+    file[]: crc = 42786672; size =   5960800; name = OTRC031.MOV
+    file[]: crc = 87a00fc1; size =   7226472; name = OTRC032.MOV
+    file[]: crc = d43a283e; size =  10081672; name = OTRC033.MOV
+    file[]: crc = 20d10ef5; size =   7381228; name = OTRC034.MOV
+    file[]: crc = 2fb1a621; size =   4888292; name = OTRC041.MOV
+    file[]: crc = 82230943; size =   6851420; name = OTRC042.MOV
+    file[]: crc = 63115db6; size =   5675940; name = OTRC043.MOV
+    file[]: crc = dede9f45; size =   5109360; name = OTRC044.MOV
+    file[]: crc = 049e7661; size =   9781500; name = OTRC045.MOV
+    file[]: crc = f3d0e8fa; size =   6473022; name = OTRC051.MOV
+    file[]: crc = 2cace3cb; size =  10129488; name = OTRC052.MOV
+    file[]: crc = cda089a7; size =   7302662; name = OTRC053.MOV
+    file[]: crc = ecbbb2ef; size =   6970158; name = OTRC054.MOV
+    file[]: crc = e1e2312b; size =   9126632; name = OTRC061.MOV
+    file[]: crc = 47476ad6; size =   5258028; name = OTRC062.MOV
+    file[]: crc = e133d8ae; size =   9685516; name = OTRC063.MOV
+    file[]: crc = e68ec5bd; size =   8667728; name = OTRC064.MOV
+    file[]: crc = 8d484dd1; size =   5213160; name = OTRC071.MOV
+    file[]: crc = 918eac21; size =   4611898; name = OTRC072.MOV
+    file[]: crc = 99814e2d; size =   3222360; name = OTRC073.MOV
+    file[]: crc = 4f09225f; size =   7062244; name = OTRC074.MOV
+    file[]: crc = 2e441500; size =    260856; name = OTRO075Z.AIF
+    file[]: crc = dc49cb3f; size =     83064; name = OTRO076Z.AIF
+    file[]: crc = 437acbaa; size =     72114; name = OTRO077Z.AIF
+    file[]: crc = a252276b; size =     92536; name = OTRO078Z.AIF
+    file[]: crc = a1cb7fc3; size =     66194; name = OTRO079Z.AIF
+    file[]: crc = 5383694c; size =     87736; name = OTRO080Z.AIF
+    file[]: crc = 9a56f529; size =    122894; name = OTRO081Z.AIF
+    file[]: crc = bb09ac16; size =    158788; name = OTRO082Z.AIF
+    file[]: crc = 222660bd; size =     22326; name = OTRO083Z.AIF
+    file[]: crc = 645fb795; size =     31030; name = OTRO084Z.AIF
+    file[]: crc = 7b3199c8; size =     33938; name = OTRO085Z.AIF
+    file[]: crc = 1fbca17c; size =     30518; name = OTRO086Z.AIF
+    file[]: crc = 270518ce; size =     31670; name = OTRO087Z.AIF
+    file[]: crc = ad5f712d; size =     45366; name = OTRO088Z.AIF
+    file[]: crc = 4f1e532d; size =     39144; name = OTRO089Z.AIF
+    file[]: crc = 822d38e5; size =     35318; name = OTRO090Z.AIF
+    file[]: crc = d5c050c4; size =     39798; name = OTRO091Z.AIF
+    file[]: crc = 3960647b; size =       100; name = PD.INI
+    file[]: crc = d385f479; size =  12934288; name = RANCHCAM.CXT
+    file[]: crc = 36284c86; size =   2391234; name = RANCHCAM.DXR
+    file[]: crc = bb27fe1a; size =  12656486; name = RECTALA.DXR
+    file[]: crc = ab3ba8e6; size =     51664; name = REG16.EXE
+    file[]: crc = e04b4f89; size =  48635564; name = SCRIPTS.DXR
+    file[]: crc = 123782c3; size =    922933; name = SPLICE.MOV
+    file[]: crc = 4ded635a; size =   1385809; name = STARW16.EXE
+    file[]: crc = d8cdbea8; size =     12597; name = STARW16.INI
+    file[]: crc = 663ddaee; size =   4751490; name = SUIT.MOV
+    file[]: crc = 0480d18c; size =   5589195; name = THEME.MOV
+    file[]: crc = 3d0309f6; size =  25248346; name = TIMEMACH.DXR
+    file[]: crc = e9acf831; size =    596565; name = TMDARTH.MOV
+    file[]: crc = f3a1af14; size =    596533; name = TMDROIDS.MOV
+    file[]: crc = 008dc6a1; size =    599081; name = TMHC.MOV
+    file[]: crc = b73bbfe3; size =    596393; name = TMLEIA.MOV
+    file[]: crc = 4154d6ad; size =    597361; name = TMLUKE.MOV
+    file[]: crc = fbbaf681; size =    592005; name = TMYODA.MOV
+    file[]: crc = 26646f13; size =      9374; name = VCAST.CXT
+    file[]: crc = 09c0e894; size =   1429210; name = WARREN.MOV
+    file[]: crc = bdfeb2de; size =   1319015; name = XMAN16.EXE
+    file[]: crc = 228c0086; size =     12597; name = XMAN16.INI
+    file[]: crc = 8d866238; size =   8135638; name = XMANEXE.DXR
+    file[]: crc = d245dfaf; size =   3073750; name = XSCHWING.DXR
+    file[]: crc = b4d2e47f; size =  58953198; name = YDKJ.DXR
+    file[]: crc = c1699e9f; size =   5612040; name = YODAORC.DXR
+end
+
+end

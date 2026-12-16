@@ -1,0 +1,304 @@
+//
+// Afterlife - DOS version
+//
+desc[lec-alife]:
+
+name = Afterlife
+icon = lec-alife.png
+machine = pc
+osenv = windows
+rootpath = C:\Program Files\LucasArts\Afterlife
+launch = "$(rootpath)\ALIFE.EXE" ALIFE.INI
+winres = $(RESOLUTION)x32
+filter = lucasarts, strategy
+RESNAME = ALIFE
+WINDOWS = true
+
+//
+// fileystem
+//
+mount[]: vpath = C:\;         srcpath = $(ifsdeltapath); writable = true
+mount[]: vpath = $(rootpath); srcpath = $(ifsinstallpath)
+mount[]: vpath = D:\;         srcpath = $(ifsinstallpath)
+
+//
+// graphics configuration
+//
+config[graphics]:
+    title = Graphics Configuration
+    option[640]:  name = 640×480;   RESOLUTION = 640x480; priority = 1
+    option[800]:  name = 800×600;   RESOLUTION = 800x600
+    option[1024]: name = 1024×768;  RESOLUTION = 1024x768
+    option[1280]: name = 1280×1024; RESOLUTION = 1280x1024; condition = $(WINDOWS)
+    option[1600]: name = 1600×1200; RESOLUTION = 1600x1200; condition = $(WINDOWS)
+end
+
+//
+// configuration state
+//
+WDRV = SB16
+WDINFO = 0x220,-1,-1,-1,0,0,0,0
+MDRV = FM4
+ALIFE_INI = [[[$(CRLF)
+    Resolution     = $(RESOLUTION)           // $(RESOLUTION) from options
+    Resource file  = $(RESNAME).000
+    CD Path        = D:\$(RESNAME).000
+    Save games     = $(rootpath)
+    Mixer Channels = 8
+    Heap size      = 12000
+    Music stream   = 200000, 150000, 32000
+    Voice stream   = 65000, 48000, 22000
+    BIOS           = Auto
+    Installation   = Full$(CRLF)
+]]]
+
+//
+// initialization script
+//
+script[init]:
+    code = [[[$(CRLF)
+        // write the ALIFE.INI file; for windows that's all we need to do
+        file_save("$$(rootpath)\\ALIFE.INI", "$$(ALIFE_INI)");
+        if (is_windows())
+            return;
+
+        // set this environment variable for DOS4GW
+        env_set("DOS4GVM", "MAXMEM#32768 SWAPINC");
+
+        // create IMUSE.INI file
+        file_save("$$(rootpath)\\IMUSE.INI",
+            "`s:$(MDRV).MDR`p:14",              // MIDI driver name, padded to 14 bytes
+            "`s:$(WDRV).WDR`p:14",              // wave driver name, padded to 14 bytes
+            "`d:1",                             // 1 entry
+            "`s:$(WDRV).WDR`p:14`d:$(WDINFO)"); // wave driver name, padded to 14 bytes, plus config
+
+        // ignore relative mouse movement
+        mouse_force_relative_zero(true);
+    ]]]
+end
+
+//
+// base fragment for DOS versions
+//
+fragment[dos-base]:
+    osenv = dos
+    rootpath = C:\ALIFE
+    launch = $(rootpath)\ALIFEDOS.EXE ALIFE.INI
+    ramkb = 32768
+    WINDOWS = false
+end
+
+//
+// English 1.0 Windows version
+//
+game[pc-1.0win-en]:
+    name = English v1.0 (Windows)
+    anchorfile = ASCEN001.ASC
+    file[]: crc = aa5cae1b; size = 148335487; name = ALIFE.000
+    file[]: crc = 4e5aad95; size =   1254400; name = ALIFE.EXE
+    file[]: crc = 3d1c67dc; size =    654401; name = ASCEN001.ASC
+    file[]: crc = 78f48554; size =    746193; name = ASCEN002.ASC
+    file[]: crc = 4b2a31ee; size =    711426; name = ASCEN003.ASC
+    file[]: crc = 0195debc; size =    635820; name = ASCEN004.ASC
+end
+
+//
+// English 1.0 DOS version
+//
+game[pc-1.0dos-en]:
+    name = English v1.0 (DOS)
+    imports = pc-1.0win-en, dos-base
+    file[]: crc = 88766ee4; size =   1097715; name = ALIFEDOS.EXE; replace = ALIFE.EXE
+    file[]: crc = cb214447; size =    265420; name = DOS4GW.EXE // 1.97.2
+    file[]: crc = f9fae6a1; size =  86989080; name = FULL.000; optional = true
+    file[]: crc = c53d91ec; size =   1720594; name = IMUSE.EXE
+    file[]: crc = fb79c54c; size =   9505803; name = MEDIUM.000; optional = true
+    file[]: crc = 7d6acaef; size =    237693; name = SETUPDOS.EXE; optional = true
+    file[]: crc = 15dbf8a8; size =    278748; name = UVCONFIG.EXE; optional = true
+end
+
+//
+// English Windows version
+//
+game[pc-1.1win-en]:
+    name = English v1.1 (Windows)
+    anchorfile = ASCEN001.ASC
+    file[]: crc = aa5cae1b; size = 148335487; name = ALIFE.000
+    file[]: crc = 4378d01e; size =   1254400; name = ALIFE.EXE
+    file[]: crc = 3d1c67dc; size =    654401; name = ASCEN001.ASC
+    file[]: crc = 78f48554; size =    746193; name = ASCEN002.ASC
+    file[]: crc = 4b2a31ee; size =    711426; name = ASCEN003.ASC
+    file[]: crc = 0195debc; size =    635820; name = ASCEN004.ASC
+end
+
+//
+// German Windows version
+//
+game[pc-1.1win-de]:
+    name = German v1.1 (Windows)
+    anchorfile = ASCEN001.ASC
+    file[]: crc = c877a224; size = 143331561; name = ALIFE.000
+    file[]: crc = 0fb1cf13; size =   1292800; name = ALIFE.EXE
+    file[]: crc = 491753ed; size =    654438; name = ASCEN001.ASC
+    file[]: crc = de605259; size =    746227; name = ASCEN002.ASC
+    file[]: crc = bda47293; size =    711510; name = ASCEN003.ASC
+    file[]: crc = 48ee2930; size =    635864; name = ASCEN004.ASC
+end
+
+//
+// German DOS version
+//
+game[pc-1.1dos-de]:
+    name = German v1.1 (DOS)
+    imports = pc-1.1win-de, dos-base
+    file[]: crc = ba5caad7; size =   1560911; name = ALIFEDOS.EXE; replace = ALIFE.EXE
+    file[]: crc = cb214447; size =    265420; name = DOS4GW.EXE // 1.97.2
+    file[]: crc = f9fae6a1; size =  86989080; name = FULL.000; optional = true
+    file[]: crc = a95cd1d4; size =   1761510; name = IMUSE.EXE
+    file[]: crc = fb79c54c; size =   9505803; name = MEDIUM.000; optional = true
+    file[]: crc = 32b03700; size =    546761; name = SETUPDOS.EXE; optional = true
+    file[]: crc = 15dbf8a8; size =    278748; name = UVCONFIG.EXE; optional = true
+end
+
+//
+// Spanish Windows version
+//
+game[pc-1.1win-es]:
+    name = Spanish v1.1 (Windows)
+    anchorfile = ASCEN001.ASC
+    file[]: crc = 5988883e; size = 143752316; name = ALIFE.000
+    file[]: crc = 5f469f62; size =   1284096; name = ALIFE.EXE
+    file[]: crc = 737fb53c; size =    654451; name = ASCEN001.ASC
+    file[]: crc = dc692654; size =    746188; name = ASCEN002.ASC
+    file[]: crc = 7fde641c; size =    711457; name = ASCEN003.ASC
+    file[]: crc = a7aec45e; size =    635859; name = ASCEN004.ASC
+end
+
+//
+// Spanish DOS version
+//
+game[pc-1.1dos-es]:
+    name = Spanish v1.1 (DOS)
+    imports = pc-1.1win-es, dos-base
+    file[]: crc = 607681f9; size =   1551411; name = ALIFEDOS.EXE; replace = ALIFE.EXE
+    file[]: crc = cb214447; size =    265420; name = DOS4GW.EXE // 1.97.2
+    file[]: crc = 1fa8f0aa; size =   1747928; name = IMUSE.EXE
+    file[]: crc = 28b26f76; size =    546749; name = SETUPDOS.EXE; optional = true
+    file[]: crc = 15dbf8a8; size =    278748; name = UVCONFIG.EXE; optional = true
+end
+
+//
+// French Windows version
+//
+game[pc-1.1win-fr]:
+    name = French v1.1 (Windows)
+    anchorfile = ASCEN001.ASC
+    file[]: crc = 144bc174; size = 143391396; name = ALIFE.000
+    file[]: crc = 41969779; size =   1285632; name = ALIFE.EXE
+    file[]: crc = b461b024; size =    654452; name = ASCEN001.ASC
+    file[]: crc = 0d845b56; size =    746250; name = ASCEN002.ASC
+    file[]: crc = 020ca73a; size =    711492; name = ASCEN003.ASC
+    file[]: crc = afead5cb; size =    635867; name = ASCEN004.ASC
+end
+
+//
+// French DOS version
+//
+game[pc-1.1dos-fr]:
+    name = French v1.1 (DOS)
+    imports = pc-1.1win-fr, dos-base
+    file[]: crc = e70d5633; size =   1556027; name = ALIFEDOS.EXE; replace = ALIFE.EXE
+    file[]: crc = cb214447; size =    265420; name = DOS4GW.EXE // 1.97.2
+    file[]: crc = 750fca43; size =   1745161; name = IMUSE.EXE
+    file[]: crc = 86e4abfb; size =    546749; name = SETUPDOS.EXE; optional = true
+    file[]: crc = 15dbf8a8; size =    278748; name = UVCONFIG.EXE; optional = true
+end
+
+//
+// Italian Windows version
+//
+game[pc-1.1win-it]:
+    name = Italian v1.1 (Windows)
+    anchorfile = ASCEN001.ASC
+    file[]: crc = e8024d6f; size = 142788031; name = ALIFE.000
+    file[]: crc = c1d21516; size =   1281536; name = ALIFE.EXE
+    file[]: crc = d02362bb; size =    654414; name = ASCEN001.ASC
+    file[]: crc = 0135f329; size =    746209; name = ASCEN002.ASC
+    file[]: crc = 3afd8e66; size =    711487; name = ASCEN003.ASC
+    file[]: crc = 4f77ecc7; size =    635833; name = ASCEN004.ASC
+end
+
+//
+// Italian DOS version
+//
+game[pc-1.1dos-it]:
+    name = Italian v1.1 (DOS)
+    imports = pc-1.1win-it, dos-base
+    file[]: crc = 91574d62; size =   1551515; name = ALIFEDOS.EXE; replace = ALIFE.EXE
+    file[]: crc = cb214447; size =    265420; name = DOS4GW.EXE // 1.97.2
+    file[]: crc = 773ca80a; size =   1769004; name = IMUSE.EXE
+    file[]: crc = f4dc78c9; size =    546629; name = SETUPDOS.EXE; optional = true
+    file[]: crc = 15dbf8a8; size =    278748; name = UVCONFIG.EXE; optional = true
+end
+
+//
+// Portuguese (Brazil) Windows version
+//
+game[pc-1.1win-pt]:
+    name = Portuguese (Brazil) v1.1 (Windows)
+    anchorfile = ASCEN001.ASC
+    file[]: crc = 4f0a4346; size = 142589556; name = ALIFE.000
+    file[]: crc = a113f6c8; size =   1281536; name = ALIFE.EXE
+    file[]: crc = bb73e8ea; size =    654413; name = ASCEN001.ASC
+    file[]: crc = 7a395a00; size =    746188; name = ASCEN002.ASC
+    file[]: crc = 97f6f3f5; size =    711450; name = ASCEN003.ASC
+    file[]: crc = 82b23589; size =    635861; name = ASCEN004.ASC
+end
+
+//
+// Portuguese (Brazil) DOS version
+//
+game[pc-1.1dos-pt]:
+    name = Portuguese (Brazil) v1.1 (DOS)
+    imports = pc-1.1win-pt, dos-base
+    file[]: crc = ec6f189e; size =   1549411; name = ALIFEDOS.EXE; replace = ALIFE.EXE
+    file[]: crc = cb214447; size =    265420; name = DOS4GW.EXE // 1.97.2
+    file[]: crc = 3341f6ac; size =   1748025; name = IMUSE.EXE
+    file[]: crc = 51872d69; size =    546921; name = SETUPDOS.EXE; optional = true
+    file[]: crc = 15dbf8a8; size =    278748; name = UVCONFIG.EXE; optional = true
+end
+
+//
+// English demo (Windows)
+//
+// Sources:
+//   Redump: Afterlife (USA) (Demonstration Program)
+//   Redump: Bestseller Games Gold-Edition Ausgabe 2 (Germany)
+//   Redump: Chrysler Plymouth Virtual Auto Plaza (USA)
+//   Archive.org: Joystick French December 1996, Blue CD, https://archive.org/details/bluecd_202509
+//   LucasArts FTP: Ademo.zip
+//
+demo[pc-demo-en]:
+    name = English Demo
+    anchorfile = ALFDEMO.000
+    RESNAME = ALFDEMO
+    launch = "$(rootpath)\ALFDEMO.EXE" ALIFE.INI
+    file[]: crc = 680496b2; size = 24600670; name = ALFDEMO.000
+    file[]: crc = 8ef03635; size =   822784; name = ALFDEMO.EXE
+    file[]: crc = 918c5cb6; size =      856; name = ALFDEMO.INI; optional = true
+end
+
+//
+// Alternate English demo
+// ALFDEMO.000 has 4 bytes different from above, looks deliberate but unsure
+//
+// Sources:
+//   Archive.org: CD Magazine Temmuz 1996, https://archive.org/details/cd-magazine-temmuz-1996
+//
+demo[pc-demo-en-temmuz]:
+    name = English Demo (CD Magazine Temmuz 1996)
+    imports = pc-demo-en
+    file[]: crc = cc560805; size =  24600670; name = ALFDEMO.000
+end
+
+end

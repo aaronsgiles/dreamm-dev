@@ -1,0 +1,187 @@
+//
+// Willow
+//
+desc[mind-willow]:
+
+name = Willow
+icon = mind-willow.png
+machine = pc
+osenv = dos
+mips = $(MIPS_286_10)
+ramkb = 1024
+rootpath = C:\WILLOW
+launch = $(rootpath)\WILLOW.EXE
+audiohw = speaker
+filter = nonlucas, action
+
+//
+// filesystem
+//
+mount[]: vpath = C:\;         srcpath = $(ifsdeltapath); writable = true
+mount[]: vpath = $(rootpath); srcpath = $(ifsinstallpath)
+
+//
+// graphics configuration
+//
+config[graphics]:
+    title = Graphics Configuration
+    option[cga]:   name = $(CGA_NAME);    videohw = cga; VIDEO = 1
+    option[tandy]: name = $(TVIDEO_NAME); videohw = cga; VIDEO = 2; machine = tandy
+    option[ega]:   name = $(EGA_NAME);    videohw = ega; VIDEO = 0; priority = 1
+end
+
+//
+// control configuration
+//
+config[control]:
+    title = Controls Configuration
+    option[keyboard]: name = Keyboard;  CONTROLS = 0
+    option[joystick]: name = Joystick;  CONTROLS = 1
+    option[mouse]:    name = Mouse;     CONTROLS = 2
+    option[auto]:     name = Automatic; CONTROLS = 3; priority = 1
+end
+
+//
+// initialization script
+//
+script[init]:
+    code = [[[$(CRLF)
+        // write the configuration file
+        file_save("$$(rootpath)\\parm.dat", "`b:$(VIDEO),0,$(CONTROLS),0,1,0,0,0");
+
+        //
+        // This game has weak sector bits for copy protection on the floppy, but does
+        // allow itself to be installed to the hard disk. If launched from the hard disk
+        // it skips the floppy check and instead checks for two hidden files in the root
+        // of the drive: DEMAA.COM and DEMAB.COM.
+        //
+        // First it does an FCB find on DEMAA.COM; if found, it grabs a word from the
+        // reserved area of the DTA returned. It then opens DEMAB.COM, reads 512 bytes,
+        // and grabs the first word. It adds this to the word from the reserved DTA
+        // area above, and they must sum to 0.
+        //
+        // Since DREAMM just returns 0 in the reserved area of the DTA, if DEMAB.COM
+        // contains 0, we will get the desired result.
+        //
+        file_save("C:\\DEMAA.COM", "`w:0");
+        file_save("C:\\DEMAB.COM", "`w:0");
+    ]]]
+end
+
+//
+// English (5/23/1988 version)
+//
+game[pc-en-880523]:
+    name = English (1988-05-23)
+    anchorfile = WILLOW.EXE
+    file[]: crc = 921ccb36; size =      6121; name = ALDWIN.ARC
+    file[]: crc = 0739e2ef; size =      1321; name = ALPHA3.ARC
+    file[]: crc = a14c6e10; size =      4405; name = ASLEEN.ARC
+    file[]: crc = f24f6f8e; size =        10; name = AUTOEXEC.BAT; optional = true
+    file[]: crc = 5622e16b; size =       924; name = BATSTUF2.ARC
+    file[]: crc = b8a3738d; size =     12811; name = BATWALLS.ARC
+    file[]: crc = ce9cfe07; size =      3810; name = CHERLY.ARC
+    file[]: crc = 8c215898; size =      7983; name = CLOUDS.ARC
+    file[]: crc = 694f298d; size =      5591; name = DUNGPASS.ARC
+    file[]: crc = 66eedeba; size =     42141; name = DUNSTUFF.ARC
+    file[]: crc = 0d2efff4; size =     24779; name = DUNWALLS.ARC
+    file[]: crc = 89f29ccc; size =      4345; name = DUTITLE.ARC
+    file[]: crc = a2ee3b7c; size =     24735; name = FINAL.ARC
+    file[]: crc = f830ed84; size =     40655; name = FOREST.ARC
+    file[]: crc = 39078f12; size =      6745; name = FOTITLE.ARC
+    file[]: crc = 4d5e0475; size =     20468; name = GG.ARC
+    file[]: crc = d227f34e; size =     30954; name = ICESTUFF.ARC
+    file[]: crc = 6111540d; size =     37878; name = ICEWALLS.ARC
+    file[]: crc = 528cd75e; size =      4927; name = ICTITLE.ARC
+    file[]: crc = 7cd49306; size =     15169; name = INSTALL.EXE; optional = true
+    file[]: crc = d7b6dca5; size =      5306; name = LOGO.ARC
+    file[]: crc = e5587a50; size =      4095; name = LOSE.ARC
+    file[]: crc = 3ffffce7; size =      3252; name = MAPBDR.ARC
+    file[]: crc = f9a620d9; size =      5173; name = MARTIGAN.ARC
+    file[]: crc = c6dbdee5; size =     26338; name = MM.ARC
+    file[]: crc = 59432dae; size =       595; name = NOR8X8.ARC
+    file[]: crc = 8e1e3dfe; size =       695; name = OEG8X8.ARC
+    file[]: crc = ec8da242; size =     28377; name = PERMPIC.ARC
+    file[]:                                   name = PLAY.DAT
+    file[]: crc = ffbc6627; size =      5081; name = RAZIEL1.ARC
+    file[]: crc = 7bbade3d; size =      3708; name = RUNNING.ARC
+    file[]: crc = 1b18efa9; size =     24121; name = SCRSTUFF.ARC
+    file[]: crc = cf87f483; size =       168; name = SETUP.BAT; optional = true
+    file[]: crc = 41419d02; size =      6732; name = SFTITLE.ARC
+    file[]: crc = 3b1ca5be; size =       896; name = SFX.DAT
+    file[]: crc = 126d875f; size =      5386; name = SHAPES.BIN
+    file[]: crc = 135fe992; size =     50565; name = SPELSTUF.ARC
+    file[]: crc = 6550c1de; size =      6197; name = SPTITLE.ARC
+    file[]: crc = a509afae; size =     12303; name = TREES.ARC
+    file[]: crc = 2215bfd7; size =     18488; name = WILL.ARC
+    file[]: crc = 784b7f5d; size =    109355; name = WILLOW.EXE
+    file[]: crc = 03c276a1; size =       517; name = WILLOW.LST
+    file[]: crc = 7c1e971b; size =     17962; name = WSHAPES.ARC
+    file[]: crc = 70d0245e; size =     30800; name = XROADS.ARC
+    file[]: crc = 6d78dd84; size =      4270; name = XRTITLE.ARC
+end
+
+//
+// English (7/12/1988 version)
+//
+game[pc-en-880712]:
+    name = English (1988-07-12)
+    anchorfile = WILLOW.EXE
+    file[]: crc = 921ccb36; size =      6121; name = ALDWIN.MIN
+    file[]: crc = 0739e2ef; size =      1321; name = ALPHA3.MIN
+    file[]: crc = a14c6e10; size =      4405; name = ASLEEN.MIN
+    file[]: crc = f24f6f8e; size =        10; name = AUTOEXEC.BAT; optional = true
+    file[]: crc = 5622e16b; size =       924; name = BATSTUF2.MIN
+    file[]: crc = b8a3738d; size =     12811; name = BATWALLS.MIN
+    file[]: crc = ce9cfe07; size =      3810; name = CHERLY.MIN
+    file[]: crc = 8c215898; size =      7983; name = CLOUDS.MIN
+    file[]: crc = 694f298d; size =      5591; name = DUNGPASS.MIN
+    file[]: crc = 66eedeba; size =     42141; name = DUNSTUFF.MIN
+    file[]: crc = 0d2efff4; size =     24779; name = DUNWALLS.MIN
+    file[]: crc = 89f29ccc; size =      4345; name = DUTITLE.MIN
+    file[]: crc = a2ee3b7c; size =     24735; name = FINAL.MIN
+    file[]: crc = f830ed84; size =     40655; name = FOREST.MIN
+    file[]: crc = 39078f12; size =      6745; name = FOTITLE.MIN
+    file[]: crc = 4d5e0475; size =     20468; name = GG.MIN
+    file[]: crc = d227f34e; size =     30954; name = ICESTUFF.MIN
+    file[]: crc = 6111540d; size =     37878; name = ICEWALLS.MIN
+    file[]: crc = 528cd75e; size =      4927; name = ICTITLE.MIN
+    file[]: crc = 7cd49306; size =     15169; name = INSTALL.EXE; optional = true
+    file[]: crc = d7b6dca5; size =      5306; name = LOGO.MIN
+    file[]: crc = e5587a50; size =      4095; name = LOSE.MIN
+    file[]: crc = 3ffffce7; size =      3252; name = MAPBDR.MIN
+    file[]: crc = f9a620d9; size =      5173; name = MARTIGAN.MIN
+    file[]: crc = c6dbdee5; size =     26338; name = MM.MIN
+    file[]: crc = 59432dae; size =       595; name = NOR8X8.MIN
+    file[]: crc = 8e1e3dfe; size =       695; name = OEG8X8.MIN
+    file[]: crc = ec8da242; size =     28377; name = PERMPIC.MIN
+    file[]: crc = 767f7f1a; size =      1198; name = PLAY.DAT
+    file[]: crc = ffbc6627; size =      5081; name = RAZIEL1.MIN
+    file[]: crc = 7bbade3d; size =      3708; name = RUNNING.MIN
+    file[]: crc = 1b18efa9; size =     24121; name = SCRSTUFF.MIN
+    file[]: crc = cf87f483; size =       168; name = SETUP.BAT; optional = true
+    file[]: crc = 41419d02; size =      6732; name = SFTITLE.MIN
+    file[]: crc = 3b1ca5be; size =       896; name = SFX.DAT
+    file[]: crc = 126d875f; size =      5386; name = SHAPES.BIN
+    file[]: crc = 135fe992; size =     50565; name = SPELSTUF.MIN
+    file[]: crc = 6550c1de; size =      6197; name = SPTITLE.MIN
+    file[]: crc = a509afae; size =     12303; name = TREES.MIN
+    file[]: crc = 2215bfd7; size =     18488; name = WILL.MIN
+    file[]: crc = d90775da; size =    109355; name = WILLOW.EXE
+    file[]: crc = 03c276a1; size =       517; name = WILLOW.LST
+    file[]: crc = 7c1e971b; size =     17962; name = WSHAPES.MIN
+    file[]: crc = 70d0245e; size =     30800; name = XROADS.MIN
+    file[]: crc = 6d78dd84; size =      4270; name = XRTITLE.MIN
+end
+
+//
+// Alternate version shipped on 1989 Vendex HeadStart LX-CD, the first PC (an 8088) to have a CD Drive
+//
+game[pc-en-vendex]:
+    name = English (Vendex HeadStart)
+    imports = pc-en-880712
+    file[]: crc = 45bf7109; size =    110585; name = WILLOW.EXE
+    file[]: crc = 00866273; size =      1198; name = PLAY.DAT // this is from the CD and guaranteed to be unmodified
+end
+
+end

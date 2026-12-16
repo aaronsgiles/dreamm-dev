@@ -1,0 +1,74 @@
+//
+// Strike Fleet
+//
+desc[lec-strikefleet]:
+
+name = Strike Fleet
+icon = lec-strikefleet.png
+machine = pc
+osenv = dos
+mips = $(MIPS_286_10)
+ramkb = 1024
+rootpath = C:\STRIKE
+gameport = swapped
+launch = $(rootpath)\SF.EXE $(VIDEOMODE)
+filter = lucasfilm, strategy
+
+//
+// filesystem
+//
+mount[]: vpath = C:\;         srcpath = $(ifsdeltapath); writable = true
+mount[]: vpath = $(rootpath); srcpath = $(ifsinstallpath)
+
+//
+// graphics configuration
+//
+config[graphics]:
+    title = Graphics Configuration
+    option[hercules]: name = $(HERCULES_NAME); videohw = hercules; CPID = HERC;  VIDEOMODE = 2
+    option[cga]:      name = $(CGA_NAME);      videohw = cga;      CPID = 4COL;  VIDEOMODE = 0
+    option[tandy]:    name = $(TVIDEO_NAME);   videohw = cga;      CPID = 16COL; VIDEOMODE = 3; machine = tandy; priority = 1
+    option[ega]:      name = $(EGA_NAME);      videohw = ega;      CPID = 16COL; VIDEOMODE = 1; priority = 2
+    option[vga]:      name = $(VGA_NAME);      videohw = vga;      CPID = 16COL; VIDEOMODE = 1
+end
+
+//
+// mode selection script
+//
+script[modesel]:
+    condition = is_game()
+    code = [[[$(CRLF)
+        input_lockout(true);
+        wait("int21", 0x0B); keyboard_type("$(VIDEOMODE)");
+        input_lockout(false);
+    ]]]
+end
+
+//
+// copy protection script
+//
+$(include cp-strikefleet.inc)
+
+//
+// English
+//
+game[pc-en]:
+    name = English
+    anchorfile = SFHD
+    file[]: crc = 9e68721f; size =      8654; name = CPS2.DAT
+    file[]: crc = 3c4ec362; size =     10240; name = FALKLNDS.DAT
+    file[]: crc = ab7b157c; size =      7540; name = FPVSCN2.DAT
+    file[]: crc = 761b47bd; size =      5872; name = LOGO2.DAT
+    file[]: crc = 7485828a; size =      5866; name = MAPSCN2.DAT
+    file[]: crc = a2e7f591; size =     10240; name = NATLAN.DAT
+    file[]: crc = 39ac58da; size =     10240; name = NORAL.DAT
+    file[]: crc = b50ab34f; size =     10240; name = PERSIAN.DAT
+    file[]: crc = febc2b99; size =      8481; name = REWRDS2.DAT
+    file[]: crc = c45a1c94; size =      7701; name = SCENSL2.DAT
+    file[]: crc = a64d597c; size =    205993; name = SF.EXE
+    file[]: crc = 030e7533; size =        17; name = SFHD
+    file[]: crc = 462366e7; size =     10794; name = TFSEL2.DAT
+    file[]: crc = 94d02463; size =     13367; name = TITL2.DAT
+end
+
+end

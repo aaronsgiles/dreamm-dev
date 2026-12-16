@@ -1,0 +1,112 @@
+//
+// Battlehawks: 1942
+//
+desc[lec-battlehawks]:
+
+name = Battlehawks: 1942
+icon = lec-battlehawks.png
+machine = pc
+osenv = dos
+mips = $(MIPS_286_10) // box says PC XT, AT, PS/2, TANDY
+ramkb = 1024
+audiohw = speaker
+rootpath = C:\BH1942
+filter = lucasfilm, flightsim
+launch = $(rootpath)\BH.EXE $(VIDEOMODE)
+
+//
+// filesystem
+//
+mount[]: vpath = C:\;         srcpath = $(ifsdeltapath); writable = true
+mount[]: vpath = $(rootpath); srcpath = $(ifsinstallpath)
+
+//
+// graphics configuration
+//
+config[graphics]:
+    title = Graphics Configuration
+    option[cga]:   name = $(CGA_NAME);    videohw = cga; VIDEOMODE = C
+    option[tandy]: name = $(TVIDEO_NAME); videohw = cga; VIDEOMODE = T; machine = tandy
+    option[ega]:   name = $(EGA_NAME);    videohw = ega; VIDEOMODE = E; priority = 1
+    option[vga]:   name = $(VGA_NAME);    videohw = vga; VIDEOMODE = V
+end
+
+//
+// warnings
+//
+JOYSTICK_WARNING = false
+warning[joystick]:
+    condition = $(JOYSTICK_WARNING)
+    text = This version is configured for Joystick 2 by default. If you have a joystick, you can use the Gameport Remapping option in Advanced Configuration to remap it to appear as joystick 2 if needed.
+end
+
+//
+// copy protection script
+//
+$(include cp-battlehawks.inc)
+
+//
+// English v1.0 (1988-10-05)
+//
+game[pc-1.0-en]:
+    name = English v1.0
+    anchorfile = BH.EXE
+    file[]: crc = ae013d4f; size =    148055; name = BH.EXE
+    file[]:                                   name = CAREER.TOP; optional = true
+    file[]:                                   name = MISSION.TOP; optional = true
+    file[]: crc = 9774c477; size =      1906; name = SFX.SFX
+    file[]:                                   name = TRAINEE.PLT; optional = true
+    file[]: crc = cc707dd5; size =     36779; name = FDAT\FXV1.PAC
+    file[]: crc = 33cb53e0; size =     14957; name = FDAT\FXV1S.PAC
+    file[]: crc = 1732b601; size =     15958; name = FDAT\KAGAV3.PAC
+    file[]: crc = ac476c4b; size =      7209; name = FDAT\KAGAV3S.PAC
+    file[]: crc = 58d39494; size =     23051; name = FDAT\KATEV2.PAC
+    file[]: crc = c8264de8; size =     10720; name = FDAT\KATEV2S.PAC
+    file[]: crc = e1a8fa4c; size =     17132; name = FDAT\LEX.PAC
+    file[]: crc = 41b379d3; size =      7590; name = FDAT\LEXS.PAC
+    file[]: crc = a3c09f22; size =      7714; name = FDAT\RYUJOV1.PAC
+    file[]: crc = 5a16e6b7; size =      3511; name = FDAT\RYUJOV1S.PAC
+    file[]: crc = ebdd6a1c; size =     22807; name = FDAT\SBDV5NB.PAC
+    file[]: crc = 7bd281e3; size =      9946; name = FDAT\SBDV5NBS.PAC
+    file[]: crc = 44ac95b0; size =     18713; name = FDAT\STDV1.PAC
+    file[]: crc = a5492471; size =      8728; name = FDAT\STDV1S.PAC
+    file[]: crc = ba4b8971; size =     23059; name = FDAT\TBMV4.PAC
+    file[]: crc = df55647a; size =     10239; name = FDAT\TBMV4S.PAC
+    file[]: crc = f898b2fb; size =      9023; name = FDAT\TONEV1.PAC
+    file[]: crc = 3f585f63; size =      4302; name = FDAT\TONEV1S.PAC
+    file[]: crc = 125ed364; size =     22430; name = FDAT\VALV3.PAC
+    file[]: crc = e51c8ba3; size =     10440; name = FDAT\VALV3S.PAC
+    file[]: crc = 080dd349; size =     23138; name = FDAT\WILDV3.PAC
+    file[]: crc = 1a8367f1; size =     10509; name = FDAT\WILDV3S.PAC
+    file[]: crc = 005e16fb; size =     19960; name = FDAT\ZEKEV4.PAC
+    file[]: crc = 233ad122; size =      9475; name = FDAT\ZEKEV4S.PAC
+    file[]: crc = 4c68ba8a; size =     71906; name = SCREENS\ALL.PAC
+    file[]: crc = a888fbe4; size =      2736; name = SCREENS\CRASH.PAC
+    file[]: crc = f65426f5; size =      4080; name = SCREENS\FRTEXT.PAC
+    file[]: crc = c7ddf67c; size =     15633; name = SCREENS\MBRIEF.PAC
+    file[]: crc = 591ce150; size =     12459; name = SCREENS\MEDALS.PAC
+    file[]: crc = a96e7f8f; size =     35250; name = SCREENS\P.PAC
+    file[]: crc = 691b9425; size =      7156; name = SCREENS\PANPARTE.PAC
+    file[]: crc = 0191d355; size =      7064; name = SCREENS\PEOPLE.PAC
+    file[]: crc = 38dde5a3; size =      1708; name = SCREENS\PLATES.PAC
+    file[]: crc = d2eb8821; size =      6839; name = SCREENS\REVIEW.PAC
+    file[]: crc = 840bd376; size =      7232; name = SCREENS\REWARD.PAC
+    file[]: crc = dfc47b03; size =      2769; name = SCREENS\REWTXT.PAC
+    file[]: crc = 5b92661e; size =      7189; name = SCREENS\RICONS.PAC
+    file[]: crc = 165af5a6; size =      3162; name = SCREENS\RTEXT.PAC
+    file[]: crc = e9684716; size =      4072; name = SCREENS\SERTXT.PAC
+    file[]: crc = 7c3e3ddf; size =      6143; name = SCREENS\SM.PAC
+    file[]: crc = 49ff0933; size =      2839; name = SCREENS\TM.PAC
+end
+
+//
+// English v1.1 (1993-08-26)
+//
+game[pc-1.1-en]:
+    name = English v1.1
+    imports = pc-1.0-en
+    JOYSTICK_WARNING = true
+    file[]: crc = 77e3a4b0; size =    148561; name = BH.EXE
+end
+
+end

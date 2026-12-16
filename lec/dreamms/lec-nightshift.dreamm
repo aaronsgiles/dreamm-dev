@@ -1,0 +1,94 @@
+//
+// Night Shift
+//
+desc[lec-nightshift]:
+
+name = Night Shift
+icon = lec-nightshift.png
+machine = pc
+osenv = dos
+mips = $(MIPS_286_10)
+ramkb = 1024
+fixdivover = true
+rootpath = C:\NIGHT
+launch = $(rootpath)\IML.EXE $(CMDLINE_VIDEO) $(CMDLINE_AUDIO)
+ENABLE_MCGA = false
+filter = lucasfilm, action
+
+//
+// filesystem
+//
+mount[]: vpath = C:\;         srcpath = $(ifsdeltapath); writable = true
+mount[]: vpath = $(rootpath); srcpath = $(ifsinstallpath)
+
+//
+// graphics configuration
+//
+config[graphics]:
+    title = Graphics Configuration
+    option[tandy]: name = $(TVIDEO_NAME); videohw = cga;  CMDLINE_VIDEO = t; machine = tandy
+    option[ega]:   name = $(EGA_NAME);    videohw = ega;  CMDLINE_VIDEO = e
+    option[mcga]:  name = $(MCGA_NAME);   videohw = mcga; CMDLINE_VIDEO = m f; condition = $(ENABLE_MCGA)
+    option[vga]:   name = $(VGA_NAME);    videohw = vga;  CMDLINE_VIDEO = v; priority = 1
+end
+
+//
+// sound configuration
+//
+config[sound]:
+    title = Sound Configuration
+    option[speaker]: name = $(SPEAKER_NAME); audiohw = speaker; CMDLINE_AUDIO = i
+    option[tandy]:   name = $(TAUDIO_NAME);  audiohw = speaker; CMDLINE_AUDIO = x; machine = tandy
+    option[cms]:     name = $(CMS_NAME);     audiohw = cms;     CMDLINE_AUDIO = g
+    option[adlib]:   name = $(ADLIB_NAME);   audiohw = adlib;   CMDLINE_AUDIO = a; priority = 1
+end
+
+//
+// copy protection
+//
+$(include cp-nightshift.inc)
+
+//
+// English v1.0
+//
+game[pc-1.0-en]:
+    name = English v1.0
+    anchorfile = DELTA_27.CMP
+    file[]: crc = abe505f8; size =    120948; name = IML.EXE
+    file[]: crc = 5e6f4d82; size =     54831; name = BEAST_1.CMP
+    file[]: crc = 4a4ef0e2; size =     25183; name = BEAST_2.CMP
+    file[]: crc = 11e39de0; size =     50624; name = BEAST_3.CMP
+    file[]: crc = e6c6a573; size =     53455; name = BEAST_4.CMP
+    file[]: crc = c6af30fc; size =     50234; name = DELTA_9.CMP
+    file[]: crc = a5cd70b1; size =     30445; name = DELTA_19.CMP
+    file[]: crc = 173aa83c; size =     23967; name = DELTA_27.CMP
+    file[]: crc = db9b4c87; size =    118410; name = DISK_1.CMP
+    file[]: crc = 6a121ae4; size =    195676; name = DISK_2.CMP
+    file[]: crc = dbbeeba6; size =    162514; name = DISK_3.CMP
+end
+
+//
+// English v1.1
+//
+game[pc-1.1-en]:
+    name = English v1.1
+    imports = pc-1.0-en
+    ENABLE_MCGA = true
+    file[]: crc = 0d8e43f1; size =    121076; name = IML.EXE
+end
+
+//
+// English Demo
+//
+// Sources needed
+//
+demo[pc-1.1-demo-en]:
+    name = English v1.1 Demo
+    imports = pc-1.1-en
+    anchorfile = DELTA_19.CMP
+    file[]: crc = d671d6c5; size =     65649; name = IML.EXE
+    file[]: crc = de33e072; size =    161193; name = DISK_3.CMP
+    file[]: remove = DELTA_27.CMP
+end
+
+end

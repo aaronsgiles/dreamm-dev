@@ -1,0 +1,1002 @@
+//-->     file[]: crc = b93903c9; size =  50371781; name = FT.001  // was d4cfa499
+//-->     file[]: crc = c9003b75; size =  50371781; name = FT.001  // was d4cfa499
+//
+// Full Throttle
+//
+desc[lec-throttle]:
+
+name = Full Throttle
+icon = lec-throttle.png
+machine = pc
+osenv = dos
+mips = $(MIPS_P75)
+ramkb = 8192
+rootpath = C:\THROTTLE
+launch = $(rootpath)\FT.EXE
+filter = lucasarts, adventure
+
+WDRV = SB16
+WDINFO = 0x220,-1,-1,-1,0,0,0,0
+MDRV = FM4
+
+//
+// fragment with overrides for Windows versions
+//
+fragment[win32-base]:
+    osenv = windows
+    rootpath = C:\Program Files\LucasArts\Full Throttle
+    launch = "$(rootpath)\Full Throttle.exe"
+    mips = $(MIPS_MAX)
+    audiohw = $(NULL)
+    anchorfile = Full Throttle.exe
+end
+
+//
+// filesystem
+//
+mount[]: vpath = C:\;                  srcpath = $(ifsdeltapath); writable = true
+mount[]: vpath = $(rootpath);          srcpath = $(ifsinstallpath)
+mount[]: vpath = $(rootpath)\resource; srcpath = $(ifsinstallpath)        // for Windows versions
+
+//
+// idle skipping
+//
+idle[]: match = 833d(4)00|751c|e8(4)|837d1c00|7403|ff551c|66837d2800|7405|(5)|ebdb
+idle[]: match = a1(4)|8b15(4)|c1fa1f|c1e202|1bc2|c1f802|89c3|833d(4)00|740e|a1(4)|0fbf80(4)|01c3|e8(4)|a1(4)|0fbf90(4)|39d3|7cbc
+idle[]: match = e8(4)|a1(4)|0fbf90(1)000000|39d3|7cc2           // Demo version
+idle[]: match = 833d(4)02|75f7
+idle[]: match = e8(2)ffff|85c0|74f7                             // pause
+
+//
+// registry (Windows)
+//
+REGISTRY = [[[$(CRLF)
+    REGEDIT4
+    [HKEY_CURRENT_USER\Software\LucasArts\Full Throttle]
+    "WindowX"=?dword:00000000
+    "WindowY"=?dword:00000000
+    "WindowWidth"=?dword:00000280
+    "WindowHeight"=?dword:000001e0
+    "WindowFullScreen"=dword:0000000$(FULLSCREEN)
+    "FixAspectRatio"=?dword:00000001
+    "SmoothGraphics"=?dword:00000000
+    "SwitchResolutions"=?dword:00000000
+]]]
+
+//
+// initialization script (DOS)
+//
+script[init-dos]:
+    condition = is_dos()
+    code = [[[$(CRLF)
+        // create IMUSE.INI file
+        file_save("$$(rootpath)\\IMUSE.INI",
+            "`s:$(MDRV).MDR`p:14",              // MIDI driver name, padded to 14 bytes
+            "`s:$(WDRV).WDR`p:14",              // wave driver name, padded to 14 bytes
+            "`d:1",                             // 1 entry
+            "`s:$(WDRV).WDR`p:14`d:$(WDINFO)"); // wave driver name, padded to 14 bytes, plus config
+    ]]]
+end
+
+//
+// initialization script (Windows)
+//
+script[init-win]:
+    condition = is_windows()
+    code = [[[$(CRLF)
+        // import registry
+        winregistry_import_raw("$$(REGISTRY)");
+    ]]]
+end
+
+//
+// mouse handling script
+//
+script[mouse]:
+    // note: this only really kicks in for the demo version; release versions only
+    // call functions 3/4 to get/set the position, which behaves correctly
+    condition = is_demo()
+    code = [[[$(CRLF)
+        detect_count = 5;
+        addrx = addry = 0;
+
+        hook("int33", "mousepoll", 0x0b);
+
+        func mousepoll()
+        {
+            if (addrx != 0 && addry != 0)
+            {
+                pos = mouse_pos_abs();
+                base = (addrx < 0x10000) ? (cpu_ds() * 16) : 0;
+                cpu_writemem(base + addrx, 2, pos[0] / 2);
+                cpu_writemem(base + addry, 2, pos[1]);
+            }
+            else if (detect_count > 0)
+            {
+                detect_count--;
+                addr = cpu_findmem(0x100000, 0x100000, // protected mode
+                    0x81,0x3d,-4,0x40,0x01,0x00,0x00,  // cmp dword [<addrx>],140h
+                    -31,                               // ...
+                    0x81,0x3d,-4,0xc8,0x00,0x00,0x00,  // cmp dword [<addry>],0c8h
+                    -12,                               // ...
+                    0xc3                               // ret
+                );
+                if (addr != 0)
+                {
+                    addrx = cpu_readmem(addr + 2, 4);
+                    addry = cpu_readmem(addr + 43, 4);
+                }
+                echo("addrx = ", hexstr(addrx), "  addry = ", hexstr(addry));
+                if (addrx != 0 && addry != 0)
+                    mouse_force_relative_zero(true);
+            }
+            else if (detect_count == 0)
+            {
+                detect_count--;
+                overlay_show("mouse", -1, "Unknown SPUTM version; Mouse integration disabled", 3);
+            }
+        }
+    ]]]
+end
+
+//
+// English 1995-04-30
+//
+game[pc-en-950430]:
+    name = English 1995-04-30
+    anchorfile = FT.LA0
+    file[]: crc = 541f09bd; size =    491969; name = FT.EXE
+    file[]: crc = e2c63024; size =     19697; name = FT.LA0
+    file[]: crc = cf6e283c; size = 156031779; name = FT.LA1
+    file[]: crc = 0f48e0aa; size = 106151300; name = MONSTER.SOU
+    file[]:                                   name = BOOTFULL.EXE; optional = true
+    file[]: crc = a2ca17a5; size =      6112; name = BRUSH.NUT
+    file[]:                                   name = DOS4GW.108; optional = true
+    file[]:                                   name = DOS4GW.192; optional = true
+    file[]:                                   name = DOS4GW.195; optional = true
+    file[]:                                   name = DOS4GW.197; optional = true
+    file[]: crc = c8e3cf7d; size =    244716; name = DOS4GW.EXE // 1.92
+    file[]: crc = 51afbb31; size =      8018; name = FULLGOLD.FLC
+    file[]: crc = 2269905b; size =    833049; name = IMUSE.EXE
+    file[]:                                   name = IMUSE.INI; optional = true
+    file[]: crc = 16592178; size =    675785; name = IMUSE.UB
+    file[]:                                   name = LEC.TRS;    // Rereleases modify this; so allow anything
+    file[]: crc = 4082f39d; size =    330953; name = THROTTLE.EXE; optional = true
+    file[]: crc = 7ade2907; size =    173685; name = THROTTLE.UB; optional = true
+    file[]: crc = df248b4e; size =    275986; name = TITLE.FLC
+    file[]: crc = 2d4bfb34; size =    153822; name = TITLE.LBM; optional = true
+    file[]: crc = f3601a7a; size =     39952; name = TITLFNT.NUT
+    file[]: crc = a560ef10; size =    160544; name = DATA\BENBIKE.NUT
+    file[]: crc = 072177a6; size =      6922; name = DATA\BENCUT.NUT
+    file[]: crc = bc35686f; size =    660794; name = DATA\BENFLIP.SAN
+    file[]: crc = cbe8d403; size =      7176; name = DATA\BENSGOGG.NUT
+    file[]: crc = 2c6fd0ce; size =    451416; name = DATA\CHASEBEN.SAN
+    file[]: crc = f96d4711; size =   1076518; name = DATA\CHASOUT.SAN
+    file[]: crc = 71044ece; size =    512282; name = DATA\CHASTHRU.SAN
+    file[]: crc = eca31cae; size =   1184422; name = DATA\FISHFEAR.SAN
+    file[]: crc = 0cf61d6e; size =     74568; name = DATA\FISHGOG2.SAN
+    file[]: crc = a5104b15; size =     68672; name = DATA\FISHGOGG.SAN
+    file[]: crc = 84181e33; size =    724788; name = DATA\GETNITRO.SAN
+    file[]: crc = fec20fd2; size =       768; name = DATA\GOGLPALT.RIP
+    file[]: crc = c3716962; size =    743166; name = DATA\HITDUST1.SAN
+    file[]: crc = 1da22b22; size =    408008; name = DATA\HITDUST2.SAN
+    file[]: crc = 1f0dd116; size =    176670; name = DATA\HITDUST3.SAN
+    file[]: crc = bb10ba06; size =    201492; name = DATA\HITDUST4.SAN
+    file[]: crc = f946dfeb; size =     12502; name = DATA\ICONS.NUT
+    file[]: crc = 842babf6; size =      4492; name = DATA\ICONS2.NUT
+    file[]: crc = 446a6f03; size =    194746; name = DATA\LIFTBORD.SAN
+    file[]: crc = 74c9d92e; size =    269924; name = DATA\LIFTCHAY.SAN
+    file[]: crc = ed53faff; size =    258958; name = DATA\LIFTGOG.SAN
+    file[]: crc = 99e784e7; size =    424560; name = DATA\LIFTMACE.SAN
+    file[]: crc = 9d66c3de; size =    237490; name = DATA\LIFTSAW.SAN
+    file[]: crc = 789bdadf; size =    869026; name = DATA\LIMOCRSH.SAN
+    file[]: crc = 35e57353; size =      6004; name = DATA\MINEDRIV.FLU
+    file[]: crc = 89eba9cc; size =  18449124; name = DATA\MINEDRIV.SAN
+    file[]: crc = 143a0a25; size =    329030; name = DATA\MINEEXIT.SAN
+    file[]: crc = 2778400c; size =      6004; name = DATA\MINEFITE.FLU
+    file[]: crc = affe49d4; size =  18781790; name = DATA\MINEFITE.SAN
+    file[]: crc = e137563c; size =      9285; name = DATA\MINEROAD.TRS
+    file[]: crc = 4a1b97a7; size =       824; name = DATA\ROADRASH.NUT
+    file[]: crc = d71a396f; size =       768; name = DATA\ROADRASH.RIP
+    file[]: crc = 4667d645; size =       824; name = DATA\ROADRSH2.NUT
+    file[]: crc = 05bd32b8; size =       768; name = DATA\ROADRSH2.RIP
+    file[]: crc = 9707bf44; size =       768; name = DATA\ROADRSH3.RIP
+    file[]: crc = d2f68119; size =   3998826; name = DATA\ROTTFITE.SAN
+    file[]: crc = f4dbcd1f; size =    468686; name = DATA\ROTTFLIP.SAN
+    file[]: crc = 40f0d09d; size =   5870718; name = DATA\ROTTOPEN.SAN
+    file[]: crc = 37edce10; size =     29644; name = DATA\SCUMMFNT.NUT
+    file[]: crc = f44d5473; size =       904; name = DATA\SPECFNT.NUT
+    file[]: crc = 0df09004; size =     24754; name = DATA\TECHFNT.NUT
+    file[]: crc = b5267e85; size =     39998; name = DATA\TITLFNT.NUT
+    file[]: crc = 9ae39865; size =    973014; name = DATA\TOMINE.SAN
+    file[]: crc = ce77648a; size =      2924; name = DATA\TORANCH.FLU
+    file[]: crc = 109aed91; size =   5753586; name = DATA\TORANCH.SAN
+    file[]: crc = 83cb8eb5; size =      1724; name = DATA\TOVISTA1.FLU
+    file[]: crc = 0025217b; size =   2393828; name = DATA\TOVISTA1.SAN
+    file[]: crc = 0704b9bb; size =      1964; name = DATA\TOVISTA2.FLU
+    file[]: crc = 9781b719; size =   3180352; name = DATA\TOVISTA2.SAN
+    file[]: crc = a763776c; size =    520446; name = DATA\VISTTHRU.SAN
+    file[]: crc = 8a7ee6f5; size =    570388; name = DATA\WR2_BEN.SAN
+    file[]: crc = f90bddb4; size =    627976; name = DATA\WR2_BENC.SAN
+    file[]: crc = 0da228d7; size =    644674; name = DATA\WR2_BENR.SAN
+    file[]: crc = f614d683; size =    645828; name = DATA\WR2_BENV.SAN
+    file[]: crc = 04451355; size =   1357650; name = DATA\WR2_CAVE.SAN
+    file[]: crc = 447d0da7; size =    478234; name = DATA\WR2_CVKO.SAN
+    file[]: crc = 06d5121a; size =    496876; name = DATA\WR2_ROTT.SAN
+    file[]: crc = c07bdda0; size =    450018; name = DATA\WR2_VLTC.SAN
+    file[]: crc = fac60cf4; size =    460836; name = DATA\WR2_VLTP.SAN
+    file[]: crc = 9a1055a7; size =    443204; name = DATA\WR2_VLTS.SAN
+    file[]: crc = db19e84c; size =   1152242; name = VIDEO\2009_10.SAN
+    file[]: crc = d25ba698; size =       342; name = VIDEO\2009_10.TRS
+    file[]: crc = 8aab438c; size =    582372; name = VIDEO\ACCIDENT.SAN
+    file[]: crc = f07bab2e; size =       197; name = VIDEO\ACCIDENT.TRS
+    file[]: crc = da94bf09; size =    478940; name = VIDEO\BARKDOG.SAN
+    file[]: crc = 48f7ee3d; size =   4273876; name = VIDEO\BC.SAN
+    file[]: crc = 1fec0bec; size =   2283868; name = VIDEO\BENBURN.SAN
+    file[]: crc = 3738b364; size =   3389118; name = VIDEO\BENESCPE.SAN
+    file[]: crc = a7bed4e9; size =   1700582; name = VIDEO\BENHANG.SAN
+    file[]: crc = a0fd7583; size =       729; name = VIDEO\BENHANG.TRS
+    file[]: crc = 15595365; size =    584866; name = VIDEO\BIGBLOW.SAN
+    file[]: crc = 7f249e4b; size =   2707494; name = VIDEO\BIKESWAR.SAN
+    file[]: crc = 2fee7b55; size =     36904; name = VIDEO\BLINK.SAN
+    file[]: crc = 623d74d2; size =     38266; name = VIDEO\BLINK2.SAN
+    file[]: crc = 06ba8a42; size =     41946; name = VIDEO\BLINK3.SAN
+    file[]: crc = 9c377a8d; size =   7756700; name = VIDEO\BOLUSKIL.SAN
+    file[]: crc = 8d314b8a; size =       810; name = VIDEO\BOLUSKIL.TRS
+    file[]: crc = 46d82e35; size =   2518336; name = VIDEO\BURST.SAN
+    file[]: crc = 5256663f; size =    792686; name = VIDEO\BURSTDOG.SAN
+    file[]: crc = d9a5ce2a; size =    146762; name = VIDEO\CABSTRUG.SAN
+    file[]: crc = c29f94c3; size =   4426602; name = VIDEO\CATCHUP.SAN
+    file[]: crc = ccceb13a; size =   1760780; name = VIDEO\CES_NITE.SAN
+    file[]: crc = af964e93; size =  19553990; name = VIDEO\CREDITS.SAN
+    file[]: crc = ec7bf743; size =      3409; name = VIDEO\CREDITS.TRS
+    file[]: crc = 004c0062; size =    436476; name = VIDEO\CRUSHDOG.SAN
+    file[]: crc = a4554e41; size =    583454; name = VIDEO\CVRAMP.SAN
+    file[]: crc = 4be4d2d5; size =   5426098; name = VIDEO\DAZED.SAN
+    file[]: crc = 4b3c4b5f; size =      1520; name = VIDEO\DAZED.TRS
+    file[]: crc = edfb3961; size =       476; name = VIDEO\DEMOGOGG.TRS; optional = true
+    file[]: crc = 6aa54449; size =    219280; name = VIDEO\DRIVEBY.SAN
+    file[]: crc = 04108437; size =   1197542; name = VIDEO\ESCPPLNE.SAN
+    file[]: crc = 790ad091; size =       124; name = VIDEO\ESCPPLNE.TRS
+    file[]: crc = b61c778c; size =    325136; name = VIDEO\FANSTOP.SAN
+    file[]: crc = f43eaa28; size =       298; name = VIDEO\FI.TRS; optional = true
+    file[]: crc = a809e10a; size =    210464; name = VIDEO\FIRE.SAN
+    file[]: crc = e96ab7cc; size =    422706; name = VIDEO\FI_14.SAN
+    file[]: crc = 77b6c0da; size =   1602904; name = VIDEO\FI_14_15.SAN
+    file[]: crc = a0fd7583; size =       729; name = VIDEO\FI_14_15.TRS
+    file[]: crc = 45f3e180; size =     83742; name = VIDEO\FLINCH.SAN
+    file[]: crc = e3b5c488; size =   1072450; name = VIDEO\FULPLANE.SAN
+    file[]: crc = 3a49e4af; size =    291682; name = VIDEO\GOTCHA.SAN
+    file[]: crc = b4b09a8f; size =       189; name = VIDEO\GOTCHA.TRS
+    file[]: crc = e468bd47; size =   2764640; name = VIDEO\GR_LOS.SAN
+    file[]: crc = 5a91941d; size =   2173358; name = VIDEO\GR_WIN.SAN
+    file[]: crc = 6001a035; size =     34454; name = VIDEO\HI_SIGN.SAN
+    file[]: crc = badcf9e3; size =    114586; name = VIDEO\INTO_FAN.SAN
+    file[]: crc = d85e2b86; size =    119202; name = VIDEO\INTRO4.SAN
+    file[]: crc = c8036edd; size =  13286740; name = VIDEO\INTROD_8.SAN
+    file[]: crc = 98a9e448; size =      2318; name = VIDEO\INTROD_8.TRS
+    file[]: crc = 6effbcd3; size =   4320290; name = VIDEO\JG.SAN
+    file[]: crc = df06ea64; size =   4324612; name = VIDEO\JUMPGORG.SAN
+    file[]: crc = c8d4de61; size =     95862; name = VIDEO\KICK_OFF.SAN
+    file[]: crc = c59ea423; size =    525504; name = VIDEO\KILLGULL.SAN
+    file[]: crc = c9a3e073; size =   1720434; name = VIDEO\KR.SAN
+    file[]: crc = e3042ab6; size =   3206884; name = VIDEO\KS_1.SAN
+    file[]: crc = ecb943da; size =       636; name = VIDEO\KS_1.TRS
+    file[]: crc = d38ace52; size =    252818; name = VIDEO\KS_11.SAN
+    file[]: crc = 6f19778c; size =        75; name = VIDEO\KS_11.TRS
+    file[]: crc = 68bb1cef; size =   6560066; name = VIDEO\KS_111.SAN
+    file[]: crc = c79c43af; size =      1892; name = VIDEO\KS_111.TRS
+    file[]: crc = a5b7ad40; size =    606522; name = VIDEO\KS_IV.SAN
+    file[]: crc = 40421b84; size =       279; name = VIDEO\KS_IV.TRS
+    file[]: crc = a3336a19; size =   9394014; name = VIDEO\KS_V.SAN
+    file[]: crc = bc5e042d; size =      2437; name = VIDEO\KS_V.TRS
+    file[]: crc = 9436f7bf; size =    907382; name = VIDEO\KS_X.SAN
+    file[]: crc = 0904a2ee; size =    472730; name = VIDEO\LIMOBY.SAN
+    file[]: crc = e1dd86d8; size =    443248; name = VIDEO\LIMOROAR.SAN
+    file[]: crc = b4b09a8f; size =       189; name = VIDEO\MIRANDA.TRS; optional = true
+    file[]: crc = b72715e8; size =    979820; name = VIDEO\MOEJECT.SAN
+    file[]: crc = 2fffa06f; size =       199; name = VIDEO\MOEJECT.TRS
+    file[]: crc = 45b1c742; size =    195520; name = VIDEO\MOREACH.SAN
+    file[]: crc = a60b87e0; size =     89508; name = VIDEO\MO_FUME.SAN
+    file[]: crc = 25f02af3; size =   3562268; name = VIDEO\MWC.SAN
+    file[]: crc = e9dac938; size =       196; name = VIDEO\MWC.TRS
+    file[]: crc = 74b4c44f; size =    509122; name = VIDEO\NAMES_MO.SAN
+    file[]: crc = c8b2aeb5; size =       186; name = VIDEO\NAMES_MO.TRS
+    file[]: crc = e416e2dd; size =    149892; name = VIDEO\NB_BLOW.SAN
+    file[]: crc = 98142e6a; size =   2876354; name = VIDEO\NITEFADE.SAN
+    file[]: crc = 1f049453; size =    799826; name = VIDEO\NITERIDE.SAN
+    file[]: crc = 22faa6cc; size =     70752; name = VIDEO\NTREACT.SAN
+    file[]: crc = d57bf1d9; size =     74568; name = VIDEO\OFFGOGG.SAN
+    file[]: crc = e15597c9; size =  20639282; name = VIDEO\OM.SAN
+    file[]: crc = d671b8c0; size =      1294; name = VIDEO\OM.TRS
+    file[]: crc = 6d999224; size =    537706; name = VIDEO\PLNCRSH.SAN
+    file[]: crc = 0bb0541e; size =       151; name = VIDEO\POLEEXIT.TRS; optional = true
+    file[]: crc = 30f0e0d4; size =   1105120; name = VIDEO\REACHHER.SAN
+    file[]: crc = 8d7a87a2; size =   3924328; name = VIDEO\REALRIDE.SAN
+    file[]: crc = fb00596a; size =       235; name = VIDEO\REALRIDE.TRS
+    file[]: crc = c0eef5d0; size =       480; name = VIDEO\RESTSTOP.TRS; optional = true
+    file[]: crc = bef1148f; size =     53042; name = VIDEO\REV.SAN
+    file[]: crc = fa96bf5d; size =     67980; name = VIDEO\RIDEAWAY.SAN
+    file[]: crc = 41159549; size =   3061054; name = VIDEO\RIDEOUT.SAN
+    file[]: crc = 776913c4; size =    269632; name = VIDEO\RIPBROW.SAN
+    file[]: crc = c0eef5d0; size =       480; name = VIDEO\RIPBROW.TRS
+    file[]: crc = bb186131; size =       228; name = VIDEO\RIPFELL.TRS; optional = true
+    file[]: crc = 49fcfae0; size =    321780; name = VIDEO\RIPSHIFT.SAN
+    file[]: crc = 795725b8; size =    767440; name = VIDEO\RIP_KILL.SAN
+    file[]: crc = 6f931b08; size =        64; name = VIDEO\RIP_KILL.TRS
+    file[]: crc = 6a2de28d; size =   1366958; name = VIDEO\SCRAPBOT.SAN
+    file[]: crc = 797c24a6; size =        96; name = VIDEO\SCRAPBOT.TRS
+    file[]: crc = 46293a15; size =    196140; name = VIDEO\SEEN_RIP.SAN
+    file[]: crc = c0eef5d0; size =       480; name = VIDEO\SEEN_RIP.TRS
+    file[]: crc = 6e662566; size =    681878; name = VIDEO\SHEFALLS.SAN
+    file[]: crc = a0fd7583; size =       729; name = VIDEO\SHEFALLS.TRS
+    file[]: crc = d74cf0de; size =    996658; name = VIDEO\SHORTOPN.SAN
+    file[]: crc = 1a610928; size =       630; name = VIDEO\SHOWDOWN.TRS; optional = true
+    file[]: crc = 2d39ef59; size =     54038; name = VIDEO\SHOWSMRK.SAN
+    file[]: crc = 1c850c55; size =   1129920; name = VIDEO\SHOWUP1.SAN
+    file[]: crc = a0fd7583; size =       729; name = VIDEO\SHOWUP1.TRS
+    file[]: crc = 5b1c5545; size =    543854; name = VIDEO\SNAPFOTO.SAN
+    file[]: crc = b4b09a8f; size =       189; name = VIDEO\SNAPFOTO.TRS
+    file[]: crc = b185d923; size =   1857478; name = VIDEO\SNSETRDE.SAN
+    file[]: crc = a0fd7583; size =       729; name = VIDEO\SNSETRDE.TRS
+    file[]: crc = df0791f5; size =     65822; name = VIDEO\SQUINT.SAN
+    file[]: crc = c91197ef; size =   3101852; name = VIDEO\TC.SAN
+    file[]: crc = 6433910e; size =   2279844; name = VIDEO\TEETBURN.SAN
+    file[]: crc = 486df263; size =    234726; name = VIDEO\TINYPLNE.SAN
+    file[]: crc = 166c9f44; size =    126268; name = VIDEO\TINYTRUC.SAN
+    file[]: crc = c8df1609; size =    186312; name = VIDEO\TINYTRUK.SAN
+    file[]: crc = cd573f74; size =   1769204; name = VIDEO\TOKCRGO.SAN
+    file[]: crc = 788afe53; size =       607; name = VIDEO\TOKCRGO.TRS
+    file[]: crc = a85ed35e; size =   1202448; name = VIDEO\TRKCRSH.SAN
+    file[]: crc = f7717397; size =    968938; name = VIDEO\VISION.SAN
+    file[]: crc = ab43092c; size =    128612; name = VIDEO\WEREINIT.SAN
+    file[]: crc = c0eef5d0; size =       480; name = VIDEO\WEREINIT.TRS
+    file[]: crc = a501b133; size =    744156; name = VIDEO\WHIP_PAN.SAN
+    file[]: crc = 0d5c529e; size =       194; name = VIDEO\WHIP_PAN.TRS
+end
+
+//
+// English 1995-05-11
+//
+game[pc-en-950511]:
+    name = English 1995-05-11
+    imports = pc-en-950430
+    file[]: crc = ac464377; size =     19697; name = FT.LA0
+    file[]: crc = 91d52788; size = 156031866; name = FT.LA1
+    file[]: crc = 8c3dc0e4; size =    834554; name = IMUSE.EXE
+end
+
+//
+// English (Windows)
+//
+game[pc-en-win]:
+    name = English (Windows)
+    imports = pc-en-950511, win32-base
+    file[]: crc = 5a0b057e; size =    442368; name = Full Throttle.exe; replace = FT.EXE
+end
+
+//
+// French
+//
+game[pc-fr]:
+    name = French
+    imports = pc-en-950430
+    file[]: crc = 02c6c3ee; size =    492549; name = FT.EXE
+    file[]: crc = 8591fe6f; size =     19752; name = FT.LA0
+    file[]: crc = c5e1202a; size = 155443669; name = FT.LA1
+    file[]: crc = b9cac479; size =    906960; name = IMUSE.EXE
+    file[]: crc = 9a02db2e; size =    726028; name = IMUSE.UB
+    file[]: crc = 9a082102; size =  83925237; name = MONSTER.SOU
+    file[]: crc = fa295f9e; size =    282171; name = THROTTLE.EXE
+    file[]: crc = 70a41ab6; size =    124903; name = THROTTLE.UB
+    file[]: crc = b5267e85; size =     39998; name = TITLFNT.NUT
+    file[]: crc = 482ccf72; size =     36804; name = BIGFONT.NUT
+    file[]: crc = 0f243340; size =     23564; name = SMLFONT.NUT
+    file[]: crc = 6827d384; size =   1079952; name = DATA\CHASOUT.SAN
+    file[]: crc = 04149da0; size =    710628; name = DATA\GETNITRO.SAN
+    file[]: crc = f5cbec53; size =    757308; name = DATA\HITDUST1.SAN
+    file[]: crc = 80c1b8bf; size =    876280; name = DATA\LIMOCRSH.SAN
+    file[]: crc = 0d4c26fa; size =      9960; name = DATA\MINEROAD.TRS
+    file[]: crc = 49784931; size =   5826744; name = DATA\ROTTOPEN.SAN
+    file[]: crc = 30230bf9; size =     34742; name = DATA\SCUMMFNT.NUT
+    file[]: crc = 891e98f2; size =     26236; name = DATA\TECHFNT.NUT
+    file[]: crc = eb4f9033; size =     43292; name = DATA\TITLFNT.NUT
+    file[]: crc = 33ba93e5; size =   1120682; name = VIDEO\2009_10.SAN
+    file[]: crc = a2fe1355; size =       380; name = VIDEO\2009_10.TRS
+    file[]: crc = 0f84c1e8; size =    562620; name = VIDEO\ACCIDENT.SAN
+    file[]: crc = a45f45ee; size =       222; name = VIDEO\ACCIDENT.TRS
+    file[]: crc = 9f97c223; size =   1746156; name = VIDEO\BENHANG.SAN
+    file[]: crc = 4be552b4; size =       201; name = VIDEO\BENHANG.TRS
+    file[]: crc = 5df26a68; size =   7691206; name = VIDEO\BOLUSKIL.SAN
+    file[]: crc = bb857790; size =       843; name = VIDEO\BOLUSKIL.TRS
+    file[]: crc = 892e3558; size =  19867974; name = VIDEO\CREDITS.SAN
+    file[]: crc = decee01c; size =      3590; name = VIDEO\CREDITS.TRS
+    file[]: crc = 0d44544d; size =   5360250; name = VIDEO\DAZED.SAN
+    file[]: crc = 23c349dd; size =      1663; name = VIDEO\DAZED.TRS
+    file[]: crc = a40a86f4; size =   1176442; name = VIDEO\ESCPPLNE.SAN
+    file[]: crc = ab41d8a4; size =       141; name = VIDEO\ESCPPLNE.TRS
+    file[]: crc = 0afd4f69; size =   1608728; name = VIDEO\FI_14_15.SAN
+    file[]: crc = 8e84c2f2; size =       840; name = VIDEO\FI_14_15.TRS
+    file[]: crc = 9d7159fd; size =    297558; name = VIDEO\GOTCHA.SAN
+    file[]: crc = bc350534; size =       119; name = VIDEO\GOTCHA.TRS
+    file[]: crc = aee37f47; size =  13170900; name = VIDEO\INTROD_8.SAN
+    file[]: crc = 6be4c6b9; size =      2614; name = VIDEO\INTROD_8.TRS
+    file[]: crc = b7297058; size =   1673504; name = VIDEO\KR.SAN
+    file[]: crc = 7561ec40; size =   3191574; name = VIDEO\KS_1.SAN
+    file[]: crc = 93db6f7f; size =       661; name = VIDEO\KS_1.TRS
+    file[]: crc = d827a74a; size =    257988; name = VIDEO\KS_11.SAN
+    file[]: crc = 6355463d; size =        80; name = VIDEO\KS_11.TRS
+    file[]: crc = 5ab632ac; size =   6436870; name = VIDEO\KS_111.SAN
+    file[]: crc = 3024556d; size =      2006; name = VIDEO\KS_111.TRS
+    file[]: crc = add072e5; size =    592036; name = VIDEO\KS_IV.SAN
+    file[]: crc = 13594a5a; size =       268; name = VIDEO\KS_IV.TRS
+    file[]: crc = 4aebe48d; size =   9254762; name = VIDEO\KS_V.SAN
+    file[]: crc = 8ab93790; size =      2510; name = VIDEO\KS_V.TRS
+    file[]: crc = 5bcc497b; size =    925276; name = VIDEO\MOEJECT.SAN
+    file[]: crc = 795769fe; size =       254; name = VIDEO\MOEJECT.TRS
+    file[]: crc = 3a073824; size =   3544618; name = VIDEO\MWC.SAN
+    file[]: crc = 10f02572; size =       215; name = VIDEO\MWC.TRS
+    file[]: crc = 664e1429; size =    494438; name = VIDEO\NAMES_MO.SAN
+    file[]: crc = 8182c718; size =       193; name = VIDEO\NAMES_MO.TRS
+    file[]: crc = f142561e; size =  20413410; name = VIDEO\OM.SAN
+    file[]: crc = 6d05d4e5; size =      1368; name = VIDEO\OM.TRS
+    file[]: crc = 2526693c; size =   3914358; name = VIDEO\REALRIDE.SAN
+    file[]: crc = f2939bf9; size =       261; name = VIDEO\REALRIDE.TRS
+    file[]: crc = 2b19181d; size =    274868; name = VIDEO\RIPBROW.SAN
+    file[]: crc = 1cf8a7d2; size =        87; name = VIDEO\RIPBROW.TRS
+    file[]: crc = 7906564d; size =    767440; name = VIDEO\RIP_KILL.SAN
+    file[]: crc = 38def907; size =        82; name = VIDEO\RIP_KILL.TRS
+    file[]: crc = f34b7445; size =   1355164; name = VIDEO\SCRAPBOT.SAN
+    file[]: crc = ce17ef64; size =        99; name = VIDEO\SCRAPBOT.TRS
+    file[]: crc = 6f9803a0; size =    196210; name = VIDEO\SEEN_RIP.SAN
+    file[]: crc = 7d39f234; size =       529; name = VIDEO\SEEN_RIP.TRS
+    file[]: crc = 1229c42e; size =    706078; name = VIDEO\SHEFALLS.SAN
+    file[]: crc = eb110c81; size =        82; name = VIDEO\SHEFALLS.TRS
+    file[]: crc = 8e84c2f2; size =       840; name = VIDEO\SHOWUP1.TRS
+    file[]: crc = 8a0e95fc; size =    512264; name = VIDEO\SNAPFOTO.SAN
+    file[]: crc = 0e9043fd; size =       121; name = VIDEO\SNAPFOTO.TRS
+    file[]: crc = 9b7ee66f; size =   1588404; name = VIDEO\SNSETRDE.SAN
+    file[]: crc = b8b57192; size =       389; name = VIDEO\SNSETRDE.TRS
+    file[]: crc = a39aebc9; size =   1701052; name = VIDEO\TOKCRGO.SAN
+    file[]: crc = ccf8e1e8; size =       646; name = VIDEO\TOKCRGO.TRS
+    file[]: crc = d5e745be; size =    131366; name = VIDEO\WEREINIT.SAN
+    file[]: crc = 7d39f234; size =       529; name = VIDEO\WEREINIT.TRS
+    file[]: crc = d96ad5cd; size =    730738; name = VIDEO\WHIP_PAN.SAN
+    file[]: crc = 99e4c4e6; size =       224; name = VIDEO\WHIP_PAN.TRS
+end
+
+//
+// French (Windows)
+//
+game[pc-fr-win]:
+    name = French (Windows)
+    imports = pc-fr, win32-base
+    file[]: crc = c6db2fd7; size =    446464; name = Full Throttle.exe; replace = FT.EXE
+end
+
+//
+// German
+//
+game[pc-de]:
+    name = German
+    imports = pc-en-950430
+    file[]: crc = 02c6c3ee; size =    492549; name = FT.EXE
+    file[]: crc = f8d3d2b7; size =     19762; name = FT.LA0
+    file[]: crc = 320b3880; size = 156085600; name = FT.LA1
+    file[]: crc = df8f364a; size =    888189; name = IMUSE.EXE
+    file[]: crc = 3609faa5; size =    738488; name = IMUSE.UB
+    file[]: crc = e3f39d30; size = 127433276; name = MONSTER.SOU
+    file[]: crc = b5267e85; size =     39998; name = TITLFNT.NUT
+    file[]: crc = 482ccf72; size =     36804; name = BIGFONT.NUT
+    file[]: crc = 0f243340; size =     23564; name = SMLFONT.NUT
+    file[]: crc = f19d4e60; size =    282675; name = VOLLGAS.EXE; optional = true
+    file[]: crc = bcdae6c7; size =    125407; name = VOLLGAS.UB; optional = true
+    file[]: crc = 98e9399d; size =   1083926; name = DATA\CHASOUT.SAN
+    file[]: crc = f1dd70d1; size =    742262; name = DATA\GETNITRO.SAN
+    file[]: crc = 92e489e8; size =    764418; name = DATA\HITDUST1.SAN
+    file[]: crc = ba7c8cc2; size =    879076; name = DATA\LIMOCRSH.SAN
+    file[]: crc = 827f069b; size =      9913; name = DATA\MINEROAD.TRS
+    file[]: crc = 53e6bfc7; size =   5839698; name = DATA\ROTTOPEN.SAN
+    file[]: crc = 30230bf9; size =     34742; name = DATA\SCUMMFNT.NUT
+    file[]: crc = 891e98f2; size =     26236; name = DATA\TECHFNT.NUT
+    file[]: crc = eb4f9033; size =     43292; name = DATA\TITLFNT.NUT
+    file[]: crc = 2bd5aadc; size =   1158962; name = VIDEO\2009_10.SAN
+    file[]: crc = a14b335d; size =       388; name = VIDEO\2009_10.TRS
+    file[]: crc = f95cbf15; size =    582414; name = VIDEO\ACCIDENT.SAN
+    file[]: crc = 4f30dd84; size =       210; name = VIDEO\ACCIDENT.TRS
+    file[]: crc = ce542ad8; size =   1724262; name = VIDEO\BENHANG.SAN
+    file[]: crc = 694fb559; size =       836; name = VIDEO\BENHANG.TRS
+    file[]: crc = c19c3eed; size =   7853862; name = VIDEO\BOLUSKIL.SAN
+    file[]: crc = c0abe081; size =       881; name = VIDEO\BOLUSKIL.TRS
+    file[]: crc = 14c53864; size =  19833562; name = VIDEO\CREDITS.SAN
+    file[]: crc = 5133eb01; size =      3480; name = VIDEO\CREDITS.TRS
+    file[]: crc = d91ab195; size =   5337902; name = VIDEO\DAZED.SAN
+    file[]: crc = c5195f0d; size =      1643; name = VIDEO\DAZED.TRS
+    file[]: crc = 3ab8d47f; size =   1207888; name = VIDEO\ESCPPLNE.SAN
+    file[]: crc = b45e939d; size =       134; name = VIDEO\ESCPPLNE.TRS
+    file[]: crc = 02dea3d6; size =   1607038; name = VIDEO\FI_14_15.SAN
+    file[]: crc = f7aff0dd; size =       830; name = VIDEO\FI_14_15.TRS
+    file[]: crc = 4fd50eba; size =    283374; name = VIDEO\GOTCHA.SAN
+    file[]: crc = e7089dff; size =       212; name = VIDEO\GOTCHA.TRS
+    file[]: crc = e7b5ecb5; size =  13382128; name = VIDEO\INTROD_8.SAN
+    file[]: crc = 2c86fec2; size =      2691; name = VIDEO\INTROD_8.TRS
+    file[]: crc = 524c9289; size =   1737036; name = VIDEO\KR.SAN
+    file[]: crc = dd8a7f9b; size =   3253708; name = VIDEO\KS_1.SAN
+    file[]: crc = 555544ab; size =       702; name = VIDEO\KS_1.TRS
+    file[]: crc = 84a5f149; size =    249860; name = VIDEO\KS_11.SAN
+    file[]: crc = 8a46783c; size =        81; name = VIDEO\KS_11.TRS
+    file[]: crc = 1f68bf53; size =   6604452; name = VIDEO\KS_111.SAN
+    file[]: crc = f5ee39f8; size =      2123; name = VIDEO\KS_111.TRS
+    file[]: crc = b1581dcc; size =    640554; name = VIDEO\KS_IV.SAN
+    file[]: crc = 7d8145d8; size =       301; name = VIDEO\KS_IV.TRS
+    file[]: crc = 3a242fbc; size =   9439296; name = VIDEO\KS_V.SAN
+    file[]: crc = 1566ca36; size =      2606; name = VIDEO\KS_V.TRS
+    file[]: crc = 9376940e; size =    974058; name = VIDEO\MOEJECT.SAN
+    file[]: crc = f5ff8093; size =       193; name = VIDEO\MOEJECT.TRS
+    file[]: crc = 09250bf3; size =   3551526; name = VIDEO\MWC.SAN
+    file[]: crc = 11f25dd1; size =       206; name = VIDEO\MWC.TRS
+    file[]: crc = 90971d93; size =    515910; name = VIDEO\NAMES_MO.SAN
+    file[]: crc = e6ecef0a; size =       210; name = VIDEO\NAMES_MO.TRS
+    file[]: crc = 732f7ca2; size =  20625398; name = VIDEO\OM.SAN
+    file[]: crc = 6d2198d7; size =      1348; name = VIDEO\OM.TRS
+    file[]: crc = e2e96f4e; size =   3982104; name = VIDEO\REALRIDE.SAN
+    file[]: crc = 02174b7d; size =       253; name = VIDEO\REALRIDE.TRS
+    file[]: crc = b78831e4; size =    318212; name = VIDEO\RIPBROW.SAN
+    file[]: crc = 3ec3e2bc; size =       523; name = VIDEO\RIPBROW.TRS
+    file[]: crc = 6314da68; size =    769674; name = VIDEO\RIP_KILL.SAN
+    file[]: crc = 2f4f77b8; size =        73; name = VIDEO\RIP_KILL.TRS
+    file[]: crc = 0c689deb; size =   1371768; name = VIDEO\SCRAPBOT.SAN
+    file[]: crc = 69530a69; size =       102; name = VIDEO\SCRAPBOT.TRS
+    file[]: crc = 2d7d53a8; size =    217774; name = VIDEO\SEEN_RIP.SAN
+    file[]: crc = 3ec3e2bc; size =       523; name = VIDEO\SEEN_RIP.TRS
+    file[]: crc = 87ecead7; size =    692938; name = VIDEO\SHEFALLS.SAN
+    file[]: crc = 8f4f7eab; size =       838; name = VIDEO\SHEFALLS.TRS
+    file[]: crc = f7aff0dd; size =       830; name = VIDEO\SHOWUP1.TRS
+    file[]: crc = 77e04d59; size =    532244; name = VIDEO\SNAPFOTO.SAN
+    file[]: crc = e7089dff; size =       212; name = VIDEO\SNAPFOTO.TRS
+    file[]: crc = 4017d6ac; size =   1895176; name = VIDEO\SNSETRDE.SAN
+    file[]: crc = 8f4f7eab; size =       838; name = VIDEO\SNSETRDE.TRS
+    file[]: crc = 16f84107; size =   1797412; name = VIDEO\TOKCRGO.SAN
+    file[]: crc = c570a0a4; size =       662; name = VIDEO\TOKCRGO.TRS
+    file[]: crc = f9c900ad; size =    141196; name = VIDEO\WEREINIT.SAN
+    file[]: crc = 5949ead9; size =       525; name = VIDEO\WEREINIT.TRS
+    file[]: crc = 0072495f; size =    741030; name = VIDEO\WHIP_PAN.SAN
+    file[]: crc = 545369d3; size =       236; name = VIDEO\WHIP_PAN.TRS
+end
+
+//
+// German (Windows)
+//
+game[pc-de-win]:
+    name = German (Windows)
+    imports = pc-de, win32-base
+    file[]: crc = c6db2fd7; size =    446464; name = Full Throttle.exe; replace = FT.EXE
+end
+
+//
+// Italian
+//
+game[pc-it]:
+    name = Italian
+    imports = pc-en-950430
+    file[]: crc = 02c6c3ee; size =    492549; name = FT.EXE
+    file[]: crc = 4d08a3e4; size =     19707; name = FT.LA0
+    file[]: crc = 2b60f157; size = 155672400; name = FT.LA1
+    file[]: crc = 7a778bed; size =   1142553; name = IMUSE.EXE
+    file[]: crc = 96e6453c; size =    701391; name = IMUSE.UB
+    file[]: crc = 8570a19a; size =     45887; name = LEC.TRS
+    file[]: crc = 2d308c0b; size =  99332920; name = MONSTER.SOU
+    file[]: crc = f40d030d; size =    278059; name = THROTTLE.EXE; optional = true
+    file[]: crc = 065a1c1f; size =    120791; name = THROTTLE.UB; optional = true
+    file[]: crc = b5267e85; size =     39998; name = TITLFNT.NUT
+    file[]: crc = 482ccf72; size =     36804; name = BIGFONT.NUT
+    file[]: crc = 0f243340; size =     23564; name = SMLFONT.NUT
+    file[]: crc = 74b17f3d; size =   1077130; name = DATA\CHASOUT.SAN
+    file[]: crc = 10062a86; size =    722228; name = DATA\GETNITRO.SAN
+    file[]: crc = c101a75d; size =    750938; name = DATA\HITDUST1.SAN
+    file[]: crc = 82a6d661; size =    869322; name = DATA\LIMOCRSH.SAN
+    file[]: crc = 78576967; size =      9582; name = DATA\MINEROAD.TRS
+    file[]: crc = ddaf78c8; size =   5813926; name = DATA\ROTTOPEN.SAN
+    file[]: crc = 30230bf9; size =     34742; name = DATA\SCUMMFNT.NUT
+    file[]: crc = 891e98f2; size =     26236; name = DATA\TECHFNT.NUT
+    file[]: crc = eb4f9033; size =     43292; name = DATA\TITLFNT.NUT
+    file[]: crc = afb28f26; size =   1145494; name = VIDEO\2009_10.SAN
+    file[]: crc = dea00f76; size =       352; name = VIDEO\2009_10.TRS
+    file[]: crc = 17ea6177; size =    570722; name = VIDEO\ACCIDENT.SAN
+    file[]: crc = af19c54e; size =       203; name = VIDEO\ACCIDENT.TRS
+    file[]: crc = d343e1bf; size =   1712382; name = VIDEO\BENHANG.SAN
+    file[]: crc = 9fd52e59; size =       738; name = VIDEO\BENHANG.TRS
+    file[]: crc = 20da523f; size =   7770830; name = VIDEO\BOLUSKIL.SAN
+    file[]: crc = e3745ba7; size =       841; name = VIDEO\BOLUSKIL.TRS
+    file[]: crc = 7dffb0bd; size =  19871992; name = VIDEO\CREDITS.SAN
+    file[]: crc = c31483dd; size =      3464; name = VIDEO\CREDITS.TRS
+    file[]: crc = 44876490; size =   5469042; name = VIDEO\DAZED.SAN
+    file[]: crc = fdbdc505; size =      1580; name = VIDEO\DAZED.TRS
+    file[]: crc = 4139f939; size =   1211452; name = VIDEO\ESCPPLNE.SAN
+    file[]: crc = 9079737e; size =       132; name = VIDEO\ESCPPLNE.TRS
+    file[]: crc = 643a352e; size =   1613408; name = VIDEO\FI_14_15.SAN
+    file[]: crc = 9fd52e59; size =       738; name = VIDEO\FI_14_15.TRS
+    file[]: crc = 888b8c1c; size =    274744; name = VIDEO\GOTCHA.SAN
+    file[]: crc = 8a96578d; size =       211; name = VIDEO\GOTCHA.TRS
+    file[]: crc = ce9dc327; size =  13258942; name = VIDEO\INTROD_8.SAN
+    file[]: crc = 93cd4cd6; size =      2451; name = VIDEO\INTROD_8.TRS
+    file[]: crc = d28e378f; size =   1823132; name = VIDEO\KR.SAN
+    file[]: crc = 9ccfcf99; size =   3217064; name = VIDEO\KS_1.SAN
+    file[]: crc = c2c38745; size =       672; name = VIDEO\KS_1.TRS
+    file[]: crc = e50ce20d; size =    249180; name = VIDEO\KS_11.SAN
+    file[]: crc = 0ec5800c; size =        80; name = VIDEO\KS_11.TRS
+    file[]: crc = aef4c75f; size =   6498190; name = VIDEO\KS_111.SAN
+    file[]: crc = 1e301757; size =      1949; name = VIDEO\KS_111.TRS
+    file[]: crc = 61018eb7; size =    594494; name = VIDEO\KS_IV.SAN
+    file[]: crc = 85199193; size =       279; name = VIDEO\KS_IV.TRS
+    file[]: crc = d26207e8; size =   9273626; name = VIDEO\KS_V.SAN
+    file[]: crc = 98c27b14; size =      2406; name = VIDEO\KS_V.TRS
+    file[]: crc = 7311d53a; size =    991144; name = VIDEO\MOEJECT.SAN
+    file[]: crc = 23c82ac0; size =       195; name = VIDEO\MOEJECT.TRS
+    file[]: crc = 5346a955; size =   3420550; name = VIDEO\MWC.SAN
+    file[]: crc = 1e07c43e; size =       200; name = VIDEO\MWC.TRS
+    file[]: crc = d1be75c2; size =    496810; name = VIDEO\NAMES_MO.SAN
+    file[]: crc = d148eab2; size =       189; name = VIDEO\NAMES_MO.TRS
+    file[]: crc = aa2a8e72; size =  20520910; name = VIDEO\OM.SAN
+    file[]: crc = f6d76b3a; size =      1304; name = VIDEO\OM.TRS
+    file[]: crc = 28574686; size =   3512654; name = VIDEO\REALRIDE.SAN
+    file[]: crc = 190fd675; size =       232; name = VIDEO\REALRIDE.TRS
+    file[]: crc = ce066e08; size =    273660; name = VIDEO\RIPBROW.SAN
+    file[]: crc = d62bdc4e; size =       493; name = VIDEO\RIPBROW.TRS
+    file[]: crc = e82a9239; size =    764004; name = VIDEO\RIP_KILL.SAN
+    file[]: crc = ee0698dd; size =        81; name = VIDEO\RIP_KILL.TRS
+    file[]: crc = 98cda984; size =   1355446; name = VIDEO\SCRAPBOT.SAN
+    file[]: crc = d9fd1f4a; size =        94; name = VIDEO\SCRAPBOT.TRS
+    file[]: crc = e5e52821; size =    197620; name = VIDEO\SEEN_RIP.SAN
+    file[]: crc = d62bdc4e; size =       493; name = VIDEO\SEEN_RIP.TRS
+    file[]: crc = 5393516f; size =    683372; name = VIDEO\SHEFALLS.SAN
+    file[]: crc = 9fd52e59; size =       738; name = VIDEO\SHEFALLS.TRS
+    file[]: crc = 9fd52e59; size =       738; name = VIDEO\SHOWUP1.TRS
+    file[]: crc = 38ac0ce1; size =    520262; name = VIDEO\SNAPFOTO.SAN
+    file[]: crc = a4ad4a4e; size =       211; name = VIDEO\SNAPFOTO.TRS
+    file[]: crc = 4f36e0e8; size =   1753612; name = VIDEO\SNSETRDE.SAN
+    file[]: crc = 9fd52e59; size =       738; name = VIDEO\SNSETRDE.TRS
+    file[]: crc = 1517f50f; size =   1738170; name = VIDEO\TOKCRGO.SAN
+    file[]: crc = e5f83a6c; size =       613; name = VIDEO\TOKCRGO.TRS
+    file[]: crc = 3215772e; size =    129200; name = VIDEO\WEREINIT.SAN
+    file[]: crc = d62bdc4e; size =       493; name = VIDEO\WEREINIT.TRS
+    file[]: crc = b9f3f23d; size =    748808; name = VIDEO\WHIP_PAN.SAN
+    file[]: crc = f162d857; size =       203; name = VIDEO\WHIP_PAN.TRS
+end
+
+//
+// Italian (Windows)
+//
+game[pc-it-win]:
+    name = Italian (Windows)
+    imports = pc-it, win32-base
+    file[]: crc = c6db2fd7; size =    446464; name = Full Throttle.exe; replace = FT.EXE
+end
+
+//
+// Spanish
+//
+game[pc-es]:
+    name = Spanish
+    imports = pc-en-950430
+    file[]: crc = 02c6c3ee; size =    492549; name = FT.EXE
+    file[]: crc = 73dffffb; size =     19727; name = FT.LA0
+    file[]: crc = b7d7cd35; size = 156040097; name = FT.LA1
+    file[]: crc = cfbcbea3; size =    893206; name = IMUSE.EXE
+    file[]: crc = f2dc54d2; size =    705857; name = IMUSE.UB
+    file[]: crc = 8d44e996; size =     49205; name = LEC.TRS
+    file[]: crc = 56fd5189; size =    282719; name = THROTTLE.EXE; optional = true
+    file[]: crc = 7f668106; size =    125451; name = THROTTLE.UB; optional = true
+    file[]: crc = b5267e85; size =     39998; name = TITLFNT.NUT
+    file[]: crc = 482ccf72; size =     36804; name = BIGFONT.NUT
+    file[]: crc = 0f243340; size =     23564; name = SMLFONT.NUT
+    file[]: crc = 5dad16ea; size =      9488; name = DATA\MINEROAD.TRS
+    file[]: crc = 30230bf9; size =     34742; name = DATA\SCUMMFNT.NUT
+    file[]: crc = 891e98f2; size =     26236; name = DATA\TECHFNT.NUT
+    file[]: crc = eb4f9033; size =     43292; name = DATA\TITLFNT.NUT
+    file[]: crc = 88b5c546; size =       314; name = VIDEO\2009_10.TRS
+    file[]: crc = 1eb1c288; size =       195; name = VIDEO\ACCIDENT.TRS
+    file[]: crc = ae7a2653; size =       748; name = VIDEO\BENHANG.TRS
+    file[]: crc = effae3c3; size =       827; name = VIDEO\BOLUSKIL.TRS
+    file[]: crc = 91ea85b1; size =  19553990; name = VIDEO\CREDITS.SAN
+    file[]: crc = 1876df06; size =      3497; name = VIDEO\CREDITS.TRS
+    file[]: crc = 3b5da295; size =      1579; name = VIDEO\DAZED.TRS
+    file[]: crc = 6a2cfbb6; size =       131; name = VIDEO\ESCPPLNE.TRS
+    file[]: crc = 0d50481c; size =       746; name = VIDEO\FI_14_15.TRS
+    file[]: crc = 19a68d87; size =       195; name = VIDEO\GOTCHA.TRS
+    file[]: crc = 25a7b509; size =      2394; name = VIDEO\INTROD_8.TRS
+    file[]: crc = 56d69165; size =       674; name = VIDEO\KS_1.TRS
+    file[]: crc = 81229f98; size =        79; name = VIDEO\KS_11.TRS
+    file[]: crc = eb619b79; size =      1939; name = VIDEO\KS_111.TRS
+    file[]: crc = 72460511; size =       290; name = VIDEO\KS_IV.TRS
+    file[]: crc = 8807a1f2; size =      2409; name = VIDEO\KS_V.TRS
+    file[]: crc = d765c539; size =       216; name = VIDEO\MOEJECT.TRS
+    file[]: crc = f9c47d30; size =       204; name = VIDEO\MWC.TRS
+    file[]: crc = 6217ae98; size =       181; name = VIDEO\NAMES_MO.TRS
+    file[]: crc = 6f7328bb; size =      1331; name = VIDEO\OM.TRS
+    file[]: crc = 019eef8e; size =       247; name = VIDEO\REALRIDE.TRS
+    file[]: crc = bf8aa560; size =       486; name = VIDEO\RIPBROW.TRS
+    file[]: crc = 29c645a7; size =        68; name = VIDEO\RIP_KILL.TRS
+    file[]: crc = b7d8e9cb; size =        99; name = VIDEO\SCRAPBOT.TRS
+    file[]: crc = bf8aa560; size =       486; name = VIDEO\SEEN_RIP.TRS
+    file[]: crc = ae7a2653; size =       748; name = VIDEO\SHEFALLS.TRS
+    file[]: crc = ae7a2653; size =       748; name = VIDEO\SHOWUP1.TRS
+    file[]: crc = 19a68d87; size =       195; name = VIDEO\SNAPFOTO.TRS
+    file[]: crc = ae7a2653; size =       748; name = VIDEO\SNSETRDE.TRS
+    file[]: crc = 6aeaaaef; size =       659; name = VIDEO\TOKCRGO.TRS
+    file[]: crc = bf8aa560; size =       486; name = VIDEO\WEREINIT.TRS
+    file[]: crc = fa594e1b; size =       211; name = VIDEO\WHIP_PAN.TRS
+end
+
+//
+// Spanish (Windows)
+//
+game[pc-es-win]:
+    name = Spanish (Windows)
+    imports = pc-es, win32-base
+    file[]: crc = ff829487; size =    446464; name = Full Throttle.exe; replace = FT.EXE
+end
+
+//
+// Portuguese (Brazil)
+//
+game[pc-pt]:
+    name = Portuguese (Brazil)
+    imports = pc-en-950430
+    file[]: crc = b52f3561; size =    491977; name = FT.EXE
+    file[]: crc = 1958694d; size =     19727; name = FT.LA0
+    file[]: crc = edb851cf; size = 156051956; name = FT.LA1
+    file[]: crc = 283824f1; size =    918546; name = IMUSE.EXE
+    file[]: crc = fb0ab6f8; size =    703262; name = IMUSE.UB
+    file[]: crc = eda09697; size =     50425; name = LEC.TRS
+    file[]: crc = e003baff; size =    282667; name = THROTTLE.EXE
+    file[]: crc = 885b5b6c; size =    125399; name = THROTTLE.UB
+    file[]: crc = b5267e85; size =     39998; name = TITLFNT.NUT
+    file[]: crc = 482ccf72; size =     36804; name = BIGFONT.NUT
+    file[]: crc = 0f243340; size =     23564; name = SMLFONT.NUT
+    file[]: crc = 1a09ca77; size =      9906; name = DATA\MINEROAD.TRS
+    file[]: crc = 30230bf9; size =     34742; name = DATA\SCUMMFNT.NUT
+    file[]: crc = 891e98f2; size =     26236; name = DATA\TECHFNT.NUT
+    file[]: crc = eb4f9033; size =     43292; name = DATA\TITLFNT.NUT
+    file[]: crc = c13580be; size =       373; name = VIDEO\2009_10.TRS
+    file[]: crc = 88b314ec; size =       203; name = VIDEO\ACCIDENT.TRS
+    file[]: crc = d9a7ddfe; size =       807; name = VIDEO\BENHANG.TRS
+    file[]: crc = 8094c2d9; size =       842; name = VIDEO\BOLUSKIL.TRS
+    file[]: crc = 1a512445; size =  19553990; name = VIDEO\CREDITS.SAN
+    file[]: crc = eef70236; size =      3561; name = VIDEO\CREDITS.TRS
+    file[]: crc = 15ed1f18; size =      1609; name = VIDEO\DAZED.TRS
+    file[]: crc = 08609829; size =       132; name = VIDEO\ESCPPLNE.TRS
+    file[]: crc = 6149da26; size =       814; name = VIDEO\FI_14_15.TRS
+    file[]: crc = 18ce7d31; size =       201; name = VIDEO\GOTCHA.TRS
+    file[]: crc = 1923c4dd; size =      2554; name = VIDEO\INTROD_8.TRS
+    file[]: crc = 366b6736; size =       653; name = VIDEO\KS_1.TRS
+    file[]: crc = 06aa1fe0; size =        76; name = VIDEO\KS_11.TRS
+    file[]: crc = ee7b399b; size =      2045; name = VIDEO\KS_111.TRS
+    file[]: crc = 56e77bf1; size =       295; name = VIDEO\KS_IV.TRS
+    file[]: crc = dac2eb24; size =      2459; name = VIDEO\KS_V.TRS
+    file[]: crc = 0cd8cf6d; size =       222; name = VIDEO\MOEJECT.TRS
+    file[]: crc = 9f50444a; size =       200; name = VIDEO\MWC.TRS
+    file[]: crc = 8c1a27d4; size =       183; name = VIDEO\NAMES_MO.TRS
+    file[]: crc = 0ecd9943; size =      1390; name = VIDEO\OM.TRS
+    file[]: crc = a5ba818a; size =       260; name = VIDEO\REALRIDE.TRS
+    file[]: crc = 4774ca04; size =       511; name = VIDEO\RIPBROW.TRS
+    file[]: crc = bd3a74e6; size =        69; name = VIDEO\RIP_KILL.TRS
+    file[]: crc = 5d7cc494; size =        98; name = VIDEO\SCRAPBOT.TRS
+    file[]: crc = 4774ca04; size =       511; name = VIDEO\SEEN_RIP.TRS
+    file[]: crc = 26416a71; size =       813; name = VIDEO\SHEFALLS.TRS
+    file[]: crc = 26416a71; size =       813; name = VIDEO\SHOWUP1.TRS
+    file[]: crc = 18ce7d31; size =       201; name = VIDEO\SNAPFOTO.TRS
+    file[]: crc = d9a7ddfe; size =       807; name = VIDEO\SNSETRDE.TRS
+    file[]: crc = 3f3d629a; size =       663; name = VIDEO\TOKCRGO.TRS
+    file[]: crc = d2ebc112; size =       510; name = VIDEO\WEREINIT.TRS
+    file[]: crc = c61cf45b; size =       226; name = VIDEO\WHIP_PAN.TRS
+end
+
+//
+// English Demo (iMUSE 1994-12-16A)
+// This version of iMUSE has the text "WORSHIP SATAN" in it(!)
+//
+// Sources:
+//   Redump: Chrysler Plymouth New Car Buyer's Guide CD-ROM (USA) (1994-12-28)
+//   Redump: LucasArts Bonus CD (Belgium, Netherlands)
+//   Redump: Softgold Presents - LucasArts Top Adventures CD-ROM Edition (Germany)
+//   Redump: Star Wars - Dark Forces (France) (Rerelease)
+//   Redump: Star Wars - Dark Forces (Germany) (Rev 1)
+//   Redump: Star Wars - Dark Forces (Italy) (Rerelease)
+//   Redump: Star Wars - Dark Forces (Netherlands) (Alt)
+//   Redump: Star Wars - Dark Forces (Netherlands)
+//   Redump: Star Wars - Dark Forces (USA, Europe) (Alt)
+//   Redump: Star Wars - Dark Forces (USA, Europe)
+//   Redump: Star Wars - Dark Forces (USA) (Alt)
+//   Archive.org: Joystick French December 1996, Blue CD, https://archive.org/details/bluecd_202509
+//
+demo[pc-demo-imuse941216a-en]:
+    name = English Demo (iMUSE 1994-12-16A)
+    anchorfile = FT.000
+    file[]: crc = 75c53971; size =    376089; name = FT.EXE
+    file[]: crc = 95d35b4d; size =    254556; name = DOS4GW.EXE // 1.95
+    file[]: crc = fc6b4ed5; size =    425380; name = IMUSE.EXE  //  425380 1994-12-16 07:19:22 IMUSE.EXE
+    file[]: crc = 5a4b7e9a; size =      7885; name = FT.000
+    file[]: crc = b93903c9; size =  50371781; name = FT.001
+    file[]: crc = 0d237ff4; size =  15814987; name = MONSTER.SOU
+    file[]: crc = a560ef10; size =    160544; name = DATA\BENBIKE.NUT
+    file[]: crc = c7bd206f; size =    432530; name = DATA\BENCRSHE.SAN
+    file[]: crc = 44be3f85; size =    386766; name = DATA\ENDCRSHR.SAN
+    file[]: crc = 98846542; size =     10410; name = DATA\HARLREV.SAD
+    file[]: crc = 42e2dad8; size =      9410; name = DATA\ICONS.NUT
+    file[]: crc = 1d81ec9d; size =      4496; name = DATA\ICONS2.NUT
+    file[]: crc = 20365118; size =     11048; name = DATA\LASER2.SAD
+    file[]: crc = b21de72f; size =    162786; name = DATA\LIFTBORD.SAN
+    file[]: crc = 9f4fef1f; size =    222506; name = DATA\LIFTCHAY.SAN
+    file[]: crc = 9e1581b1; size =    195038; name = DATA\LIFTGOG.SAN
+    file[]: crc = e0dd6d78; size =    433898; name = DATA\LIFTMACE.SAN
+    file[]: crc = 44ee39cf; size =    179366; name = DATA\LIFTSAW.SAN
+    file[]: crc = 1b1bfab0; size =  12740472; name = DATA\MINEDRIV.SAN
+    file[]: crc = cf6b4544; size =    218250; name = DATA\MINEEXIT.SAN
+    file[]: crc = c7d9c0bd; size =  14163978; name = DATA\MINEFITE.SAN
+    file[]: crc = e83bea2b; size =       824; name = DATA\ROADRASH.NUT
+    file[]: crc = 4667d645; size =       824; name = DATA\ROADRSH2.NUT
+    file[]: crc = 87242dc9; size =     20180; name = DATA\SCUMMFNT.NUT
+    file[]: crc = ede74efe; size =       384; name = DATA\SMUSHCUT.TXT
+    file[]: crc = aaed2b7d; size =    655320; name = DATA\TOMINE.SAN
+    file[]: crc = 5ca92b1b; size =   4308686; name = DATA\TORANCH.SAN
+    file[]: crc = f2d012bb; size =   4310962; name = DATA\TOVISTA.SAN
+    file[]: crc = 4536d565; size =    355286; name = VIDEO\BARKDOG.NUT
+    file[]: crc = dcfec751; size =    227510; name = VIDEO\BARKDOG.SAN
+    file[]: crc = 5f7af85e; size =     85822; name = VIDEO\BED.NUT
+    file[]: crc = f626d402; size =    345420; name = VIDEO\BIG-LIMO.NUT
+    file[]: crc = d51a9537; size =    102096; name = VIDEO\BIGFOOT.NUT
+    file[]: crc = 7f249e4b; size =   2707494; name = VIDEO\BIKESWAR.NUT
+    file[]: crc = eef376db; size =       798; name = VIDEO\BLACKFRM.NUT
+    file[]: crc = 2fee7b55; size =     36904; name = VIDEO\BLINK.NUT
+    file[]: crc = 623d74d2; size =     38266; name = VIDEO\BLINK2.NUT
+    file[]: crc = 06ba8a42; size =     41946; name = VIDEO\BLINK3.NUT
+    file[]: crc = 8772eea1; size =    580526; name = VIDEO\BURSTDOG.NUT
+    file[]: crc = e3b1ad09; size =    580526; name = VIDEO\BURSTDOG.SAN
+    file[]: crc = c29f94c3; size =   4426602; name = VIDEO\CATCHUP.NUT
+    file[]: crc = c9b779a5; size =   2469700; name = VIDEO\CAVECHAS.SAN
+    file[]: crc = 1bce241d; size =   1576602; name = VIDEO\CAVECRSH.SAN
+    file[]: crc = 795e9c00; size =    574730; name = VIDEO\CAVETUNL.SAN
+    file[]: crc = ba62a3ca; size =     98600; name = VIDEO\CRASH.NUT
+    file[]: crc = a4554e41; size =    583454; name = VIDEO\CVRAMP.SAN
+    file[]: crc = d871ab91; size =  12136642; name = VIDEO\DEMO-PTA.SAN
+    file[]: crc = 2111f41d; size =   5899348; name = VIDEO\DEMO-PTB.SAN
+    file[]: crc = cd695ba2; size =    572394; name = VIDEO\DEMOGOGG.SAN
+    file[]: crc = ff935ffa; size =     80946; name = VIDEO\DODGE.NUT
+    file[]: crc = 19dbe129; size =    298490; name = VIDEO\FACE-6.NUT
+    file[]: crc = 3d4b27c4; size =    238448; name = VIDEO\FANSTOP.NUT
+    file[]: crc = 533a37ac; size =   3368626; name = VIDEO\FINSUSHI.SAN
+    file[]: crc = a809e10a; size =    210464; name = VIDEO\FIRE.NUT
+    file[]: crc = 8d690b86; size =     58252; name = VIDEO\FISHGOGG.NUT
+    file[]: crc = 8aacefa0; size =    293020; name = VIDEO\FOCUS.NUT
+    file[]: crc = 9ce2a305; size =    483572; name = VIDEO\FREAKFIR.NUT
+    file[]: crc = 1906842e; size =     91376; name = VIDEO\FREAKOUT.NUT
+    file[]: crc = 8fc3077c; size =   3479486; name = VIDEO\FTDEMO.NUT
+    file[]: crc = 74adba8f; size =    175436; name = VIDEO\FUCUS-5.NUT
+    file[]: crc = 753d9356; size =     12634; name = VIDEO\GOGGLES.NUT
+    file[]: crc = 6001a035; size =     34454; name = VIDEO\HI-SIGN.NUT
+    file[]: crc = fe2ac6a0; size =    109680; name = VIDEO\INTO-FAN.NUT
+    file[]: crc = 6a81f033; size =   4101350; name = VIDEO\INTROLIP.SAN
+    file[]: crc = df06ea64; size =   4324612; name = VIDEO\JUMPGORG.SAN
+    file[]: crc = 39ca671c; size =    359348; name = VIDEO\KICK-IT.NUT
+    file[]: crc = c8d4de61; size =     95862; name = VIDEO\KICK-OFF.NUT
+    file[]: crc = 8051420a; size =    473986; name = VIDEO\LIMOBY.SAN
+    file[]: crc = b71b9fe0; size =   1032028; name = VIDEO\LIMOPAN.NUT
+    file[]: crc = e1dd86d8; size =    443248; name = VIDEO\LIMOROAR.NUT
+    file[]: crc = d7dbb119; size =      9500; name = VIDEO\MO-TOAST.NUT
+    file[]: crc = 8639b871; size =    297992; name = VIDEO\MOREACH.NUT
+    file[]: crc = 8b39509f; size =   4765708; name = VIDEO\OM-SUSHI.SAN
+    file[]: crc = 8937d52f; size =     76522; name = VIDEO\PEELOUT.NUT
+    file[]: crc = 009e1323; size =    929958; name = VIDEO\REACHFAL.SAN
+    file[]: crc = bef1148f; size =     53042; name = VIDEO\REV.NUT
+    file[]: crc = fa96bf5d; size =     67980; name = VIDEO\RIDEAWAY.NUT
+    file[]: crc = bc3348ee; size =   2273010; name = VIDEO\RIDEOUT.SAN
+    file[]: crc = d45dbd21; size =   2243250; name = VIDEO\RIDING.NUT
+    file[]: crc = e0eae099; size =    270760; name = VIDEO\RIPSHIFT.NUT
+    file[]: crc = 2b1442e5; size =     29874; name = VIDEO\SQUINT.NUT
+    file[]: crc = fce471a5; size =    108500; name = VIDEO\STRUGGLE.NUT
+    file[]: crc = c5558f8d; size =   1298506; name = VIDEO\TAKEOFF.SAN
+    file[]: crc = 57e490b2; size =     78342; name = VIDEO\TEST.SAN
+    file[]: crc = 261b2649; size =    267614; name = VIDEO\TRUKDUST.NUT
+    file[]: crc = 330d3e6d; size =   1368278; name = VIDEO\VISION.NUT
+    file[]: crc = 1a1c7893; size =   1193632; name = VIDEO\VISION.SAN
+    file[]: crc = 8bbdc042; size =    115248; name = VIDEO\WHAMMO.NUT
+end
+
+//
+// English Demo (iMUSE 1994-12-16B)
+// This version of iMUSE is identical to the previous one but "WORSHIP SATAN" has been replaced with spaces
+// This version of FT.001 has the words "crap" and "shit"
+//
+// Sources:
+//   Archive.org: Dark Forces Korean, https://archive.org/details/star-wars-dark-forces-korean
+//
+demo[pc-demo-imuse941216b-en]:
+    name = English Demo (iMUSE 1994-12-16B)
+    imports = pc-demo-imuse941216a-en
+    file[]: crc = 6200e19e; size =    425380; name = IMUSE.EXE         //  425380 1994-12-16 02:19:22 IMUSE.EXE
+end
+
+//
+// English Demo (iMUSE 1994-12-16C)
+// This version of iMUSE is identical to the previous one
+// This version of FT.001 has "crap" replaced with "stuf", and "shit" replaced with "stuf"
+//
+// Sources:
+//   Redump: Star Wars - Dark Forces (USA) (Rerelease) (19970831)
+//   Redump: Star Wars - Dark Forces (USA) (Rerelease) (19980519)
+//   Redump: Star Wars - Dark Forces (USA) (Rev 1)
+//
+demo[pc-demo-imuse941216c-en]:
+    name = English Demo (iMUSE 1994-12-16C)
+    imports = pc-demo-imuse941216b-en
+    file[]: crc = c9003b75; size =  50371781; name = FT.001
+end
+
+//
+// English Demo (iMUSE 1994-12-16D)
+// This version is the same as the "A" version but has files with hyphens renamed to have underscores instead
+// Which means FT.001 which references the files also has changed
+//
+// Sources:
+//   Archive.org: PCGAMER Disc 5 April 1995, https://archive.org/details/full-throttle-demo-pcgamer-disc-5-april-1995
+//
+demo[pc-demo-imuse941216d-en]:
+    name = English Demo (iMUSE 1994-12-16D)
+    imports = pc-demo-imuse941216a-en
+    file[]: crc = fa2be6e6; size =  50371781; name = FT.001
+    file[]: crc = f626d402; size =    345420; name = VIDEO\BIG_LIMO.NUT; replace = VIDEO\BIG-LIMO.NUT
+    file[]: crc = d871ab91; size =  12136642; name = VIDEO\DEMO_PTA.SAN; replace = VIDEO\DEMO-PTA.SAN
+    file[]: crc = 2111f41d; size =   5899348; name = VIDEO\DEMO_PTB.SAN; replace = VIDEO\DEMO-PTB.SAN
+    file[]: crc = 19dbe129; size =    298490; name = VIDEO\FACE_6.NUT; replace = VIDEO\FACE-6.NUT
+    file[]: crc = 74adba8f; size =    175436; name = VIDEO\FUCUS_5.NUT; replace = VIDEO\FUCUS-5.NUT
+    file[]: crc = 6001a035; size =     34454; name = VIDEO\HI_SIGN.NUT; replace = VIDEO\HI-SIGN.NUT
+    file[]: crc = fe2ac6a0; size =    109680; name = VIDEO\INTO_FAN.NUT; replace = VIDEO\INTO-FAN.NUT
+    file[]: crc = 39ca671c; size =    359348; name = VIDEO\KICK_IT.NUT; replace = VIDEO\KICK-IT.NUT
+    file[]: crc = c8d4de61; size =     95862; name = VIDEO\KICK_OFF.NUT; replace = VIDEO\KICK-OFF.NUT
+    file[]: crc = d7dbb119; size =      9500; name = VIDEO\MO_TOAST.NUT; replace = VIDEO\MO-TOAST.NUT
+    file[]: crc = 8b39509f; size =   4765708; name = VIDEO\OM_SUSHI.SAN; replace = VIDEO\OM-SUSHI.SAN
+end
+
+//
+// English Demo (iMUSE 1995-05-31)
+//
+// Sources:
+//   Redump: LucasArts Super Sampler, The (USA)
+//   Archive.org: Chrysler-Plymouth LucasArts Demo CD, https://archive.org/details/chrysler-plymouth-lucasarts-demodisc-1
+//
+demo[pc-demo-imuse950531-en]:
+    name = English Demo (iMUSE 1995-05-31)
+    imports = pc-demo-imuse941216a-en
+    file[]: crc = c0c219a9; size =    530349; name = IMUSE.EXE      //  530349 1995-05-31 17:11:26 IMUSE.EXE
+    file[]: crc = c9003b75; size =  50371781; name = FT.001         // curse word cleanup
+end
+
+//
+// English Demo (iMUSE 1995-06-01)
+//
+// Sources:
+//   Redump: Dig, The - Super Sampler (USA).zip
+//   Archive.org: Chrysler-Plymouth LucasArts Demo CD, https://archive.org/details/chrysler-plymouth-lucasarts-demodisc-1
+//
+demo[pc-demo-imuse950601-en]:
+    name = English Demo (iMUSE 1995-06-01)
+    imports = pc-demo-imuse950531-en
+    file[]: crc = 06ee185b; size =    515006; name = IMUSE.EXE      // 515006 1995-06-01 08:28:10 IMUSE.EXE
+end
+
+//
+// German Demo
+//
+// Sources:
+//   Archive.org: LucasArts DEMO CD, https://archive.org/details/lucasarts-demo-cd
+//
+demo[pc-demo-imuse941216b-de]:
+    name = German Demo
+    imports = pc-demo-imuse950531-en
+    file[]: crc = 6200e19e; size =    425380; name = IMUSE.EXE         //  425380 1994-12-16 02:19:22 IMUSE.EXE
+    file[]: crc = bd283af3; size =  12134308; name = VIDEO\DEMO-PTA.SAN
+    file[]: crc = c68a5aae; size =   6013238; name = VIDEO\DEMO-PTB.SAN
+end
+
+end

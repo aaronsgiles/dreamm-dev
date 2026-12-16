@@ -1,0 +1,35 @@
+charset[indy4]:
+    height = 8
+    char[#]: bits = 28`7c`28`7c`28
+    char[&]: bits = 06`0f`33`79`4d`46`1e`13`01
+    char[,]: bits = 03`06`04
+    char[.]: bits = 06`06
+    char[0]: bits = 38`7c`82`82`82`7c`38
+    char[1]: bits = 10`20`7e`fe
+    char[2]: bits = 02`86`8e`9a`f2`66
+    char[3]: bits = 82`92`92`fe`6c
+    char[4]: bits = 08`18`28`48`fe`fe`08
+    char[5]: bits = e2`e2`a2`b2`9e`cc
+    char[6]: bits = 0c`3e`72`d2`9e`0c
+    char[7]: bits = c0`c0`80`8e`fe`f0`c0
+    char[8]: bits = 6c`fe`92`92`92`fe`6c
+    char[9]: bits = 70`f8`88`8a`8e`fc`70
+    char[a]: bits = 06`1c`34`64`34`1c`06
+    char[c]: bits = 1c`26`42`42`02`02
+    char[d]: bits = 7e`42`42`44`48`30
+    char[e]: bits = 3e`2a`4a`42
+    char[f]: bits = 3e`28`48`40
+    char[g]: bits = 1c`26`42`42`02`0e
+    char[i]: bits = 0e`70
+    char[l]: bits = 0e`72`02`02
+    char[m]: bits = 06`1c`70`18`0c`18`70`1c`06
+    char[n]: bits = 06`78`20`10`08`0e`70
+    char[o]: bits = 18`24`42`42`42`24`18
+    char[p]: bits = 7e`48`48`50`20
+    char[r]: bits = 7e`40`48`54`22
+    char[s]: bits = 20`52`52`54`08
+    char[t]: bits = 20`40`40`7e`40`40`40
+    char[u]: bits = 78`04`02`02`02`04`78
+    char[v]: bits = 20`70`08`04`06`04`08`70`20
+    char[y]: bits = 40`40`20`1e`20`40`40
+end

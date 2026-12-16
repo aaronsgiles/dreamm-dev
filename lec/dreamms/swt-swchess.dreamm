@@ -1,0 +1,1288 @@
+//
+// Star Wars Chess
+//
+desc[swt-swchess]:
+
+name = Star Wars Chess
+icon = swt-swchess.png
+machine = pc
+osenv = dos
+mips = $(MIPS_486DX2_50)
+ramkb = 8192
+fixdivover = true
+TARGETPATH = C:\SWCHESS
+rootpath = $(TARGETPATH)
+launch = $(rootpath)\__LAUNCH.BAT
+audiohw = sb16
+filter = nonlucas, strategy, starwars
+
+//
+// filesystem
+//
+
+// installer needs to be able to write to A:
+mount[]: vpath = C:\;         srcpath = $(ifsdeltapath); writable = true
+mount[]: vpath = $(rootpath); srcpath = ram; writable = true; condition = is_installer() && ("$$(INSTALL_BATCH)" != "")
+mount[]: vpath = $(rootpath); srcpath = $(ifsinstallpath)
+
+//
+// sound configuration
+//
+// adlibgold1000/2000:
+//    swcmid.drv a69ed60d = adlib MIDI
+//    swcdig.drv a68cc6e7 = adlib digital
+//    SOUND
+//    MUSICPARMS 388 7 1 1
+//    DIGITALPARMS 388 7 1 1
+// mt32-adlib:
+//    swcmid.drv e1cf40e1 = MT32 MIDI
+//    swcdig.drv a68cc6e7 = adlib digital
+//    SOUND
+//    MUSICPARMS 330 9 1 1
+//    DIGITALPARMS 388 7 1 1
+// mt32-sbpro:
+//    swcmid.drv e1cf40e1 = MT32 MIDI
+//    swcdig.drv 1e8144df = sbpro digital
+//    SOUND
+//    MUSICPARMS 330 9 1 1
+//    DIGITALPARMS 220 7 1 1
+// mt32-nosound:
+//    swcmid.drv e1cf40e1 = MT32 MIDI
+//    swcdig.drv -- (missing)
+//    SOUND
+//    MUSICPARMS 330 9 1 1
+// nomusic:
+//    swcmid.drv -- (missing)
+//    swcdig.drv -- (missing)
+//    NOSOUND
+// nomusic-sb:
+//    swcmid.drv -- (missing)
+//    swcdig.drv 43430cb8 = sb digital
+//    SOUND
+//    DIGITALPARMS 220 7 1 1
+// pcspeaker:
+//    swcmid.drv ea139815
+//    swcdig.drv -- (missing)
+//    SOUND
+// sb:
+//    swcmid.drv 0b6a2202 = sb MIDI
+//    swcdig.drv 43430cb8 = sb digital
+//    SOUND
+//    MUSICPARMS 220 7 1 1
+//    DIGITALPARMS 220 7 1 1
+// sbopl2:
+//    swcmid.drv 4f100e20 = opl2 MIDI
+//    swcdig.drv 1e8144df = sbpro digital
+//    SOUND
+//    MUSICPARMS 220 7 1 1
+//    DIGITALPARMS 220 7 1 1
+// sbopl3:
+//    swcmid.drv 8a32bcf4 = opl3 MIDI
+//    swcdig.drv 1e8144df = sbpro digital
+//    SOUND
+//    MUSICPARMS 220 7 1 1
+//    DIGITALPARMS 220 7 1 1
+// sbdeluxe:
+//    swcmid.drv 8a32bcf4 = opl3 MIDI
+//    swcdig.drv 1e8144df = sbpro digital
+//    SOUND
+//    MUSICPARMS 220 5 1 1
+//    DIGITALPARMS 220 5 1 1
+// tandy-nosound:
+//    swcmid.drv 9675f75a = tandy MIDI
+//    swcdig.drv -- (missing)
+//    SOUND
+//    MUSICPARMS 220 7 1 1
+//
+
+SOUND_CONFIG = SOUND
+config[sound]:
+    title = Sound Configuration
+    condition = (is_game() || is_demo()) && is_dos()
+    option[nosound]:
+        name = No Sound
+        audiohw = speaker
+        SOUND_CONFIG = NOSOUND
+        priority = 4
+    end
+    option[speaker]:
+        name = $(SPEAKER_NAME)
+        audiohw = speaker
+        MIDPATH = pcspeaker
+        condition = file_exists("$$(rootpath)\\driver\\pcspeaker\\swcmid.drv")
+        priority = 5
+    end
+    option[tandy]:
+        name = $(TAUDIO_NAME)
+        audiohw = speaker
+        machine = tandy
+        MIDPATH = tandy
+//        MUSIC_CONFIG = MUSICPARMS 220 7 1 1
+        condition = file_exists("$$(rootpath)\\driver\\tandy\\swcmid.drv")
+        priority = 6
+    end
+    option[sb]:
+        name = SoundBlaster
+        audiohw = sb16
+        MIDPATH = sb
+        DIGPATH = sb
+        MUSIC_CONFIG = MUSICPARMS 220 7 1 1
+        DIGITAL_CONFIG = DIGITALPARMS 220 7 1 1
+        condition = file_exists("$$(rootpath)\\driver\\sb\\swcmid.drv") && file_exists("$$(rootpath)\\driver\\sb\\swcdig.drv")
+        priority = 8
+    end
+    option[sb2]:
+        name = SoundBlaster OPL2
+        audiohw = sb16
+        MIDPATH = sbopl2
+        DIGPATH = sbpro
+        MUSIC_CONFIG = MUSICPARMS 220 7 1 1
+        DIGITAL_CONFIG = DIGITALPARMS 220 7 1 1
+        condition = file_exists("$$(rootpath)\\driver\\sbopl2\\swcmid.drv") && file_exists("$$(rootpath)\\driver\\sbpro\\swcdig.drv")
+        priority = 9
+    end
+    option[sb16]:
+        name = SoundBlaster OPL3
+        audiohw = sb16
+        MIDPATH = sbopl3
+        DIGPATH = sbpro
+        MUSIC_CONFIG = MUSICPARMS 220 7 1 1
+        DIGITAL_CONFIG = DIGITALPARMS 220 7 1 1
+        condition = file_exists("$$(rootpath)\\driver\\sbopl3\\swcmid.drv") && file_exists("$$(rootpath)\\driver\\sbpro\\swcdig.drv")
+        priority = 10
+    end
+    option[mt32]:
+        name = $(MT32_NAME) + SoundBlaster
+        audiohw = mt32+sb16
+        MIDPATH = mt32
+        DIGPATH = sbpro
+        MUSIC_CONFIG = MUSICPARMS 330 9 1 1
+        DIGITAL_CONFIG = DIGITALPARMS 220 7 1 1
+        condition = file_exists("$$(rootpath)\\driver\\mt32\\swcmid.drv") && file_exists("$$(rootpath)\\driver\\sbpro\\swcdig.drv")
+        priority = 7
+    end
+end
+
+//
+// language configuration
+//
+config[language]:
+    title = Language
+    condition = is_game() || is_demo()
+    option[english]: name = English; LANGUAGE_CONFIG = ENGLISH; LANGUAGE_NUM = 0; priority = 1
+    option[german]:  name = German;  LANGUAGE_CONFIG = GERMAN;  LANGUAGE_NUM = 1
+    option[french]:  name = French;  LANGUAGE_CONFIG = FRENCH;  LANGUAGE_NUM = 2
+    option[spanish]: name = Spanish; LANGUAGE_CONFIG = SPANISH; LANGUAGE_NUM = 3
+    option[japanese]: name = Japanese; LANGUAGE_CONFIG = JAPANESE; LANGUAGE_NUM = 4; condition = file_exists("$$(rootpath)\\RESJPN.DLL"); priority = 2
+end
+
+//
+// board configuration
+//
+config[board]:
+    title = Environment
+    condition = is_game() || is_demo()
+    option[throne]: name = Throne Room; ENV_CONFIG = THRONEROOM; priority = 1
+    option[space]:  name = Space;       ENV_CONFIG = SPACEBOARD
+end
+
+//
+// installation batch
+//
+INSTALL_BATCH = [[[$(CRLF)
+    INSTALL.EXE
+    mkdir $(TARGETPATH)\DRV.1
+    copy $(TARGETPATH)\swc*.drv $(TARGETPATH)\DRV.1\
+    A:
+    INSTALL.EXE
+    mkdir $(TARGETPATH)\DRV.2
+    copy $(TARGETPATH)\swc*.drv $(TARGETPATH)\DRV.2\
+    A:
+    INSTALL.EXE
+    mkdir $(TARGETPATH)\DRV.3
+    copy $(TARGETPATH)\swc*.drv $(TARGETPATH)\DRV.3\
+    A:
+    INSTALL.EXE
+    mkdir $(TARGETPATH)\DRV.4
+    copy $(TARGETPATH)\swc*.drv $(TARGETPATH)\DRV.4\
+    A:
+    INSTALL.EXE
+    mkdir $(TARGETPATH)\DRV.5
+    copy $(TARGETPATH)\swc*.drv $(TARGETPATH)\DRV.5\
+    A:
+    INSTALL.EXE
+    mkdir $(TARGETPATH)\DRV.6
+    copy $(TARGETPATH)\swc*.drv $(TARGETPATH)\DRV.6\
+    A:
+]]]
+
+//
+// launch batch
+//
+LAUNCH_BATCH = [[[$(CRLF)
+    @echo off
+    if "$(MIDPATH)"=="" if exist swcmid.drv del swcmid.drv
+    if not "$(MIDPATH)"=="" if exist driver\$(MIDPATH)\swcmid.drv copy /y driver\$(MIDPATH)\swcmid.drv >nul
+    if "$(DIGPATH)"=="" if exist swcdig.drv del swcdig.drv
+    if not "$(DIGPATH)"=="" if exist driver\$(DIGPATH)\swcdig.drv copy /y driver\$(DIGPATH)\swcdig.drv >nul
+    swc
+]]]
+
+//
+// initialization script for the game
+//
+DOS_CONFIG = [[[$(CRLF)
+    $(SOUND_CONFIG)
+    $(MUSIC_CONFIG)
+    $(DIGITAL_CONFIG)
+    $(LANGUAGE_CONFIG)
+    $(ENV_CONFIG)
+    FASTCPU
+]]]
+script[init]:
+    condition = is_game() || is_demo()
+    code = [[[$(CRLF)
+        // (DOS) make sure we have our launch batch
+        if (is_dos())
+            file_save("$$(rootpath)\\__LAUNCH.BAT", "$$(LAUNCH_BATCH)");
+
+        // (DOS) write the game configuration
+        if (is_dos())
+            file_save("$$(rootpath)\\swchess.cfg", "$$(DOS_CONFIG)");
+
+        // (Windows) write the language config
+        if (is_windows())
+            file_save("C:\\WINDOWS\\SWCMPC.INI", "[language]$$(CRLF)language=$(LANGUAGE_NUM)$$(CRLF)");
+    ]]]
+end
+
+//
+// initialization script for install
+//
+script[init-install]:
+    condition = is_installer()
+    code = [[[$(CRLF)
+        // create dummy ID files for each disk so the installer thinks we've inserted it
+        file_save("$$(rootpath)\\DI2.QPZ", "");
+        file_save("$$(rootpath)\\DI3.QPZ", "");
+        file_save("$$(rootpath)\\DI4.QPZ", "");
+        file_save("$$(rootpath)\\DI5.QPZ", "");
+        file_save("$$(rootpath)\\DI6.QPZ", "");
+        file_save("$$(rootpath)\\DI7.QPZ", "");
+        file_save("$$(rootpath)\\DI8.QPZ", "");
+        file_save("$$(rootpath)\\DI9.QPZ", "");
+        file_save("$$(rootpath)\\DIA.QPZ", "");
+        file_save("$$(rootpath)\\DIB.QPZ", "");
+        file_save("$$(rootpath)\\DIC.QPZ", "");
+        file_save("$$(rootpath)\\DID.QPZ", "");
+        file_save("$$(rootpath)\\DIE.QPZ", "");
+
+        // write our custom install.bat
+        file_save("$$(rootpath)\\_INSTALL.BAT", "$$(INSTALL_BATCH)");
+
+        // let 'er rip
+        func vsync() { system_throttle(false); }
+    ]]]
+end
+
+//
+// autoinstall script
+//
+script[autoinstall]:
+    condition = is_installer()
+    code = [[[$(CRLF)
+        v11 = (strstr("$(installid)", "1.1") != -1);
+        please_insert_region = v11 ? "BAAhS@@j2" : "BAAeu@@hS";
+        func optstring(optnum)
+        {
+            result = "";
+            for (index = 1; index < optnum; index++) result += "`50";
+            return result + "\r";
+        }
+        func install_one(initial, cardnum, subnum)
+        {
+            echo("runit(" + initial + ", " + cardnum + ", " + subnum + ")");
+            wait("int21", 0x07); keyboard_type("\r");                   // Enter for language
+            wait("int21", 0x07); keyboard_type("\r");                   // Enter to begin
+            wait("int21", 0x07); keyboard_type("y");                    // Y for video card
+            wait("int21", 0x07); keyboard_type("\r");                   // Enter for throne room
+            wait("int21", 0x07); keyboard_type("\r");                   // Enter for slow CPU
+            if (v11)
+                { wait("int21", 0x07); keyboard_type("n"); }            // N for uncompressed movies (saves install time)
+            wait("int21", 0x07); keyboard_type(optstring(cardnum));     // Down nx then enter for sound card
+            if (cardnum == 4)
+                { wait("int21", 0x07); keyboard_type(optstring(subnum)); } // Down nx then enter for soundblaster type
+            if (cardnum == 4 || cardnum == 6)
+                { wait("int21", 0x07); keyboard_type("y"); }            // Y for default sound configuration
+            if (cardnum == 6 || cardnum == 7)
+                { wait("int21", 0x07); keyboard_type("\r"); }           // Enter for no sound
+            wait("int21", 0x07); keyboard_type("y");                    // Y for directory ok
+            if (!initial)
+                { wait("int21", 0x07); keyboard_type("y"); }            // Y for reconfigure
+            wait("int21", 0x07); keyboard_type("y");                    // Y for proceed
+            wait("int21", 0x07); sleep(1000);
+            while (strstr(scraper_string(please_insert_region, "system", 0), "Pleaseinsert") != -1)
+                { echo("Pleaseinsert"); keyboard_type(" "); wait("int21", 0x07); sleep(1000); } // Space past disk insert requests
+            keyboard_type(" ");                                         // You can now put away
+            // decompression happens here - must not touch keyboard until done
+            while (strstr(scraper_string("BAAeu@@hS", "system", 0), "andpresstheEnterkeytostarttheprogram") == -1)
+                sleep(100);
+            wait("int21", 0x07); keyboard_type(" ");                    // final keypress
+            sleep(1000);
+        }
+        if (!prop("noautoinstall"))
+        {
+            input_lockout(true);
+            install_one(true,  4, 1);     // SoundBlaster
+            install_one(false, 4, 2);     // SoundBlaster Pro (OPL2)
+            install_one(false, 4, 3);     // SoundBlaster Pro (OPL3)
+            install_one(false, 2, 0);     // Speaker
+            install_one(false, 6, 0);     // Roland
+            install_one(false, 7, 0);     // Tandy
+            input_lockout(false);
+        }
+    ]]]
+end
+
+//
+// fragment for installers
+//
+fragment[installer-base]:
+    rootpath = A:\
+    launch = $(rootpath)\_INSTALL.BAT
+end
+
+//
+// sound drivers
+//
+fragment[drivers]:
+    file[]: crc = ea139815; size =      8352; name = driver\pcspeaker\swcmid.drv; optional = true; exactonly = true
+    file[]: crc = 0b6a2202; size =     14743; name = driver\sb\swcmid.drv; optional = true; exactonly = true
+    file[]: crc = 4f100e20; size =     15153; name = driver\sbopl2\swcmid.drv; optional = true; exactonly = true
+    file[]: crc = 8a32bcf4; size =     16263; name = driver\sbopl3\swcmid.drv; optional = true; exactonly = true
+    file[]: crc = e1cf40e1; size =     10625; name = driver\mt32\swcmid.drv; optional = true; exactonly = true
+    file[]: crc = 9675f75a; size =      8664; name = driver\tandy\swcmid.drv; optional = true; exactonly = true
+    file[]: crc = 43430cb8; size =      4702; name = driver\sb\swcdig.drv; optional = true; exactonly = true
+    file[]: crc = 1e8144df; size =      4917; name = driver\sbpro\swcdig.drv; optional = true; exactonly = true
+end
+
+//
+// World 1.0
+//
+game[pc-1.0]:
+    name = World 1.0
+    anchorfile = swchess.gtl
+    imports = drivers
+    file[]: crc = 86e12104; size =     11879; name = book.dat
+    file[]: crc = a0d9883c; size =       496; name = click.dsf
+    file[]: crc = 1b10b0e8; size =    469883; name = cwtest.vgh
+    file[]: crc = 52a27d1c; size =      6074; name = mobiles.cfg
+    file[]:                                   name = readme.txt
+    file[]: crc = c2829e7a; size =       115; name = resource.lst
+    file[]: crc = 2f04c148; size =       612; name = rotation.cfg
+    file[]: crc = a61b5d2c; size =      4372; name = string.lst
+    file[]: crc = c7a6d714; size =     42846; name = stwpres.dsf
+    file[]: crc = 68011f20; size =    323584; name = swc.exe
+    file[]: crc = 6c318683; size =      5248; name = swchess.gtl
+    file[]: crc = 7c3bb949; size =     19159; name = CAPTURES\ARC1.DSF
+    file[]: crc = 03d5cc6e; size =     19016; name = CAPTURES\ARC2.DSF
+    file[]: crc = 326af46b; size =     19159; name = CAPTURES\ARC3.DSF
+    file[]: crc = ab470c58; size =       635; name = CAPTURES\ATC3.TOK
+    file[]: crc = 8a7304eb; size =       439; name = CAPTURES\ATCB.TOK
+    file[]: crc = b00e22b1; size =      7470; name = CAPTURES\ATFTSTEP.DSF
+    file[]: crc = 334afc96; size =       582; name = CAPTURES\ATLO.TOK
+    file[]: crc = d75be30a; size =       233; name = CAPTURES\ATR2.TOK
+    file[]: crc = 75324b41; size =       278; name = CAPTURES\ATYO.TOK
+    file[]: crc = f6d6a260; size =    337888; name = CAPTURES\AT_C3001.IMG
+    file[]: crc = aba3b718; size =     45918; name = CAPTURES\AT_C3201.IMG
+    file[]: crc = 58bdbee6; size =    522244; name = CAPTURES\AT_CB001.IMG
+    file[]: crc = e0cab91a; size =    298504; name = CAPTURES\AT_LO001.IMG
+    file[]: crc = c46834bf; size =    203460; name = CAPTURES\AT_R2001.IMG
+    file[]: crc = faaf3413; size =    316557; name = CAPTURES\AT_YO001.IMG
+    file[]: crc = a66e46c4; size =     23319; name = CAPTURES\BACKWRDS.DSF
+    file[]: crc = 1e047a1b; size =     19730; name = CAPTURES\BADFEELG.DSF
+    file[]: crc = bdbd9459; size =     15614; name = CAPTURES\BEENSHOT.DSF
+    file[]: crc = 1f45b302; size =     20046; name = CAPTURES\BEN2.DSF
+    file[]: crc = db90e858; size =       282; name = CAPTURES\BFC3.TOK
+    file[]: crc = fe9d5f73; size =       307; name = CAPTURES\BFCB.TOK
+    file[]: crc = aa1d2e20; size =       360; name = CAPTURES\BFLO.TOK
+    file[]: crc = 38a579e0; size =       419; name = CAPTURES\BFR2.TOK
+    file[]: crc = 3dc248d0; size =       269; name = CAPTURES\BFYO.TOK
+    file[]: crc = 2243466d; size =    172121; name = CAPTURES\BF_C3001.IMG
+    file[]: crc = 18dd5e90; size =     69212; name = CAPTURES\BF_C3201.IMG
+    file[]: crc = 2cd0924f; size =    727492; name = CAPTURES\BF_CB001.IMG
+    file[]: crc = 46f2955a; size =    334667; name = CAPTURES\BF_LO001.IMG
+    file[]: crc = ceb2703d; size =    260729; name = CAPTURES\BF_R2001.IMG
+    file[]: crc = 0bb41dc6; size =    267232; name = CAPTURES\BF_YO001.IMG
+    file[]: crc = 9fd74d10; size =     38875; name = CAPTURES\BIRDIES.DSF
+    file[]: crc = 1e121ff8; size =      9499; name = CAPTURES\BLAST.DSF
+    file[]: crc = 123fdf24; size =     12789; name = CAPTURES\BLASTER.DSF
+    file[]: crc = 71078a88; size =      8512; name = CAPTURES\BOING.DSF
+    file[]: crc = 08d269aa; size =     48689; name = CAPTURES\BREATH.DSF
+    file[]: crc = c96a0839; size =      5789; name = CAPTURES\BURP.DSF
+    file[]: crc = ed8c2841; size =       501; name = CAPTURES\C3AT.TOK
+    file[]: crc = ab63dbb6; size =       322; name = CAPTURES\C3BF.TOK
+    file[]: crc = 6d0adfa7; size =       499; name = CAPTURES\C3DV.TOK
+    file[]: crc = 1373098c; size =      9363; name = CAPTURES\C3SERVO.DSF
+    file[]: crc = 5c74cad0; size =       299; name = CAPTURES\C3SP.TOK
+    file[]: crc = ace2dbfc; size =       568; name = CAPTURES\C3ST.TOK
+    file[]: crc = 0521a885; size =    394056; name = CAPTURES\C3_AT001.IMG
+    file[]: crc = 2a123c6e; size =    323970; name = CAPTURES\C3_BF001.IMG
+    file[]: crc = 813107b5; size =    530312; name = CAPTURES\C3_DV001.IMG
+    file[]: crc = d2962e1e; size =    435715; name = CAPTURES\C3_SP001.IMG
+    file[]: crc = bec7edcb; size =    386328; name = CAPTURES\C3_ST001.IMG
+    file[]: crc = aa397ce6; size =     43878; name = CAPTURES\CANTREST.DSF
+    file[]: crc = a3ad8735; size =       691; name = CAPTURES\CBAT.TOK
+    file[]: crc = 6dba165e; size =       295; name = CAPTURES\CBBF.TOK
+    file[]: crc = a5201f25; size =       347; name = CAPTURES\CBDV.TOK
+    file[]: crc = 433ea485; size =       212; name = CAPTURES\CBSP.TOK
+    file[]: crc = d26b0cfe; size =       304; name = CAPTURES\CBST.TOK
+    file[]: crc = 82fbb08b; size =    617479; name = CAPTURES\CB_AT001.IMG
+    file[]: crc = 625b0047; size =    730861; name = CAPTURES\CB_BF001.IMG
+    file[]: crc = 2e9d59c3; size =    515718; name = CAPTURES\CB_DV001.IMG
+    file[]: crc = 9fe6baf2; size =    436097; name = CAPTURES\CB_SP001.IMG
+    file[]: crc = 15c17e18; size =    537270; name = CAPTURES\CB_ST001.IMG
+    file[]: crc = 55bc57d1; size =     10933; name = CAPTURES\CHUCKLE.DSF
+    file[]: crc = 8442337b; size =      7910; name = CAPTURES\CLANK1.DSF
+    file[]: crc = 2b71f717; size =     12392; name = CAPTURES\CLANK3.DSF
+    file[]: crc = a0d9883c; size =       496; name = CAPTURES\CLICK.DSF
+    file[]: crc = c700dbb2; size =     64411; name = CAPTURES\COUGH.DSF
+    file[]: crc = 899d2efc; size =     27849; name = CAPTURES\CRACKLE.DSF
+    file[]: crc = 8442337b; size =      7910; name = CAPTURES\CRASH1.DSF
+    file[]: crc = 15e7207b; size =     38877; name = CAPTURES\CRASH2.DSF
+    file[]: crc = d8e48450; size =     26048; name = CAPTURES\CRASH3.DSF
+    file[]: crc = 8442337b; size =      7910; name = CAPTURES\CRUNCH1.DSF
+    file[]: crc = 490c8d9e; size =     10691; name = CAPTURES\CUCKOO.DSF
+    file[]: crc = 720bac69; size =     27895; name = CAPTURES\DANGROUS.DSF
+    file[]: crc = a94eac73; size =     40675; name = CAPTURES\DETONATR.DSF
+    file[]: crc = 1f44bd34; size =      6995; name = CAPTURES\DNTSHOOT.DSF
+    file[]: crc = 380cb465; size =     11589; name = CAPTURES\DONTDO.DSF
+    file[]: crc = 4c88a626; size =     10338; name = CAPTURES\DOOMED.DSF
+    file[]: crc = 3d65ea18; size =     26919; name = CAPTURES\DRAG.DSF
+    file[]: crc = 39ec6e20; size =       599; name = CAPTURES\DVC3.TOK
+    file[]: crc = bc1ad2b5; size =       459; name = CAPTURES\DVCB.TOK
+    file[]: crc = 888f0efb; size =       479; name = CAPTURES\DVLO.TOK
+    file[]: crc = ca2a5993; size =       473; name = CAPTURES\DVR2.TOK
+    file[]: crc = 24397b5e; size =       399; name = CAPTURES\DVYO.TOK
+    file[]: crc = 46a36150; size =    504485; name = CAPTURES\DV_C3001.IMG
+    file[]: crc = 3cfe1370; size =    649744; name = CAPTURES\DV_CB001.IMG
+    file[]: crc = 36fd7ac0; size =    511825; name = CAPTURES\DV_LO001.IMG
+    file[]: crc = 17223da6; size =    397769; name = CAPTURES\DV_R2001.IMG
+    file[]: crc = 32d13d03; size =    558534; name = CAPTURES\DV_YO001.IMG
+    file[]: crc = 3fd4f52a; size =       224; name = CAPTURES\EMC3.TOK
+    file[]: crc = c1cef44c; size =       225; name = CAPTURES\EMCB.TOK
+    file[]: crc = 8c471577; size =       219; name = CAPTURES\EMLO.TOK
+    file[]: crc = 7feafa2c; size =       365; name = CAPTURES\EMR2.TOK
+    file[]: crc = a4a88c36; size =       148; name = CAPTURES\EMYO.TOK
+    file[]: crc = 07084606; size =    598108; name = CAPTURES\EM_C3001.IMG
+    file[]: crc = a14ad699; size =    458522; name = CAPTURES\EM_CB001.IMG
+    file[]: crc = c070300b; size =    479494; name = CAPTURES\EM_LO001.IMG
+    file[]: crc = 9108e7f3; size =    575729; name = CAPTURES\EM_R2001.IMG
+    file[]: crc = e1ff1089; size =    391434; name = CAPTURES\EM_YO001.IMG
+    file[]: crc = eb9e8e1b; size =     31818; name = CAPTURES\ENERGIZE.DSF
+    file[]: crc = 97a11e25; size =     32320; name = CAPTURES\EXPLODE1.DSF
+    file[]: crc = 37a95abb; size =       601; name = CAPTURES\FOOTSTP1.DSF
+    file[]: crc = 37a95abb; size =       601; name = CAPTURES\FOOTSTP2.DSF
+    file[]: crc = 7f3fe6e2; size =     23724; name = CAPTURES\FRIENDS.DSF
+    file[]: crc = c2244f85; size =     13549; name = CAPTURES\GRACIOUS.DSF
+    file[]: crc = caa718fa; size =      9856; name = CAPTURES\GROWL1.DSF
+    file[]: crc = 9114c7b8; size =     17076; name = CAPTURES\GROWL2.DSF
+    file[]: crc = 202bf1d8; size =     30429; name = CAPTURES\GROWL3.DSF
+    file[]: crc = d9010cd7; size =     19005; name = CAPTURES\GROWL4.DSF
+    file[]: crc = 41291d43; size =      3772; name = CAPTURES\GRUNT1.DSF
+    file[]: crc = 94f1fd17; size =      4431; name = CAPTURES\GRUNT2.DSF
+    file[]: crc = 4a670860; size =     38031; name = CAPTURES\GVMETHAT.DSF
+    file[]: crc = 42e0b3b6; size =     14408; name = CAPTURES\HAPPENED.DSF
+    file[]: crc = 0fa7d691; size =      3186; name = CAPTURES\HMPH.DSF
+    file[]: crc = 6e5f1ee2; size =      6691; name = CAPTURES\HOWRUDE.DSF
+    file[]: crc = 99f2d42e; size =     12900; name = CAPTURES\HTWEAPON.DSF
+    file[]: crc = 61c27a89; size =     13687; name = CAPTURES\IRREGULR.DSF
+    file[]: crc = 81f9f600; size =     38665; name = CAPTURES\JETPACK.DSF
+    file[]: crc = 37da20d0; size =     16610; name = CAPTURES\LAUGH.DSF
+    file[]: crc = 723b341d; size =      9750; name = CAPTURES\LAUGH2.DSF
+    file[]: crc = 41406b81; size =     12156; name = CAPTURES\LEIA1.DSF
+    file[]: crc = 1721d47d; size =     54595; name = CAPTURES\LEIA2.DSF
+    file[]: crc = a7840915; size =     14131; name = CAPTURES\LEVITATE.DSF
+    file[]: crc = c4ace683; size =       577; name = CAPTURES\LOAT.TOK
+    file[]: crc = b40c0d2c; size =       277; name = CAPTURES\LOBF.TOK
+    file[]: crc = 0b930fa4; size =       344; name = CAPTURES\LODV.TOK
+    file[]: crc = a6bc3fe8; size =     19170; name = CAPTURES\LOOKIT.DSF
+    file[]: crc = cf119ffb; size =       297; name = CAPTURES\LOSP.TOK
+    file[]: crc = 201747bb; size =       262; name = CAPTURES\LOST.TOK
+    file[]: crc = b70e729e; size =    441130; name = CAPTURES\LO_AT001.IMG
+    file[]: crc = f1f81afb; size =    303371; name = CAPTURES\LO_BF001.IMG
+    file[]: crc = 99be506b; size =    359848; name = CAPTURES\LO_DV001.IMG
+    file[]: crc = d5c5f7b2; size =    368171; name = CAPTURES\LO_SP001.IMG
+    file[]: crc = 77d81f67; size =    307792; name = CAPTURES\LO_ST001.IMG
+    file[]: crc = f1aefe48; size =       510; name = CAPTURES\LSAT.TOK
+    file[]: crc = 2a59ef8f; size =       406; name = CAPTURES\LSBF.TOK
+    file[]: crc = fd49167e; size =       375; name = CAPTURES\LSDV.TOK
+    file[]: crc = 3687ab55; size =       584; name = CAPTURES\LSSP.TOK
+    file[]: crc = 7b004d30; size =       334; name = CAPTURES\LSST.TOK
+    file[]: crc = 099fad3e; size =    554075; name = CAPTURES\LS_AT001.IMG
+    file[]: crc = bbc53316; size =    412995; name = CAPTURES\LS_BF001.IMG
+    file[]: crc = 85038234; size =    430422; name = CAPTURES\LS_DV001.IMG
+    file[]: crc = c30bd501; size =    818993; name = CAPTURES\LS_SP001.IMG
+    file[]: crc = 648bb7e2; size =    374570; name = CAPTURES\LS_ST001.IMG
+    file[]: crc = 33bd7847; size =     35040; name = CAPTURES\MAGIC1.DSF
+    file[]: crc = bcda774c; size =     24747; name = CAPTURES\MAGIC2.DSF
+    file[]: crc = 17868718; size =     60519; name = CAPTURES\MNDPRB.DSF
+    file[]: crc = 1229260a; size =     14559; name = CAPTURES\NEVEREND.DSF
+    file[]: crc = c3973688; size =     20770; name = CAPTURES\NOBETRAY.DSF
+    file[]: crc = c7b89ed0; size =     18960; name = CAPTURES\NOT4SALE.DSF
+    file[]: crc = 27d52ec2; size =     27220; name = CAPTURES\NOTREADY.DSF
+    file[]: crc = 337df1ef; size =      5870; name = CAPTURES\OHDEAR.DSF
+    file[]: crc = 70075561; size =      7595; name = CAPTURES\OHMY.DSF
+    file[]: crc = 69978ca8; size =     11321; name = CAPTURES\OHMYHEAD.DSF
+    file[]: crc = 4d516968; size =      9391; name = CAPTURES\OHNO.DSF
+    file[]: crc = 77374a45; size =      7643; name = CAPTURES\OHREALLY.DSF
+    file[]: crc = f824eade; size =     11488; name = CAPTURES\OUCHHURT.DSF
+    file[]: crc = dd933029; size =     13406; name = CAPTURES\PLSHELP.DSF
+    file[]: crc = c4f45fdc; size =      7139; name = CAPTURES\R2ALARM.DSF
+    file[]: crc = 8d04a9fd; size =      1084; name = CAPTURES\R2AT.TOK
+    file[]: crc = a5473c69; size =       509; name = CAPTURES\R2BF.TOK
+    file[]: crc = 37b1433d; size =       538; name = CAPTURES\R2DV.TOK
+    file[]: crc = fe8433f7; size =     17080; name = CAPTURES\R2IO.DSF
+    file[]: crc = 822c194b; size =      4360; name = CAPTURES\R2RAZZ1.DSF
+    file[]: crc = 738384b1; size =      5686; name = CAPTURES\R2RAZZ2.DSF
+    file[]: crc = 45ed61c2; size =       401; name = CAPTURES\R2SP.TOK
+    file[]: crc = a6679118; size =       411; name = CAPTURES\R2ST.TOK
+    file[]: crc = e3fc97cb; size =     22605; name = CAPTURES\R2YELL.DSF
+    file[]: crc = c3d129d8; size =    455471; name = CAPTURES\R2_AT001.IMG
+    file[]: crc = e0f4e860; size =    399789; name = CAPTURES\R2_BF001.IMG
+    file[]: crc = 6d388c9a; size =    555032; name = CAPTURES\R2_DV001.IMG
+    file[]: crc = 427d1d1d; size =    453485; name = CAPTURES\R2_SP001.IMG
+    file[]: crc = 17741dd3; size =    229792; name = CAPTURES\R2_ST001.IMG
+    file[]: crc = b1b82cfc; size =     14721; name = CAPTURES\REGRET.DSF
+    file[]: crc = 9d661ae2; size =     10598; name = CAPTURES\RICOCHET.DSF
+    file[]: crc = 1ad8e375; size =     99064; name = CAPTURES\ROLLING.DSF
+    file[]: crc = 861ade6e; size =     20174; name = CAPTURES\SABEROFF.DSF
+    file[]: crc = 6c3a595a; size =     13711; name = CAPTURES\SABERON.DSF
+    file[]: crc = c2f6e157; size =     12783; name = CAPTURES\SERVO1.DSF
+    file[]: crc = 2d5c675c; size =     23601; name = CAPTURES\SERVO2.DSF
+    file[]: crc = a6dc0ef8; size =       145; name = CAPTURES\SPC3.TOK
+    file[]: crc = 7e7f67d5; size =       295; name = CAPTURES\SPCB.TOK
+    file[]: crc = 58939a14; size =     10640; name = CAPTURES\SPGRUNT1.DSF
+    file[]: crc = 58939a14; size =     10640; name = CAPTURES\SPGRUNT2.DSF
+    file[]: crc = c95e88b6; size =       303; name = CAPTURES\SPLO.TOK
+    file[]: crc = 0c9a5989; size =       199; name = CAPTURES\SPR2.TOK
+    file[]: crc = 899d2efc; size =     27849; name = CAPTURES\SPUTTER.DSF
+    file[]: crc = 285f13c6; size =       443; name = CAPTURES\SPYO.TOK
+    file[]: crc = d5ea1b24; size =    261746; name = CAPTURES\SP_C3001.IMG
+    file[]: crc = ef3239f6; size =    449141; name = CAPTURES\SP_CB001.IMG
+    file[]: crc = c4a5b41e; size =    382939; name = CAPTURES\SP_LO001.IMG
+    file[]: crc = d23ce2a4; size =    256041; name = CAPTURES\SP_R2001.IMG
+    file[]: crc = 18a42ce2; size =    457454; name = CAPTURES\SP_YO001.IMG
+    file[]: crc = 7e1302b8; size =      9828; name = CAPTURES\SQUISH1.DSF
+    file[]: crc = ec38f37a; size =     40330; name = CAPTURES\SQUISH2.DSF
+    file[]: crc = faf7c4fd; size =      7004; name = CAPTURES\SQUISH3.DSF
+    file[]: crc = a79e0ab6; size =     49985; name = CAPTURES\SQUISH4.DSF
+    file[]: crc = 3204c0fd; size =       213; name = CAPTURES\STC3.TOK
+    file[]: crc = 9b025c2e; size =       376; name = CAPTURES\STCB.TOK
+    file[]: crc = b7c0d6dc; size =       334; name = CAPTURES\STLO.TOK
+    file[]: crc = 0aa86172; size =      4216; name = CAPTURES\STOP.DSF
+    file[]: crc = aa69e316; size =       304; name = CAPTURES\STR2.TOK
+    file[]: crc = 6047f273; size =      5528; name = CAPTURES\STRIKE.DSF
+    file[]: crc = 5c623c03; size =     14186; name = CAPTURES\STRIKE2.DSF
+    file[]: crc = e5558992; size =    140449; name = CAPTURES\STS_001.IMG
+    file[]: crc = c7a6d714; size =     42846; name = CAPTURES\STWPRES.DSF
+    file[]: crc = 899c7b84; size =       221; name = CAPTURES\STYO.TOK
+    file[]: crc = 18569cdc; size =    308037; name = CAPTURES\ST_C3001.IMG
+    file[]: crc = 32db4c01; size =    391586; name = CAPTURES\ST_CB001.IMG
+    file[]: crc = a6bd19a1; size =    325839; name = CAPTURES\ST_LO001.IMG
+    file[]: crc = b8f7c845; size =    298914; name = CAPTURES\ST_R2001.IMG
+    file[]: crc = bc41a8a2; size =    245902; name = CAPTURES\ST_YO001.IMG
+    file[]: crc = 81f9f600; size =     38665; name = CAPTURES\SUCKER.DSF
+    file[]: crc = 6d3d2f95; size =      8856; name = CAPTURES\SWIPE.DSF
+    file[]: crc = fa2bb7e2; size =      7268; name = CAPTURES\TAKETHAT.DSF
+    file[]: crc = 28313996; size =      6775; name = CAPTURES\THUMP1.DSF
+    file[]: crc = ff999c4b; size =      6775; name = CAPTURES\THUMP1A.DSF
+    file[]: crc = d66e1409; size =      9621; name = CAPTURES\THUMP2.DSF
+    file[]: crc = e7a40961; size =      2716; name = CAPTURES\THWOOP.DSF
+    file[]: crc = d73f692a; size =     12497; name = CAPTURES\VIOLENCE.DSF
+    file[]: crc = a7840915; size =     14131; name = CAPTURES\WARBLE.DSF
+    file[]: crc = 511c3b05; size =      6264; name = CAPTURES\WHAZZAT.DSF
+    file[]: crc = b3afdd9d; size =     28523; name = CAPTURES\WINDING.DSF
+    file[]: crc = 18b10f40; size =     44398; name = CAPTURES\YELL.DSF
+    file[]: crc = 62ab5eb5; size =     40836; name = CAPTURES\YELL3.DSF
+    file[]: crc = 37159843; size =       443; name = CAPTURES\YOAT.TOK
+    file[]: crc = 95e3507e; size =       339; name = CAPTURES\YOBF.TOK
+    file[]: crc = 7c703a03; size =     12705; name = CAPTURES\YODAYIPE.DSF
+    file[]: crc = bfb10316; size =       316; name = CAPTURES\YODV.TOK
+    file[]: crc = 74b35ccf; size =       198; name = CAPTURES\YOSP.TOK
+    file[]: crc = 660cde82; size =       178; name = CAPTURES\YOST.TOK
+    file[]: crc = 577a2d7e; size =     12065; name = CAPTURES\YOUBEAST.DSF
+    file[]: crc = bc73ec1f; size =    253505; name = CAPTURES\YO_AT001.IMG
+    file[]: crc = 1c08a8ca; size =    528152; name = CAPTURES\YO_BF001.IMG
+    file[]: crc = d7ff28f6; size =    265735; name = CAPTURES\YO_DV001.IMG
+    file[]: crc = 2c126ca0; size =    357899; name = CAPTURES\YO_SP001.IMG
+    file[]: crc = ecd5cfca; size =    179297; name = CAPTURES\YO_ST001.IMG
+    file[]: crc = 80ef0844; size =     96829; name = MOBILES\AT_E001.IMG
+    file[]: crc = d99b47d7; size =     73406; name = MOBILES\AT_N001.IMG
+    file[]: crc = 32a74ca6; size =    180571; name = MOBILES\AT_R001.IMG
+    file[]: crc = 34640a24; size =     72177; name = MOBILES\AT_S001.IMG
+    file[]: crc = 7c965ab4; size =     94735; name = MOBILES\AT_W001.IMG
+    file[]: crc = c0812ed1; size =    118890; name = MOBILES\BF_NE001.IMG
+    file[]: crc = ee505437; size =    117928; name = MOBILES\BF_NW001.IMG
+    file[]: crc = d2d3fa5a; size =     61796; name = MOBILES\BF_R001.IMG
+    file[]: crc = 16e6f6ab; size =    120942; name = MOBILES\BF_SE001.IMG
+    file[]: crc = 9751c20f; size =    124022; name = MOBILES\BF_SW001.IMG
+    file[]: crc = 3ad49c44; size =    112561; name = MOBILES\C3_NE001.IMG
+    file[]: crc = a2a5df6f; size =    111919; name = MOBILES\C3_NW001.IMG
+    file[]: crc = e06b3bd7; size =     70063; name = MOBILES\C3_R001.IMG
+    file[]: crc = a3c7410a; size =    119191; name = MOBILES\C3_SE001.IMG
+    file[]: crc = b315169c; size =    118114; name = MOBILES\C3_SW001.IMG
+    file[]: crc = afe1f2bd; size =    113072; name = MOBILES\CB_E001.IMG
+    file[]: crc = dc7cc4bc; size =    117445; name = MOBILES\CB_N001.IMG
+    file[]: crc = be119643; size =     88177; name = MOBILES\CB_R001.IMG
+    file[]: crc = 8d49b06d; size =    116256; name = MOBILES\CB_S001.IMG
+    file[]: crc = fc7ae2a7; size =    113112; name = MOBILES\CB_W001.IMG
+    file[]: crc = 384bf076; size =     74241; name = MOBILES\DV_E001.IMG
+    file[]: crc = 2e8000a2; size =     51238; name = MOBILES\DV_N001.IMG
+    file[]: crc = 7b5fa158; size =     64496; name = MOBILES\DV_NE001.IMG
+    file[]: crc = 44b3cc4d; size =     64552; name = MOBILES\DV_NW001.IMG
+    file[]: crc = f276a9f4; size =     96126; name = MOBILES\DV_R001.IMG
+    file[]: crc = 5c2b7a90; size =    115430; name = MOBILES\DV_S001.IMG
+    file[]: crc = a29b6842; size =    147718; name = MOBILES\DV_SE001.IMG
+    file[]: crc = f75fac6e; size =    147569; name = MOBILES\DV_SW001.IMG
+    file[]: crc = f3c60765; size =     73697; name = MOBILES\DV_W001.IMG
+    file[]: crc = 8972478a; size =    115384; name = MOBILES\EM_E001.IMG
+    file[]: crc = fddd3503; size =     91874; name = MOBILES\EM_N001.IMG
+    file[]: crc = 70b4a702; size =    117269; name = MOBILES\EM_NE001.IMG
+    file[]: crc = 1cfeec35; size =    115192; name = MOBILES\EM_NW001.IMG
+    file[]: crc = 7feb6f21; size =    108507; name = MOBILES\EM_R001.IMG
+    file[]: crc = abcaa92d; size =     91899; name = MOBILES\EM_S001.IMG
+    file[]: crc = 98234278; size =    119287; name = MOBILES\EM_SE001.IMG
+    file[]: crc = 856579c4; size =    115966; name = MOBILES\EM_SW001.IMG
+    file[]: crc = 0c368318; size =    112546; name = MOBILES\EM_W001.IMG
+    file[]: crc = d131380b; size =    106574; name = MOBILES\LO_E001.IMG
+    file[]: crc = 983178c5; size =     73609; name = MOBILES\LO_N001.IMG
+    file[]: crc = 07f226ac; size =    107592; name = MOBILES\LO_NE001.IMG
+    file[]: crc = f19de739; size =    107752; name = MOBILES\LO_NW001.IMG
+    file[]: crc = 4a5f1471; size =     78738; name = MOBILES\LO_R001.IMG
+    file[]: crc = 17047a21; size =     63105; name = MOBILES\LO_S001.IMG
+    file[]: crc = e97d308b; size =    105365; name = MOBILES\LO_SE001.IMG
+    file[]: crc = fcc2b7fe; size =    106663; name = MOBILES\LO_SW001.IMG
+    file[]: crc = b1e92b36; size =    109170; name = MOBILES\LO_W001.IMG
+    file[]: crc = 78da0f8b; size =    128378; name = MOBILES\LS_E001.IMG
+    file[]: crc = 2ee9d8db; size =     63215; name = MOBILES\LS_N001.IMG
+    file[]: crc = 34bbe698; size =    121776; name = MOBILES\LS_NE001.IMG
+    file[]: crc = 4d354bd2; size =    122116; name = MOBILES\LS_NW001.IMG
+    file[]: crc = 965ed10f; size =     75703; name = MOBILES\LS_R001.IMG
+    file[]: crc = fde2bb15; size =     76573; name = MOBILES\LS_S001.IMG
+    file[]: crc = 7769ea21; size =    125604; name = MOBILES\LS_SE001.IMG
+    file[]: crc = 223bcaa2; size =    125699; name = MOBILES\LS_SW001.IMG
+    file[]: crc = 2c0f1fa4; size =    129052; name = MOBILES\LS_W001.IMG
+    file[]: crc = 4179650f; size =     29459; name = MOBILES\R2_DN001.IMG
+    file[]: crc = 9e1de12c; size =     31983; name = MOBILES\R2_DS001.IMG
+    file[]: crc = a3c1d4fb; size =     37819; name = MOBILES\R2_N0001.IMG
+    file[]: crc = 613ea8c6; size =     74670; name = MOBILES\R2_NE001.IMG
+    file[]: crc = f52341e9; size =     74777; name = MOBILES\R2_NW001.IMG
+    file[]: crc = 1320b5be; size =     39188; name = MOBILES\R2_R0001.IMG
+    file[]: crc = dfb57561; size =     41723; name = MOBILES\R2_S0001.IMG
+    file[]: crc = 6ebf4bd5; size =     74298; name = MOBILES\R2_SE001.IMG
+    file[]: crc = 4fd7413f; size =     73888; name = MOBILES\R2_SW001.IMG
+    file[]: crc = 828cd7b9; size =     32683; name = MOBILES\R2_UN001.IMG
+    file[]: crc = e4775aed; size =     35816; name = MOBILES\R2_US001.IMG
+    file[]: crc = 18bce01b; size =    166544; name = MOBILES\SP_E001.IMG
+    file[]: crc = 93b7040f; size =    176927; name = MOBILES\SP_N001.IMG
+    file[]: crc = f816dc50; size =     99452; name = MOBILES\SP_R001.IMG
+    file[]: crc = b2d19dc2; size =    172863; name = MOBILES\SP_S001.IMG
+    file[]: crc = 5c6a60d4; size =    164906; name = MOBILES\SP_W001.IMG
+    file[]: crc = af888b77; size =     85718; name = MOBILES\ST_N001.IMG
+    file[]: crc = 9226e111; size =    125441; name = MOBILES\ST_NE001.IMG
+    file[]: crc = b2e04ebd; size =    123595; name = MOBILES\ST_NW001.IMG
+    file[]: crc = 27e905c9; size =     55158; name = MOBILES\ST_R001.IMG
+    file[]: crc = a17d0a22; size =     73792; name = MOBILES\ST_S001.IMG
+    file[]: crc = 56e6788c; size =    127692; name = MOBILES\ST_SE001.IMG
+    file[]: crc = 8f8a6d00; size =    131331; name = MOBILES\ST_SW001.IMG
+    file[]: crc = 6d8d1eed; size =     45168; name = MOBILES\YO_DN001.IMG
+    file[]: crc = 2999a6c9; size =     49999; name = MOBILES\YO_DS001.IMG
+    file[]: crc = 9a127365; size =     47904; name = MOBILES\YO_E001.IMG
+    file[]: crc = cc4baafb; size =     39464; name = MOBILES\YO_N001.IMG
+    file[]: crc = 57898d9e; size =     35757; name = MOBILES\YO_R001.IMG
+    file[]: crc = 21151b23; size =     40637; name = MOBILES\YO_S001.IMG
+    file[]: crc = d2da09c5; size =     45138; name = MOBILES\YO_UN001.IMG
+    file[]: crc = 63393c58; size =     45125; name = MOBILES\YO_US001.IMG
+    file[]: crc = 019727be; size =     47203; name = MOBILES\YO_W001.IMG
+end
+
+//
+// installer for above on 1.4M floppies
+//
+installer[pc-1.0-install]:
+    name = World v1.0 (14×1.4M Floppy) Installer
+    installid = pc-1.0
+    imports = installer-base, drivers
+    anchorfile = DI1.QPZ
+    AUTOINSTALL_SCRIPT = [[[$(CRLF)
+        func runit(initial, cardnum, subnum)
+        {
+            echo("runit(" + initial + ", " + cardnum + ", " + subnum + ")");
+            wait("int21", 0x07); keyboard_type("\r");                   // Enter for language
+            wait("int21", 0x07); keyboard_type("\r");                   // Enter to begin
+            wait("int21", 0x07); keyboard_type("y");                    // Y for video card
+            wait("int21", 0x07); keyboard_type("\r");                   // Enter for throne room
+            wait("int21", 0x07); keyboard_type("\r");                   // Enter for slow CPU
+            wait("int21", 0x07); keyboard_type(optstring(cardnum));     // Down nx then enter for sound card
+            if (cardnum == 4)
+                { wait("int21", 0x07); keyboard_type(optstring(subnum)); } // Down nx then enter for soundblaster type
+            if (cardnum == 4 || cardnum == 6)
+                { wait("int21", 0x07); keyboard_type("y"); }            // Y for default sound configuration
+            if (cardnum == 6 || cardnum == 7)
+                { wait("int21", 0x07); keyboard_type("\r"); }           // Enter for no sound
+            wait("int21", 0x07); keyboard_type("y");                    // Y for directory ok
+            if (!initial)
+                { wait("int21", 0x07); keyboard_type("y"); }            // Y for reconfigure
+            wait("int21", 0x07); keyboard_type("y");                    // Y for proceed
+            wait("int21", 0x07); sleep(1000);
+            while (strstr(scraper_string("BAAeu@@hS", "system", 0), "Pleaseinsert") != -1)
+                { keyboard_type(" "); wait("int21", 0x07); sleep(1000); } // Space past disk insert requests
+            keyboard_type(" ");                                         // You can now put away
+            // decompression happens here - must not touch keyboard until done
+            while (initial && strstr(scraper_string("BAAeu@@hS", "system", 0), "andpresstheEnterkeytostarttheprogram") == -1)
+                sleep(100);
+            wait("int21", 0x07); keyboard_type(" ");                    // final keyperss
+        }
+        func autoinstall()
+        {
+            runit(true,  4, 1);     // SoundBlaster
+            runit(false, 4, 2);     // SoundBlaster Pro (OPL2)
+            runit(false, 4, 3);     // SoundBlaster Pro (OPL3)
+            runit(false, 2, 0);     // Speaker
+            runit(false, 6, 0);     // Roland
+            runit(false, 7, 0);     // Tandy
+        }
+    ]]]
+    file[]: crc = cec19aa2; size =     51594; name = INSTALL.EXE
+    file[]: crc = aeec59e0; size =         4; name = DI1.QPZ
+    file[]: crc = c0c45cfb; size =     31290; name = ENGLISH.TRN
+    file[]: crc = f381b143; size =        56; name = FRENCH.TRN
+    file[]: crc = b7887277; size =        56; name = GERMAN.TRN
+    file[]:                                   name = README.TXT
+    file[]: crc = 0a6a25d1; size =        57; name = SPANISH.TRN
+    file[]: crc = 0da64df3; size =    643829; name = INST0101.TZF; exactonly = true
+    file[]: crc = 3b84cb78; size =     77308; name = INST0201.TZF; exactonly = true
+    file[]: crc = 2b100b2f; size =    555397; name = INST0301.TZF; exactonly = true
+    file[]: crc = ac035214; size =   1457650; name = INST0302.TZF; exactonly = true
+    file[]: crc = 5da0c719; size =   1457650; name = INST0303.TZF; exactonly = true
+    file[]: crc = ea082858; size =   1457650; name = INST0304.TZF; exactonly = true
+    file[]: crc = 6af2a710; size =   1457650; name = INST0305.TZF; exactonly = true
+    file[]: crc = 16525845; size =   1457650; name = INST0306.TZF; exactonly = true
+    file[]: crc = 1bbd3ba5; size =   1457650; name = INST0307.TZF; exactonly = true
+    file[]: crc = 0783e733; size =   1457650; name = INST0308.TZF; exactonly = true
+    file[]: crc = d0daa54e; size =   1457650; name = INST0309.TZF; exactonly = true
+    file[]: crc = fb05c79d; size =   1457650; name = INST0310.TZF; exactonly = true
+    file[]: crc = 6965401b; size =    683993; name = INST0311.TZF; exactonly = true
+    file[]: crc = 367c838b; size =    773618; name = INST0411.TZF; exactonly = true
+    file[]: crc = 2bc552ae; size =   1457650; name = INST0412.TZF; exactonly = true
+    file[]: crc = 1a552408; size =   1457650; name = INST0413.TZF; exactonly = true
+    file[]: crc = 995f9591; size =    210646; name = INST0414.TZF; exactonly = true
+end
+
+//
+// World 1.1
+//
+game[pc-1.1]:
+    name = World 1.1
+    anchorfile = swchess.gtl
+    imports = drivers
+    file[]: crc = 86e12104; size =     11879; name = book.dat
+    file[]: crc = 179e2f0d; size =      5176; name = capdata.cfg
+    file[]: crc = 4cae2d20; size =      1365; name = readme.txt
+    file[]: crc = e3cf0924; size =       115; name = resource.lst
+    file[]: crc = 4d9bbb01; size =      5588; name = string.lst
+    file[]: crc = f84c4337; size =    329840; name = swc.exe
+    file[]: crc = a79eea31; size =    484562; name = swc.vgh
+    file[]: crc = 6c318683; size =      5248; name = swchess.gtl
+    file[]: crc = 7c3bb949; size =     19159; name = CAPTURES\ARC1.DSF
+    file[]: crc = 03d5cc6e; size =     19016; name = CAPTURES\ARC2.DSF
+    file[]: crc = 326af46b; size =     19159; name = CAPTURES\ARC3.DSF
+    file[]: crc = b00e22b1; size =      7470; name = CAPTURES\ATFTSTEP.DSF
+    file[]: crc = 1374855c; size =    319614; name = CAPTURES\AT_C3001.IMG
+    file[]: crc = 2771fafd; size =    491583; name = CAPTURES\AT_CB001.IMG
+    file[]: crc = f274031a; size =    270626; name = CAPTURES\AT_LO001.IMG
+    file[]: crc = 221aca91; size =    171503; name = CAPTURES\AT_R2001.IMG
+    file[]: crc = 455094ed; size =    290540; name = CAPTURES\AT_YO001.IMG
+    file[]: crc = a66e46c4; size =     23319; name = CAPTURES\BACKWRDS.DSF
+    file[]: crc = 1e047a1b; size =     19730; name = CAPTURES\BADFEELG.DSF
+    file[]: crc = bdbd9459; size =     15614; name = CAPTURES\BEENSHOT.DSF
+    file[]: crc = 1f45b302; size =     20046; name = CAPTURES\BEN2.DSF
+    file[]: crc = ce31ca8d; size =    159159; name = CAPTURES\BF_C3001.IMG
+    file[]: crc = bbfb7ee9; size =    696481; name = CAPTURES\BF_CB001.IMG
+    file[]: crc = 5380f8a8; size =    313866; name = CAPTURES\BF_LO001.IMG
+    file[]: crc = 1eff4309; size =    248270; name = CAPTURES\BF_R2001.IMG
+    file[]: crc = 97b98cb1; size =    255201; name = CAPTURES\BF_YO001.IMG
+    file[]: crc = 9fd74d10; size =     38875; name = CAPTURES\BIRDIES.DSF
+    file[]: crc = 1e121ff8; size =      9499; name = CAPTURES\BLAST.DSF
+    file[]: crc = 123fdf24; size =     12789; name = CAPTURES\BLASTER.DSF
+    file[]: crc = 71078a88; size =      8512; name = CAPTURES\BOING.DSF
+    file[]: crc = 08d269aa; size =     48689; name = CAPTURES\BREATH.DSF
+    file[]: crc = c96a0839; size =      5789; name = CAPTURES\BURP.DSF
+    file[]: crc = 1373098c; size =      9363; name = CAPTURES\C3SERVO.DSF
+    file[]: crc = 9bb6943c; size =    421186; name = CAPTURES\C3_AT001.IMG
+    file[]: crc = b5e22bd3; size =    297080; name = CAPTURES\C3_BF001.IMG
+    file[]: crc = 2984dc0e; size =    513944; name = CAPTURES\C3_DV001.IMG
+    file[]: crc = 3e311f81; size =    414596; name = CAPTURES\C3_SP001.IMG
+    file[]: crc = 65d30a46; size =    366807; name = CAPTURES\C3_ST001.IMG
+    file[]: crc = aa397ce6; size =     43878; name = CAPTURES\CANTREST.DSF
+    file[]: crc = bc59a831; size =    583494; name = CAPTURES\CB_AT001.IMG
+    file[]: crc = d6826a77; size =    693955; name = CAPTURES\CB_BF001.IMG
+    file[]: crc = 84e51361; size =    489970; name = CAPTURES\CB_DV001.IMG
+    file[]: crc = f6fb7b70; size =    415413; name = CAPTURES\CB_SP001.IMG
+    file[]: crc = 7180df68; size =    507916; name = CAPTURES\CB_ST001.IMG
+    file[]: crc = 55bc57d1; size =     10933; name = CAPTURES\CHUCKLE.DSF
+    file[]: crc = 8442337b; size =      7910; name = CAPTURES\CLANK1.DSF
+    file[]: crc = 2b71f717; size =     12392; name = CAPTURES\CLANK3.DSF
+    file[]: crc = a0d9883c; size =       496; name = CAPTURES\CLICK.DSF
+    file[]: crc = c700dbb2; size =     64411; name = CAPTURES\COUGH.DSF
+    file[]: crc = 899d2efc; size =     27849; name = CAPTURES\CRACKLE.DSF
+    file[]: crc = 8442337b; size =      7910; name = CAPTURES\CRASH1.DSF
+    file[]: crc = 15e7207b; size =     38877; name = CAPTURES\CRASH2.DSF
+    file[]: crc = d8e48450; size =     26048; name = CAPTURES\CRASH3.DSF
+    file[]: crc = 8442337b; size =      7910; name = CAPTURES\CRUNCH1.DSF
+    file[]: crc = 490c8d9e; size =     10691; name = CAPTURES\CUCKOO.DSF
+    file[]: crc = 720bac69; size =     27895; name = CAPTURES\DANGROUS.DSF
+    file[]: crc = a94eac73; size =     40675; name = CAPTURES\DETONATR.DSF
+    file[]: crc = 1f44bd34; size =      6995; name = CAPTURES\DNTSHOOT.DSF
+    file[]: crc = 4c88a626; size =     10338; name = CAPTURES\DOOMED.DSF
+    file[]: crc = 3d65ea18; size =     26919; name = CAPTURES\DRAG.DSF
+    file[]: crc = 40b84199; size =    482848; name = CAPTURES\DV_C3001.IMG
+    file[]: crc = af1243e8; size =    623398; name = CAPTURES\DV_CB001.IMG
+    file[]: crc = bb00ba4d; size =    483066; name = CAPTURES\DV_LO001.IMG
+    file[]: crc = 42e34f8a; size =    371148; name = CAPTURES\DV_R2001.IMG
+    file[]: crc = 249498eb; size =    535875; name = CAPTURES\DV_YO001.IMG
+    file[]: crc = d4b298a7; size =    570731; name = CAPTURES\EM_C3001.IMG
+    file[]: crc = 39890714; size =    431186; name = CAPTURES\EM_CB001.IMG
+    file[]: crc = cadbb13f; size =    452033; name = CAPTURES\EM_LO001.IMG
+    file[]: crc = 6f07af3e; size =    557515; name = CAPTURES\EM_R2001.IMG
+    file[]: crc = 799df687; size =    359719; name = CAPTURES\EM_YO001.IMG
+    file[]: crc = eb9e8e1b; size =     31818; name = CAPTURES\ENERGIZE.DSF
+    file[]: crc = 97a11e25; size =     32320; name = CAPTURES\EXPLODE1.DSF
+    file[]: crc = 37a95abb; size =       601; name = CAPTURES\FOOTSTP1.DSF
+    file[]: crc = 37a95abb; size =       601; name = CAPTURES\FOOTSTP2.DSF
+    file[]: crc = 7f3fe6e2; size =     23724; name = CAPTURES\FRIENDS.DSF
+    file[]: crc = c2244f85; size =     13549; name = CAPTURES\GRACIOUS.DSF
+    file[]: crc = caa718fa; size =      9856; name = CAPTURES\GROWL1.DSF
+    file[]: crc = 9114c7b8; size =     17076; name = CAPTURES\GROWL2.DSF
+    file[]: crc = 202bf1d8; size =     30429; name = CAPTURES\GROWL3.DSF
+    file[]: crc = d9010cd7; size =     19005; name = CAPTURES\GROWL4.DSF
+    file[]: crc = 41291d43; size =      3772; name = CAPTURES\GRUNT1.DSF
+    file[]: crc = 94f1fd17; size =      4431; name = CAPTURES\GRUNT2.DSF
+    file[]: crc = 4a670860; size =     38031; name = CAPTURES\GVMETHAT.DSF
+    file[]: crc = 42e0b3b6; size =     14408; name = CAPTURES\HAPPENED.DSF
+    file[]: crc = 0fa7d691; size =      3186; name = CAPTURES\HMPH.DSF
+    file[]: crc = 6e5f1ee2; size =      6691; name = CAPTURES\HOWRUDE.DSF
+    file[]: crc = 99f2d42e; size =     12900; name = CAPTURES\HTWEAPON.DSF
+    file[]: crc = 61c27a89; size =     13687; name = CAPTURES\IRREGULR.DSF
+    file[]: crc = 81f9f600; size =     38665; name = CAPTURES\JETPACK.DSF
+    file[]: crc = 99221f80; size =    249433; name = CAPTURES\KINGEM01.IMG
+    file[]: crc = 96e3e9a2; size =    216565; name = CAPTURES\KINGLS01.IMG
+    file[]: crc = 5e14c790; size =    459609; name = CAPTURES\KINGS001.IMG
+    file[]: crc = 37da20d0; size =     16610; name = CAPTURES\LAUGH.DSF
+    file[]: crc = 723b341d; size =      9750; name = CAPTURES\LAUGH2.DSF
+    file[]: crc = 41406b81; size =     12156; name = CAPTURES\LEIA1.DSF
+    file[]: crc = 1721d47d; size =     54595; name = CAPTURES\LEIA2.DSF
+    file[]: crc = a7840915; size =     14131; name = CAPTURES\LEVITATE.DSF
+    file[]: crc = a6bc3fe8; size =     19170; name = CAPTURES\LOOKIT.DSF
+    file[]: crc = f8f0bb9a; size =    404260; name = CAPTURES\LO_AT001.IMG
+    file[]: crc = c29b6f83; size =    284146; name = CAPTURES\LO_BF001.IMG
+    file[]: crc = 0f33d0ea; size =    325591; name = CAPTURES\LO_DV001.IMG
+    file[]: crc = 73ab8c8a; size =    348456; name = CAPTURES\LO_SP001.IMG
+    file[]: crc = d1d70f2c; size =    293578; name = CAPTURES\LO_ST001.IMG
+    file[]: crc = 161e122d; size =    534462; name = CAPTURES\LS_AT001.IMG
+    file[]: crc = 01b924bf; size =    381102; name = CAPTURES\LS_BF001.IMG
+    file[]: crc = 080a9797; size =    405198; name = CAPTURES\LS_DV001.IMG
+    file[]: crc = e03ff790; size =    786670; name = CAPTURES\LS_SP001.IMG
+    file[]: crc = 91ec4200; size =    348549; name = CAPTURES\LS_ST001.IMG
+    file[]: crc = 33bd7847; size =     35040; name = CAPTURES\MAGIC1.DSF
+    file[]: crc = bcda774c; size =     24747; name = CAPTURES\MAGIC2.DSF
+    file[]: crc = 17868718; size =     60519; name = CAPTURES\MNDPRB.DSF
+    file[]: crc = 1229260a; size =     14559; name = CAPTURES\NEVEREND.DSF
+    file[]: crc = c3973688; size =     20770; name = CAPTURES\NOBETRAY.DSF
+    file[]: crc = c7b89ed0; size =     18960; name = CAPTURES\NOT4SALE.DSF
+    file[]: crc = 27d52ec2; size =     27220; name = CAPTURES\NOTREADY.DSF
+    file[]: crc = 337df1ef; size =      5870; name = CAPTURES\OHDEAR.DSF
+    file[]: crc = 70075561; size =      7595; name = CAPTURES\OHMY.DSF
+    file[]: crc = 69978ca8; size =     11321; name = CAPTURES\OHMYHEAD.DSF
+    file[]: crc = 4d516968; size =      9391; name = CAPTURES\OHNO.DSF
+    file[]: crc = 77374a45; size =      7643; name = CAPTURES\OHREALLY.DSF
+    file[]: crc = f824eade; size =     11488; name = CAPTURES\OUCHHURT.DSF
+    file[]: crc = dd933029; size =     13406; name = CAPTURES\PLSHELP.DSF
+    file[]: crc = c4f45fdc; size =      7139; name = CAPTURES\R2ALARM.DSF
+    file[]: crc = fe8433f7; size =     17080; name = CAPTURES\R2IO.DSF
+    file[]: crc = 822c194b; size =      4360; name = CAPTURES\R2RAZZ1.DSF
+    file[]: crc = 738384b1; size =      5686; name = CAPTURES\R2RAZZ2.DSF
+    file[]: crc = e3fc97cb; size =     22605; name = CAPTURES\R2YELL.DSF
+    file[]: crc = 0025828a; size =    438853; name = CAPTURES\R2_AT001.IMG
+    file[]: crc = cf7ea9b3; size =    370607; name = CAPTURES\R2_BF001.IMG
+    file[]: crc = 05968578; size =    523271; name = CAPTURES\R2_DV001.IMG
+    file[]: crc = 9ef5ef27; size =    431358; name = CAPTURES\R2_SP001.IMG
+    file[]: crc = d09165e8; size =    204476; name = CAPTURES\R2_ST001.IMG
+    file[]: crc = b1b82cfc; size =     14721; name = CAPTURES\REGRET.DSF
+    file[]: crc = 9d661ae2; size =     10598; name = CAPTURES\RICOCHET.DSF
+    file[]: crc = 1ad8e375; size =     99064; name = CAPTURES\ROLLING.DSF
+    file[]: crc = 861ade6e; size =     20174; name = CAPTURES\SABEROFF.DSF
+    file[]: crc = 6c3a595a; size =     13711; name = CAPTURES\SABERON.DSF
+    file[]: crc = c2f6e157; size =     12783; name = CAPTURES\SERVO1.DSF
+    file[]: crc = 2d5c675c; size =     23601; name = CAPTURES\SERVO2.DSF
+    file[]: crc = 58939a14; size =     10640; name = CAPTURES\SPGRUNT1.DSF
+    file[]: crc = 58939a14; size =     10640; name = CAPTURES\SPGRUNT2.DSF
+    file[]: crc = 899d2efc; size =     27849; name = CAPTURES\SPUTTER.DSF
+    file[]: crc = 772def8f; size =    233728; name = CAPTURES\SP_C3001.IMG
+    file[]: crc = d2a41bf6; size =    415500; name = CAPTURES\SP_CB001.IMG
+    file[]: crc = dc841b70; size =    361372; name = CAPTURES\SP_LO001.IMG
+    file[]: crc = 1c363464; size =    235739; name = CAPTURES\SP_R2001.IMG
+    file[]: crc = f30c46b4; size =    439890; name = CAPTURES\SP_YO001.IMG
+    file[]: crc = 7e1302b8; size =      9828; name = CAPTURES\SQUISH1.DSF
+    file[]: crc = ec38f37a; size =     40330; name = CAPTURES\SQUISH2.DSF
+    file[]: crc = faf7c4fd; size =      7004; name = CAPTURES\SQUISH3.DSF
+    file[]: crc = a79e0ab6; size =     49985; name = CAPTURES\SQUISH4.DSF
+    file[]: crc = 0aa86172; size =      4216; name = CAPTURES\STOP.DSF
+    file[]: crc = 6047f273; size =      5528; name = CAPTURES\STRIKE.DSF
+    file[]: crc = 5c623c03; size =     14186; name = CAPTURES\STRIKE2.DSF
+    file[]: crc = c7a6d714; size =     42846; name = CAPTURES\STWPRES.DSF
+    file[]: crc = 3919d7ff; size =    290390; name = CAPTURES\ST_C3001.IMG
+    file[]: crc = efb499cd; size =    369420; name = CAPTURES\ST_CB001.IMG
+    file[]: crc = fb584136; size =    297583; name = CAPTURES\ST_LO001.IMG
+    file[]: crc = 9ed68c67; size =    279195; name = CAPTURES\ST_R2001.IMG
+    file[]: crc = 34e5dce0; size =    222384; name = CAPTURES\ST_YO001.IMG
+    file[]: crc = 81f9f600; size =     38665; name = CAPTURES\SUCKER.DSF
+    file[]: crc = 6d3d2f95; size =      8856; name = CAPTURES\SWIPE.DSF
+    file[]: crc = fa2bb7e2; size =      7268; name = CAPTURES\TAKETHAT.DSF
+    file[]: crc = 28313996; size =      6775; name = CAPTURES\THUMP1.DSF
+    file[]: crc = ff999c4b; size =      6775; name = CAPTURES\THUMP1A.DSF
+    file[]: crc = d66e1409; size =      9621; name = CAPTURES\THUMP2.DSF
+    file[]: crc = e7a40961; size =      2716; name = CAPTURES\THWOOP.DSF
+    file[]: crc = d73f692a; size =     12497; name = CAPTURES\VIOLENCE.DSF
+    file[]: crc = a7840915; size =     14131; name = CAPTURES\WARBLE.DSF
+    file[]: crc = 511c3b05; size =      6264; name = CAPTURES\WHAZZAT.DSF
+    file[]: crc = b3afdd9d; size =     28523; name = CAPTURES\WINDING.DSF
+    file[]: crc = 18b10f40; size =     44398; name = CAPTURES\YELL.DSF
+    file[]: crc = 62ab5eb5; size =     40836; name = CAPTURES\YELL3.DSF
+    file[]: crc = 7c703a03; size =     12705; name = CAPTURES\YODAYIPE.DSF
+    file[]: crc = 577a2d7e; size =     12065; name = CAPTURES\YOUBEAST.DSF
+    file[]: crc = b5cc5e78; size =    242474; name = CAPTURES\YO_AT001.IMG
+    file[]: crc = d269ebab; size =    493310; name = CAPTURES\YO_BF001.IMG
+    file[]: crc = 25eeec14; size =    255467; name = CAPTURES\YO_DV001.IMG
+    file[]: crc = ea303365; size =    340713; name = CAPTURES\YO_SP001.IMG
+    file[]: crc = 8668f0e3; size =    162494; name = CAPTURES\YO_ST001.IMG
+    file[]: crc = 57875cf9; size =     96833; name = MOBILES\AT_E001.IMG
+    file[]: crc = 5b165528; size =     73410; name = MOBILES\AT_N001.IMG
+    file[]: crc = aa43b305; size =    180575; name = MOBILES\AT_R001.IMG
+    file[]: crc = 5a4f7360; size =     72181; name = MOBILES\AT_S001.IMG
+    file[]: crc = ff39b7ac; size =     94739; name = MOBILES\AT_W001.IMG
+    file[]: crc = 0ffeadc2; size =    118894; name = MOBILES\BF_NE001.IMG
+    file[]: crc = edb56956; size =    117932; name = MOBILES\BF_NW001.IMG
+    file[]: crc = c383249e; size =     61800; name = MOBILES\BF_R001.IMG
+    file[]: crc = 91c85b1e; size =    120946; name = MOBILES\BF_SE001.IMG
+    file[]: crc = d347a203; size =    124026; name = MOBILES\BF_SW001.IMG
+    file[]: crc = ea893c9c; size =    112565; name = MOBILES\C3_NE001.IMG
+    file[]: crc = 3bebdd9b; size =    111923; name = MOBILES\C3_NW001.IMG
+    file[]: crc = b8572892; size =     70067; name = MOBILES\C3_R001.IMG
+    file[]: crc = 2c3aaa53; size =    119195; name = MOBILES\C3_SE001.IMG
+    file[]: crc = 1f4ea138; size =    118118; name = MOBILES\C3_SW001.IMG
+    file[]: crc = 0e2c9bdb; size =    113076; name = MOBILES\CB_E001.IMG
+    file[]: crc = f6849ced; size =    117449; name = MOBILES\CB_N001.IMG
+    file[]: crc = 7b4a4a17; size =     88181; name = MOBILES\CB_R001.IMG
+    file[]: crc = 5ba3b52d; size =    116260; name = MOBILES\CB_S001.IMG
+    file[]: crc = 946ecdce; size =    113116; name = MOBILES\CB_W001.IMG
+    file[]: crc = 2b397034; size =     74245; name = MOBILES\DV_E001.IMG
+    file[]: crc = 93a5a35e; size =     51242; name = MOBILES\DV_N001.IMG
+    file[]: crc = b494f33f; size =     64500; name = MOBILES\DV_NE001.IMG
+    file[]: crc = 1e378233; size =     64556; name = MOBILES\DV_NW001.IMG
+    file[]: crc = a64aa24b; size =     96130; name = MOBILES\DV_R001.IMG
+    file[]: crc = 6e94cdb9; size =    115434; name = MOBILES\DV_S001.IMG
+    file[]: crc = e110de8f; size =    147722; name = MOBILES\DV_SE001.IMG
+    file[]: crc = 08131a65; size =    147573; name = MOBILES\DV_SW001.IMG
+    file[]: crc = a2acdacc; size =     73701; name = MOBILES\DV_W001.IMG
+    file[]: crc = 79eeea1f; size =    115388; name = MOBILES\EM_E001.IMG
+    file[]: crc = 7c1456d6; size =     91878; name = MOBILES\EM_N001.IMG
+    file[]: crc = 801bcd33; size =    117273; name = MOBILES\EM_NE001.IMG
+    file[]: crc = f949b188; size =    115196; name = MOBILES\EM_NW001.IMG
+    file[]: crc = a639e7ec; size =    108511; name = MOBILES\EM_R001.IMG
+    file[]: crc = f6a9f4b6; size =     91903; name = MOBILES\EM_S001.IMG
+    file[]: crc = adf0eac0; size =    119291; name = MOBILES\EM_SE001.IMG
+    file[]: crc = 7900098c; size =    115970; name = MOBILES\EM_SW001.IMG
+    file[]: crc = 8d3ae619; size =    112550; name = MOBILES\EM_W001.IMG
+    file[]: crc = 3ec445c3; size =    106578; name = MOBILES\LO_E001.IMG
+    file[]: crc = 5fd0a7f4; size =     73613; name = MOBILES\LO_N001.IMG
+    file[]: crc = d20a46db; size =    107596; name = MOBILES\LO_NE001.IMG
+    file[]: crc = b2ee8485; size =    107756; name = MOBILES\LO_NW001.IMG
+    file[]: crc = 39b623ef; size =     78742; name = MOBILES\LO_R001.IMG
+    file[]: crc = e91f8b05; size =     63109; name = MOBILES\LO_S001.IMG
+    file[]: crc = c75d51df; size =    105369; name = MOBILES\LO_SE001.IMG
+    file[]: crc = f1c61d64; size =    106667; name = MOBILES\LO_SW001.IMG
+    file[]: crc = bedd4168; size =    109174; name = MOBILES\LO_W001.IMG
+    file[]: crc = d6238332; size =    128382; name = MOBILES\LS_E001.IMG
+    file[]: crc = e0086a91; size =     63219; name = MOBILES\LS_N001.IMG
+    file[]: crc = 8ed5296a; size =    121780; name = MOBILES\LS_NE001.IMG
+    file[]: crc = 90fa2014; size =    122120; name = MOBILES\LS_NW001.IMG
+    file[]: crc = 96329911; size =     75707; name = MOBILES\LS_R001.IMG
+    file[]: crc = 14cc16a4; size =     76577; name = MOBILES\LS_S001.IMG
+    file[]: crc = 62ff924a; size =    125608; name = MOBILES\LS_SE001.IMG
+    file[]: crc = fe2f521f; size =    125703; name = MOBILES\LS_SW001.IMG
+    file[]: crc = fcf77a55; size =    129056; name = MOBILES\LS_W001.IMG
+    file[]: crc = 11891156; size =     29463; name = MOBILES\R2_DN001.IMG
+    file[]: crc = 59f6d8bc; size =     31987; name = MOBILES\R2_DS001.IMG
+    file[]: crc = 62dce2f7; size =     37823; name = MOBILES\R2_N0001.IMG
+    file[]: crc = a8207d7d; size =     74674; name = MOBILES\R2_NE001.IMG
+    file[]: crc = 19e7fa95; size =     74781; name = MOBILES\R2_NW001.IMG
+    file[]: crc = 3842e4bb; size =     39192; name = MOBILES\R2_R0001.IMG
+    file[]: crc = 98f680c9; size =     41727; name = MOBILES\R2_S0001.IMG
+    file[]: crc = b5701242; size =     74302; name = MOBILES\R2_SE001.IMG
+    file[]: crc = 1c859379; size =     73892; name = MOBILES\R2_SW001.IMG
+    file[]: crc = 8d1dd42f; size =     32687; name = MOBILES\R2_UN001.IMG
+    file[]: crc = 4703f067; size =     35820; name = MOBILES\R2_US001.IMG
+    file[]: crc = 874b9903; size =    166548; name = MOBILES\SP_E001.IMG
+    file[]: crc = 20378bf2; size =    176931; name = MOBILES\SP_N001.IMG
+    file[]: crc = 1bc25c5e; size =     99456; name = MOBILES\SP_R001.IMG
+    file[]: crc = 2df62469; size =    172867; name = MOBILES\SP_S001.IMG
+    file[]: crc = 2a1fe150; size =    164910; name = MOBILES\SP_W001.IMG
+    file[]: crc = af5a9bb4; size =     85722; name = MOBILES\ST_N001.IMG
+    file[]: crc = da1af82e; size =    125445; name = MOBILES\ST_NE001.IMG
+    file[]: crc = f730a3d7; size =    123599; name = MOBILES\ST_NW001.IMG
+    file[]: crc = 71985502; size =     55162; name = MOBILES\ST_R001.IMG
+    file[]: crc = fc744259; size =     73796; name = MOBILES\ST_S001.IMG
+    file[]: crc = 98505800; size =    127696; name = MOBILES\ST_SE001.IMG
+    file[]: crc = 70c06d9a; size =    131335; name = MOBILES\ST_SW001.IMG
+    file[]: crc = bb6dfe07; size =     45172; name = MOBILES\YO_DN001.IMG
+    file[]: crc = 33c6f2cf; size =     50003; name = MOBILES\YO_DS001.IMG
+    file[]: crc = 847ba64d; size =     47908; name = MOBILES\YO_E001.IMG
+    file[]: crc = 05e1dce4; size =     39468; name = MOBILES\YO_N001.IMG
+    file[]: crc = fd8448c9; size =     35761; name = MOBILES\YO_R001.IMG
+    file[]: crc = 798caff0; size =     40641; name = MOBILES\YO_S001.IMG
+    file[]: crc = 7a230a56; size =     45142; name = MOBILES\YO_UN001.IMG
+    file[]: crc = 03359e53; size =     45129; name = MOBILES\YO_US001.IMG
+    file[]: crc = 1e84ef15; size =     47207; name = MOBILES\YO_W001.IMG
+end
+
+//
+// installer for above on 1.4M floppies
+//
+installer[pc-1.1-install]:
+    name = World v1.1 (8×1.4M Floppy) Installer
+    installid = pc-1.1
+    imports = installer-base, drivers
+    anchorfile = DI1.QPZ
+    file[]: crc = 1e138798; size =     62816; name = INSTALL.EXE
+    file[]: crc = aeec59e0; size =         4; name = DI1.QPZ
+    file[]: crc = 91020563; size =        49; name = ENGLISH.TRN
+    file[]: crc = 0338f785; size =     12875; name = ENGLISH.TZL
+    file[]: crc = d5d17f40; size =        49; name = FRENCH.TRN
+    file[]: crc = 233b3dd9; size =     14202; name = FRENCH.TZL
+    file[]: crc = 91fd8e78; size =        48; name = GERMAN.TRN
+    file[]: crc = 43aaab2d; size =     15139; name = GERMAN.TZL
+    file[]: crc = 07ca9766; size =        49; name = SPANISH.TRN
+    file[]: crc = 9bbda99e; size =     13958; name = SPANISH.TZL
+    file[]: crc = b0cae270; size =    682052; name = INST0101.TZF; exactonly = true
+    file[]: crc = 3b84cb78; size =     77308; name = INST0201.TZF; exactonly = true
+    file[]: crc = f3e69852; size =    547826; name = INST0301.TZF; exactonly = true
+    file[]: crc = b576010d; size =   1457650; name = INST0302.TZF; exactonly = true
+    file[]: crc = 5abdcebb; size =   1457650; name = INST0303.TZF; exactonly = true
+    file[]: crc = 703b3389; size =   1457650; name = INST0304.TZF; exactonly = true
+    file[]: crc = 2c88bf28; size =   1457658; name = INST0305.TZF; exactonly = true
+    file[]: crc = 8ac76827; size =    160746; name = INST0306.TZF; exactonly = true
+    file[]: crc = c0eee34b; size =   1296882; name = INST0406.TZF; exactonly = true
+    file[]: crc = 1f09ffdc; size =   1457652; name = INST0407.TZF; exactonly = true
+    file[]: crc = a23e1d98; size =   1145316; name = INST0408.TZF; exactonly = true
+end
+
+//
+// Windows version
+//
+game[pc-win]:
+    name = World (Windows)
+    anchorfile = XCHESS.EXE
+    osenv = windows
+    rootpath = C:\STARWARS
+    launch = $(rootpath)\XCHESS.EXE
+    winres = 640x480
+    audiohw = $(NULL)
+    mips = $(MIPS_MAX)
+    file[]: crc = 5f1f0dc6; size =    308278; name = 2DBDBTOP.BMP
+    file[]: crc = a609418b; size =    308278; name = 2DBDWTOP.BMP
+    file[]: crc = 9970b1f8; size =     22654; name = 2DSET_P.BMP
+    file[]: crc = 4d8b273a; size =    572928; name = AT.DLL
+    file[]: crc = 639d443b; size =      1424; name = AT.INI
+    file[]: crc = 28799686; size =     37855; name = BB.INI
+    file[]: crc = ee0d79c0; size =    635500; name = BBWB.ANX
+    file[]: crc = 9a055f27; size =    620012; name = BBWK.ANX
+    file[]: crc = 7237eeba; size =    970988; name = BBWN.ANX
+    file[]: crc = 7c36158c; size =    617324; name = BBWP.ANX
+    file[]: crc = 75fbc1df; size =    290444; name = BBWQ.ANX
+    file[]: crc = b548120b; size =    321836; name = BBWR.ANX
+    file[]: crc = 3314082a; size =    330240; name = BF.DLL
+    file[]: crc = afd629a4; size =      1367; name = BF.INI
+    file[]: crc = 45f3319b; size =     43128; name = BK.INI
+    file[]: crc = 5cbcfeb2; size =   1057164; name = BKWB.ANX
+    file[]: crc = d4cdd37f; size =    805292; name = BKWK.ANX
+    file[]: crc = af329774; size =    542988; name = BKWN.ANX
+    file[]: crc = ca87deb2; size =   1153452; name = BKWP.ANX
+    file[]: crc = 2edb713c; size =    536652; name = BKWQ.ANX
+    file[]: crc = 766e6a8d; size =    593836; name = BKWR.ANX
+    file[]: crc = 04402f05; size =    867995; name = BLKVIC.WAV
+    file[]: crc = 28be59fa; size =     30123; name = BN.INI
+    file[]: crc = d42a3dcc; size =    555276; name = BNWB.ANX
+    file[]: crc = c42a773c; size =    413036; name = BNWK.ANX
+    file[]: crc = 9c2f8416; size =    385612; name = BNWN.ANX
+    file[]: crc = 7362aa21; size =    236940; name = BNWP.ANX
+    file[]: crc = 7d4b618e; size =    452844; name = BNWQ.ANX
+    file[]: crc = 574eae29; size =    492620; name = BNWR.ANX
+    file[]: crc = 86e12104; size =     11879; name = BOOK.DAT
+    file[]: crc = 5ac54a45; size =     38847; name = BP.INI
+    file[]: crc = 452f70d6; size =    813484; name = BPWB.ANX
+    file[]: crc = e1aa7e17; size =    539244; name = BPWK.ANX
+    file[]: crc = f767fe78; size =    535852; name = BPWN.ANX
+    file[]: crc = f076de0f; size =    690220; name = BPWP.ANX
+    file[]: crc = c1d3acb3; size =    431980; name = BPWQ.ANX
+    file[]: crc = b34f0727; size =    446988; name = BPWR.ANX
+    file[]: crc = 2d98675b; size =     52575; name = BQ.INI
+    file[]: crc = 59bf0b5a; size =   1188556; name = BQWB.ANX
+    file[]: crc = 2d4ad64c; size =    814028; name = BQWK.ANX
+    file[]: crc = 91aaf524; size =    806444; name = BQWN.ANX
+    file[]: crc = 0ef70b6a; size =   1048332; name = BQWP.ANX
+    file[]: crc = 0a0b1120; size =    980556; name = BQWQ.ANX
+    file[]: crc = 6468b7de; size =    791532; name = BQWR.ANX
+    file[]: crc = d812b781; size =     33978; name = BR.INI
+    file[]: crc = 9c5d729a; size =    582124; name = BRWB.ANX
+    file[]: crc = 2af1aa8c; size =    343276; name = BRWK.ANX
+    file[]: crc = e1d4cccc; size =    808012; name = BRWN.ANX
+    file[]: crc = 9a1c57e3; size =    538988; name = BRWP.ANX
+    file[]: crc = c4581e1d; size =    410348; name = BRWQ.ANX
+    file[]: crc = 3912f76a; size =    353324; name = BRWR.ANX
+    file[]: crc = 148fc170; size =    381952; name = C3.DLL
+    file[]: crc = c33bfbf6; size =      1269; name = C3.INI
+    file[]: crc = d0eaa6ce; size =    481792; name = CB.DLL
+    file[]: crc = a14838c9; size =      1596; name = CB.INI
+    file[]: crc = 4b0916f6; size =     93835; name = CC.DLL
+    file[]: crc = f49e23a1; size =    100352; name = CC16.DLL
+    file[]: crc = 5f8b4e92; size =    100352; name = CC256.DLL
+    file[]: crc = 9063e234; size =     92688; name = CHESSAPP.EXE
+    file[]: crc = 519d4071; size =      1223; name = CM.INI
+    file[]: crc = 07e34bdc; size =       144; name = CMWIN.DAT
+    file[]: crc = 07e34bdc; size =       144; name = CMWIND.DAT
+    file[]: crc = 333d2a4c; size =     40644; name = CW.DLL
+    file[]: crc = ab8dee62; size =     64512; name = CW256.DLL
+    file[]: crc = 458a1fdd; size =     33640; name = CWDIB.DLL
+    file[]: crc = 7a9772c0; size =     29536; name = DIB.DRV
+    file[]: crc = 03429bf5; size =     12068; name = DSP.DLL
+    file[]: crc = 3e2cb000; size =    744960; name = DV.DLL
+    file[]: crc = 3211a156; size =      1783; name = DV.INI
+    file[]: crc = f9b9c3bb; size =    932864; name = EM.DLL
+    file[]: crc = 7744f382; size =      2068; name = EM.INI
+    file[]: crc = 35220889; size =       102; name = EXPERT.CMP
+    file[]: crc = 60624ff7; size =    308278; name = FACING_P.BMP
+    file[]: crc = 7f36bdc1; size =       102; name = HARD.CMP
+    file[]: crc = f7438c3a; size =      8704; name = INSTALL.EXE
+    file[]: crc = 6845c315; size =    611328; name = LO.DLL
+    file[]: crc = 346c40f8; size =      2056; name = LO.INI
+    file[]: crc = c29cbadc; size =    701440; name = LS.DLL
+    file[]: crc = 97ec6edb; size =      2229; name = LS.INI
+    file[]: crc = b93e9416; size =       102; name = MODERATE.CMP
+    file[]: crc = b5f284ce; size =       102; name = NEWCOMER.CMP
+    file[]: crc = 40a7c370; size =       102; name = NOVICE.CMP
+    file[]: crc = 6a3d2ac9; size =    389120; name = R2.DLL
+    file[]: crc = de3e1340; size =      1002; name = R2.INI
+    file[]: crc = 2e0a156d; size =     19968; name = RESENG.DLL
+    file[]: crc = cfa08282; size =     19968; name = RESFRN.DLL
+    file[]: crc = 591424dd; size =     19968; name = RESGER.DLL
+    file[]: crc = 0415f472; size =     19968; name = RESSPN.DLL
+    file[]: crc = c2ae15a8; size =     47632; name = SCHESS.EXE
+    file[]: crc = 12d5ec2b; size =      3639; name = SETUP1E.INF
+    file[]: crc = 12d5ec2b; size =      3639; name = SETUP1F.INF
+    file[]: crc = 12d5ec2b; size =      3639; name = SETUP1G.INF
+    file[]: crc = 12d5ec2b; size =      3639; name = SETUP1S.INF
+    file[]: crc = 35c5250e; size =      3182; name = SETUPE.INF
+    file[]: crc = 35c5250e; size =      3182; name = SETUPF.INF
+    file[]: crc = 35c5250e; size =      3182; name = SETUPG.INF
+    file[]: crc = 35c5250e; size =      3182; name = SETUPS.INF
+    file[]: crc = 107ecae3; size =    503296; name = SP.DLL
+    file[]: crc = 10bd7913; size =      2071; name = SP.INI
+    file[]: crc = b39f6060; size =    308278; name = SPACE256.BMP
+    file[]: crc = c932edbc; size =    537088; name = ST.DLL
+    file[]: crc = 20d566b4; size =      2030; name = ST.INI
+    file[]: crc = e997534a; size =       124; name = START256.DAT
+    file[]: crc = 3fccc4a9; size =       108; name = STARWARS.CMG
+    file[]: crc = 38f3f5a2; size =     42890; name = STWPRES.WAV
+    file[]: crc = acbb24a5; size =        83; name = SWC.INI
+    file[]: crc = 8a1f4b1b; size =   3000832; name = SWCAUDIO.DLL
+    file[]: crc = 1f4ce90c; size =   1508682; name = SWTHEME.WAV
+    file[]: crc = ad8149bb; size =    308278; name = THRON256.BMP
+    file[]: crc = 1d7b84a1; size =   1092096; name = TITLERES.DLL
+    file[]: crc = 325192f4; size =      6512; name = TRYAPI.DLL
+    file[]: crc = e997534a; size =       124; name = TWORK256.DAT
+    file[]: crc = acbb24a5; size =        83; name = TWRX.INI
+    file[]: crc = 7ab946a5; size =     19590; name = TWRXDDE.DLL
+    file[]: crc = 94e10118; size =     42157; name = WB.INI
+    file[]: crc = ec78e91f; size =    415532; name = WBBB.ANX
+    file[]: crc = 4ce8acdc; size =    910220; name = WBBK.ANX
+    file[]: crc = 3bc3148e; size =    510540; name = WBBN.ANX
+    file[]: crc = 66a38bcb; size =    523372; name = WBBP.ANX
+    file[]: crc = cbd33b36; size =    618316; name = WBBQ.ANX
+    file[]: crc = 0148888a; size =    932332; name = WBBR.ANX
+    file[]: crc = e7345c41; size =    120054; name = WHTBTM_P.BMP
+    file[]: crc = 5908fd23; size =    120054; name = WHTTOP_P.BMP
+    file[]: crc = fe675aaf; size =    694977; name = WHTVIC.WAV
+    file[]: crc = fef45cf7; size =     41782; name = WK.INI
+    file[]: crc = 191dea35; size =    524140; name = WKBB.ANX
+    file[]: crc = b1c7bd60; size =    667180; name = WKBK.ANX
+    file[]: crc = 81ee43a5; size =    933516; name = WKBN.ANX
+    file[]: crc = 92051bcf; size =    507084; name = WKBP.ANX
+    file[]: crc = 4546df18; size =    368876; name = WKBQ.ANX
+    file[]: crc = 1abce66d; size =    953868; name = WKBR.ANX
+    file[]: crc = ddfe69f7; size =     32542; name = WN.INI
+    file[]: crc = 16d9728d; size =    807980; name = WNBB.ANX
+    file[]: crc = 5e80d517; size =    402668; name = WNBK.ANX
+    file[]: crc = 61396634; size =    504108; name = WNBN.ANX
+    file[]: crc = 064527cd; size =    576300; name = WNBP.ANX
+    file[]: crc = 3d7dcd06; size =    545484; name = WNBQ.ANX
+    file[]: crc = 62887b9e; size =    747948; name = WNBR.ANX
+    file[]: crc = 5bd471ed; size =     49284; name = WP.INI
+    file[]: crc = 0210cad7; size =    537164; name = WPBB.ANX
+    file[]: crc = d8fd3db3; size =    870796; name = WPBK.ANX
+    file[]: crc = 4c42da74; size =    463404; name = WPBN.ANX
+    file[]: crc = 1af26791; size =    426284; name = WPBP.ANX
+    file[]: crc = 904ef2af; size =    693388; name = WPBQ.ANX
+    file[]: crc = 67a6bd39; size =    797164; name = WPBR.ANX
+    file[]: crc = 4d60874e; size =     35468; name = WQ.INI
+    file[]: crc = cf962918; size =    427788; name = WQBB.ANX
+    file[]: crc = 107e5ef3; size =    686636; name = WQBK.ANX
+    file[]: crc = 0159da02; size =    350828; name = WQBN.ANX
+    file[]: crc = 854d83b6; size =    277900; name = WQBP.ANX
+    file[]: crc = d14b820f; size =    513676; name = WQBQ.ANX
+    file[]: crc = 073ba852; size =    786028; name = WQBR.ANX
+    file[]: crc = a82c8eb3; size =     31958; name = WR.INI
+    file[]: crc = 03535daf; size =    559884; name = WRBB.ANX
+    file[]: crc = 9a4c685e; size =    688204; name = WRBK.ANX
+    file[]: crc = 6b5f224e; size =    440364; name = WRBN.ANX
+    file[]: crc = 88fa6dd1; size =    294636; name = WRBP.ANX
+    file[]: crc = 4dd5dfff; size =    445228; name = WRBQ.ANX
+    file[]: crc = 57419598; size =    544396; name = WRBR.ANX
+    file[]: crc = 86e12104; size =     11879; name = XBOOK.DAT
+    file[]: crc = 75f4ac54; size =    600400; name = XCHESS.EXE
+    file[]: crc = 9ac59e69; size =       766; name = XCHESS.ICO
+    file[]: crc = bc7b19ec; size =    589824; name = YO.DLL
+    file[]: crc = dff679aa; size =      2192; name = YO.INI
+end
+
+//
+// Windows version (Japan)
+//
+game[pc-win-jp]:
+    name = Japan (Windows)
+    imports = pc-win
+    locale = ja-jp
+    file[]: crc = 74bcb70d; size =     93830; name = CC.DLL
+    file[]: crc = 556787e6; size =    100352; name = CC256.DLL
+    file[]: crc = 27895bb6; size =     40641; name = CW.DLL
+    file[]: crc = 5d4c71e8; size =     64512; name = CW256.DLL
+    file[]: crc = df1679a0; size =     19968; name = RESENG.DLL
+    file[]: crc = 98235ff4; size =     19968; name = RESJPN.DLL
+    file[]: crc = de204b87; size =        83; name = SWC.INI
+    file[]: crc = 9b18d41d; size =   1092096; name = TITLERES.DLL
+    file[]: crc = de204b87; size =        83; name = TWRX.INI
+    file[]: crc = 5d15749c; size =    848373; name = XCHESS.EXE
+end
+
+end

@@ -1,0 +1,6 @@
+pack[-internal]:
+    name = LucasArts and related games (built-in)
+    author = Aaron Giles
+    link = https://dreamm.aarongiles.com
+    removable = false
+end

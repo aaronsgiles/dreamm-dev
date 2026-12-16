@@ -1,0 +1,69 @@
+//
+// Super Star Wars Prototype
+//
+desc[lec-sswproto]:
+
+name = Super Star$(NBSP)Wars
+icon = lec-sswproto.png
+machine = pc
+osenv = dos
+mips = $(MIPS_486DX2_50)
+ramkb = 4096
+rootpath = C:\SSW
+launch = $(rootpath)\SSW.EXE
+filter = lucasarts, action, starwars
+
+//
+// configuration
+//
+MUSICCARD = 4      // 1 = Adlib, 2 = SoundBlaster, 4 = MT-32
+MUSICPORT = 0x330  // SB/Adlib should be 0x388, MT-32 should be 0x330
+SFXCARD = 3        // 1 = SB, 2 = SBPro, 3 = SB16, 4 = AWE32
+SFXPORT = 0x220    // SB port should be 0x220
+SFXIRQ = 7         // SB IRQ
+SFXDMA = 1         // SB DMA port
+
+//
+// filesystem
+//
+mount[]: vpath = C:\;         srcpath = $(ifsdeltapath); writable = true
+mount[]: vpath = $(rootpath); srcpath = $(ifsinstallpath)
+
+//
+// sound configuration
+//
+config[sound]:
+    title = Sound Configuration
+    option[adlib]:   name = $(ADLIB_NAME); audiohw = adlib+sb16; MUSICCARD = 1; MUSICPORT = 0x388
+    option[sb16]:    name = $(SB16_NAME);  audiohw = sb16;       MUSICCARD = 2; MUSICPORT = 0x388; priority = 1
+    option[mt32]:    name = $(MT32_NAME);  audiohw = mt32+sb16;  MUSICCARD = 4; MUSICPORT = 0x330
+end
+
+//
+// initialization script
+//
+script[init]:
+    code = [[[$(CRLF)
+        file_save("$$(rootpath)\\SSW.CFG",
+            "`s:SSWSOUND`h:deadbabe",
+            "`w:$(MUSICCARD),$(MUSICPORT),0,0",
+            "`w:$(SFXCARD),$(SFXPORT),$(SFXIRQ),$(SFXDMA)",
+            "`h:37004102",
+            "`h:5400d80138001d001c00390001000400",
+            "`h:08000200");
+    ]]]
+end
+
+//
+// English
+//
+game[pc-en]:
+    name = English Prototype
+    anchorfile = SSW.EXE
+    file[]: crc = d6cf48bf; size =   5753317; name = RESOURCE.001
+    file[]: crc = cdaad63c; size =     15062; name = RESOURCE.DIR
+    file[]: crc = 0fb7445e; size =     28190; name = SETUP.EXE; optional = true
+    file[]: crc = 4b5fcc82; size =      7620; name = SSW.EXE
+end
+
+end

@@ -1,0 +1,1911 @@
+//
+// Secret Weapons of the Luftwaffe
+//
+desc[lec-swotl]:
+
+name = Secret Weapons of the Luftwaffe
+icon = lec-swotl.png
+machine = pc
+osenv = dos
+mips = $(MIPS_386DX_33)
+ramkb = 1024
+rootpath = C:\SWOTL
+launch = $(rootpath)\SWOTL.EXE $(VIDEOMODE) $(AUDIOMODE) 5 $(JOYSTICK) $(ADVANCED) Y 256
+filter = lucasarts, flightsim
+
+//
+// fragment with overrides for installers
+//
+fragment[install-base]:
+    rootpath = C:\INSTALL
+    mips = $(MIPS_MAX)
+    INSTALL_BATCH = [[[$(CRLF)
+        INSTALL C:    // this wrapper needed because the script looks for extension-free INSTALL
+    ]]]
+    launch = $(rootpath)\_INSTALL.BAT
+    AUTOINSTALL_SCRIPT = [[[$(CRLF)
+        wait("int21", 0x08); keyboard_type("\r");
+        wait("int21", 0x08); keyboard_type("\r");
+    ]]]
+end
+
+//
+// filesystem
+//
+mount[]:   vpath = C:\;          srcpath = $(ifsdeltapath); writable = true
+mount[]:   vpath = $(rootpath);  srcpath = ram; writable = true; condition = is_installer() && ("$$(INSTALL_BATCH)" != "")
+mount[]:   vpath = $(rootpath);  srcpath = $(ifsinstallpath)
+mount[cd]: vpath = D:\;          srcpath = ram
+mount[]:   vpath = D:\LUCAS;     srcpath = $(ifsinstallpath)
+
+//
+// graphics configuration
+//
+config[graphics]:
+    title = Graphics Configuration
+    option[tandy]: name = $(TVIDEO_NAME); videohw = cga; CPID = TAN; VIDEOMODE = T; machine = tandy
+    option[ega]:   name = $(EGA_NAME);    videohw = ega; CPID = EGA; VIDEOMODE = E
+    option[vga]:   name = $(VGA_NAME);    videohw = vga; CPID = VGA; VIDEOMODE = V; priority = 1
+end
+
+//
+// sound configuration
+//
+config[sound]:
+    title = Sound Configuration
+    option[speaker]: name = $(SPEAKER_NAME); audiohw = speaker; AUDIOMODE = I
+    option[tandy]:   name = $(TAUDIO_NAME);  audiohw = speaker; AUDIOMODE = T; machine = tandy
+    option[adlib]:   name = $(ADLIB_NAME);   audiohw = adlib;   AUDIOMODE = A
+    option[sb16]:    name = $(SB16_NAME);    audiohw = sb16;    AUDIOMODE = S; priority = 1
+end
+
+//
+// controls configuration
+//
+config[controls]:
+    title = Controls Configuration
+    option[mouse-normal]:      name = Normal Mouse Controls;      ADVANCED = N; JOYSTICK = N; priority = 1
+    option[joystick-normal]:   name = Normal Joystick Controls;   ADVANCED = N; JOYSTICK = Y
+    option[mouse-advanced]:    name = Advanced Mouse Controls;    ADVANCED = Y; JOYSTICK = N
+    option[joystick-advanced]: name = Advanced Joystick Controls; ADVANCED = Y; JOYSTICK = Y
+end
+
+//
+// initialization script
+//
+script[init]:
+    code = [[[$(CRLF)
+        mount_set_writable("cd", true);
+        file_save("$$(rootpath)\\APPEND'S.$$$", "D:\\LUCAS\\SWOTL\\EMPTY");
+        mount_set_writable("cd", false);
+    ]]]
+end
+
+//
+// installer batch file
+//
+INSTALL_BATCH = $(NULL)
+script[batch]:
+    condition = ("$$(INSTALL_BATCH)" != "")
+    code = file_save("$$(rootpath)\\_INSTALL.BAT", "$$(INSTALL_BATCH)");
+end
+
+//
+// autoinstall script
+//
+AUTOINSTALL_SCRIPT = $(NULL)
+script[autoinstall]:
+    condition = is_installer()
+    code = [[[$(CRLF)
+        if (!prop("noautoinstall"))
+        {
+            input_lockout(true);
+            $(AUTOINSTALL_SCRIPT)
+            input_lockout(false);
+        }
+    ]]]
+end
+
+//
+// copy protection
+//
+$(include cp-swotl.inc)
+
+//
+// English v1.0
+//
+game[pc-1.0-en]:
+    name = English v1.0
+    anchorfile = SWOTL.OBS
+    file[]: crc = 5aa719b2; size =         7; name = 514.DEM; optional = true
+    file[]: crc = 29494a8d; size =     64384; name = DATA.OVL
+    file[]: crc = 03e4f6d8; size =      5010; name = DEUTCHE.ADL
+    file[]: crc = 85bff2a4; size =      2232; name = FLAK.DEF
+    file[]: crc = e77b01dd; size =     22224; name = RTSEGA.OVL
+    file[]: crc = 3011ddbe; size =     18304; name = RTSTANDY.OVL
+    file[]: crc = b866c823; size =     17584; name = RTSVGA.OVL
+    file[]: crc = ef719b93; size =      1710; name = SMALL.FNT
+    file[]: crc = 20125829; size =     55564; name = SWOTL.EXE
+    file[]: crc = ac095e66; size =      6944; name = TARGETS.DEF
+    file[]: crc = dce62c75; size =      1025; name = TINY.FNT
+    file[]: crc = 06106945; size =      4121; name = USA.ADL
+
+    file[]: crc = c9173f60; size =      3082; name = ADLIB.SFX
+    file[]: crc = 3cf2bb1c; size =     43360; name = CAMPAIGN.OVL
+    file[]: crc = 3a7221b7; size =       915; name = DEMO1.DEM
+    file[]: crc = 72d781e0; size =       915; name = DEMO2.DEM
+    file[]: crc = 769960e6; size =    102848; name = FLIGHT.OVL
+    file[]: crc = a14fd874; size =     81536; name = FRONTEND.OVL
+    file[]: crc = d5668cb4; size =       746; name = GRING.GOB
+    file[]: crc = 84d80cc7; size =     42656; name = NOTCAMP.OVL
+    file[]: crc = 389bb22d; size =     13584; name = PANEL.OVL
+    file[]: crc = b33d586c; size =     16064; name = REPLAY.OVL
+    file[]: crc = 9774c477; size =      1906; name = SFX.SFX
+    file[]: crc = 21df5c43; size =      4288; name = SFXA.OVL
+    file[]: crc = 657deec0; size =      6528; name = SPAZ.OVL
+    file[]: crc = 3829c228; size =      6127; name = SQUARES.GOB
+    file[]: crc = e89ba720; size =     14602; name = SWOTL.OBS
+    file[]: crc = 5da6614c; size =      1500; name = SWOTL.RDS
+    file[]: crc = 517cb6cc; size =      4888; name = SWOTL.TRG
+    file[]: crc = d3bb981d; size =      1980; name = SWOTL.WTR
+    file[]: crc = 40dd143e; size =      2065; name = DT_SHORT.ADL
+    file[]: crc = 41843eee; size =       629; name = SWOTLREG.R00
+    file[]: crc = badb0c61; size =       629; name = SWOTLREG.R01
+    file[]: crc = 27f93e91; size =       629; name = SWOTLREG.R02
+    file[]: crc = 2752c886; size =       629; name = SWOTLREG.R03
+    file[]: crc = baf09c48; size =       629; name = SWOTLREG.R10
+    file[]: crc = c36d4aac; size =       629; name = SWOTLREG.R11
+    file[]: crc = 7cb33af4; size =       629; name = SWOTLREG.R12
+    file[]: crc = 7b068e22; size =       629; name = SWOTLREG.R13
+    file[]: crc = 2f2ed728; size =       629; name = SWOTLREG.R20
+    file[]: crc = 6080f482; size =       629; name = SWOTLREG.R21
+    file[]: crc = 5b7f9adc; size =       629; name = SWOTLREG.R22
+    file[]: crc = 4e8b777f; size =       629; name = SWOTLREG.R23
+    file[]: crc = 3dd96c17; size =       629; name = SWOTLREG.R30
+    file[]: crc = 61422f25; size =       629; name = SWOTLREG.R31
+    file[]: crc = acc4de09; size =       629; name = SWOTLREG.R32
+    file[]: crc = 76114d72; size =       629; name = SWOTLREG.R33
+    file[]: crc = 6b0332fc; size =      1842; name = US_SHORT.ADL
+    file[]: crc = 6192331e; size =       706; name = AC\B17F.SPC
+    file[]: crc = 5ff1fa9d; size =     30716; name = AC\B17G.PAC
+    file[]: crc = 9e375e3f; size =       706; name = AC\B17G.SPC
+    file[]: crc = 41b9e7d2; size =     13980; name = AC\B17GS.PAC
+    file[]: crc = dbe44fad; size =     20320; name = AC\BF109G.PAC
+    file[]: crc = 8da183f9; size =       706; name = AC\BF109G10.SPC
+    file[]: crc = 215a6f77; size =       706; name = AC\BF109G6.SPC
+    file[]: crc = 0e800bff; size =      9568; name = AC\BF109GS.PAC
+    file[]: crc = e8952c43; size =       594; name = AC\CAMOFLAG.PAC
+    file[]: crc = d9d4f3d2; size =     18475; name = AC\FW190A.PAC
+    file[]: crc = bcbb8bd8; size =       706; name = AC\FW190A5.SPC
+    file[]: crc = e836722b; size =       706; name = AC\FW190A8.SPC
+    file[]: crc = 0cf46c31; size =      8715; name = AC\FW190AS.PAC
+    file[]: crc = f81200ec; size =       706; name = AC\GO229.SPC
+    file[]: crc = 7826f194; size =     19331; name = AC\GO229A.PAC
+    file[]: crc = 4e1f854f; size =      9178; name = AC\GO229AS.PAC
+    file[]: crc = c0a5a5fb; size =     17900; name = AC\ME163B.PAC
+    file[]: crc = 795bed3d; size =       706; name = AC\ME163B.SPC
+    file[]: crc = 3622be2c; size =      8297; name = AC\ME163BS.PAC
+    file[]: crc = c632d4c0; size =     19379; name = AC\ME262A.PAC
+    file[]: crc = edf0449e; size =       706; name = AC\ME262A.SPC
+    file[]: crc = 291fe533; size =      9119; name = AC\ME262AS.PAC
+    file[]: crc = 8592e7cd; size =     20016; name = AC\P47C.PAC
+    file[]: crc = ee292ab7; size =       706; name = AC\P47C.SPC
+    file[]: crc = 23b4c845; size =      9214; name = AC\P47CS.PAC
+    file[]: crc = 05181614; size =       706; name = AC\P47D.SPC
+    file[]: crc = 2d8a0c90; size =     17876; name = AC\P51B.PAC
+    file[]: crc = add5bffd; size =       706; name = AC\P51B.SPC
+    file[]: crc = cd94f22d; size =      8067; name = AC\P51BS.PAC
+    file[]: crc = 8461e78c; size =     18232; name = AC\P51D.PAC
+    file[]: crc = 3b8271f2; size =       706; name = AC\P51D.SPC
+    file[]: crc = fb65b282; size =      8528; name = AC\P51DS.PAC
+    file[]: crc = 0a495ab8; size =       169; name = AC\SPECS.SPC
+    file[]: crc = 61c7622c; size =       868; name = AC\TARG0144.DEF
+    file[]: crc = 2ce41f3d; size =       868; name = AC\TARG0145.DEF
+    file[]: crc = 1f543217; size =       868; name = AC\TARG0843.DEF
+    file[]: crc = b69b259a; size =       868; name = AC\TARG144A.DEF
+    file[]: crc = 24a41fe5; size =       868; name = AC\TARG144G.DEF
+    file[]: crc = 0a84234e; size =       868; name = AC\TARG144H.DEF
+    file[]: crc = 67305fe8; size =       868; name = AC\TARG145A.DEF
+    file[]: crc = 78bc2b62; size =       868; name = AC\TARG145G.DEF
+    file[]: crc = 0ce8ac35; size =       868; name = AC\TARG145H.DEF
+    file[]: crc = 4b9512a5; size =       868; name = AC\TARG244H.DEF
+    file[]: crc = c59b2d24; size =       868; name = AC\TARG445H.DEF
+    file[]: crc = 2e26407a; size =       868; name = AC\TARG744H.DEF
+    file[]: crc = 6b694488; size =       868; name = AC\TARG843A.DEF
+    file[]: crc = de203778; size =       868; name = AC\TARG843G.DEF
+    file[]: crc = 36bdc014; size =       868; name = AC\TARG843H.DEF
+    file[]: crc = 99a64e4d; size =       771; name = AC\VGA.PAC
+    file[]: crc = 6a4558c1; size =      1918; name = CP\B17.INT
+    file[]: crc = 12a33ded; size =     21951; name = CP\B17BALL.PNL
+    file[]: crc = 6920fe41; size =      1918; name = CP\B17BOMB.INT
+    file[]: crc = 91501d0e; size =      1049; name = CP\B17BOMBP.PNL
+    file[]: crc = db52bb43; size =     21583; name = CP\B17CHIN.PNL
+    file[]: crc = 3dfe5d41; size =     23284; name = CP\B17D.PNL
+    file[]: crc = 5e14e770; size =      1056; name = CP\B17FGUN.INT
+    file[]: crc = f57ed5cd; size =      4240; name = CP\B17FIRE.PAC
+    file[]: crc = 5e14e770; size =      1056; name = CP\B17GGUN.INT
+    file[]: crc = ac41ba89; size =      3710; name = CP\B17GGUNP.PNL
+    file[]: crc = cb83f6bb; size =     22688; name = CP\B17NORDN.PNL
+    file[]: crc = f75a4d67; size =      2386; name = CP\B17P.PNL
+    file[]: crc = 2518ec76; size =      6785; name = CP\B17PROP.PAC
+    file[]: crc = 444076be; size =     18275; name = CP\B17TAIL.PNL
+    file[]: crc = e9a10415; size =     16272; name = CP\B17TOP.PNL
+    file[]: crc = b9006480; size =     16920; name = CP\B17W.PNL
+    file[]: crc = 4c38d7b2; size =     15736; name = CP\B17WST.PNL
+    file[]: crc = d1cf24b4; size =      3476; name = CP\EGFIRE.PAC
+    file[]: crc = afeaccc5; size =      1918; name = CP\GO229.INT
+    file[]: crc = dd3c9bd8; size =     27670; name = CP\GO229D.PNL
+    file[]: crc = 06ef3403; size =      5031; name = CP\GO229P.PNL
+    file[]: crc = c2b0caf9; size =     19000; name = CP\GO229R.PNL
+    file[]: crc = 20c77a91; size =     12102; name = CP\GO229W.PNL
+    file[]: crc = 3f3bd204; size =      1436; name = CP\PANDIGS.PNL
+    file[]: crc = 6972742a; size =      1918; name = CP\BF109.INT
+    file[]: crc = 104757d6; size =     31851; name = CP\BF109D.PNL
+    file[]: crc = ac086e84; size =     19065; name = CP\BF109W.PNL
+    file[]: crc = c3ff4b15; size =      1918; name = CP\FW190.INT
+    file[]: crc = 34542c2d; size =     30616; name = CP\FW190D.PNL
+    file[]: crc = fdea1d44; size =      7821; name = CP\FW190P.PNL
+    file[]: crc = ad185438; size =     18411; name = CP\FW190R.PNL
+    file[]: crc = 267de8f0; size =     19303; name = CP\FW190W.PNL
+    file[]: crc = 1c9c3ab5; size =      1918; name = CP\ME163.INT
+    file[]: crc = 6449d0c5; size =     28775; name = CP\ME163D.PNL
+    file[]: crc = 4fbabdf0; size =      3610; name = CP\ME163P.PNL
+    file[]: crc = 50721556; size =     26062; name = CP\ME163R.PNL
+    file[]: crc = d5dc2c35; size =     15006; name = CP\ME163W.PNL
+    file[]: crc = d9006830; size =      1918; name = CP\ME262.INT
+    file[]: crc = 1b6bf023; size =     27981; name = CP\ME262D.PNL
+    file[]: crc = 072e526d; size =      1519; name = CP\ME262P.PNL
+    file[]: crc = a2972507; size =     22369; name = CP\ME262R.PNL
+    file[]: crc = 1a553d3e; size =     14597; name = CP\ME262W.PNL
+    file[]: crc = a2f41f59; size =     13099; name = CP\MIRROR.PNL
+    file[]: crc = 401c1c21; size =     13395; name = CP\MOVIE.PNL
+    file[]: crc = b48ff715; size =      1918; name = CP\P47.INT
+    file[]: crc = 42a88c0c; size =     25157; name = CP\P47D.PNL
+    file[]: crc = 339cb70e; size =      3456; name = CP\P47P.PNL
+    file[]: crc = 710b0c6f; size =     12837; name = CP\P47W.PNL
+    file[]: crc = a1cccbd2; size =      1918; name = CP\P51B.INT
+    file[]: crc = aa2c3c06; size =     25005; name = CP\P51BD.PNL
+    file[]: crc = b6b3f7da; size =      2935; name = CP\P51BP.PNL
+    file[]: crc = 681636aa; size =     20914; name = CP\P51BR.PNL
+    file[]: crc = 81c167c6; size =     11182; name = CP\P51BW.PNL
+    file[]: crc = 798326e8; size =      1918; name = CP\P51D.INT
+    file[]: crc = 4ec4e4b2; size =     26045; name = CP\P51DD.PNL
+    file[]: crc = 850bd167; size =      2195; name = CP\P51DP.PNL
+    file[]: crc = be146f1c; size =     19853; name = CP\P51DR.PNL
+    file[]: crc = a753f62f; size =      9069; name = CP\P51DW.PNL
+    file[]: crc = b8247054; size =       821; name = FE\CREDITS.PAC
+    file[]: crc = a0548a5a; size =       600; name = FE\NAMES.PAC
+    file[]: crc = adf6c512; size =     30719; name = FE\NOSEART.PAC
+    file[]: crc = 5fde3758; size =     19221; name = FE\SIDES.PAC
+    file[]: crc = 6000b32b; size =      4857; name = FE\SWOTLLOG.PAC
+    file[]: crc = 2af0e98b; size =     29327; name = FE\LUCASLOG.PAC
+    file[]: crc = 73bfd106; size =      4334; name = FE\ABRFMAN.PAC
+    file[]: crc = 907ee4f2; size =     19001; name = FE\ABRIEF.PAC
+    file[]: crc = 46b7e2e8; size =      6469; name = FE\B17ICN.PAC
+    file[]: crc = d616ea87; size =       352; name = FE\BAMERSTR.PAC
+    file[]: crc = a1d31063; size =       736; name = FE\BGERMSTR.PAC
+    file[]: crc = 3d30bfaa; size =      1283; name = FE\BRIEFSTR.PAC
+    file[]: crc = d723e6a8; size =     68591; name = FE\CAMPAIGN.PAC
+    file[]: crc = ffee7aea; size =      4848; name = FE\CAMPTEXT.PAC
+    file[]: crc = 63bf84a7; size =       131; name = FE\COLOR.PAC
+    file[]: crc = 6b498071; size =     66594; name = FE\DEBRIEF.PAC
+    file[]: crc = 413a2903; size =     32318; name = FE\FGBACK.PAC
+    file[]: crc = aaf4cde0; size =      3004; name = FE\GBRFMAN.PAC
+    file[]: crc = b49b0037; size =     22111; name = FE\GBRIEF.PAC
+    file[]: crc = c9266e42; size =      1038; name = FE\HISTA.PAC
+    file[]: crc = b84cf026; size =      1274; name = FE\HISTG.PAC
+    file[]: crc = e1808391; size =      8864; name = FE\ICN109.PAC
+    file[]: crc = fef4b909; size =      7074; name = FE\ICN163.PAC
+    file[]: crc = c2bb3f14; size =      8313; name = FE\ICN190.PAC
+    file[]: crc = ca46d3a5; size =     10245; name = FE\ICN229.PAC
+    file[]: crc = 73b112cd; size =      6661; name = FE\ICN262.PAC
+    file[]: crc = e2275264; size =     20807; name = FE\IFMAP.PAC
+    file[]: crc = 4108ebd5; size =     26644; name = FE\MAP.PAC
+    file[]: crc = e7476921; size =     16742; name = FE\MAPICONS.PAC
+    file[]: crc = f84edccd; size =     28557; name = FE\MENUPICA.PAC
+    file[]: crc = 99f5942a; size =     23477; name = FE\MENUPICB.PAC
+    file[]: crc = 32a40ae2; size =     24910; name = FE\MENUPICC.PAC
+    file[]: crc = d996d0f9; size =     36865; name = FE\MENUPICG.PAC
+    file[]: crc = 2969192b; size =     33133; name = FE\MENUPICH.PAC
+    file[]: crc = 5381b41c; size =      2171; name = FE\MENUS.PAC
+    file[]: crc = efece2ef; size =     24160; name = FE\MISSBLD.PAC
+    file[]: crc = fee2a9d2; size =      6565; name = FE\P47ICN.PAC
+    file[]: crc = 6dd039b2; size =      7920; name = FE\P51BICN.PAC
+    file[]: crc = a2fb1c10; size =      7497; name = FE\P51DICN.PAC
+    file[]: crc = c56d0900; size =      6126; name = FE\PLNICONS.PAC
+    file[]: crc = 422d2180; size =     40353; name = FE\RECORDA.PAC
+    file[]: crc = 95a7c713; size =     72312; name = FE\RECORDG.PAC
+    file[]: crc = d2960fa4; size =       492; name = FE\SCHOOLA.PAC
+    file[]: crc = c743c10b; size =       667; name = FE\SCHOOLG.PAC
+    file[]: crc = 801a2680; size =      1883; name = FE\SMPLNICN.PAC
+    file[]: crc = 7d6ca7eb; size =      3315; name = FE\SMTRGICN.PAC
+    file[]: crc = 5d8ac797; size =      1887; name = FE\TARGETS.STR
+    file[]: crc = 3ba06c6a; size =     12180; name = FX\PARAFX.PAC
+    file[]: crc = e08daff8; size =      5523; name = FX\PARAFXS.PAC
+    file[]: crc = 0007b912; size =     16640; name = FX\PLANEFX.PAC
+    file[]: crc = 34f46389; size =      7749; name = FX\PLANEFXS.PAC
+    file[]: crc = 47673765; size =      7380; name = FX\PLANEPT.PAC
+    file[]: crc = d88b680d; size =      3694; name = FX\PLANEPTS.PAC
+    file[]: crc = b53e82ce; size =     17924; name = FX\SPECFX.PAC
+    file[]: crc = f6d1fa95; size =      7872; name = FX\SPECFXS.PAC
+    file[]: crc = d9a6caa0; size =       292; name = FX\SUN.PAC
+    file[]: crc = 6fa0749a; size =     15101; name = FX\V1.PAC
+    file[]: crc = dead094a; size =      6967; name = FX\V1S.PAC
+    file[]: crc = d218970b; size =       915; name = MIS\B-17T1.MIS
+    file[]: crc = efe6cc64; size =      1151; name = MIS\B-17T1.TXT
+    file[]: crc = 9008f62c; size =       915; name = MIS\B-17T2.MIS
+    file[]: crc = 5f951a8f; size =      1496; name = MIS\B-17T2.TXT
+    file[]: crc = 5cc71231; size =       915; name = MIS\B-17T3.MIS
+    file[]: crc = f5cfc78b; size =      1348; name = MIS\B-17T3.TXT
+    file[]: crc = 758d3a0e; size =       915; name = MIS\BADZ-KO.MIS
+    file[]: crc = 2036245c; size =      1021; name = MIS\BADZ-KO.TXT
+    file[]: crc = 6b3b7917; size =       915; name = MIS\BERL-17.MIS
+    file[]: crc = 0cd3c0fc; size =      1313; name = MIS\BERL-17.TXT
+    file[]: crc = 96c2e60c; size =       915; name = MIS\BERL-47.MIS
+    file[]: crc = 7465e3f7; size =       807; name = MIS\BERL-47.TXT
+    file[]: crc = 8070010a; size =       915; name = MIS\BERL-51B.MIS
+    file[]: crc = 86215439; size =      1284; name = MIS\BERL-51B.TXT
+    file[]: crc = 35c054a3; size =       915; name = MIS\BERL-BF.MIS
+    file[]: crc = 45461996; size =      1304; name = MIS\BERL-BF.TXT
+    file[]: crc = 23f48bd4; size =       915; name = MIS\BERL-FW.MIS
+    file[]: crc = 09040bb7; size =      1275; name = MIS\BERL-FW.TXT
+    file[]: crc = c4442b76; size =       915; name = MIS\BERL-GO.MIS
+    file[]: crc = f7073ece; size =      1422; name = MIS\BERL-GO.TXT
+    file[]: crc = 37afe7b5; size =       915; name = MIS\BERL-KO.MIS
+    file[]: crc = 2bf29284; size =      1291; name = MIS\BERL-KO.TXT
+    file[]: crc = cd745531; size =       915; name = MIS\BERL-ME.MIS
+    file[]: crc = 6e169a0a; size =      1506; name = MIS\BERL-ME.TXT
+    file[]: crc = 788966f8; size =       915; name = MIS\BF109T1.MIS
+    file[]: crc = 299002da; size =      1080; name = MIS\BF109T1.TXT
+    file[]: crc = c11b17f1; size =       915; name = MIS\BF109T2.MIS
+    file[]: crc = 15823fdd; size =       866; name = MIS\BF109T2.TXT
+    file[]: crc = 67f8be96; size =       915; name = MIS\BF109T3.MIS
+    file[]: crc = 2946bcac; size =       981; name = MIS\BF109T3.TXT
+    file[]: crc = ac780117; size =       915; name = MIS\BODE-BF.MIS
+    file[]: crc = 2151acd7; size =      1227; name = MIS\BODE-BF.TXT
+    file[]: crc = 48649fcb; size =       915; name = MIS\BONN-GO.MIS
+    file[]: crc = 08f7a672; size =      1228; name = MIS\BONN-GO.TXT
+    file[]: crc = 10ab07c1; size =       915; name = MIS\CALA-17.MIS
+    file[]: crc = ee6fe039; size =       798; name = MIS\CALA-17.TXT
+    file[]: crc = facabe7b; size =       915; name = MIS\CALA-47.MIS
+    file[]: crc = b6d7d971; size =       769; name = MIS\CALA-47.TXT
+    file[]: crc = 0693dc30; size =       915; name = MIS\CALA-51B.MIS
+    file[]: crc = be1ee04d; size =       625; name = MIS\CALA-51B.TXT
+    file[]: crc = 6683cad9; size =       915; name = MIS\CALA-BF.MIS
+    file[]: crc = f3b42aa1; size =       909; name = MIS\CALA-BF.TXT
+    file[]: crc = a7ef2468; size =       915; name = MIS\CLAR-51D.MIS
+    file[]: crc = 14e40d4b; size =       769; name = MIS\CLAR-51D.TXT
+    file[]: crc = fb42bcc8; size =       915; name = MIS\EGGE-47.MIS
+    file[]: crc = ae6c4a68; size =       947; name = MIS\EGGE-47.TXT
+    file[]: crc = ce1aa9b8; size =       915; name = MIS\EGGE-BF.MIS
+    file[]: crc = e4a6ba60; size =      1005; name = MIS\EGGE-BF.TXT
+    file[]: crc = bd998ceb; size =       915; name = MIS\ERFU-47.MIS
+    file[]: crc = 8a70e595; size =      1215; name = MIS\ERFU-47.TXT
+    file[]: crc = d7d0651a; size =       915; name = MIS\FRAN-51D.MIS
+    file[]: crc = 82bceb83; size =      1285; name = MIS\FRAN-51D.TXT
+    file[]: crc = 76e3f57f; size =       915; name = MIS\FW190T1.MIS
+    file[]: crc = 98929b45; size =      1039; name = MIS\FW190T1.TXT
+    file[]: crc = b12a26da; size =       915; name = MIS\FW190T2.MIS
+    file[]: crc = 96ae266f; size =       908; name = MIS\FW190T2.TXT
+    file[]: crc = 1b3291e9; size =       915; name = MIS\FW190T3.MIS
+    file[]: crc = 709e40d0; size =      1033; name = MIS\FW190T3.TXT
+    file[]: crc = 099197a8; size =       915; name = MIS\GO229T1.MIS
+    file[]: crc = c3a3fc49; size =       976; name = MIS\GO229T1.TXT
+    file[]: crc = 610ec48e; size =       915; name = MIS\GO229T2.MIS
+    file[]: crc = f3b6f31b; size =      1198; name = MIS\GO229T2.TXT
+    file[]: crc = 0f1c8f72; size =       915; name = MIS\GO229T3.MIS
+    file[]: crc = 6930858f; size =       685; name = MIS\GO229T3.TXT
+    file[]: crc = 49dc7bf3; size =       915; name = MIS\GOTT-17.MIS
+    file[]: crc = e3273982; size =       763; name = MIS\GOTT-17.TXT
+    file[]: crc = 23513830; size =       915; name = MIS\GOTT-51D.MIS
+    file[]: crc = 4f2cfe66; size =       675; name = MIS\GOTT-51D.TXT
+    file[]: crc = 058f21a6; size =       915; name = MIS\GOTT-GO.MIS
+    file[]: crc = f74fdc66; size =       669; name = MIS\GOTT-GO.TXT
+    file[]: crc = 0a77c5f9; size =       915; name = MIS\HANN-ME.MIS
+    file[]: crc = af42e81f; size =      1134; name = MIS\HANN-ME.TXT
+    file[]: crc = e646a540; size =       915; name = MIS\INGO-GO.MIS
+    file[]: crc = a59ac6ca; size =      1208; name = MIS\INGO-GO.TXT
+    file[]: crc = 858db89d; size =       915; name = MIS\KASS-51D.MIS
+    file[]: crc = 1cd34983; size =       810; name = MIS\KASS-51D.TXT
+    file[]: crc = ac50ced9; size =       915; name = MIS\LEIP-KO.MIS
+    file[]: crc = 2fca3993; size =      1110; name = MIS\LEIP-KO.TXT
+    file[]: crc = 6f06ad98; size =       915; name = MIS\LEUN-FW.MIS
+    file[]: crc = 7cef8665; size =      1071; name = MIS\LEUN-FW.TXT
+    file[]: crc = c94d99e6; size =       915; name = MIS\MAG1-51B.MIS
+    file[]: crc = 8adfdf41; size =       822; name = MIS\MAG1-51B.TXT
+    file[]: crc = 1685054e; size =       915; name = MIS\MAG2-17.MIS
+    file[]: crc = 372fbad8; size =      1028; name = MIS\MAG2-17.TXT
+    file[]: crc = 2dc1aa01; size =       915; name = MIS\MAG2-51D.MIS
+    file[]: crc = 1d68b48e; size =       904; name = MIS\MAG2-51D.TXT
+    file[]: crc = 28c911ef; size =       915; name = MIS\MAG2-KO.MIS
+    file[]: crc = 6b7ea3b4; size =      1231; name = MIS\MAG2-KO.TXT
+    file[]: crc = 97352369; size =       915; name = MIS\ME163T1.MIS
+    file[]: crc = ae4fb5e0; size =      1290; name = MIS\ME163T1.TXT
+    file[]: crc = 498980f7; size =       915; name = MIS\ME163T2.MIS
+    file[]: crc = fa93a7b4; size =      1134; name = MIS\ME163T2.TXT
+    file[]: crc = 8e77b359; size =       915; name = MIS\ME163T3.MIS
+    file[]: crc = 21d6b0e3; size =       906; name = MIS\ME163T3.TXT
+    file[]: crc = dccf783e; size =       915; name = MIS\ME262T1.MIS
+    file[]: crc = 974e670d; size =      1181; name = MIS\ME262T1.TXT
+    file[]: crc = ba12d276; size =       915; name = MIS\ME262T2.MIS
+    file[]: crc = a118c89b; size =      1278; name = MIS\ME262T2.TXT
+    file[]: crc = 8d7b5095; size =       915; name = MIS\ME262T3.MIS
+    file[]: crc = cd34f680; size =       792; name = MIS\ME262T3.TXT
+    file[]: crc = 9ae1bcdd; size =       915; name = MIS\MUNS-17.MIS
+    file[]: crc = 798487c7; size =       926; name = MIS\MUNS-17.TXT
+    file[]: crc = 0730926e; size =       915; name = MIS\MUNS-47.MIS
+    file[]: crc = c19a3eb8; size =       988; name = MIS\MUNS-47.TXT
+    file[]: crc = be2112dd; size =       915; name = MIS\ORAN-17.MIS
+    file[]: crc = 9bc2e29c; size =       766; name = MIS\ORAN-17.TXT
+    file[]: crc = 5dcd9bd2; size =       915; name = MIS\ORAN-ME.MIS
+    file[]: crc = 35148fdd; size =       903; name = MIS\ORAN-ME.TXT
+    file[]: crc = b221b633; size =       915; name = MIS\OSNA-ME.MIS
+    file[]: crc = bb556fc2; size =      1487; name = MIS\OSNA-ME.TXT
+    file[]: crc = b37dee5e; size =       915; name = MIS\P-47T1.MIS
+    file[]: crc = fd232a2f; size =      1009; name = MIS\P-47T1.TXT
+    file[]: crc = b55800d8; size =       915; name = MIS\P-47T2.MIS
+    file[]: crc = b476f608; size =       802; name = MIS\P-47T2.TXT
+    file[]: crc = b2ac92a4; size =       915; name = MIS\P-47T3.MIS
+    file[]: crc = 0a42c071; size =       590; name = MIS\P-47T3.TXT
+    file[]: crc = deddb7e6; size =       915; name = MIS\P-51BT1.MIS
+    file[]: crc = f8f0a0fc; size =      1062; name = MIS\P-51BT1.TXT
+    file[]: crc = ac8a79fa; size =       915; name = MIS\P-51BT2.MIS
+    file[]: crc = f2525dfc; size =       738; name = MIS\P-51BT2.TXT
+    file[]: crc = 519563c6; size =       915; name = MIS\P-51BT3.MIS
+    file[]: crc = eb83fb26; size =       806; name = MIS\P-51BT3.TXT
+    file[]: crc = 16bd1fed; size =       915; name = MIS\P-51DT1.MIS
+    file[]: crc = 2fe30c7d; size =      1193; name = MIS\P-51DT1.TXT
+    file[]: crc = 503e864f; size =       915; name = MIS\P-51DT2.MIS
+    file[]: crc = 774847cd; size =      1025; name = MIS\P-51DT2.TXT
+    file[]: crc = ec449303; size =       915; name = MIS\P-51DT3.MIS
+    file[]: crc = 11663c4a; size =      1013; name = MIS\P-51DT3.TXT
+    file[]: crc = ec4457f9; size =       915; name = MIS\PRAG-51D.MIS
+    file[]: crc = 183cc195; size =      1009; name = MIS\PRAG-51D.TXT
+    file[]: crc = 4c8bd6bc; size =       915; name = MIS\PRAG-FW.MIS
+    file[]: crc = 98824907; size =      1066; name = MIS\PRAG-FW.TXT
+    file[]: crc = 44a7ea7a; size =       915; name = MIS\PRAG-ME.MIS
+    file[]: crc = a21c161f; size =      1143; name = MIS\PRAG-ME.TXT
+    file[]: crc = ab8b46e6; size =       915; name = MIS\REGE-51B.MIS
+    file[]: crc = 6bf5127a; size =       963; name = MIS\REGE-51B.TXT
+    file[]: crc = a4f2bd7c; size =       915; name = MIS\REGE-FW.MIS
+    file[]: crc = 251eda56; size =      1064; name = MIS\REGE-FW.TXT
+    file[]: crc = 5e05d399; size =       915; name = MIS\ROYE-ME.MIS
+    file[]: crc = 28924486; size =       838; name = MIS\ROYE-ME.TXT
+    file[]: crc = c3356d0a; size =       915; name = MIS\SCH1-BF.MIS
+    file[]: crc = b5ecba0d; size =      1302; name = MIS\SCH1-BF.TXT
+    file[]: crc = 71197ad4; size =       915; name = MIS\SCH1-FW.MIS
+    file[]: crc = 5ec89422; size =      1187; name = MIS\SCH1-FW.TXT
+    file[]: crc = 7d44ee5b; size =       915; name = MIS\SCH2-BF.MIS
+    file[]: crc = 4001d357; size =      1529; name = MIS\SCH2-BF.TXT
+    file[]: crc = c504a9e6; size =       915; name = MIS\SCH2-FW.MIS
+    file[]: crc = 2b3366d4; size =      1508; name = MIS\SCH2-FW.TXT
+    file[]: crc = d0da71e9; size =       915; name = MIS\SCHW-17.MIS
+    file[]: crc = 119324ad; size =      1497; name = MIS\SCHW-17.TXT
+    file[]: crc = b53632f2; size =       915; name = MIS\SCHW-47.MIS
+    file[]: crc = d05cf97d; size =      1491; name = MIS\SCHW-47.TXT
+    file[]: crc = f688f326; size =       915; name = MIS\THOR-51D.MIS
+    file[]: crc = d1405e05; size =       829; name = MIS\THOR-51D.TXT
+    file[]: crc = d1cd692a; size =       915; name = MIS\THOR-GO.MIS
+    file[]: crc = c83952f2; size =      1015; name = MIS\THOR-GO.TXT
+end
+
+//
+// English v1.01 (1991-08-22 8:09AM)
+//
+game[pc-1.01-0809-en]:
+    name = English v1.01 (1991-08-22 8:09AM)
+    imports = pc-1.0-en
+    file[]: crc = d3c8d87e; size =     64384; name = DATA.OVL
+    file[]: crc = 94b2af8b; size =     55564; name = SWOTL.EXE
+    file[]: crc = 33743057; size =    102864; name = FLIGHT.OVL
+    file[]: crc = cfcb232f; size =     42672; name = NOTCAMP.OVL
+    file[]: crc = 9e15e50f; size =     13584; name = PANEL.OVL
+    file[]: crc = 8c4cc699; size =     16064; name = REPLAY.OVL
+end
+
+//
+// English v1.01 (1991-08-22 11:40AM)
+// the packed EXE is quite different, but when uncompressed has 1 bit difference from above
+//
+game[pc-1.01-1140-en]:
+    name = English v1.01 (1991-08-22 11:40AM)
+    imports = pc-1.01-0809-en
+    file[]: crc = bfeb6f00; size =     55564; name = SWOTL.EXE
+end
+
+//
+// English v1.02 (1991-08-28 8:38PM)
+//
+game[pc-1.02-2038-en]:
+    name = English v1.02 (1991-08-28 8:38PM)
+    imports = pc-1.01-0809-en
+    file[]: crc = e7c24dfd; size =     43360; name = CAMPAIGN.OVL
+    file[]: crc = f22a1b0f; size =     64384; name = DATA.OVL
+    file[]: crc = c011cdf5; size =    102864; name = FLIGHT.OVL
+    file[]: crc = 2790bba4; size =     81536; name = FRONTEND.OVL
+    file[]: crc = 5cdffa5a; size =     42672; name = NOTCAMP.OVL
+    file[]: crc = f0662c4f; size =     13584; name = PANEL.OVL
+    file[]: crc = fe858eb6; size =     16064; name = REPLAY.OVL
+    file[]: crc = b82c6df1; size =     22224; name = RTSEGA.OVL
+    file[]: crc = c35f3d24; size =     18304; name = RTSTANDY.OVL
+    file[]: crc = 84a04393; size =     17584; name = RTSVGA.OVL
+    file[]: crc = 004833d4; size =      4288; name = SFXA.OVL
+    file[]: crc = ce73278e; size =      6528; name = SPAZ.OVL
+    file[]: crc = 39734b6a; size =     55616; name = SWOTL.EXE
+end
+
+//
+// English v1.02 alternate (1991-08-28 9:44PM)
+// 1 bit difference in uncompressed EXE vs 1.02, but this comes from Digitoxin so I trust it
+//
+game[pc-1.02-2144-en]:
+    name = English v1.02 (1991-08-28 9:44PM)
+    imports = pc-1.02-2038-en
+    file[]: crc = db98b7f2; size =     55616; name = SWOTL.EXE
+end
+
+//
+// English v2.1
+//
+game[pc-2.1-en]:
+    name = English v2.1
+    imports = pc-1.02-2038-en
+    file[]: crc = f8a1b79e; size =     43776; name = CAMPAIGN.OVL
+    file[]: crc = 3b44b6aa; size =     64912; name = DATA.OVL
+    file[]: crc = 485c8503; size =    103472; name = FLIGHT.OVL
+    file[]: crc = 6733e9e1; size =     82080; name = FRONTEND.OVL
+    file[]: crc = dfe62456; size =     43520; name = NOTCAMP.OVL
+    file[]: crc = 4092c549; size =     13664; name = PANEL.OVL
+    file[]: crc = 34dcf1d6; size =     16048; name = REPLAY.OVL
+    file[]: crc = af3b4409; size =     22944; name = RTSEGA.OVL
+    file[]: crc = 2e78d26b; size =     19024; name = RTSTANDY.OVL
+    file[]: crc = 482a4a70; size =     18304; name = RTSVGA.OVL
+    file[]: crc = a563b840; size =      4288; name = SFXA.OVL
+    file[]: crc = 39bad700; size =      6528; name = SPAZ.OVL
+    file[]: crc = e73f87c7; size =     55713; name = SWOTL.EXE
+    file[]: crc = 7aa35323; size =       489; name = FE\BAMERSTR.PAC
+    file[]: crc = 13ed1c5f; size =       837; name = FE\BGERMSTR.PAC
+    file[]: crc = 77e67fab; size =      1324; name = FE\BRIEFSTR.PAC
+    file[]: crc = 3cc85253; size =      1674; name = FE\HISTA.PAC
+    file[]: crc = f538216d; size =      1923; name = FE\HISTG.PAC
+    file[]: crc = 0ebfc16e; size =      2640; name = FE\MENUS.PAC
+    file[]: crc = 5c481d19; size =      8022; name = FE\PLNICONS.PAC
+    file[]: crc = c2f3ebab; size =     39993; name = FE\RECORDA.PAC
+    file[]: crc = c7a88f49; size =     72273; name = FE\RECORDG.PAC
+    file[]: crc = 65f21cf3; size =       730; name = FE\SCHOOLA.PAC
+    file[]: crc = 7dadb93a; size =       931; name = FE\SCHOOLG.PAC
+    file[]: crc = 85ad1306; size =      2541; name = FE\SMPLNICN.PAC
+end
+
+//
+// English v2.1a (1.2M floppy)
+//
+// This just has typo fixes in the missions, plus the SPECS.SPC file references
+// all the add-ons; otherwise, it is the same as the 720k floppy version above
+//
+game[pc-2.1a-en]:
+    name = English v2.1a
+    imports = pc-2.1-en
+    file[]: crc = e20644c2; size =       234; name = AC\SPECS.SPC
+    file[]: crc = d908d392; size =      1421; name = MIS\BERL-GO.TXT
+    file[]: crc = e0a789d4; size =      1227; name = MIS\BONN-GO.TXT
+    file[]: crc = bd20fbd9; size =      1186; name = MIS\SCH1-FW.TXT
+end
+
+//
+// English v2.2
+//
+game[pc-2.2-en]:
+    name = English v2.2
+    imports = pc-2.1-en
+    file[]: crc = 254465f2; size =     43776; name = CAMPAIGN.OVL
+    file[]: crc = 75fe8243; size =     64896; name = DATA.OVL
+    file[]: crc = da6ca2cd; size =    103472; name = FLIGHT.OVL
+    file[]: crc = fa29d237; size =     82080; name = FRONTEND.OVL
+    file[]: crc = 479aceba; size =     42688; name = NOTCAMP.OVL
+    file[]: crc = cd454769; size =     13664; name = PANEL.OVL
+    file[]: crc = a8ef622b; size =     16048; name = REPLAY.OVL
+    file[]: crc = 37e3e2f0; size =     22944; name = RTSEGA.OVL
+    file[]: crc = 2e212805; size =     19024; name = RTSTANDY.OVL
+    file[]: crc = d5c56d69; size =     18304; name = RTSVGA.OVL
+    file[]: crc = 59edf7dc; size =      4288; name = SFXA.OVL
+    file[]: crc = 7ded4a39; size =      6528; name = SPAZ.OVL
+    file[]: crc = f5afd6ce; size =    100112; name = SWOTL.EXE
+end
+
+//
+// English v2.2 with missions
+//
+game[pc-2.2-en-missions]:
+    name = English v2.2 with Missions
+    imports = pc-2.2-en
+    file[]: crc = c0c9dd2a; size =       915; name = 162VS17.MIS
+    file[]: crc = 40a9cd31; size =      1033; name = 162VS17.TXT
+    file[]: crc = 6fdc5801; size =       915; name = 162VS47.MIS
+    file[]: crc = e839b1a0; size =      1010; name = 162VS47.TXT
+    file[]: crc = 2cdfdc7b; size =       915; name = 162VS51B.MIS
+    file[]: crc = 7805f5ff; size =      1336; name = 162VS51B.TXT
+    file[]: crc = eb0d5cba; size =       915; name = 162VS51D.MIS
+    file[]: crc = 62bcee80; size =       823; name = 162VS51D.TXT
+    file[]: crc = 3caa8f6c; size =       915; name = 335VS17.MIS
+    file[]: crc = e4ab2629; size =       959; name = 335VS17.TXT
+    file[]: crc = 88913ccf; size =       915; name = 335VS47.MIS
+    file[]: crc = 25479dd0; size =       897; name = 335VS47.TXT
+    file[]: crc = 48f190e5; size =       915; name = 335VS51B.MIS
+    file[]: crc = 64b1b0d9; size =       769; name = 335VS51B.TXT
+    file[]: crc = b7011747; size =       915; name = 335VS51D.MIS
+    file[]: crc = 34a8ea42; size =      1070; name = 335VS51D.TXT
+    file[]: crc = dcb7ecd7; size =       915; name = P38VS109.MIS
+    file[]: crc = e2e5af38; size =      1131; name = P38VS109.TXT
+    file[]: crc = 31ff3929; size =       915; name = P38VS163.MIS
+    file[]: crc = a977d222; size =      1051; name = P38VS163.TXT
+    file[]: crc = d6ee0b64; size =       915; name = P38VS190.MIS
+    file[]: crc = 16952fee; size =      1064; name = P38VS190.TXT
+    file[]: crc = ef2d6a60; size =       915; name = P38VS229.MIS
+    file[]: crc = 7b5a3624; size =       784; name = P38VS229.TXT
+    file[]: crc = 63f4bfa1; size =       915; name = P38VS262.MIS
+    file[]: crc = aa250023; size =       971; name = P38VS262.TXT
+    file[]: crc = 3a2adf9b; size =       915; name = P80VS109.MIS
+    file[]: crc = 5e50e246; size =       990; name = P80VS109.TXT
+    file[]: crc = 570318b6; size =       915; name = P80VS163.MIS
+    file[]: crc = 253c29c8; size =       929; name = P80VS163.TXT
+    file[]: crc = 255adf03; size =       915; name = P80VS190.MIS
+    file[]: crc = f25c4d38; size =      1121; name = P80VS190.TXT
+    file[]: crc = c531b510; size =       915; name = P80VS229.MIS
+    file[]: crc = f56ab1bd; size =       552; name = P80VS229.TXT
+    file[]: crc = fec3b75b; size =       915; name = P80VS262.MIS
+    file[]: crc = 88042895; size =       941; name = P80VS262.TXT
+    file[]: crc = 3bc57b02; size =       265; name = AC\CAMOEXP.PAC
+    file[]: crc = 640daa04; size =     20975; name = AC\DO335.PAC
+    file[]: crc = 5ca4899c; size =       706; name = AC\DO335.SPC
+    file[]: crc = b14b034d; size =      9625; name = AC\DO335S.PAC
+    file[]: crc = b1488a19; size =     18447; name = AC\HE162.PAC
+    file[]: crc = 812c8546; size =       706; name = AC\HE162.SPC
+    file[]: crc = bff76ec5; size =      8706; name = AC\HE162S.PAC
+    file[]: crc = afdd1c13; size =     20477; name = AC\P38.PAC
+    file[]: crc = cc37d34d; size =       706; name = AC\P38H.SPC
+    file[]: crc = 9cced4e7; size =       706; name = AC\P38J.SPC
+    file[]: crc = 13a2e087; size =       706; name = AC\P38L.SPC; optional = true // seems to be missing in some sets
+    file[]: crc = 7f652f49; size =      9565; name = AC\P38S.PAC
+    file[]: crc = 71b07914; size =       706; name = AC\P80.SPC
+    file[]: crc = ae2d80b3; size =     15448; name = AC\P80A.PAC
+    file[]: crc = 28d00413; size =      7196; name = AC\P80AS.PAC
+    file[]: crc = e20644c2; size =       234; name = AC\SPECS.SPC
+    file[]: crc = 14fb41cd; size =      1918; name = CP\DO335.INT
+    file[]: crc = 57039195; size =     25325; name = CP\DO335D.PNL
+    file[]: crc = 9e78a864; size =      1728; name = CP\DO335P.PNL
+    file[]: crc = 7c972604; size =     18475; name = CP\DO335Q.PNL
+    file[]: crc = 99c7551f; size =     13835; name = CP\DO335R.PNL
+    file[]: crc = fa8f1f2f; size =     14163; name = CP\DO335W.PNL
+    file[]: crc = 634ce97f; size =      1918; name = CP\HE162.INT
+    file[]: crc = 79b104a7; size =     28870; name = CP\HE162.PNL
+    file[]: crc = b552d2fc; size =     28866; name = CP\HE162D.PNL
+    file[]: crc = 2ee4d312; size =      2393; name = CP\HE162P.PNL
+    file[]: crc = eca7b595; size =     17114; name = CP\HE162Q.PNL
+    file[]: crc = 21e0b2b1; size =     22943; name = CP\HE162R.PNL
+    file[]: crc = 43d5cdf0; size =     13808; name = CP\HE162W.PNL
+    file[]: crc = 9113f438; size =      1918; name = CP\P38.INT
+    file[]: crc = 2cd1a365; size =     26045; name = CP\P38D.PNL
+    file[]: crc = af2004e0; size =      1517; name = CP\P38FIRE.PAC
+    file[]: crc = 8377d1d5; size =      4543; name = CP\P38P.PNL
+    file[]: crc = 3ed5f006; size =     16671; name = CP\P38Q.PNL
+    file[]: crc = 13ca0896; size =     20587; name = CP\P38R.PNL
+    file[]: crc = 00643885; size =     14638; name = CP\P38W.PNL
+    file[]: crc = 832d218e; size =      1918; name = CP\P80.INT
+    file[]: crc = 9d184353; size =     28153; name = CP\P80D.PNL
+    file[]: crc = e89bc73d; size =      2676; name = CP\P80P.PNL
+    file[]: crc = e9d16206; size =     15068; name = CP\P80Q.PNL
+    file[]: crc = 1bc3adbb; size =     17795; name = CP\P80R.PNL
+    file[]: crc = 6cbd40ea; size =     16665; name = CP\P80W.PNL
+    file[]: crc = 6ec3cd4c; size =      9137; name = FE\ICN162.PAC
+    file[]: crc = ecda5aea; size =      6673; name = FE\ICN335.PAC
+    file[]: crc = dc1185c2; size =      7581; name = FE\P38ICN.PAC
+    file[]: crc = 132e6543; size =      8726; name = FE\P80ICN.PAC
+    file[]: crc = ff05b5ef; size =       915; name = MIS\ACHM-80.MIS
+    file[]: crc = e7655d21; size =       769; name = MIS\ACHM-80.TXT
+    file[]: crc = 607b9f03; size =       915; name = MIS\AUGS-DO.MIS
+    file[]: crc = 9965875e; size =       972; name = MIS\AUGS-DO.TXT
+    file[]: crc = 1c059daa; size =       915; name = MIS\BERL-DO.MIS
+    file[]: crc = a16c293c; size =       881; name = MIS\BERL-DO.TXT
+    file[]: crc = 0997d1f2; size =       915; name = MIS\BREM-HE.MIS
+    file[]: crc = 33880f5f; size =       890; name = MIS\BREM-HE.TXT
+    file[]: crc = 2eca7fa1; size =       915; name = MIS\DEEL-80.MIS
+    file[]: crc = e4acb3fc; size =       951; name = MIS\DEEL-80.TXT
+    file[]: crc = 603407c0; size =       915; name = MIS\DO335T1.MIS
+    file[]: crc = 74f4373e; size =      1164; name = MIS\DO335T1.TXT
+    file[]: crc = 43fef5d0; size =       915; name = MIS\DO335T2.MIS
+    file[]: crc = 45637b41; size =      1356; name = MIS\DO335T2.TXT
+    file[]: crc = 1ac65026; size =       915; name = MIS\DO335T3.MIS
+    file[]: crc = 55afcb7f; size =      1089; name = MIS\DO335T3.TXT
+    file[]: crc = 65f8ca6f; size =       915; name = MIS\DOBE-38.MIS
+    file[]: crc = d411fb98; size =       953; name = MIS\DOBE-38.TXT
+    file[]: crc = 242db235; size =       915; name = MIS\DORT-DO.MIS
+    file[]: crc = 24518728; size =       997; name = MIS\DORT-DO.TXT
+    file[]: crc = a70dc7d3; size =       915; name = MIS\FRAM-DO.MIS
+    file[]: crc = c4ffe1a9; size =       729; name = MIS\FRAM-DO.TXT
+    file[]: crc = 5bf38964; size =       915; name = MIS\GARD-38.MIS
+    file[]: crc = 80c6a2dd; size =       963; name = MIS\GARD-38.TXT
+    file[]: crc = 537a0846; size =       915; name = MIS\HAMB-DO.MIS
+    file[]: crc = c3c99cbe; size =      1144; name = MIS\HAMB-DO.TXT
+    file[]: crc = d8a6d21e; size =       915; name = MIS\HANO-80.MIS
+    file[]: crc = 156638f7; size =       789; name = MIS\HANO-80.TXT
+    file[]: crc = fcd5271b; size =       915; name = MIS\HANO-HE.MIS
+    file[]: crc = d59e0f11; size =       889; name = MIS\HANO-HE.TXT
+    file[]: crc = 2afe752e; size =       915; name = MIS\HE162T1.MIS
+    file[]: crc = ce5cb424; size =      1362; name = MIS\HE162T1.TXT
+    file[]: crc = b7a7eb68; size =       915; name = MIS\HE162T2.MIS
+    file[]: crc = aa50f2cc; size =      1076; name = MIS\HE162T2.TXT
+    file[]: crc = 46d5aee8; size =       915; name = MIS\HE162T3.MIS
+    file[]: crc = a98f0475; size =      1039; name = MIS\HE162T3.TXT
+    file[]: crc = 4e0857c8; size =       915; name = MIS\JEVI-38.MIS
+    file[]: crc = 8fdf9e66; size =      1282; name = MIS\JEVI-38.TXT
+    file[]: crc = 1f35ee2c; size =       915; name = MIS\JOHA-HE.MIS
+    file[]: crc = 6a61b72c; size =      1339; name = MIS\JOHA-HE.TXT
+    file[]: crc = 82f49e00; size =       915; name = MIS\JUVI-38.MIS
+    file[]: crc = 8ff8a623; size =      1280; name = MIS\JUVI-38.TXT
+    file[]: crc = 69c2b237; size =       915; name = MIS\KIEL-HE.MIS
+    file[]: crc = 914aa890; size =       924; name = MIS\KIEL-HE.TXT
+    file[]: crc = e490435b; size =       915; name = MIS\LECH-80.MIS
+    file[]: crc = 9250a38c; size =       788; name = MIS\LECH-80.TXT
+    file[]: crc = 90a0fe83; size =       915; name = MIS\LEIS-80.MIS
+    file[]: crc = 4b8c84b2; size =       908; name = MIS\LEIS-80.TXT
+    file[]: crc = 5467882d; size =       915; name = MIS\MUNI-HE.MIS
+    file[]: crc = d5e2879e; size =      1044; name = MIS\MUNI-HE.TXT
+    file[]: crc = 3616fd5f; size =       915; name = MIS\NEUB-38.MIS
+    file[]: crc = 530f737d; size =      1167; name = MIS\NEUB-38.TXT
+    file[]: crc = ac11f0cc; size =       915; name = MIS\NURN-80.MIS
+    file[]: crc = 9fb96c7d; size =       882; name = MIS\NURN-80.TXT
+    file[]: crc = 62529225; size =       915; name = MIS\P-38T1.MIS
+    file[]: crc = 47106c80; size =      1225; name = MIS\P-38T1.TXT
+    file[]: crc = c96460cb; size =       915; name = MIS\P-38T2.MIS
+    file[]: crc = f7b3bc2a; size =      1184; name = MIS\P-38T2.TXT
+    file[]: crc = c4f7b555; size =       915; name = MIS\P-38T3.MIS
+    file[]: crc = f1a37346; size =      1260; name = MIS\P-38T3.TXT
+    file[]: crc = 081bd738; size =       915; name = MIS\P-80T1.MIS
+    file[]: crc = fc7d1819; size =      1384; name = MIS\P-80T1.TXT
+    file[]: crc = 60449863; size =       915; name = MIS\P-80T2.MIS
+    file[]: crc = b209c989; size =      1179; name = MIS\P-80T2.TXT
+    file[]: crc = 6a97bd2f; size =       915; name = MIS\P-80T3.MIS
+    file[]: crc = 68f3babc; size =      1295; name = MIS\P-80T3.TXT
+    file[]: crc = fac45840; size =       915; name = MIS\PADE-80.MIS
+    file[]: crc = 955f9628; size =      1129; name = MIS\PADE-80.TXT
+    file[]: crc = fbe7b291; size =       915; name = MIS\PARC-HE.MIS
+    file[]: crc = 929b00e3; size =      1331; name = MIS\PARC-HE.TXT
+    file[]: crc = 9e0b6934; size =       915; name = MIS\PAYS-38.MIS
+    file[]: crc = 95ac05e7; size =       687; name = MIS\PAYS-38.TXT
+    file[]: crc = 2a72784d; size =       915; name = MIS\PEEN-DO.MIS
+    file[]: crc = 2423b825; size =       879; name = MIS\PEEN-DO.TXT
+    file[]: crc = 25a6aa20; size =       915; name = MIS\RECH-DO.MIS
+    file[]: crc = c2ab05ed; size =       977; name = MIS\RECH-DO.TXT
+    file[]: crc = eabd2bf6; size =       915; name = MIS\REIM-DO.MIS
+    file[]: crc = 727ca355; size =      1328; name = MIS\REIM-DO.TXT
+    file[]: crc = 10708eb7; size =       915; name = MIS\SCHW-80.MIS
+    file[]: crc = e39f9809; size =       844; name = MIS\SCHW-80.TXT
+    file[]: crc = 28998c51; size =       915; name = MIS\VENL-38.MIS
+    file[]: crc = 1bd888a6; size =      1101; name = MIS\VENL-38.TXT
+    file[]: crc = 590dc033; size =       915; name = MIS\WESE-38.MIS
+    file[]: crc = 821d12b2; size =      1494; name = MIS\WESE-38.TXT
+    file[]: crc = 8a7c9408; size =       915; name = MIS\WESS-HE.MIS
+    file[]: crc = 23ed4273; size =      1052; name = MIS\WESS-HE.TXT
+    file[]: crc = e5c263f6; size =       915; name = MIS\WILH-38.MIS
+    file[]: crc = 0513b8d7; size =      1479; name = MIS\WILH-38.TXT
+    file[]: crc = f6addc1a; size =       915; name = MIS\WILH-HE.MIS
+    file[]: crc = 0c524afb; size =       903; name = MIS\WILH-HE.TXT
+end
+
+//
+// installer for the above
+//
+installer[pc-2.2-topshots-install]:
+    name = English v2.2 Topshots Installer
+    installid = pc-2.2-en-missions
+    imports = install-base
+    anchorfile = 0002.EXE
+    file[]: crc = 74d0c8a2; size =    551808; name = 0001.EXE; exactonly = true
+    file[]: crc = 2968bb98; size =   1294603; name = 0002.EXE; exactonly = true
+    file[]:                                   name = INSTALL.BAT; optional = true
+end
+
+//
+// English v2.2CD with missions
+// This has many renamed files, mostly changing - to _ for some reason
+//
+game[pc-2.2cd-en-missions]:
+    name = English v2.2CD with Missions
+    rootpath = D:\LUCAS\SWOTL
+    anchorfile = CDGAMES.PAC
+    imports = pc-2.2-en-missions
+    file[]: crc = 5aa719b2; size =         7; name = 514.DEM; optional = true
+    file[]: crc = 1ef90999; size =     43776; name = CAMPAIGN.OVL
+    file[]: crc = 2826490e; size =     65232; name = DATA.OVL
+    file[]: crc = 975565c0; size =    103472; name = FLIGHT.OVL
+    file[]: crc = ccc8822b; size =     82080; name = FRONTEND.OVL
+    file[]: crc = 42d718bf; size =     42688; name = NOTCAMP.OVL
+    file[]: crc = 42174b9b; size =     13664; name = PANEL.OVL
+    file[]: crc = e125b067; size =     16048; name = REPLAY.OVL
+    file[]: crc = 3482ed81; size =     22944; name = RTSEGA.OVL
+    file[]: crc = 99d4a77c; size =     19024; name = RTSTANDY.OVL
+    file[]: crc = 19c78533; size =     18304; name = RTSVGA.OVL
+    file[]: crc = 3733e868; size =      4288; name = SFXA.OVL
+    file[]: crc = 41f1c0f4; size =      6528; name = SPAZ.OVL
+    file[]: crc = dd853db8; size =    101312; name = SWOTL.EXE
+    file[]: crc = 6dd3cb9d; size =     51871; name = CDGAMES.EXE; optional = true
+    file[]: crc = 6e9b67b8; size =     26257; name = CDGAMES.PAC; optional = true
+    file[]: crc = c0c9dd2a; size =       915; name = CM\162VS17.MIS; replace = 162VS17.MIS
+    file[]: crc = 40a9cd31; size =      1033; name = CM\162VS17.TXT; replace = 162VS17.TXT
+    file[]: crc = 6fdc5801; size =       915; name = CM\162VS47.MIS; replace = 162VS47.MIS
+    file[]: crc = e839b1a0; size =      1010; name = CM\162VS47.TXT; replace = 162VS47.TXT
+    file[]: crc = 2cdfdc7b; size =       915; name = CM\162VS51B.MIS; replace = 162VS51B.MIS
+    file[]: crc = 7805f5ff; size =      1336; name = CM\162VS51B.TXT; replace = 162VS51B.TXT
+    file[]: crc = eb0d5cba; size =       915; name = CM\162VS51D.MIS; replace = 162VS51D.MIS
+    file[]: crc = 62bcee80; size =       823; name = CM\162VS51D.TXT; replace = 162VS51D.TXT
+    file[]: crc = 3caa8f6c; size =       915; name = CM\335VS17.MIS; replace = 335VS17.MIS
+    file[]: crc = e4ab2629; size =       959; name = CM\335VS17.TXT; replace = 335VS17.TXT
+    file[]: crc = 88913ccf; size =       915; name = CM\335VS47.MIS; replace = 335VS47.MIS
+    file[]: crc = 25479dd0; size =       897; name = CM\335VS47.TXT; replace = 335VS47.TXT
+    file[]: crc = 48f190e5; size =       915; name = CM\335VS51B.MIS; replace = 335VS51B.MIS
+    file[]: crc = 64b1b0d9; size =       769; name = CM\335VS51B.TXT; replace = 335VS51B.TXT
+    file[]: crc = b7011747; size =       915; name = CM\335VS51D.MIS; replace = 335VS51D.MIS
+    file[]: crc = 34a8ea42; size =      1070; name = CM\335VS51D.TXT; replace = 335VS51D.TXT
+    file[]: crc = dcb7ecd7; size =       915; name = CM\P38VS109.MIS; replace = P38VS109.MIS
+    file[]: crc = e2e5af38; size =      1131; name = CM\P38VS109.TXT; replace = P38VS109.TXT
+    file[]: crc = 31ff3929; size =       915; name = CM\P38VS163.MIS; replace = P38VS163.MIS
+    file[]: crc = a977d222; size =      1051; name = CM\P38VS163.TXT; replace = P38VS163.TXT
+    file[]: crc = d6ee0b64; size =       915; name = CM\P38VS190.MIS; replace = P38VS190.MIS
+    file[]: crc = 16952fee; size =      1064; name = CM\P38VS190.TXT; replace = P38VS190.TXT
+    file[]: crc = ef2d6a60; size =       915; name = CM\P38VS229.MIS; replace = P38VS229.MIS
+    file[]: crc = 7b5a3624; size =       784; name = CM\P38VS229.TXT; replace = P38VS229.TXT
+    file[]: crc = 63f4bfa1; size =       915; name = CM\P38VS262.MIS; replace = P38VS262.MIS
+    file[]: crc = aa250023; size =       971; name = CM\P38VS262.TXT; replace = P38VS262.TXT
+    file[]: crc = 3a2adf9b; size =       915; name = CM\P80VS109.MIS; replace = P80VS109.MIS
+    file[]: crc = 5e50e246; size =       990; name = CM\P80VS109.TXT; replace = P80VS109.TXT
+    file[]: crc = 570318b6; size =       915; name = CM\P80VS163.MIS; replace = P80VS163.MIS
+    file[]: crc = 253c29c8; size =       929; name = CM\P80VS163.TXT; replace = P80VS163.TXT
+    file[]: crc = 255adf03; size =       915; name = CM\P80VS190.MIS; replace = P80VS190.MIS
+    file[]: crc = f25c4d38; size =      1121; name = CM\P80VS190.TXT; replace = P80VS190.TXT
+    file[]: crc = c531b510; size =       915; name = CM\P80VS229.MIS; replace = P80VS229.MIS
+    file[]: crc = f56ab1bd; size =       552; name = CM\P80VS229.TXT; replace = P80VS229.TXT
+    file[]: crc = fec3b75b; size =       915; name = CM\P80VS262.MIS; replace = P80VS262.MIS
+    file[]: crc = 88042895; size =       941; name = CM\P80VS262.TXT; replace = P80VS262.TXT
+    file[]: crc = 854801f0; size =      1674; name = FE\HISTA.PAC
+    file[]: crc = 1eef2073; size =      1923; name = FE\HISTG.PAC
+    file[]: crc = 8691af99; size =       730; name = FE\SCHOOLA.PAC
+    file[]: crc = 7c645e10; size =    335559; name = HF\SWOTL.MNL; optional = true
+    file[]: crc = 0ccf62e3; size =     30162; name = HF\UPSHOT.EXE; optional = true
+    file[]: crc = ff05b5ef; size =       915; name = MIS\ACHM_80.MIS; replace = MIS\ACHM-80.MIS
+    file[]: crc = e7655d21; size =       769; name = MIS\ACHM_80.TXT; replace = MIS\ACHM-80.TXT
+    file[]: crc = 607b9f03; size =       915; name = MIS\AUGS_DO.MIS; replace = MIS\AUGS-DO.MIS
+    file[]: crc = 9965875e; size =       972; name = MIS\AUGS_DO.TXT; replace = MIS\AUGS-DO.TXT
+    file[]: crc = 758d3a0e; size =       915; name = MIS\BADZ_KO.MIS; replace = MIS\BADZ-KO.MIS
+    file[]: crc = 2036245c; size =      1021; name = MIS\BADZ_KO.TXT; replace = MIS\BADZ-KO.TXT
+    file[]: crc = 6b3b7917; size =       915; name = MIS\BERL_17.MIS; replace = MIS\BERL-17.MIS
+    file[]: crc = 0cd3c0fc; size =      1313; name = MIS\BERL_17.TXT; replace = MIS\BERL-17.TXT
+    file[]: crc = 96c2e60c; size =       915; name = MIS\BERL_47.MIS; replace = MIS\BERL-47.MIS
+    file[]: crc = 7465e3f7; size =       807; name = MIS\BERL_47.TXT; replace = MIS\BERL-47.TXT
+    file[]: crc = 8070010a; size =       915; name = MIS\BERL_51B.MIS; replace = MIS\BERL-51B.MIS
+    file[]: crc = 86215439; size =      1284; name = MIS\BERL_51B.TXT; replace = MIS\BERL-51B.TXT
+    file[]: crc = 35c054a3; size =       915; name = MIS\BERL_BF.MIS; replace = MIS\BERL-BF.MIS
+    file[]: crc = 45461996; size =      1304; name = MIS\BERL_BF.TXT; replace = MIS\BERL-BF.TXT
+    file[]: crc = 1c059daa; size =       915; name = MIS\BERL_DO.MIS; replace = MIS\BERL-DO.MIS
+    file[]: crc = a16c293c; size =       881; name = MIS\BERL_DO.TXT; replace = MIS\BERL-DO.TXT
+    file[]: crc = 23f48bd4; size =       915; name = MIS\BERL_FW.MIS; replace = MIS\BERL-FW.MIS
+    file[]: crc = 09040bb7; size =      1275; name = MIS\BERL_FW.TXT; replace = MIS\BERL-FW.TXT
+    file[]: crc = c4442b76; size =       915; name = MIS\BERL_GO.MIS; replace = MIS\BERL-GO.MIS
+    file[]: crc = d908d392; size =      1421; name = MIS\BERL_GO.TXT; replace = MIS\BERL-GO.TXT
+    file[]: crc = 37afe7b5; size =       915; name = MIS\BERL_KO.MIS; replace = MIS\BERL-KO.MIS
+    file[]: crc = 2bf29284; size =      1291; name = MIS\BERL_KO.TXT; replace = MIS\BERL-KO.TXT
+    file[]: crc = cd745531; size =       915; name = MIS\BERL_ME.MIS; replace = MIS\BERL-ME.MIS
+    file[]: crc = 6e169a0a; size =      1506; name = MIS\BERL_ME.TXT; replace = MIS\BERL-ME.TXT
+    file[]: crc = ac780117; size =       915; name = MIS\BODE_BF.MIS; replace = MIS\BODE-BF.MIS
+    file[]: crc = 2151acd7; size =      1227; name = MIS\BODE_BF.TXT; replace = MIS\BODE-BF.TXT
+    file[]: crc = 48649fcb; size =       915; name = MIS\BONN_GO.MIS; replace = MIS\BONN-GO.MIS
+    file[]: crc = e0a789d4; size =      1227; name = MIS\BONN_GO.TXT; replace = MIS\BONN-GO.TXT
+    file[]: crc = 0997d1f2; size =       915; name = MIS\BREM_HE.MIS; replace = MIS\BREM-HE.MIS
+    file[]: crc = 33880f5f; size =       890; name = MIS\BREM_HE.TXT; replace = MIS\BREM-HE.TXT
+    file[]: crc = d218970b; size =       915; name = MIS\B_17T1.MIS; replace = MIS\B-17T1.MIS
+    file[]: crc = efe6cc64; size =      1151; name = MIS\B_17T1.TXT; replace = MIS\B-17T1.TXT
+    file[]: crc = 9008f62c; size =       915; name = MIS\B_17T2.MIS; replace = MIS\B-17T2.MIS
+    file[]: crc = 5f951a8f; size =      1496; name = MIS\B_17T2.TXT; replace = MIS\B-17T2.TXT
+    file[]: crc = 5cc71231; size =       915; name = MIS\B_17T3.MIS; replace = MIS\B-17T3.MIS
+    file[]: crc = f5cfc78b; size =      1348; name = MIS\B_17T3.TXT; replace = MIS\B-17T3.TXT
+    file[]: crc = 10ab07c1; size =       915; name = MIS\CALA_17.MIS; replace = MIS\CALA-17.MIS
+    file[]: crc = ee6fe039; size =       798; name = MIS\CALA_17.TXT; replace = MIS\CALA-17.TXT
+    file[]: crc = facabe7b; size =       915; name = MIS\CALA_47.MIS; replace = MIS\CALA-47.MIS
+    file[]: crc = b6d7d971; size =       769; name = MIS\CALA_47.TXT; replace = MIS\CALA-47.TXT
+    file[]: crc = 0693dc30; size =       915; name = MIS\CALA_51B.MIS; replace = MIS\CALA-51B.MIS
+    file[]: crc = be1ee04d; size =       625; name = MIS\CALA_51B.TXT; replace = MIS\CALA-51B.TXT
+    file[]: crc = 6683cad9; size =       915; name = MIS\CALA_BF.MIS; replace = MIS\CALA-BF.MIS
+    file[]: crc = f3b42aa1; size =       909; name = MIS\CALA_BF.TXT; replace = MIS\CALA-BF.TXT
+    file[]: crc = a7ef2468; size =       915; name = MIS\CLAR_51D.MIS; replace = MIS\CLAR-51D.MIS
+    file[]: crc = 14e40d4b; size =       769; name = MIS\CLAR_51D.TXT; replace = MIS\CLAR-51D.TXT
+    file[]: crc = 2eca7fa1; size =       915; name = MIS\DEEL_80.MIS; replace = MIS\DEEL-80.MIS
+    file[]: crc = e4acb3fc; size =       951; name = MIS\DEEL_80.TXT; replace = MIS\DEEL-80.TXT
+    file[]: crc = 65f8ca6f; size =       915; name = MIS\DOBE_38.MIS; replace = MIS\DOBE-38.MIS
+    file[]: crc = d411fb98; size =       953; name = MIS\DOBE_38.TXT; replace = MIS\DOBE-38.TXT
+    file[]: crc = 242db235; size =       915; name = MIS\DORT_DO.MIS; replace = MIS\DORT-DO.MIS
+    file[]: crc = 24518728; size =       997; name = MIS\DORT_DO.TXT; replace = MIS\DORT-DO.TXT
+    file[]: crc = fb42bcc8; size =       915; name = MIS\EGGE_47.MIS; replace = MIS\EGGE-47.MIS
+    file[]: crc = ae6c4a68; size =       947; name = MIS\EGGE_47.TXT; replace = MIS\EGGE-47.TXT
+    file[]: crc = ce1aa9b8; size =       915; name = MIS\EGGE_BF.MIS; replace = MIS\EGGE-BF.MIS
+    file[]: crc = e4a6ba60; size =      1005; name = MIS\EGGE_BF.TXT; replace = MIS\EGGE-BF.TXT
+    file[]: crc = bd998ceb; size =       915; name = MIS\ERFU_47.MIS; replace = MIS\ERFU-47.MIS
+    file[]: crc = 8a70e595; size =      1215; name = MIS\ERFU_47.TXT; replace = MIS\ERFU-47.TXT
+    file[]: crc = a70dc7d3; size =       915; name = MIS\FRAM_DO.MIS; replace = MIS\FRAM-DO.MIS
+    file[]: crc = c4ffe1a9; size =       729; name = MIS\FRAM_DO.TXT; replace = MIS\FRAM-DO.TXT
+    file[]: crc = d7d0651a; size =       915; name = MIS\FRAN_51D.MIS; replace = MIS\FRAN-51D.MIS
+    file[]: crc = 82bceb83; size =      1285; name = MIS\FRAN_51D.TXT; replace = MIS\FRAN-51D.TXT
+    file[]: crc = 5bf38964; size =       915; name = MIS\GARD_38.MIS; replace = MIS\GARD-38.MIS
+    file[]: crc = 80c6a2dd; size =       963; name = MIS\GARD_38.TXT; replace = MIS\GARD-38.TXT
+    file[]: crc = 49dc7bf3; size =       915; name = MIS\GOTT_17.MIS; replace = MIS\GOTT-17.MIS
+    file[]: crc = e3273982; size =       763; name = MIS\GOTT_17.TXT; replace = MIS\GOTT-17.TXT
+    file[]: crc = 23513830; size =       915; name = MIS\GOTT_51D.MIS; replace = MIS\GOTT-51D.MIS
+    file[]: crc = 4f2cfe66; size =       675; name = MIS\GOTT_51D.TXT; replace = MIS\GOTT-51D.TXT
+    file[]: crc = 058f21a6; size =       915; name = MIS\GOTT_GO.MIS; replace = MIS\GOTT-GO.MIS
+    file[]: crc = f74fdc66; size =       669; name = MIS\GOTT_GO.TXT; replace = MIS\GOTT-GO.TXT
+    file[]: crc = 537a0846; size =       915; name = MIS\HAMB_DO.MIS; replace = MIS\HAMB-DO.MIS
+    file[]: crc = c3c99cbe; size =      1144; name = MIS\HAMB_DO.TXT; replace = MIS\HAMB-DO.TXT
+    file[]: crc = 0a77c5f9; size =       915; name = MIS\HANN_ME.MIS; replace = MIS\HANN-ME.MIS
+    file[]: crc = af42e81f; size =      1134; name = MIS\HANN_ME.TXT; replace = MIS\HANN-ME.TXT
+    file[]: crc = d8a6d21e; size =       915; name = MIS\HANO_80.MIS; replace = MIS\HANO-80.MIS
+    file[]: crc = 156638f7; size =       789; name = MIS\HANO_80.TXT; replace = MIS\HANO-80.TXT
+    file[]: crc = fcd5271b; size =       915; name = MIS\HANO_HE.MIS; replace = MIS\HANO-HE.MIS
+    file[]: crc = d59e0f11; size =       889; name = MIS\HANO_HE.TXT; replace = MIS\HANO-HE.TXT
+    file[]: crc = e646a540; size =       915; name = MIS\INGO_GO.MIS; replace = MIS\INGO-GO.MIS
+    file[]: crc = a59ac6ca; size =      1208; name = MIS\INGO_GO.TXT; replace = MIS\INGO-GO.TXT
+    file[]: crc = 4e0857c8; size =       915; name = MIS\JEVI_38.MIS; replace = MIS\JEVI-38.MIS
+    file[]: crc = 8fdf9e66; size =      1282; name = MIS\JEVI_38.TXT; replace = MIS\JEVI-38.TXT
+    file[]: crc = 1f35ee2c; size =       915; name = MIS\JOHA_HE.MIS; replace = MIS\JOHA-HE.MIS
+    file[]: crc = 6a61b72c; size =      1339; name = MIS\JOHA_HE.TXT; replace = MIS\JOHA-HE.TXT
+    file[]: crc = 82f49e00; size =       915; name = MIS\JUVI_38.MIS; replace = MIS\JUVI-38.MIS
+    file[]: crc = 8ff8a623; size =      1280; name = MIS\JUVI_38.TXT; replace = MIS\JUVI-38.TXT
+    file[]: crc = 858db89d; size =       915; name = MIS\KASS_51D.MIS; replace = MIS\KASS-51D.MIS
+    file[]: crc = 1cd34983; size =       810; name = MIS\KASS_51D.TXT; replace = MIS\KASS-51D.TXT
+    file[]: crc = 69c2b237; size =       915; name = MIS\KIEL_HE.MIS; replace = MIS\KIEL-HE.MIS
+    file[]: crc = 914aa890; size =       924; name = MIS\KIEL_HE.TXT; replace = MIS\KIEL-HE.TXT
+    file[]: crc = e490435b; size =       915; name = MIS\LECH_80.MIS; replace = MIS\LECH-80.MIS
+    file[]: crc = 9250a38c; size =       788; name = MIS\LECH_80.TXT; replace = MIS\LECH-80.TXT
+    file[]: crc = ac50ced9; size =       915; name = MIS\LEIP_KO.MIS; replace = MIS\LEIP-KO.MIS
+    file[]: crc = 2fca3993; size =      1110; name = MIS\LEIP_KO.TXT; replace = MIS\LEIP-KO.TXT
+    file[]: crc = 90a0fe83; size =       915; name = MIS\LEIS_80.MIS; replace = MIS\LEIS-80.MIS
+    file[]: crc = 4b8c84b2; size =       908; name = MIS\LEIS_80.TXT; replace = MIS\LEIS-80.TXT
+    file[]: crc = 6f06ad98; size =       915; name = MIS\LEUN_FW.MIS; replace = MIS\LEUN-FW.MIS
+    file[]: crc = 7cef8665; size =      1071; name = MIS\LEUN_FW.TXT; replace = MIS\LEUN-FW.TXT
+    file[]: crc = c94d99e6; size =       915; name = MIS\MAG1_51B.MIS; replace = MIS\MAG1-51B.MIS
+    file[]: crc = 8adfdf41; size =       822; name = MIS\MAG1_51B.TXT; replace = MIS\MAG1-51B.TXT
+    file[]: crc = 1685054e; size =       915; name = MIS\MAG2_17.MIS; replace = MIS\MAG2-17.MIS
+    file[]: crc = 372fbad8; size =      1028; name = MIS\MAG2_17.TXT; replace = MIS\MAG2-17.TXT
+    file[]: crc = 2dc1aa01; size =       915; name = MIS\MAG2_51D.MIS; replace = MIS\MAG2-51D.MIS
+    file[]: crc = 1d68b48e; size =       904; name = MIS\MAG2_51D.TXT; replace = MIS\MAG2-51D.TXT
+    file[]: crc = 28c911ef; size =       915; name = MIS\MAG2_KO.MIS; replace = MIS\MAG2-KO.MIS
+    file[]: crc = 6b7ea3b4; size =      1231; name = MIS\MAG2_KO.TXT; replace = MIS\MAG2-KO.TXT
+    file[]: crc = 5467882d; size =       915; name = MIS\MUNI_HE.MIS; replace = MIS\MUNI-HE.MIS
+    file[]: crc = d5e2879e; size =      1044; name = MIS\MUNI_HE.TXT; replace = MIS\MUNI-HE.TXT
+    file[]: crc = 9ae1bcdd; size =       915; name = MIS\MUNS_17.MIS; replace = MIS\MUNS-17.MIS
+    file[]: crc = 798487c7; size =       926; name = MIS\MUNS_17.TXT; replace = MIS\MUNS-17.TXT
+    file[]: crc = 0730926e; size =       915; name = MIS\MUNS_47.MIS; replace = MIS\MUNS-47.MIS
+    file[]: crc = c19a3eb8; size =       988; name = MIS\MUNS_47.TXT; replace = MIS\MUNS-47.TXT
+    file[]: crc = 3616fd5f; size =       915; name = MIS\NEUB_38.MIS; replace = MIS\NEUB-38.MIS
+    file[]: crc = 530f737d; size =      1167; name = MIS\NEUB_38.TXT; replace = MIS\NEUB-38.TXT
+    file[]: crc = ac11f0cc; size =       915; name = MIS\NURN_80.MIS; replace = MIS\NURN-80.MIS
+    file[]: crc = 9fb96c7d; size =       882; name = MIS\NURN_80.TXT; replace = MIS\NURN-80.TXT
+    file[]: crc = be2112dd; size =       915; name = MIS\ORAN_17.MIS; replace = MIS\ORAN-17.MIS
+    file[]: crc = 9bc2e29c; size =       766; name = MIS\ORAN_17.TXT; replace = MIS\ORAN-17.TXT
+    file[]: crc = 5dcd9bd2; size =       915; name = MIS\ORAN_ME.MIS; replace = MIS\ORAN-ME.MIS
+    file[]: crc = 35148fdd; size =       903; name = MIS\ORAN_ME.TXT; replace = MIS\ORAN-ME.TXT
+    file[]: crc = b221b633; size =       915; name = MIS\OSNA_ME.MIS; replace = MIS\OSNA-ME.MIS
+    file[]: crc = bb556fc2; size =      1487; name = MIS\OSNA_ME.TXT; replace = MIS\OSNA-ME.TXT
+    file[]: crc = fac45840; size =       915; name = MIS\PADE_80.MIS; replace = MIS\PADE-80.MIS
+    file[]: crc = 955f9628; size =      1129; name = MIS\PADE_80.TXT; replace = MIS\PADE-80.TXT
+    file[]: crc = fbe7b291; size =       915; name = MIS\PARC_HE.MIS; replace = MIS\PARC-HE.MIS
+    file[]: crc = 929b00e3; size =      1331; name = MIS\PARC_HE.TXT; replace = MIS\PARC-HE.TXT
+    file[]: crc = 9e0b6934; size =       915; name = MIS\PAYS_38.MIS; replace = MIS\PAYS-38.MIS
+    file[]: crc = 95ac05e7; size =       687; name = MIS\PAYS_38.TXT; replace = MIS\PAYS-38.TXT
+    file[]: crc = 2a72784d; size =       915; name = MIS\PEEN_DO.MIS; replace = MIS\PEEN-DO.MIS
+    file[]: crc = 2423b825; size =       879; name = MIS\PEEN_DO.TXT; replace = MIS\PEEN-DO.TXT
+    file[]: crc = ec4457f9; size =       915; name = MIS\PRAG_51D.MIS; replace = MIS\PRAG-51D.MIS
+    file[]: crc = 183cc195; size =      1009; name = MIS\PRAG_51D.TXT; replace = MIS\PRAG-51D.TXT
+    file[]: crc = 4c8bd6bc; size =       915; name = MIS\PRAG_FW.MIS; replace = MIS\PRAG-FW.MIS
+    file[]: crc = 98824907; size =      1066; name = MIS\PRAG_FW.TXT; replace = MIS\PRAG-FW.TXT
+    file[]: crc = 44a7ea7a; size =       915; name = MIS\PRAG_ME.MIS; replace = MIS\PRAG-ME.MIS
+    file[]: crc = a21c161f; size =      1143; name = MIS\PRAG_ME.TXT; replace = MIS\PRAG-ME.TXT
+    file[]: crc = 62529225; size =       915; name = MIS\P_38T1.MIS; replace = MIS\P-38T1.MIS
+    file[]: crc = 47106c80; size =      1225; name = MIS\P_38T1.TXT; replace = MIS\P-38T1.TXT
+    file[]: crc = c96460cb; size =       915; name = MIS\P_38T2.MIS; replace = MIS\P-38T2.MIS
+    file[]: crc = f7b3bc2a; size =      1184; name = MIS\P_38T2.TXT; replace = MIS\P-38T2.TXT
+    file[]: crc = c4f7b555; size =       915; name = MIS\P_38T3.MIS; replace = MIS\P-38T3.MIS
+    file[]: crc = f1a37346; size =      1260; name = MIS\P_38T3.TXT; replace = MIS\P-38T3.TXT
+    file[]: crc = b37dee5e; size =       915; name = MIS\P_47T1.MIS; replace = MIS\P-47T1.MIS
+    file[]: crc = fd232a2f; size =      1009; name = MIS\P_47T1.TXT; replace = MIS\P-47T1.TXT
+    file[]: crc = b55800d8; size =       915; name = MIS\P_47T2.MIS; replace = MIS\P-47T2.MIS
+    file[]: crc = b476f608; size =       802; name = MIS\P_47T2.TXT; replace = MIS\P-47T2.TXT
+    file[]: crc = b2ac92a4; size =       915; name = MIS\P_47T3.MIS; replace = MIS\P-47T3.MIS
+    file[]: crc = 0a42c071; size =       590; name = MIS\P_47T3.TXT; replace = MIS\P-47T3.TXT
+    file[]: crc = deddb7e6; size =       915; name = MIS\P_51BT1.MIS; replace = MIS\P-51BT1.MIS
+    file[]: crc = f8f0a0fc; size =      1062; name = MIS\P_51BT1.TXT; replace = MIS\P-51BT1.TXT
+    file[]: crc = ac8a79fa; size =       915; name = MIS\P_51BT2.MIS; replace = MIS\P-51BT2.MIS
+    file[]: crc = f2525dfc; size =       738; name = MIS\P_51BT2.TXT; replace = MIS\P-51BT2.TXT
+    file[]: crc = 519563c6; size =       915; name = MIS\P_51BT3.MIS; replace = MIS\P-51BT3.MIS
+    file[]: crc = eb83fb26; size =       806; name = MIS\P_51BT3.TXT; replace = MIS\P-51BT3.TXT
+    file[]: crc = 16bd1fed; size =       915; name = MIS\P_51DT1.MIS; replace = MIS\P-51DT1.MIS
+    file[]: crc = 2fe30c7d; size =      1193; name = MIS\P_51DT1.TXT; replace = MIS\P-51DT1.TXT
+    file[]: crc = 503e864f; size =       915; name = MIS\P_51DT2.MIS; replace = MIS\P-51DT2.MIS
+    file[]: crc = 774847cd; size =      1025; name = MIS\P_51DT2.TXT; replace = MIS\P-51DT2.TXT
+    file[]: crc = ec449303; size =       915; name = MIS\P_51DT3.MIS; replace = MIS\P-51DT3.MIS
+    file[]: crc = 11663c4a; size =      1013; name = MIS\P_51DT3.TXT; replace = MIS\P-51DT3.TXT
+    file[]: crc = 081bd738; size =       915; name = MIS\P_80T1.MIS; replace = MIS\P-80T1.MIS
+    file[]: crc = fc7d1819; size =      1384; name = MIS\P_80T1.TXT; replace = MIS\P-80T1.TXT
+    file[]: crc = 60449863; size =       915; name = MIS\P_80T2.MIS; replace = MIS\P-80T2.MIS
+    file[]: crc = b209c989; size =      1179; name = MIS\P_80T2.TXT; replace = MIS\P-80T2.TXT
+    file[]: crc = 6a97bd2f; size =       915; name = MIS\P_80T3.MIS; replace = MIS\P-80T3.MIS
+    file[]: crc = 68f3babc; size =      1295; name = MIS\P_80T3.TXT; replace = MIS\P-80T3.TXT
+    file[]: crc = 25a6aa20; size =       915; name = MIS\RECH_DO.MIS; replace = MIS\RECH-DO.MIS
+    file[]: crc = c2ab05ed; size =       977; name = MIS\RECH_DO.TXT; replace = MIS\RECH-DO.TXT
+    file[]: crc = ab8b46e6; size =       915; name = MIS\REGE_51B.MIS; replace = MIS\REGE-51B.MIS
+    file[]: crc = 6bf5127a; size =       963; name = MIS\REGE_51B.TXT; replace = MIS\REGE-51B.TXT
+    file[]: crc = a4f2bd7c; size =       915; name = MIS\REGE_FW.MIS; replace = MIS\REGE-FW.MIS
+    file[]: crc = 251eda56; size =      1064; name = MIS\REGE_FW.TXT; replace = MIS\REGE-FW.TXT
+    file[]: crc = eabd2bf6; size =       915; name = MIS\REIM_DO.MIS; replace = MIS\REIM-DO.MIS
+    file[]: crc = 727ca355; size =      1328; name = MIS\REIM_DO.TXT; replace = MIS\REIM-DO.TXT
+    file[]: crc = 5e05d399; size =       915; name = MIS\ROYE_ME.MIS; replace = MIS\ROYE-ME.MIS
+    file[]: crc = 28924486; size =       838; name = MIS\ROYE_ME.TXT; replace = MIS\ROYE-ME.TXT
+    file[]: crc = c3356d0a; size =       915; name = MIS\SCH1_BF.MIS; replace = MIS\SCH1-BF.MIS
+    file[]: crc = b5ecba0d; size =      1302; name = MIS\SCH1_BF.TXT; replace = MIS\SCH1-BF.TXT
+    file[]: crc = 71197ad4; size =       915; name = MIS\SCH1_FW.MIS; replace = MIS\SCH1-FW.MIS
+    file[]: crc = bd20fbd9; size =      1186; name = MIS\SCH1_FW.TXT; replace = MIS\SCH1-FW.TXT
+    file[]: crc = 7d44ee5b; size =       915; name = MIS\SCH2_BF.MIS; replace = MIS\SCH2-BF.MIS
+    file[]: crc = 4001d357; size =      1529; name = MIS\SCH2_BF.TXT; replace = MIS\SCH2-BF.TXT
+    file[]: crc = c504a9e6; size =       915; name = MIS\SCH2_FW.MIS; replace = MIS\SCH2-FW.MIS
+    file[]: crc = 2b3366d4; size =      1508; name = MIS\SCH2_FW.TXT; replace = MIS\SCH2-FW.TXT
+    file[]: crc = d0da71e9; size =       915; name = MIS\SCHW_17.MIS; replace = MIS\SCHW-17.MIS
+    file[]: crc = 119324ad; size =      1497; name = MIS\SCHW_17.TXT; replace = MIS\SCHW-17.TXT
+    file[]: crc = b53632f2; size =       915; name = MIS\SCHW_47.MIS; replace = MIS\SCHW-47.MIS
+    file[]: crc = d05cf97d; size =      1491; name = MIS\SCHW_47.TXT; replace = MIS\SCHW-47.TXT
+    file[]: crc = 10708eb7; size =       915; name = MIS\SCHW_80.MIS; replace = MIS\SCHW-80.MIS
+    file[]: crc = e39f9809; size =       844; name = MIS\SCHW_80.TXT; replace = MIS\SCHW-80.TXT
+    file[]: crc = f688f326; size =       915; name = MIS\THOR_51D.MIS; replace = MIS\THOR-51D.MIS
+    file[]: crc = d1405e05; size =       829; name = MIS\THOR_51D.TXT; replace = MIS\THOR-51D.TXT
+    file[]: crc = d1cd692a; size =       915; name = MIS\THOR_GO.MIS; replace = MIS\THOR-GO.MIS
+    file[]: crc = c83952f2; size =      1015; name = MIS\THOR_GO.TXT; replace = MIS\THOR-GO.TXT
+    file[]: crc = 28998c51; size =       915; name = MIS\VENL_38.MIS; replace = MIS\VENL-38.MIS
+    file[]: crc = 1bd888a6; size =      1101; name = MIS\VENL_38.TXT; replace = MIS\VENL-38.TXT
+    file[]: crc = 590dc033; size =       915; name = MIS\WESE_38.MIS; replace = MIS\WESE-38.MIS
+    file[]: crc = 821d12b2; size =      1494; name = MIS\WESE_38.TXT; replace = MIS\WESE-38.TXT
+    file[]: crc = 8a7c9408; size =       915; name = MIS\WESS_HE.MIS; replace = MIS\WESS-HE.MIS
+    file[]: crc = 23ed4273; size =      1052; name = MIS\WESS_HE.TXT; replace = MIS\WESS-HE.TXT
+    file[]: crc = e5c263f6; size =       915; name = MIS\WILH_38.MIS; replace = MIS\WILH-38.MIS
+    file[]: crc = 0513b8d7; size =      1479; name = MIS\WILH_38.TXT; replace = MIS\WILH-38.TXT
+    file[]: crc = f6addc1a; size =       915; name = MIS\WILH_HE.MIS; replace = MIS\WILH-HE.MIS
+    file[]: crc = 0c524afb; size =       903; name = MIS\WILH_HE.TXT; replace = MIS\WILH-HE.TXT
+end
+
+//
+// Italian version (only mission briefings have been translated)
+//
+game[pc-1.01-it]:
+    name = Italian v1.01
+    imports = pc-1.01-0809-en
+    file[]: crc = 94b2af8b; size =     55564; name = SWOTL.EXE
+    file[]: crc = aa439869; size =      1024; name = MIS\B-17T1.TXT
+    file[]: crc = 05d1944d; size =      1586; name = MIS\B-17T2.TXT
+    file[]: crc = 9eb70b97; size =      1409; name = MIS\B-17T3.TXT
+    file[]: crc = e0cd010b; size =      1024; name = MIS\BADZ-KO.TXT
+    file[]: crc = 06f2ddfc; size =      1417; name = MIS\BERL-17.TXT
+    file[]: crc = 756759d4; size =       768; name = MIS\BERL-47.TXT
+    file[]: crc = 4c28e51a; size =      1408; name = MIS\BERL-51B.TXT
+    file[]: crc = c3ea0ac2; size =      1536; name = MIS\BERL-BF.TXT
+    file[]: crc = 7567336f; size =      1281; name = MIS\BERL-FW.TXT
+    file[]: crc = cd9f9646; size =      1415; name = MIS\BERL-GO.TXT
+    file[]: crc = bf075726; size =      1282; name = MIS\BERL-KO.TXT
+    file[]: crc = 14bc1235; size =      1538; name = MIS\BERL-ME.TXT
+    file[]: crc = 47fe2c3b; size =       897; name = MIS\BF109T1.TXT
+    file[]: crc = dc8eadf6; size =       768; name = MIS\BF109T2.TXT
+    file[]: crc = 131f65fb; size =      1133; name = MIS\BF109T3.TXT
+    file[]: crc = 7ff22ee1; size =      1144; name = MIS\BODE-BF.TXT
+    file[]: crc = c75d69bd; size =      1409; name = MIS\BONN-GO.TXT
+    file[]: crc = 63579f91; size =      1027; name = MIS\CALA-17.TXT
+    file[]: crc = 7204b0fe; size =      1029; name = MIS\CALA-47.TXT
+    file[]: crc = 789a9d51; size =       641; name = MIS\CALA-51B.TXT
+    file[]: crc = fc3876ea; size =      1024; name = MIS\CALA-BF.TXT
+    file[]: crc = 6bdf8af1; size =       897; name = MIS\CLAR-51D.TXT
+    file[]: crc = 24bf9c88; size =       896; name = MIS\EGGE-47.TXT
+    file[]: crc = 5122604a; size =      1024; name = MIS\EGGE-BF.TXT
+    file[]: crc = 78031459; size =      1158; name = MIS\ERFU-47.TXT
+    file[]: crc = 91b5967c; size =      1280; name = MIS\FRAN-51D.TXT
+    file[]: crc = c61cc251; size =      1027; name = MIS\FW190T1.TXT
+    file[]: crc = 07d4000d; size =      1005; name = MIS\FW190T2.TXT
+    file[]: crc = 666f7c84; size =      1139; name = MIS\FW190T3.TXT
+    file[]: crc = 5299093b; size =       770; name = MIS\GO229T1.TXT
+    file[]: crc = 5a779df9; size =      1024; name = MIS\GO229T2.TXT
+    file[]: crc = ad4ea5b7; size =       640; name = MIS\GO229T3.TXT
+    file[]: crc = 33064684; size =       896; name = MIS\GOTT-17.TXT
+    file[]: crc = 4a6acba5; size =       631; name = MIS\GOTT-51D.TXT
+    file[]: crc = 81de2d70; size =       640; name = MIS\GOTT-GO.TXT
+    file[]: crc = 1962a378; size =      1152; name = MIS\HANN-ME.TXT
+    file[]: crc = d1499141; size =      1160; name = MIS\INGO-GO.TXT
+    file[]: crc = 1e03366b; size =       896; name = MIS\KASS-51D.TXT
+    file[]: crc = 028a1326; size =      1284; name = MIS\LEIP-KO.TXT
+    file[]: crc = 7ffc5086; size =      1024; name = MIS\LEUN-FW.TXT
+    file[]: crc = 9e56c0c7; size =       896; name = MIS\MAG1-51B.TXT
+    file[]: crc = f338dc71; size =      1024; name = MIS\MAG2-17.TXT
+    file[]: crc = 55220853; size =      1028; name = MIS\MAG2-51D.TXT
+    file[]: crc = e624a1d7; size =      1152; name = MIS\MAG2-KO.TXT
+    file[]: crc = f9ebc04b; size =      1152; name = MIS\ME163T1.TXT
+    file[]: crc = b4b71445; size =      1152; name = MIS\ME163T2.TXT
+    file[]: crc = 1e430e0c; size =      1026; name = MIS\ME163T3.TXT
+    file[]: crc = afa72b50; size =      1024; name = MIS\ME262T1.TXT
+    file[]: crc = 460f76c1; size =      1411; name = MIS\ME262T2.TXT
+    file[]: crc = 5a5f712f; size =       899; name = MIS\ME262T3.TXT
+    file[]: crc = 44a33480; size =      1024; name = MIS\MUNS-17.TXT
+    file[]: crc = 20b9d2b3; size =      1155; name = MIS\MUNS-47.TXT
+    file[]: crc = e5fa280c; size =       768; name = MIS\ORAN-17.TXT
+    file[]: crc = 5c2856f8; size =       897; name = MIS\ORAN-ME.TXT
+    file[]: crc = 5c143df1; size =      1596; name = MIS\OSNA-ME.TXT
+    file[]: crc = 68186d1a; size =       897; name = MIS\P-47T1.TXT
+    file[]: crc = d094a61e; size =       768; name = MIS\P-47T2.TXT
+    file[]: crc = 7135bdc8; size =       640; name = MIS\P-47T3.TXT
+    file[]: crc = 49aa10e9; size =       896; name = MIS\P-51BT1.TXT
+    file[]: crc = 60392bb6; size =       897; name = MIS\P-51BT2.TXT
+    file[]: crc = 1258e0c4; size =       771; name = MIS\P-51BT3.TXT
+    file[]: crc = ea692934; size =      1024; name = MIS\P-51DT1.TXT
+    file[]: crc = 11afc82b; size =      1024; name = MIS\P-51DT2.TXT
+    file[]: crc = 8b3d1b2b; size =      1152; name = MIS\P-51DT3.TXT
+    file[]: crc = 158f8ca9; size =      1151; name = MIS\PRAG-51D.TXT
+    file[]: crc = b41ff7cb; size =      1280; name = MIS\PRAG-FW.TXT
+    file[]: crc = 4654c89d; size =      1281; name = MIS\PRAG-ME.TXT
+    file[]: crc = 1f1dfd8e; size =      1026; name = MIS\REGE-51B.TXT
+    file[]: crc = 0a6421fc; size =      1152; name = MIS\REGE-FW.TXT
+    file[]: crc = 55bc19d2; size =       896; name = MIS\ROYE-ME.TXT
+    file[]: crc = 382b5a5e; size =      1280; name = MIS\SCH1-BF.TXT
+    file[]: crc = c1b8daa6; size =      1116; name = MIS\SCH1-FW.TXT
+    file[]: crc = a5c3884d; size =      1525; name = MIS\SCH2-BF.TXT
+    file[]: crc = 45304890; size =      1490; name = MIS\SCH2-FW.TXT
+    file[]: crc = 1113fd54; size =      1486; name = MIS\SCHW-17.TXT
+    file[]: crc = 22a3a571; size =      1530; name = MIS\SCHW-47.TXT
+    file[]: crc = 03062f98; size =       895; name = MIS\THOR-51D.TXT
+    file[]: crc = 884d98a9; size =      1155; name = MIS\THOR-GO.TXT
+end
+
+//
+// Italian v2.2CD with missions
+//
+game[pc-2.2cd-it-missions]:
+    name = Italian v2.2CD with Missions
+    imports = pc-2.2cd-en-missions
+    file[]: crc = 04697354; size =      1009; name = CM\162VS17.TXT
+    file[]: crc = 7076f6a2; size =      1054; name = CM\162VS47.TXT
+    file[]: crc = 3ab67133; size =      1412; name = CM\162VS51B.TXT
+    file[]: crc = d6fc696c; size =       834; name = CM\162VS51D.TXT
+    file[]: crc = 4363d510; size =      1040; name = CM\335VS17.TXT
+    file[]: crc = 6a6c634e; size =       936; name = CM\335VS47.TXT
+    file[]: crc = db819d6a; size =       840; name = CM\335VS51B.TXT
+    file[]: crc = 7755ecd4; size =      1031; name = CM\335VS51D.TXT
+    file[]: crc = e11890e0; size =      1209; name = CM\P38VS109.TXT
+    file[]: crc = fe33b428; size =      1095; name = CM\P38VS163.TXT
+    file[]: crc = 4465eb38; size =      1090; name = CM\P38VS190.TXT
+    file[]: crc = a5cc05d6; size =       811; name = CM\P38VS229.TXT
+    file[]: crc = 395e4f42; size =       985; name = CM\P38VS262.TXT
+    file[]: crc = 3d587a3e; size =       993; name = CM\P80VS109.TXT
+    file[]: crc = 4ad5871d; size =       913; name = CM\P80VS163.TXT
+    file[]: crc = 3cfe6e27; size =      1130; name = CM\P80VS190.TXT
+    file[]: crc = 200f9955; size =       552; name = CM\P80VS229.TXT
+    file[]: crc = 5ff20483; size =      1026; name = CM\P80VS262.TXT
+    file[]: crc = 32544bf1; size =       813; name = MIS\ACHM_80.TXT
+    file[]: crc = 1a425b67; size =      1031; name = MIS\AUGS_DO.TXT
+    file[]: crc = f47f2442; size =       967; name = MIS\BADZ_KO.TXT
+    file[]: crc = 2b71c727; size =      1418; name = MIS\BERL_17.TXT
+    file[]: crc = d38326a8; size =       714; name = MIS\BERL_47.TXT
+    file[]: crc = 543a4548; size =      1321; name = MIS\BERL_51B.TXT
+    file[]: crc = afec6461; size =      1418; name = MIS\BERL_BF.TXT
+    file[]: crc = 9192956c; size =      1008; name = MIS\BERL_DO.TXT
+    file[]: crc = 4917e6b5; size =      1283; name = MIS\BERL_FW.TXT
+    file[]: crc = 461b411a; size =      1411; name = MIS\BERL_GO.TXT
+    file[]: crc = bf075726; size =      1282; name = MIS\BERL_KO.TXT
+    file[]: crc = 251ee0bb; size =      1536; name = MIS\BERL_ME.TXT
+    file[]: crc = 47fe2c3b; size =       897; name = MIS\BF109T1.TXT
+    file[]: crc = dc8eadf6; size =       768; name = MIS\BF109T2.TXT
+    file[]: crc = de323b12; size =      1135; name = MIS\BF109T3.TXT
+    file[]: crc = 7ff22ee1; size =      1144; name = MIS\BODE_BF.TXT
+    file[]: crc = c75d69bd; size =      1409; name = MIS\BONN_GO.TXT
+    file[]: crc = 8d260978; size =       903; name = MIS\BREM_HE.TXT
+    file[]: crc = 96446d55; size =       945; name = MIS\B_17T1.TXT
+    file[]: crc = d9febd4e; size =      1798; name = MIS\B_17T2.TXT
+    file[]: crc = a7f2e690; size =      1344; name = MIS\B_17T3.TXT
+    file[]: crc = 63579f91; size =      1027; name = MIS\CALA_17.TXT
+    file[]: crc = 7204b0fe; size =      1029; name = MIS\CALA_47.TXT
+    file[]: crc = 789a9d51; size =       641; name = MIS\CALA_51B.TXT
+    file[]: crc = fc3876ea; size =      1024; name = MIS\CALA_BF.TXT
+    file[]: crc = 6bdf8af1; size =       897; name = MIS\CLAR_51D.TXT
+    file[]: crc = 1d0d93e7; size =       939; name = MIS\DEEL_80.TXT
+    file[]: crc = 7269a205; size =      1265; name = MIS\DO335T1.TXT
+    file[]: crc = bc6c6115; size =      1588; name = MIS\DO335T2.TXT
+    file[]: crc = c1d33e90; size =      1172; name = MIS\DO335T3.TXT
+    file[]: crc = 1020ba5a; size =       947; name = MIS\DOBE_38.TXT
+    file[]: crc = 349ed0b7; size =      1098; name = MIS\DORT_DO.TXT
+    file[]: crc = 24bf9c88; size =       896; name = MIS\EGGE_47.TXT
+    file[]: crc = 5122604a; size =      1024; name = MIS\EGGE_BF.TXT
+    file[]: crc = 78031459; size =      1158; name = MIS\ERFU_47.TXT
+    file[]: crc = a528e716; size =       820; name = MIS\FRAM_DO.TXT
+end
+
+//
+// P-38 Lightning addon (1991-11-12, initial release)
+//
+addon[p38-911112]:
+    name = P-38 Lightning (1991-11-12)
+    upgradeids = [[[,
+        pc-1.0-en
+        pc-1.01-0809-en
+        pc-1.01-1140-en
+        pc-1.02-2038-en
+        pc-1.02-2144-en
+        pc-2.1-en
+        pc-2.1a-en
+    ]]]
+    anchorfile = P38VS109.MIS
+    file[]: crc = 3ed6cd94; size =     43792; name = CAMPAIGN.OVL
+    file[]: crc = 2e82035a; size =     64912; name = DATA.OVL
+    file[]: crc = 1360022b; size =    103360; name = FLIGHT.OVL
+    file[]: crc = d7e3ecee; size =     82064; name = FRONTEND.OVL
+    file[]:                                   name = INSTALL.BAT; optional = true
+    file[]:                                   name = INSTALL2.BAT; optional = true
+    file[]: crc = aae1982f; size =     43440; name = NOTCAMP.OVL
+    file[]: crc = dcb7ecd7; size =       915; name = P38VS109.MIS
+    file[]: crc = e2e5af38; size =      1131; name = P38VS109.TXT
+    file[]: crc = 31ff3929; size =       915; name = P38VS163.MIS
+    file[]: crc = a977d222; size =      1051; name = P38VS163.TXT
+    file[]: crc = d6ee0b64; size =       915; name = P38VS190.MIS
+    file[]: crc = 16952fee; size =      1064; name = P38VS190.TXT
+    file[]: crc = ef2d6a60; size =       915; name = P38VS229.MIS
+    file[]: crc = 7b5a3624; size =       784; name = P38VS229.TXT
+    file[]: crc = 63f4bfa1; size =       915; name = P38VS262.MIS
+    file[]: crc = aa250023; size =       971; name = P38VS262.TXT
+    file[]: crc = 44d02067; size =     13664; name = PANEL.OVL
+    file[]:                                   name = READ.ME; optional = true
+    file[]: crc = 0cc56fa8; size =     16064; name = REPLAY.OVL
+    file[]: crc = bafc0368; size =     22944; name = RTSEGA.OVL
+    file[]: crc = 83f229cd; size =     19024; name = RTSTANDY.OVL
+    file[]: crc = 569402fb; size =     18304; name = RTSVGA.OVL
+    file[]: crc = 057d2eb8; size =      4288; name = SFXA.OVL
+    file[]: crc = 60ca9f88; size =      6528; name = SPAZ.OVL
+    file[]: crc = fb172e34; size =    100112; name = SWOTL.EXE
+    file[]: crc = 3bc57b02; size =       265; name = AC\CAMOEXP.PAC
+    file[]: crc = afdd1c13; size =     20477; name = AC\P38.PAC
+    file[]: crc = dce6b788; size =       706; name = AC\P38H.SPC
+    file[]: crc = 8c1fb022; size =       706; name = AC\P38J.SPC
+    file[]: crc = 13a2e087; size =       706; name = AC\P38L.SPC; optional = true // seems to be missing in some sets
+    file[]: crc = 7f652f49; size =      9565; name = AC\P38S.PAC
+    file[]: crc = e20644c2; size =       234; name = AC\SPECS.SPC
+    file[]: crc = 9113f438; size =      1918; name = CP\P38.INT
+    file[]: crc = 2cd1a365; size =     26045; name = CP\P38D.PNL
+    file[]: crc = af2004e0; size =      1517; name = CP\P38FIRE.PAC
+    file[]: crc = 8377d1d5; size =      4543; name = CP\P38P.PNL
+    file[]: crc = 3ed5f006; size =     16671; name = CP\P38Q.PNL
+    file[]: crc = 13ca0896; size =     20587; name = CP\P38R.PNL
+    file[]: crc = 00643885; size =     14638; name = CP\P38W.PNL
+    file[]: crc = 7aa35323; size =       489; name = FE\BAMERSTR.PAC
+    file[]: crc = 13ed1c5f; size =       837; name = FE\BGERMSTR.PAC
+    file[]: crc = 77e67fab; size =      1324; name = FE\BRIEFSTR.PAC
+    file[]: crc = 3cc85253; size =      1674; name = FE\HISTA.PAC
+    file[]: crc = f538216d; size =      1923; name = FE\HISTG.PAC
+    file[]: crc = 0ebfc16e; size =      2640; name = FE\MENUS.PAC
+    file[]: crc = dc1185c2; size =      7581; name = FE\P38ICN.PAC
+    file[]: crc = 5c481d19; size =      8022; name = FE\PLNICONS.PAC
+    file[]: crc = c2f3ebab; size =     39993; name = FE\RECORDA.PAC
+    file[]: crc = c7a88f49; size =     72273; name = FE\RECORDG.PAC
+    file[]: crc = 65f21cf3; size =       730; name = FE\SCHOOLA.PAC
+    file[]: crc = 7dadb93a; size =       931; name = FE\SCHOOLG.PAC
+    file[]: crc = 85ad1306; size =      2541; name = FE\SMPLNICN.PAC
+    file[]: crc = 65f8ca6f; size =       915; name = MIS\DOBE-38.MIS
+    file[]: crc = d411fb98; size =       953; name = MIS\DOBE-38.TXT
+    file[]: crc = 5bf38964; size =       915; name = MIS\GARD-38.MIS
+    file[]: crc = 80c6a2dd; size =       963; name = MIS\GARD-38.TXT
+    file[]: crc = 4e0857c8; size =       915; name = MIS\JEVI-38.MIS
+    file[]: crc = 8fdf9e66; size =      1282; name = MIS\JEVI-38.TXT
+    file[]: crc = 82f49e00; size =       915; name = MIS\JUVI-38.MIS
+    file[]: crc = 8ff8a623; size =      1280; name = MIS\JUVI-38.TXT
+    file[]: crc = 3616fd5f; size =       915; name = MIS\NEUB-38.MIS
+    file[]: crc = 530f737d; size =      1167; name = MIS\NEUB-38.TXT
+    file[]: crc = 62529225; size =       915; name = MIS\P-38T1.MIS
+    file[]: crc = 47106c80; size =      1225; name = MIS\P-38T1.TXT
+    file[]: crc = c96460cb; size =       915; name = MIS\P-38T2.MIS
+    file[]: crc = f7b3bc2a; size =      1184; name = MIS\P-38T2.TXT
+    file[]: crc = c4f7b555; size =       915; name = MIS\P-38T3.MIS
+    file[]: crc = f1a37346; size =      1260; name = MIS\P-38T3.TXT
+    file[]: crc = 9e0b6934; size =       915; name = MIS\PAYS-38.MIS
+    file[]: crc = 95ac05e7; size =       687; name = MIS\PAYS-38.TXT
+    file[]: crc = 28998c51; size =       915; name = MIS\VENL-38.MIS
+    file[]: crc = 1bd888a6; size =      1101; name = MIS\VENL-38.TXT
+    file[]: crc = 590dc033; size =       915; name = MIS\WESE-38.MIS
+    file[]: crc = 821d12b2; size =      1494; name = MIS\WESE-38.TXT
+    file[]: crc = e5c263f6; size =       915; name = MIS\WILH-38.MIS
+    file[]: crc = 0513b8d7; size =      1479; name = MIS\WILH-38.TXT
+end
+
+//
+// P-38 Lightning addon (1992-01-03, later release)
+//
+addon[p38-920103]:
+    name = P-38 Lightning (1992-01-03)
+    imports = p38-911112
+    file[]: crc = f8a1b79e; size =     43776; name = CAMPAIGN.OVL
+    file[]: crc = 3b44b6aa; size =     64912; name = DATA.OVL
+    file[]: crc = 485c8503; size =    103472; name = FLIGHT.OVL
+    file[]: crc = 6733e9e1; size =     82080; name = FRONTEND.OVL
+    file[]: crc = dfe62456; size =     43520; name = NOTCAMP.OVL
+    file[]: crc = 4092c549; size =     13664; name = PANEL.OVL
+    file[]: crc = 34dcf1d6; size =     16048; name = REPLAY.OVL
+    file[]: crc = af3b4409; size =     22944; name = RTSEGA.OVL
+    file[]: crc = 2e78d26b; size =     19024; name = RTSTANDY.OVL
+    file[]: crc = 482a4a70; size =     18304; name = RTSVGA.OVL
+    file[]: crc = a563b840; size =      4288; name = SFXA.OVL
+    file[]: crc = 39bad700; size =      6528; name = SPAZ.OVL
+    file[]: crc = fb91ad3a; size =    100112; name = SWOTL.EXE
+    file[]: crc = cc37d34d; size =       706; name = AC\P38H.SPC
+    file[]: crc = 9cced4e7; size =       706; name = AC\P38J.SPC
+    file[]: crc = 7f652f49; size =      9565; name = AC\P38S.PAC
+end
+
+//
+// P-80 Shooting Star
+//
+addon[p80]:
+    name = P-80 Shooting Star
+    upgradeids = [[[,
+        pc-1.0-en
+        pc-1.01-0809-en
+        pc-1.01-1140-en
+        pc-1.02-2038-en
+        pc-1.02-2144-en
+        pc-2.1-en
+        pc-2.1a-en
+    ]]]
+    anchorfile = P80VS109.MIS
+    file[]: crc = f8a1b79e; size =     43776; name = CAMPAIGN.OVL
+    file[]: crc = 3b44b6aa; size =     64912; name = DATA.OVL
+    file[]: crc = 485c8503; size =    103472; name = FLIGHT.OVL
+    file[]: crc = 6733e9e1; size =     82080; name = FRONTEND.OVL
+    file[]:                                   name = INSTALL.BAT; optional = true
+    file[]:                                   name = INSTALL2.BAT; optional = true
+    file[]: crc = dfe62456; size =     43520; name = NOTCAMP.OVL
+    file[]: crc = 3a2adf9b; size =       915; name = P80VS109.MIS
+    file[]: crc = 5e50e246; size =       990; name = P80VS109.TXT
+    file[]: crc = 570318b6; size =       915; name = P80VS163.MIS
+    file[]: crc = 253c29c8; size =       929; name = P80VS163.TXT
+    file[]: crc = 255adf03; size =       915; name = P80VS190.MIS
+    file[]: crc = f25c4d38; size =      1121; name = P80VS190.TXT
+    file[]: crc = c531b510; size =       915; name = P80VS229.MIS
+    file[]: crc = f56ab1bd; size =       552; name = P80VS229.TXT
+    file[]: crc = fec3b75b; size =       915; name = P80VS262.MIS
+    file[]: crc = 88042895; size =       941; name = P80VS262.TXT
+    file[]: crc = 4092c549; size =     13664; name = PANEL.OVL
+    file[]: crc = 34dcf1d6; size =     16048; name = REPLAY.OVL
+    file[]: crc = af3b4409; size =     22944; name = RTSEGA.OVL
+    file[]: crc = 2e78d26b; size =     19024; name = RTSTANDY.OVL
+    file[]: crc = 482a4a70; size =     18304; name = RTSVGA.OVL
+    file[]: crc = a563b840; size =      4288; name = SFXA.OVL
+    file[]: crc = 39bad700; size =      6528; name = SPAZ.OVL
+    file[]: crc = fb91ad3a; size =    100112; name = SWOTL.EXE
+    file[]: crc = 3bc57b02; size =       265; name = AC\CAMOEXP.PAC
+    file[]: crc = cc37d34d; size =       706; name = AC\P38H.SPC
+    file[]: crc = 9cced4e7; size =       706; name = AC\P38J.SPC
+    file[]: crc = 71b07914; size =       706; name = AC\P80.SPC
+    file[]: crc = ae2d80b3; size =     15448; name = AC\P80A.PAC
+    file[]: crc = 28d00413; size =      7196; name = AC\P80AS.PAC
+    file[]: crc = e20644c2; size =       234; name = AC\SPECS.SPC
+    file[]: crc = 832d218e; size =      1918; name = CP\P80.INT
+    file[]: crc = 9d184353; size =     28153; name = CP\P80D.PNL
+    file[]: crc = e89bc73d; size =      2676; name = CP\P80P.PNL
+    file[]: crc = e9d16206; size =     15068; name = CP\P80Q.PNL
+    file[]: crc = 1bc3adbb; size =     17795; name = CP\P80R.PNL
+    file[]: crc = 6cbd40ea; size =     16665; name = CP\P80W.PNL
+    file[]: crc = 7aa35323; size =       489; name = FE\BAMERSTR.PAC
+    file[]: crc = 13ed1c5f; size =       837; name = FE\BGERMSTR.PAC
+    file[]: crc = 77e67fab; size =      1324; name = FE\BRIEFSTR.PAC
+    file[]: crc = 3cc85253; size =      1674; name = FE\HISTA.PAC
+    file[]: crc = f538216d; size =      1923; name = FE\HISTG.PAC
+    file[]: crc = 0ebfc16e; size =      2640; name = FE\MENUS.PAC
+    file[]: crc = 132e6543; size =      8726; name = FE\P80ICN.PAC
+    file[]: crc = 5c481d19; size =      8022; name = FE\PLNICONS.PAC
+    file[]: crc = c2f3ebab; size =     39993; name = FE\RECORDA.PAC
+    file[]: crc = c7a88f49; size =     72273; name = FE\RECORDG.PAC
+    file[]: crc = 65f21cf3; size =       730; name = FE\SCHOOLA.PAC
+    file[]: crc = 7dadb93a; size =       931; name = FE\SCHOOLG.PAC
+    file[]: crc = 85ad1306; size =      2541; name = FE\SMPLNICN.PAC
+    file[]: crc = ff05b5ef; size =       915; name = MIS\ACHM-80.MIS
+    file[]: crc = e7655d21; size =       769; name = MIS\ACHM-80.TXT
+    file[]: crc = 2eca7fa1; size =       915; name = MIS\DEEL-80.MIS
+    file[]: crc = e4acb3fc; size =       951; name = MIS\DEEL-80.TXT
+    file[]: crc = d8a6d21e; size =       915; name = MIS\HANO-80.MIS
+    file[]: crc = 156638f7; size =       789; name = MIS\HANO-80.TXT
+    file[]: crc = e490435b; size =       915; name = MIS\LECH-80.MIS
+    file[]: crc = 9250a38c; size =       788; name = MIS\LECH-80.TXT
+    file[]: crc = 90a0fe83; size =       915; name = MIS\LEIS-80.MIS
+    file[]: crc = 4b8c84b2; size =       908; name = MIS\LEIS-80.TXT
+    file[]: crc = ac11f0cc; size =       915; name = MIS\NURN-80.MIS
+    file[]: crc = 9fb96c7d; size =       882; name = MIS\NURN-80.TXT
+    file[]: crc = 081bd738; size =       915; name = MIS\P-80T1.MIS
+    file[]: crc = fc7d1819; size =      1384; name = MIS\P-80T1.TXT
+    file[]: crc = 60449863; size =       915; name = MIS\P-80T2.MIS
+    file[]: crc = b209c989; size =      1179; name = MIS\P-80T2.TXT
+    file[]: crc = 6a97bd2f; size =       915; name = MIS\P-80T3.MIS
+    file[]: crc = 68f3babc; size =      1295; name = MIS\P-80T3.TXT
+    file[]: crc = fac45840; size =       915; name = MIS\PADE-80.MIS
+    file[]: crc = 955f9628; size =      1129; name = MIS\PADE-80.TXT
+    file[]: crc = 10708eb7; size =       915; name = MIS\SCHW-80.MIS
+    file[]: crc = e39f9809; size =       844; name = MIS\SCHW-80.TXT
+end
+
+//
+// Do 335 Pfeil
+//
+addon[do335]:
+    name = Do 335 Pfeil
+    upgradeids = [[[,
+        pc-1.0-en
+        pc-1.01-0809-en
+        pc-1.01-1140-en
+        pc-1.02-2038-en
+        pc-1.02-2144-en
+        pc-2.1-en
+        pc-2.1a-en
+    ]]]
+    anchorfile = 335VS17.MIS
+    file[]: crc = 3caa8f6c; size =       915; name = 335VS17.MIS
+    file[]: crc = e4ab2629; size =       959; name = 335VS17.TXT
+    file[]: crc = 88913ccf; size =       915; name = 335VS47.MIS
+    file[]: crc = 25479dd0; size =       897; name = 335VS47.TXT
+    file[]: crc = 48f190e5; size =       915; name = 335VS51B.MIS
+    file[]: crc = 64b1b0d9; size =       769; name = 335VS51B.TXT
+    file[]: crc = b7011747; size =       915; name = 335VS51D.MIS
+    file[]: crc = 34a8ea42; size =      1070; name = 335VS51D.TXT
+    file[]: crc = f8a1b79e; size =     43776; name = CAMPAIGN.OVL
+    file[]: crc = 3b44b6aa; size =     64912; name = DATA.OVL
+    file[]: crc = 485c8503; size =    103472; name = FLIGHT.OVL
+    file[]: crc = 6733e9e1; size =     82080; name = FRONTEND.OVL
+    file[]:                                   name = INSTALL.BAT; optional = true
+    file[]: crc = dfe62456; size =     43520; name = NOTCAMP.OVL
+    file[]: crc = 4092c549; size =     13664; name = PANEL.OVL
+    file[]: crc = 34dcf1d6; size =     16048; name = REPLAY.OVL
+    file[]: crc = af3b4409; size =     22944; name = RTSEGA.OVL
+    file[]: crc = 2e78d26b; size =     19024; name = RTSTANDY.OVL
+    file[]: crc = 482a4a70; size =     18304; name = RTSVGA.OVL
+    file[]: crc = a563b840; size =      4288; name = SFXA.OVL
+    file[]: crc = 39bad700; size =      6528; name = SPAZ.OVL
+    file[]: crc = fb91ad3a; size =    100112; name = SWOTL.EXE
+    file[]: crc = 3bc57b02; size =       265; name = AC\CAMOEXP.PAC
+    file[]: crc = 640daa04; size =     20975; name = AC\DO335.PAC
+    file[]: crc = 5ca4899c; size =       706; name = AC\DO335.SPC
+    file[]: crc = b14b034d; size =      9625; name = AC\DO335S.PAC
+    file[]: crc = cc37d34d; size =       706; name = AC\P38H.SPC
+    file[]: crc = 9cced4e7; size =       706; name = AC\P38J.SPC
+    file[]: crc = e20644c2; size =       234; name = AC\SPECS.SPC
+    file[]: crc = 14fb41cd; size =      1918; name = CP\DO335.INT
+    file[]: crc = 57039195; size =     25325; name = CP\DO335D.PNL
+    file[]: crc = 9e78a864; size =      1728; name = CP\DO335P.PNL
+    file[]: crc = 7c972604; size =     18475; name = CP\DO335Q.PNL
+    file[]: crc = 99c7551f; size =     13835; name = CP\DO335R.PNL
+    file[]: crc = fa8f1f2f; size =     14163; name = CP\DO335W.PNL
+    file[]: crc = 7aa35323; size =       489; name = FE\BAMERSTR.PAC
+    file[]: crc = 13ed1c5f; size =       837; name = FE\BGERMSTR.PAC
+    file[]: crc = 77e67fab; size =      1324; name = FE\BRIEFSTR.PAC
+    file[]: crc = 3cc85253; size =      1674; name = FE\HISTA.PAC
+    file[]: crc = f538216d; size =      1923; name = FE\HISTG.PAC
+    file[]: crc = ecda5aea; size =      6673; name = FE\ICN335.PAC
+    file[]: crc = 0ebfc16e; size =      2640; name = FE\MENUS.PAC
+    file[]: crc = 5c481d19; size =      8022; name = FE\PLNICONS.PAC
+    file[]: crc = c2f3ebab; size =     39993; name = FE\RECORDA.PAC
+    file[]: crc = c7a88f49; size =     72273; name = FE\RECORDG.PAC
+    file[]: crc = 65f21cf3; size =       730; name = FE\SCHOOLA.PAC
+    file[]: crc = 7dadb93a; size =       931; name = FE\SCHOOLG.PAC
+    file[]: crc = 85ad1306; size =      2541; name = FE\SMPLNICN.PAC
+    file[]: crc = 607b9f03; size =       915; name = MIS\AUGS-DO.MIS
+    file[]: crc = 9965875e; size =       972; name = MIS\AUGS-DO.TXT
+    file[]: crc = 1c059daa; size =       915; name = MIS\BERL-DO.MIS
+    file[]: crc = a16c293c; size =       881; name = MIS\BERL-DO.TXT
+    file[]: crc = 603407c0; size =       915; name = MIS\DO335T1.MIS
+    file[]: crc = 74f4373e; size =      1164; name = MIS\DO335T1.TXT
+    file[]: crc = 43fef5d0; size =       915; name = MIS\DO335T2.MIS
+    file[]: crc = 45637b41; size =      1356; name = MIS\DO335T2.TXT
+    file[]: crc = 1ac65026; size =       915; name = MIS\DO335T3.MIS
+    file[]: crc = 55afcb7f; size =      1089; name = MIS\DO335T3.TXT
+    file[]: crc = 242db235; size =       915; name = MIS\DORT-DO.MIS
+    file[]: crc = 24518728; size =       997; name = MIS\DORT-DO.TXT
+    file[]: crc = a70dc7d3; size =       915; name = MIS\FRAM-DO.MIS
+    file[]: crc = c4ffe1a9; size =       729; name = MIS\FRAM-DO.TXT
+    file[]: crc = 537a0846; size =       915; name = MIS\HAMB-DO.MIS
+    file[]: crc = c3c99cbe; size =      1144; name = MIS\HAMB-DO.TXT
+    file[]: crc = 2a72784d; size =       915; name = MIS\PEEN-DO.MIS
+    file[]: crc = 2423b825; size =       879; name = MIS\PEEN-DO.TXT
+    file[]: crc = 25a6aa20; size =       915; name = MIS\RECH-DO.MIS
+    file[]: crc = c2ab05ed; size =       977; name = MIS\RECH-DO.TXT
+    file[]: crc = eabd2bf6; size =       915; name = MIS\REIM-DO.MIS
+    file[]: crc = 727ca355; size =      1328; name = MIS\REIM-DO.TXT
+end
+
+//
+// He 162 Volksjäger
+//
+addon[he162]:
+    name = He 162 Volksjäger
+    upgradeids = [[[,
+        pc-1.0-en
+        pc-1.01-0809-en
+        pc-1.01-1140-en
+        pc-1.02-2038-en
+        pc-1.02-2144-en
+        pc-2.1-en
+        pc-2.1a-en
+    ]]]
+    anchorfile = 162VS17.MIS
+    file[]: crc = 080ec705; size =       915; name = 162-38-3.MIS
+    file[]: crc = c0c9dd2a; size =       915; name = 162VS17.MIS
+    file[]: crc = 40a9cd31; size =      1033; name = 162VS17.TXT
+    file[]: crc = 6fdc5801; size =       915; name = 162VS47.MIS
+    file[]: crc = e839b1a0; size =      1010; name = 162VS47.TXT
+    file[]: crc = 2cdfdc7b; size =       915; name = 162VS51B.MIS
+    file[]: crc = 7805f5ff; size =      1336; name = 162VS51B.TXT
+    file[]: crc = eb0d5cba; size =       915; name = 162VS51D.MIS
+    file[]: crc = 62bcee80; size =       823; name = 162VS51D.TXT
+    file[]: crc = f8a1b79e; size =     43776; name = CAMPAIGN.OVL
+    file[]: crc = 3b44b6aa; size =     64912; name = DATA.OVL
+    file[]: crc = 485c8503; size =    103472; name = FLIGHT.OVL
+    file[]: crc = 6733e9e1; size =     82080; name = FRONTEND.OVL
+    file[]:                                   name = INSTALL.BAT; optional = true
+    file[]:                                   name = INSTALL2.BAT; optional = true
+    file[]: crc = dfe62456; size =     43520; name = NOTCAMP.OVL
+    file[]: crc = 4092c549; size =     13664; name = PANEL.OVL
+    file[]: crc = 34dcf1d6; size =     16048; name = REPLAY.OVL
+    file[]: crc = af3b4409; size =     22944; name = RTSEGA.OVL
+    file[]: crc = 2e78d26b; size =     19024; name = RTSTANDY.OVL
+    file[]: crc = 482a4a70; size =     18304; name = RTSVGA.OVL
+    file[]: crc = a563b840; size =      4288; name = SFXA.OVL
+    file[]: crc = 39bad700; size =      6528; name = SPAZ.OVL
+    file[]: crc = fb91ad3a; size =    100112; name = SWOTL.EXE
+    file[]: crc = 3bc57b02; size =       265; name = AC\CAMOEXP.PAC
+    file[]: crc = b1488a19; size =     18447; name = AC\HE162.PAC
+    file[]: crc = 812c8546; size =       706; name = AC\HE162.SPC
+    file[]: crc = bff76ec5; size =      8706; name = AC\HE162S.PAC
+    file[]: crc = cc37d34d; size =       706; name = AC\P38H.SPC
+    file[]: crc = 9cced4e7; size =       706; name = AC\P38J.SPC
+    file[]: crc = e20644c2; size =       234; name = AC\SPECS.SPC
+    file[]: crc = 634ce97f; size =      1918; name = CP\HE162.INT
+    file[]: crc = 79b104a7; size =     28870; name = CP\HE162.PNL
+    file[]: crc = b552d2fc; size =     28866; name = CP\HE162D.PNL
+    file[]: crc = 2ee4d312; size =      2393; name = CP\HE162P.PNL
+    file[]: crc = eca7b595; size =     17114; name = CP\HE162Q.PNL
+    file[]: crc = 21e0b2b1; size =     22943; name = CP\HE162R.PNL
+    file[]: crc = 43d5cdf0; size =     13808; name = CP\HE162W.PNL
+    file[]: crc = 7aa35323; size =       489; name = FE\BAMERSTR.PAC
+    file[]: crc = 13ed1c5f; size =       837; name = FE\BGERMSTR.PAC
+    file[]: crc = 77e67fab; size =      1324; name = FE\BRIEFSTR.PAC
+    file[]: crc = 3cc85253; size =      1674; name = FE\HISTA.PAC
+    file[]: crc = f538216d; size =      1923; name = FE\HISTG.PAC
+    file[]: crc = 6ec3cd4c; size =      9137; name = FE\ICN162.PAC
+    file[]: crc = f84edccd; size =     28557; name = FE\MENUPICA.PAC; optional = true // missing on 1.2M floppy version
+    file[]: crc = 32a40ae2; size =     24910; name = FE\MENUPICC.PAC; optional = true // missing on 1.2M floppy version
+    file[]: crc = d996d0f9; size =     36865; name = FE\MENUPICG.PAC; optional = true // missing on 1.2M floppy version
+    file[]: crc = 2969192b; size =     33133; name = FE\MENUPICH.PAC; optional = true // missing on 1.2M floppy version
+    file[]: crc = 0ebfc16e; size =      2640; name = FE\MENUS.PAC
+    file[]: crc = 5c481d19; size =      8022; name = FE\PLNICONS.PAC
+    file[]: crc = c2f3ebab; size =     39993; name = FE\RECORDA.PAC
+    file[]: crc = c7a88f49; size =     72273; name = FE\RECORDG.PAC
+    file[]: crc = 65f21cf3; size =       730; name = FE\SCHOOLA.PAC
+    file[]: crc = 7dadb93a; size =       931; name = FE\SCHOOLG.PAC
+    file[]: crc = 85ad1306; size =      2541; name = FE\SMPLNICN.PAC
+    file[]: crc = 0997d1f2; size =       915; name = MIS\BREM-HE.MIS
+    file[]: crc = 33880f5f; size =       890; name = MIS\BREM-HE.TXT
+    file[]: crc = fcd5271b; size =       915; name = MIS\HANO-HE.MIS
+    file[]: crc = d59e0f11; size =       889; name = MIS\HANO-HE.TXT
+    file[]: crc = 2afe752e; size =       915; name = MIS\HE162T1.MIS
+    file[]: crc = ce5cb424; size =      1362; name = MIS\HE162T1.TXT
+    file[]: crc = b7a7eb68; size =       915; name = MIS\HE162T2.MIS
+    file[]: crc = aa50f2cc; size =      1076; name = MIS\HE162T2.TXT
+    file[]: crc = 46d5aee8; size =       915; name = MIS\HE162T3.MIS
+    file[]: crc = a98f0475; size =      1039; name = MIS\HE162T3.TXT
+    file[]: crc = 1f35ee2c; size =       915; name = MIS\JOHA-HE.MIS
+    file[]: crc = 6a61b72c; size =      1339; name = MIS\JOHA-HE.TXT
+    file[]: crc = 69c2b237; size =       915; name = MIS\KIEL-HE.MIS
+    file[]: crc = 914aa890; size =       924; name = MIS\KIEL-HE.TXT
+    file[]: crc = 5467882d; size =       915; name = MIS\MUNI-HE.MIS
+    file[]: crc = d5e2879e; size =      1044; name = MIS\MUNI-HE.TXT
+    file[]: crc = fbe7b291; size =       915; name = MIS\PARC-HE.MIS
+    file[]: crc = 929b00e3; size =      1331; name = MIS\PARC-HE.TXT
+    file[]: crc = 8a7c9408; size =       915; name = MIS\WESS-HE.MIS
+    file[]: crc = 23ed4273; size =      1052; name = MIS\WESS-HE.TXT
+    file[]: crc = f6addc1a; size =       915; name = MIS\WILH-HE.MIS
+    file[]: crc = 0c524afb; size =       903; name = MIS\WILH-HE.TXT
+end
+
+//
+// KIXX He 162 Volksjäger and Do 335 Pfeil Tours Of Duty
+//
+addon[kixx-he162do335]:
+    name = KIXX He 162 Volksjäger and Do 335 Pfeil
+    anchorfile = 335VS17.MIS
+    upgradeids = pc-2.2-en
+    file[]: crc = 080ec705; size =       915; name = 162-38-3.MIS
+    file[]: crc = c0c9dd2a; size =       915; name = 162VS17.MIS
+    file[]: crc = 40a9cd31; size =      1033; name = 162VS17.TXT
+    file[]: crc = 6fdc5801; size =       915; name = 162VS47.MIS
+    file[]: crc = e839b1a0; size =      1010; name = 162VS47.TXT
+    file[]: crc = 2cdfdc7b; size =       915; name = 162VS51B.MIS
+    file[]: crc = 7805f5ff; size =      1336; name = 162VS51B.TXT
+    file[]: crc = eb0d5cba; size =       915; name = 162VS51D.MIS
+    file[]: crc = 62bcee80; size =       823; name = 162VS51D.TXT
+    file[]: crc = 3caa8f6c; size =       915; name = 335VS17.MIS
+    file[]: crc = e4ab2629; size =       959; name = 335VS17.TXT
+    file[]: crc = 88913ccf; size =       915; name = 335VS47.MIS
+    file[]: crc = 25479dd0; size =       897; name = 335VS47.TXT
+    file[]: crc = 48f190e5; size =       915; name = 335VS51B.MIS
+    file[]: crc = 64b1b0d9; size =       769; name = 335VS51B.TXT
+    file[]: crc = b7011747; size =       915; name = 335VS51D.MIS
+    file[]: crc = 34a8ea42; size =      1070; name = 335VS51D.TXT
+    file[]: crc = 3bc57b02; size =       265; name = AC\CAMOEXP.PAC
+    file[]: crc = 640daa04; size =     20975; name = AC\DO335.PAC
+    file[]: crc = 5ca4899c; size =       706; name = AC\DO335.SPC
+    file[]: crc = b14b034d; size =      9625; name = AC\DO335S.PAC
+    file[]: crc = b1488a19; size =     18447; name = AC\HE162.PAC
+    file[]: crc = 812c8546; size =       706; name = AC\HE162.SPC
+    file[]: crc = bff76ec5; size =      8706; name = AC\HE162S.PAC
+    file[]: crc = cc37d34d; size =       706; name = AC\P38H.SPC
+    file[]: crc = 9cced4e7; size =       706; name = AC\P38J.SPC
+    file[]: crc = e20644c2; size =       234; name = AC\SPECS.SPC
+    file[]: crc = 14fb41cd; size =      1918; name = CP\DO335.INT
+    file[]: crc = 57039195; size =     25325; name = CP\DO335D.PNL
+    file[]: crc = 9e78a864; size =      1728; name = CP\DO335P.PNL
+    file[]: crc = 7c972604; size =     18475; name = CP\DO335Q.PNL
+    file[]: crc = 99c7551f; size =     13835; name = CP\DO335R.PNL
+    file[]: crc = fa8f1f2f; size =     14163; name = CP\DO335W.PNL
+    file[]: crc = 634ce97f; size =      1918; name = CP\HE162.INT
+    file[]: crc = 79b104a7; size =     28870; name = CP\HE162.PNL
+    file[]: crc = b552d2fc; size =     28866; name = CP\HE162D.PNL
+    file[]: crc = 2ee4d312; size =      2393; name = CP\HE162P.PNL
+    file[]: crc = eca7b595; size =     17114; name = CP\HE162Q.PNL
+    file[]: crc = 21e0b2b1; size =     22943; name = CP\HE162R.PNL
+    file[]: crc = 43d5cdf0; size =     13808; name = CP\HE162W.PNL
+    file[]: crc = 7aa35323; size =       489; name = FE\BAMERSTR.PAC
+    file[]: crc = 13ed1c5f; size =       837; name = FE\BGERMSTR.PAC
+    file[]: crc = 77e67fab; size =      1324; name = FE\BRIEFSTR.PAC
+    file[]: crc = 3cc85253; size =      1674; name = FE\HISTA.PAC
+    file[]: crc = f538216d; size =      1923; name = FE\HISTG.PAC
+    file[]: crc = 6ec3cd4c; size =      9137; name = FE\ICN162.PAC
+    file[]: crc = ecda5aea; size =      6673; name = FE\ICN335.PAC
+    file[]: crc = f84edccd; size =     28557; name = FE\MENUPICA.PAC
+    file[]: crc = 32a40ae2; size =     24910; name = FE\MENUPICC.PAC
+    file[]: crc = d996d0f9; size =     36865; name = FE\MENUPICG.PAC
+    file[]: crc = 2969192b; size =     33133; name = FE\MENUPICH.PAC
+    file[]: crc = 0ebfc16e; size =      2640; name = FE\MENUS.PAC
+    file[]: crc = 5c481d19; size =      8022; name = FE\PLNICONS.PAC
+    file[]: crc = c2f3ebab; size =     39993; name = FE\RECORDA.PAC
+    file[]: crc = c7a88f49; size =     72273; name = FE\RECORDG.PAC
+    file[]: crc = 65f21cf3; size =       730; name = FE\SCHOOLA.PAC
+    file[]: crc = 7dadb93a; size =       931; name = FE\SCHOOLG.PAC
+    file[]: crc = 85ad1306; size =      2541; name = FE\SMPLNICN.PAC
+    file[]: crc = 607b9f03; size =       915; name = MIS\AUGS-DO.MIS
+    file[]: crc = 9965875e; size =       972; name = MIS\AUGS-DO.TXT
+    file[]: crc = 1c059daa; size =       915; name = MIS\BERL-DO.MIS
+    file[]: crc = a16c293c; size =       881; name = MIS\BERL-DO.TXT
+    file[]: crc = 0997d1f2; size =       915; name = MIS\BREM-HE.MIS
+    file[]: crc = 33880f5f; size =       890; name = MIS\BREM-HE.TXT
+    file[]: crc = 603407c0; size =       915; name = MIS\DO335T1.MIS
+    file[]: crc = 74f4373e; size =      1164; name = MIS\DO335T1.TXT
+    file[]: crc = 43fef5d0; size =       915; name = MIS\DO335T2.MIS
+    file[]: crc = 45637b41; size =      1356; name = MIS\DO335T2.TXT
+    file[]: crc = 1ac65026; size =       915; name = MIS\DO335T3.MIS
+    file[]: crc = 55afcb7f; size =      1089; name = MIS\DO335T3.TXT
+    file[]: crc = 242db235; size =       915; name = MIS\DORT-DO.MIS
+    file[]: crc = 24518728; size =       997; name = MIS\DORT-DO.TXT
+    file[]: crc = a70dc7d3; size =       915; name = MIS\FRAM-DO.MIS
+    file[]: crc = c4ffe1a9; size =       729; name = MIS\FRAM-DO.TXT
+    file[]: crc = 537a0846; size =       915; name = MIS\HAMB-DO.MIS
+    file[]: crc = c3c99cbe; size =      1144; name = MIS\HAMB-DO.TXT
+    file[]: crc = fcd5271b; size =       915; name = MIS\HANO-HE.MIS
+    file[]: crc = d59e0f11; size =       889; name = MIS\HANO-HE.TXT
+    file[]: crc = 2afe752e; size =       915; name = MIS\HE162T1.MIS
+    file[]: crc = ce5cb424; size =      1362; name = MIS\HE162T1.TXT
+    file[]: crc = b7a7eb68; size =       915; name = MIS\HE162T2.MIS
+    file[]: crc = aa50f2cc; size =      1076; name = MIS\HE162T2.TXT
+    file[]: crc = 46d5aee8; size =       915; name = MIS\HE162T3.MIS
+    file[]: crc = a98f0475; size =      1039; name = MIS\HE162T3.TXT
+    file[]: crc = 1f35ee2c; size =       915; name = MIS\JOHA-HE.MIS
+    file[]: crc = 6a61b72c; size =      1339; name = MIS\JOHA-HE.TXT
+    file[]: crc = 69c2b237; size =       915; name = MIS\KIEL-HE.MIS
+    file[]: crc = 914aa890; size =       924; name = MIS\KIEL-HE.TXT
+    file[]: crc = 5467882d; size =       915; name = MIS\MUNI-HE.MIS
+    file[]: crc = d5e2879e; size =      1044; name = MIS\MUNI-HE.TXT
+    file[]: crc = fbe7b291; size =       915; name = MIS\PARC-HE.MIS
+    file[]: crc = 929b00e3; size =      1331; name = MIS\PARC-HE.TXT
+    file[]: crc = 2a72784d; size =       915; name = MIS\PEEN-DO.MIS
+    file[]: crc = 2423b825; size =       879; name = MIS\PEEN-DO.TXT
+    file[]: crc = 25a6aa20; size =       915; name = MIS\RECH-DO.MIS
+    file[]: crc = c2ab05ed; size =       977; name = MIS\RECH-DO.TXT
+    file[]: crc = eabd2bf6; size =       915; name = MIS\REIM-DO.MIS
+    file[]: crc = 727ca355; size =      1328; name = MIS\REIM-DO.TXT
+    file[]: crc = 8a7c9408; size =       915; name = MIS\WESS-HE.MIS
+    file[]: crc = 23ed4273; size =      1052; name = MIS\WESS-HE.TXT
+    file[]: crc = f6addc1a; size =       915; name = MIS\WILH-HE.MIS
+    file[]: crc = 0c524afb; size =       903; name = MIS\WILH-HE.TXT
+end
+
+//
+// KIXX P-38 Lightning and P-80 Shooting Star
+//
+addon[kixx-p38p80]:
+    name = KIXX P-38 Lightning and P-80 Shooting Star
+    anchorfile = P38VS109.MIS
+    upgradeids = pc-2.2-en
+    file[]:                                   name = INSTALL.BAT; optional = true
+    file[]: crc = dcb7ecd7; size =       915; name = P38VS109.MIS
+    file[]: crc = e2e5af38; size =      1131; name = P38VS109.TXT
+    file[]: crc = 31ff3929; size =       915; name = P38VS163.MIS
+    file[]: crc = a977d222; size =      1051; name = P38VS163.TXT
+    file[]: crc = d6ee0b64; size =       915; name = P38VS190.MIS
+    file[]: crc = 16952fee; size =      1064; name = P38VS190.TXT
+    file[]: crc = ef2d6a60; size =       915; name = P38VS229.MIS
+    file[]: crc = 7b5a3624; size =       784; name = P38VS229.TXT
+    file[]: crc = 63f4bfa1; size =       915; name = P38VS262.MIS
+    file[]: crc = aa250023; size =       971; name = P38VS262.TXT
+    file[]: crc = 3a2adf9b; size =       915; name = P80VS109.MIS
+    file[]: crc = 5e50e246; size =       990; name = P80VS109.TXT
+    file[]: crc = 570318b6; size =       915; name = P80VS163.MIS
+    file[]: crc = 253c29c8; size =       929; name = P80VS163.TXT
+    file[]: crc = 255adf03; size =       915; name = P80VS190.MIS
+    file[]: crc = f25c4d38; size =      1121; name = P80VS190.TXT
+    file[]: crc = c531b510; size =       915; name = P80VS229.MIS
+    file[]: crc = f56ab1bd; size =       552; name = P80VS229.TXT
+    file[]: crc = fec3b75b; size =       915; name = P80VS262.MIS
+    file[]: crc = 88042895; size =       941; name = P80VS262.TXT
+    file[]: crc = 3bc57b02; size =       265; name = AC\CAMOEXP.PAC
+    file[]: crc = afdd1c13; size =     20477; name = AC\P38.PAC
+    file[]: crc = cc37d34d; size =       706; name = AC\P38H.SPC
+    file[]: crc = 9cced4e7; size =       706; name = AC\P38J.SPC
+    file[]: crc = 13a2e087; size =       706; name = AC\P38L.SPC; optional = true // seems to be missing in some sets
+    file[]: crc = 7f652f49; size =      9565; name = AC\P38S.PAC
+    file[]: crc = 71b07914; size =       706; name = AC\P80.SPC
+    file[]: crc = ae2d80b3; size =     15448; name = AC\P80A.PAC
+    file[]: crc = 28d00413; size =      7196; name = AC\P80AS.PAC
+    file[]: crc = e20644c2; size =       234; name = AC\SPECS.SPC
+    file[]: crc = 9113f438; size =      1918; name = CP\P38.INT
+    file[]: crc = 2cd1a365; size =     26045; name = CP\P38D.PNL
+    file[]: crc = af2004e0; size =      1517; name = CP\P38FIRE.PAC
+    file[]: crc = 8377d1d5; size =      4543; name = CP\P38P.PNL
+    file[]: crc = 3ed5f006; size =     16671; name = CP\P38Q.PNL
+    file[]: crc = 13ca0896; size =     20587; name = CP\P38R.PNL
+    file[]: crc = 00643885; size =     14638; name = CP\P38W.PNL
+    file[]: crc = 832d218e; size =      1918; name = CP\P80.INT
+    file[]: crc = 9d184353; size =     28153; name = CP\P80D.PNL
+    file[]: crc = e89bc73d; size =      2676; name = CP\P80P.PNL
+    file[]: crc = e9d16206; size =     15068; name = CP\P80Q.PNL
+    file[]: crc = 1bc3adbb; size =     17795; name = CP\P80R.PNL
+    file[]: crc = 6cbd40ea; size =     16665; name = CP\P80W.PNL
+    file[]: crc = 7aa35323; size =       489; name = FE\BAMERSTR.PAC
+    file[]: crc = 13ed1c5f; size =       837; name = FE\BGERMSTR.PAC
+    file[]: crc = 77e67fab; size =      1324; name = FE\BRIEFSTR.PAC
+    file[]: crc = 3cc85253; size =      1674; name = FE\HISTA.PAC
+    file[]: crc = f538216d; size =      1923; name = FE\HISTG.PAC
+    file[]: crc = 0ebfc16e; size =      2640; name = FE\MENUS.PAC
+    file[]: crc = dc1185c2; size =      7581; name = FE\P38ICN.PAC
+    file[]: crc = 132e6543; size =      8726; name = FE\P80ICN.PAC
+    file[]: crc = 5c481d19; size =      8022; name = FE\PLNICONS.PAC
+    file[]: crc = c2f3ebab; size =     39993; name = FE\RECORDA.PAC
+    file[]: crc = c7a88f49; size =     72273; name = FE\RECORDG.PAC
+    file[]: crc = 65f21cf3; size =       730; name = FE\SCHOOLA.PAC
+    file[]: crc = 7dadb93a; size =       931; name = FE\SCHOOLG.PAC
+    file[]: crc = 85ad1306; size =      2541; name = FE\SMPLNICN.PAC
+    file[]: crc = ff05b5ef; size =       915; name = MIS\ACHM-80.MIS
+    file[]: crc = e7655d21; size =       769; name = MIS\ACHM-80.TXT
+    file[]: crc = 2eca7fa1; size =       915; name = MIS\DEEL-80.MIS
+    file[]: crc = e4acb3fc; size =       951; name = MIS\DEEL-80.TXT
+    file[]: crc = 65f8ca6f; size =       915; name = MIS\DOBE-38.MIS
+    file[]: crc = d411fb98; size =       953; name = MIS\DOBE-38.TXT
+    file[]: crc = 5bf38964; size =       915; name = MIS\GARD-38.MIS
+    file[]: crc = 80c6a2dd; size =       963; name = MIS\GARD-38.TXT
+    file[]: crc = d8a6d21e; size =       915; name = MIS\HANO-80.MIS
+    file[]: crc = 156638f7; size =       789; name = MIS\HANO-80.TXT
+    file[]: crc = 4e0857c8; size =       915; name = MIS\JEVI-38.MIS
+    file[]: crc = 8fdf9e66; size =      1282; name = MIS\JEVI-38.TXT
+    file[]: crc = 82f49e00; size =       915; name = MIS\JUVI-38.MIS
+    file[]: crc = 8ff8a623; size =      1280; name = MIS\JUVI-38.TXT
+    file[]: crc = e490435b; size =       915; name = MIS\LECH-80.MIS
+    file[]: crc = 9250a38c; size =       788; name = MIS\LECH-80.TXT
+    file[]: crc = 90a0fe83; size =       915; name = MIS\LEIS-80.MIS
+    file[]: crc = 4b8c84b2; size =       908; name = MIS\LEIS-80.TXT
+    file[]: crc = 3616fd5f; size =       915; name = MIS\NEUB-38.MIS
+    file[]: crc = 530f737d; size =      1167; name = MIS\NEUB-38.TXT
+    file[]: crc = ac11f0cc; size =       915; name = MIS\NURN-80.MIS
+    file[]: crc = 9fb96c7d; size =       882; name = MIS\NURN-80.TXT
+    file[]: crc = 62529225; size =       915; name = MIS\P-38T1.MIS
+    file[]: crc = 47106c80; size =      1225; name = MIS\P-38T1.TXT
+    file[]: crc = c96460cb; size =       915; name = MIS\P-38T2.MIS
+    file[]: crc = f7b3bc2a; size =      1184; name = MIS\P-38T2.TXT
+    file[]: crc = c4f7b555; size =       915; name = MIS\P-38T3.MIS
+    file[]: crc = f1a37346; size =      1260; name = MIS\P-38T3.TXT
+    file[]: crc = 081bd738; size =       915; name = MIS\P-80T1.MIS
+    file[]: crc = fc7d1819; size =      1384; name = MIS\P-80T1.TXT
+    file[]: crc = 60449863; size =       915; name = MIS\P-80T2.MIS
+    file[]: crc = b209c989; size =      1179; name = MIS\P-80T2.TXT
+    file[]: crc = 6a97bd2f; size =       915; name = MIS\P-80T3.MIS
+    file[]: crc = 68f3babc; size =      1295; name = MIS\P-80T3.TXT
+    file[]: crc = fac45840; size =       915; name = MIS\PADE-80.MIS
+    file[]: crc = 955f9628; size =      1129; name = MIS\PADE-80.TXT
+    file[]: crc = 9e0b6934; size =       915; name = MIS\PAYS-38.MIS
+    file[]: crc = 95ac05e7; size =       687; name = MIS\PAYS-38.TXT
+    file[]: crc = 10708eb7; size =       915; name = MIS\SCHW-80.MIS
+    file[]: crc = e39f9809; size =       844; name = MIS\SCHW-80.TXT
+    file[]: crc = 28998c51; size =       915; name = MIS\VENL-38.MIS
+    file[]: crc = 1bd888a6; size =      1101; name = MIS\VENL-38.TXT
+    file[]: crc = 590dc033; size =       915; name = MIS\WESE-38.MIS
+    file[]: crc = 821d12b2; size =      1494; name = MIS\WESE-38.TXT
+    file[]: crc = e5c263f6; size =       915; name = MIS\WILH-38.MIS
+    file[]: crc = 0513b8d7; size =      1479; name = MIS\WILH-38.TXT
+end
+
+//
+// English Demo
+//
+// Sources:
+//   Archive.org: Demo Sampler: Fight for Victory, https://archive.org/details/003419-DemoSamplerFightForVictory
+//   Archive.org: Game Killer Cheats-Patch-Hints, https://archive.org/details/Game_Killer_Cheats-Patch-Hints_MS-DOS
+//
+demo[pc-en-demo]:
+    name = English Demo
+    anchorfile = DEMO.MIS
+    file[]: crc = ef719b93; size =      1710; name = SMALL.FNT
+    file[]: crc = dce62c75; size =      1025; name = TINY.FNT
+    file[]: crc = 9774c477; size =      1906; name = SFX.SFX
+    file[]: crc = fff8fe0f; size =      2833; name = ADLIB.SFX
+    file[]: crc = d5668cb4; size =       746; name = GRING.GOB
+    file[]: crc = eb4dd2c1; size =      6047; name = SQUARES.GOB
+    file[]: crc = 67a9f95c; size =    269040; name = SWOTL.EXE
+    file[]: crc = 84d3414d; size =     14892; name = SWOTL.OBS
+    file[]: crc = fd214f8a; size =      1500; name = SWOTL.RDS
+    file[]: crc = ee86136a; size =      6486; name = SWOTL.TRG
+    file[]: crc = ba481689; size =      1980; name = SWOTL.WTR
+    file[]: crc = 41843eee; size =       629; name = SWOTLREG.R00
+    file[]: crc = 73e53e37; size =       629; name = SWOTLREG.R01
+    file[]: crc = 93f9e1b2; size =       629; name = SWOTLREG.R02
+    file[]: crc = 2752c886; size =       629; name = SWOTLREG.R03
+    file[]: crc = baf09c48; size =       629; name = SWOTLREG.R10
+    file[]: crc = c36d4aac; size =       629; name = SWOTLREG.R11
+    file[]: crc = 05e9dcf1; size =       629; name = SWOTLREG.R12
+    file[]: crc = 7b068e22; size =       629; name = SWOTLREG.R13
+    file[]: crc = 2f2ed728; size =       629; name = SWOTLREG.R20
+    file[]: crc = 6080f482; size =       629; name = SWOTLREG.R21
+    file[]: crc = ee334a06; size =       629; name = SWOTLREG.R22
+    file[]: crc = 405cd4b0; size =       629; name = SWOTLREG.R23
+    file[]: crc = 1e399395; size =       629; name = SWOTLREG.R30
+    file[]: crc = 4c3ff7ee; size =       629; name = SWOTLREG.R31
+    file[]: crc = 1e02f9b9; size =       629; name = SWOTLREG.R32
+    file[]: crc = 8b61a096; size =       629; name = SWOTLREG.R33
+    file[]: crc = 667aaaf6; size =     53673; name = LUCAS.LOG
+    file[]: crc = d6782021; size =       915; name = DEMO.MIS
+    file[]:                                   name = READ.ME; optional = true
+    file[]:                                   name = README.BAT; optional = true
+    file[]: crc = 5ff1fa9d; size =     30716; name = AC\B17G.PAC
+    file[]: crc = ab74c3c2; size =       710; name = AC\B17G.SPC
+    file[]: crc = 41b9e7d2; size =     13980; name = AC\B17GS.PAC
+    file[]: crc = e8952c43; size =       594; name = AC\CAMOFLAG.PAC
+    file[]: crc = 3dd961d2; size =      2272; name = AC\FLAK.DEF
+    file[]: crc = c632d4c0; size =     19379; name = AC\ME262A.PAC
+    file[]: crc = bd12fbeb; size =       710; name = AC\ME262A.SPC
+    file[]: crc = 291fe533; size =      9119; name = AC\ME262AS.PAC
+    file[]: crc = a72d00ab; size =       169; name = AC\SPECS.SPC
+    file[]: crc = b94da9dd; size =      6944; name = AC\TARGETS.DEF
+    file[]: crc = 9be8e74c; size =       771; name = AC\VGA.PAC
+    file[]: crc = 632b849c; size =      1918; name = CP\ME262.INT
+    file[]: crc = abb095b0; size =     27991; name = CP\ME262D.PNL
+    file[]: crc = 6ed86750; size =     11520; name = CP\ME262P.PNL
+    file[]: crc = a2972507; size =     22369; name = CP\ME262R.PNL
+    file[]: crc = 1a553d3e; size =     14597; name = CP\ME262W.PNL
+    file[]: crc = 8f19e08a; size =      3922; name = CP\PANDIGS.PNL
+    file[]: crc = 3ba06c6a; size =     12180; name = FX\PARAFX.PAC
+    file[]: crc = e08daff8; size =      5523; name = FX\PARAFXS.PAC
+    file[]: crc = 0007b912; size =     16640; name = FX\PLANEFX.PAC
+    file[]: crc = 34f46389; size =      7749; name = FX\PLANEFXS.PAC
+    file[]: crc = 47673765; size =      7380; name = FX\PLANEPT.PAC
+    file[]: crc = d88b680d; size =      3694; name = FX\PLANEPTS.PAC
+    file[]: crc = e655546d; size =     18680; name = FX\SPECFX.PAC
+    file[]: crc = 0837007d; size =      8233; name = FX\SPECFXS.PAC
+end
+
+end

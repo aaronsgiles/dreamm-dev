@@ -1,0 +1,926 @@
+//
+// Star Wars: Making Magic
+//
+desc[lec-makingmagic]:
+
+name = Star Wars: Making Magic
+icon = lec-makingmagic.png
+machine = pc
+osenv = dos
+ramkb = 8192
+gameport = timed
+rootpath = C:\MKGMAGIC
+launch = $(rootpath)\MKGMAGIC.EXE
+videohw = svga
+audiohw = sb16
+filter = lucasarts, multimedia, starwars
+
+//
+// fragment with overrides for Windows versions
+//
+fragment[win32-base]:
+    osenv = windows
+    rootpath = D:\
+    launch = "$(rootpath)\MAGIC.EXE"
+    mips = $(MIPS_MAX)
+    audiohw = $(NULL)
+end
+
+//
+// configuration parameters
+//
+WDRV = SB16
+WDINFO = 0x220,-1,-1,-1,0,0,0,0
+MDRV = FM4
+SOUNDCARD = 4
+SNDIRQ = 7
+SNDBASE = 0x220
+SNDDMA = 5
+FRAMERATE = 15
+SAMPLERATE = 22050
+MULTIRATE = 300
+DETAIL = 2
+VIDEO = 2
+CONTROLLER = 1
+
+//
+// filesystem
+//
+mount[]: vpath = C:\;         srcpath = $(ifsdeltapath); writable = true
+mount[]: vpath = $(rootpath); srcpath = $(ifsinstallpath)
+mount[]: vpath = D:\;         srcpath = $(ifsinstallpath)
+
+//
+// idle skipping
+//
+idle[]: match = 8b9424(1)000000|52|e8(2)ffff|83c404|663d1b00|7407|837c24(1)00|74e3  // launcher
+idle[]: match = 8b45(1)|50|e8(4)|83c404|833d(4)00|74eb                              // launcher-manual
+idle[]: match = 6800400000|e8(4)|83c404|837c24(1)00|7404|ff5424(1)|f6c301|7405      // ingame
+
+//
+// initialization script
+//
+script[init]:
+    code = [[[$(CRLF)
+
+        // create IMUSE.INI file
+        file_save("$$(rootpath)\\IMUSE.INI",
+            "`s:$(MDRV).MDR`p:14",              // MIDI driver name, padded to 14 bytes
+            "`s:$(WDRV).WDR`p:14",              // wave driver name, padded to 14 bytes
+            "`d:1",                             // 1 entry
+            "`s:$(WDRV).WDR`p:14`d:$(WDINFO)"); // wave driver name, padded to 14 bytes, plus config
+
+        // write the config file
+        file_save("$$(rootpath)\\MKGMAGIC.CFG", "`s:CNFG`D:30,11`w:$(SOUNDCARD),$(SNDIRQ),$(SNDBASE),$(SNDDMA),$(CONTROLLER),$(FRAMERATE),$(MULTIRATE),$(DETAIL),$(SAMPLERATE),0,0,0,$(VIDEO)");
+    ]]]
+end
+
+//
+// English
+//
+game[pc-en]:
+    name = English
+    anchorfile = MKGMAGIC.EXE
+    file[]: crc = 5cfab750; size =      9446; name = MKGMAGIC.EXE
+    file[]:                                   name = UVCONFIG.EXE; optional = true
+    file[]: crc = 71bdb8b2; size =       316; name = DATA\BOARDS\BD_MENU.CHK
+    file[]: crc = 2e7bf9af; size =    156192; name = DATA\BOARDS\BD_MENU.SAN
+    file[]: crc = ea37fcbd; size =     23772; name = DATA\CREW\CR_JK1.CHK
+    file[]: crc = accaf97c; size =  12166772; name = DATA\CREW\CR_JK1.SAN
+    file[]: crc = 09604e9e; size =     22524; name = DATA\CREW\CR_JK2.CHK
+    file[]: crc = 67fcbf27; size =  11527542; name = DATA\CREW\CR_JK2.SAN
+    file[]: crc = 8388a98b; size =      2092; name = DATA\CREW\CR_MENU.CHK
+    file[]: crc = fb72f5a0; size =    181910; name = DATA\CREW\CR_MENU.NUT
+    file[]: crc = ac930ea8; size =   1066306; name = DATA\CREW\CR_MENU.SAN
+    file[]: crc = 2e3d3ad8; size =     27888; name = DATA\CREW\CR_PH.CHK
+    file[]: crc = b065646b; size =  14273520; name = DATA\CREW\CR_PH.SAN
+    file[]: crc = 1f8e372a; size =     27148; name = DATA\CREW\CR_RM.CHK
+    file[]: crc = 2ca8b837; size =  13893798; name = DATA\CREW\CR_RM.SAN
+    file[]: crc = 32376422; size =    231179; name = DATA\DRIVERS\4GW180.EXE // 1.8
+    file[]: crc = c8e3cf7d; size =    244716; name = DATA\DRIVERS\4GW192.EXE // 1.92
+    file[]: crc = 95d35b4d; size =    254556; name = DATA\DRIVERS\4GW195.EXE // 1.95
+    file[]: crc = cb214447; size =    265420; name = DATA\DRIVERS\4GW197.EXE // 1.97.2
+    file[]:                                   name = DATA\DRIVERS\BOOTDISK.EXE
+    file[]: crc = cb214447; size =    265420; name = DATA\DRIVERS\DOS4GW.EXE // 1.97.2
+    file[]: crc = a1e8277f; size =      4923; name = DATA\DRIVERS\SDTCT.EXE
+    file[]: crc = 9d4bd8c4; size =      8767; name = DATA\DRIVERS\UVCONFIG.DAT
+    file[]: crc = c41d0580; size =       576; name = DATA\ESBWAMPA\EW_MENU.CHK
+    file[]: crc = 592d459a; size =    290512; name = DATA\ESBWAMPA\EW_MENU.SAN
+    file[]: crc = 1cfc10fe; size =     24940; name = DATA\ESBWAMPA\EW_RM.CHK
+    file[]: crc = c5ba1e98; size =  12764074; name = DATA\ESBWAMPA\EW_RM.SAN
+    file[]: crc = 0b1440dd; size =       536; name = DATA\FINALBAT\FB_BACK.CHK
+    file[]: crc = a16f3d1e; size =    270172; name = DATA\FINALBAT\FB_BACK.NUT
+    file[]: crc = de125ef7; size =     11428; name = DATA\FINALBAT\FB_BEF.CHK
+    file[]: crc = 95e5fe62; size =   5845364; name = DATA\FINALBAT\FB_BEF.SAN
+    file[]: crc = daada896; size =     17480; name = DATA\FINALBAT\FB_BS1.CHK
+    file[]: crc = 9f79dd2e; size =   8944514; name = DATA\FINALBAT\FB_BS1.SAN
+    file[]: crc = a517d907; size =     26084; name = DATA\FINALBAT\FB_BS2.CHK
+    file[]: crc = b49c606c; size =  13349536; name = DATA\FINALBAT\FB_BS2.SAN
+    file[]: crc = c0ea3e82; size =      2024; name = DATA\FINALBAT\FB_FIN.CHK
+    file[]: crc = 1278fdb5; size =   1031284; name = DATA\FINALBAT\FB_FIN.SAN
+    file[]: crc = f0a669c7; size =     27088; name = DATA\FINALBAT\FB_GL.CHK
+    file[]: crc = 68588455; size =  13864264; name = DATA\FINALBAT\FB_GL.SAN
+    file[]: crc = 80546d98; size =      1768; name = DATA\FINALBAT\FB_MENU.CHK
+    file[]: crc = 55fea57f; size =    899576; name = DATA\FINALBAT\FB_MENU.SAN
+    file[]: crc = b3fc4a26; size =       380; name = DATA\JABBAHAN\JB_BACK.CHK
+    file[]: crc = a012e40f; size =    190160; name = DATA\JABBAHAN\JB_BACK.NUT
+    file[]: crc = 3cc597ef; size =      9584; name = DATA\JABBAHAN\JB_BEF.CHK
+    file[]: crc = f474dc2f; size =   4901524; name = DATA\JABBAHAN\JB_BEF.SAN
+    file[]: crc = 90ab473c; size =     35540; name = DATA\JABBAHAN\JB_BS.CHK
+    file[]: crc = 72d1cf24; size =  18191952; name = DATA\JABBAHAN\JB_BS.SAN
+    file[]: crc = f415bec3; size =      5344; name = DATA\JABBAHAN\JB_FIN.CHK
+    file[]: crc = f1fe6396; size =   2731796; name = DATA\JABBAHAN\JB_FIN.SAN
+    file[]: crc = c38381ba; size =     41836; name = DATA\JABBAHAN\JB_GL.CHK
+    file[]: crc = 5de5d48e; size =  21414616; name = DATA\JABBAHAN\JB_GL.SAN
+    file[]: crc = 0a0346e5; size =      3096; name = DATA\JABBAHAN\JB_MENU.CHK
+    file[]: crc = 763b4ae3; size =   1580226; name = DATA\JABBAHAN\JB_MENU.SAN
+    file[]: crc = 5f2b63ae; size =     57084; name = DATA\JEDIROCK\JR_GL.CHK
+    file[]: crc = 0c37b6c2; size =  29221262; name = DATA\JEDIROCK\JR_GL.SAN
+    file[]: crc = 961c5086; size =       560; name = DATA\JEDIROCK\JR_MENU.CHK
+    file[]: crc = f805375f; size =    280960; name = DATA\JEDIROCK\JR_MENU.SAN
+    file[]: crc = 75826518; size =        22; name = DATA\LAUNCH\DO_COPY.BAT
+    file[]:                                   name = DATA\LAUNCH\LAUNCH.TRS
+    file[]: crc = 292123c8; size =    614453; name = DATA\LAUNCH\NH.EXE
+    file[]: crc = 75f75760; size =        60; name = DATA\LAUNCH\PICTFONT.CHK
+    file[]: crc = 91a56858; size =     26490; name = DATA\LAUNCH\PICTFONT.NUT
+    file[]: crc = d02bf429; size =        64; name = DATA\LAUNCH\SWFONT.CHK
+    file[]: crc = 7722efb1; size =     28118; name = DATA\LAUNCH\SWFONT.NUT
+    file[]: crc = 44e4c8c1; size =       400; name = DATA\MAIN\MN_ARCH.CHK
+    file[]: crc = 7ba108cf; size =    199112; name = DATA\MAIN\MN_ARCH.SAN
+    file[]: crc = 7fae7a87; size =     27748; name = DATA\MAIN\MN_CRED.CHK
+    file[]: crc = 34d2361d; size =  14200858; name = DATA\MAIN\MN_CRED.SAN
+    file[]: crc = f50bfc4d; size =     22940; name = DATA\MAIN\MN_GL.CHK
+    file[]: crc = f7a0e8a1; size =  11739318; name = DATA\MAIN\MN_GL.SAN
+    file[]: crc = 8bcce7aa; size =       392; name = DATA\MAIN\MN_MENU.CHK
+    file[]: crc = 58d9f483; size =    128694; name = DATA\MAIN\MN_MENU.NUT; optional = true
+    file[]: crc = 4d4aec11; size =    196300; name = DATA\MAIN\MN_MENU.SAN
+    file[]: crc = 2fcec2f1; size =       520; name = DATA\MAIN\MN_NSEQ.CHK
+    file[]: crc = ea9becbc; size =    261796; name = DATA\MAIN\MN_NSEQ.SAN
+    file[]: crc = 71e1062a; size =    110552; name = DATA\MAIN\WORK2.NUT; optional = true
+    file[]: crc = c4bb0c32; size =     12096; name = DATA\MOSEISLY\ME_AN.CHK
+    file[]: crc = 90e2fb44; size =   6188874; name = DATA\MOSEISLY\ME_AN.SAN
+    file[]: crc = d054d799; size =     13284; name = DATA\MOSEISLY\ME_AN5.CHK
+    file[]: crc = b7f0cfc1; size =   6796034; name = DATA\MOSEISLY\ME_AN5.SAN
+    file[]: crc = c4f2e05c; size =     18136; name = DATA\MOSEISLY\ME_AN6.CHK
+    file[]: crc = 26d6662a; size =   9279582; name = DATA\MOSEISLY\ME_AN6.SAN
+    file[]: crc = d5f9369c; size =     25040; name = DATA\MOSEISLY\ME_AN7.CHK
+    file[]: crc = 9f2308db; size =  12814964; name = DATA\MOSEISLY\ME_AN7.SAN
+    file[]: crc = ab308aa5; size =       408; name = DATA\MOSEISLY\ME_BACK.CHK
+    file[]: crc = a6bad24a; size =    204206; name = DATA\MOSEISLY\ME_BACK.NUT
+    file[]: crc = d9549f9d; size =     50776; name = DATA\MOSEISLY\ME_BEF.CHK
+    file[]: crc = 6012c380; size =  25991456; name = DATA\MOSEISLY\ME_BEF.SAN
+    file[]: crc = 3bdadce5; size =     48780; name = DATA\MOSEISLY\ME_BS2.CHK
+    file[]: crc = 95915424; size =  24969718; name = DATA\MOSEISLY\ME_BS2.SAN
+    file[]: crc = e04f892f; size =      9364; name = DATA\MOSEISLY\ME_FIN.CHK
+    file[]: crc = c115a17c; size =   4790224; name = DATA\MOSEISLY\ME_FIN.SAN
+    file[]: crc = 9e82b0f6; size =     25908; name = DATA\MOSEISLY\ME_GDO.CHK
+    file[]: crc = b67b3419; size =  13258988; name = DATA\MOSEISLY\ME_GDO.SAN
+    file[]: crc = a6963f6f; size =     41208; name = DATA\MOSEISLY\ME_GL.CHK
+    file[]: crc = a53259f2; size =  21093124; name = DATA\MOSEISLY\ME_GL.SAN
+    file[]: crc = a0c6d700; size =      1300; name = DATA\MOSEISLY\ME_MENU.CHK
+    file[]: crc = b191c264; size =    659978; name = DATA\MOSEISLY\ME_MENU.SAN
+    file[]: crc = 12bbd01b; size =       364; name = DATA\PHOTOS\PH_MENU.CHK
+    file[]: crc = 979d38bd; size =    165990; name = DATA\PHOTOS\PH_MENU.NUT; optional = true
+    file[]: crc = 3825a7aa; size =    180992; name = DATA\PHOTOS\PH_MENU.SAN
+    file[]: crc = 44b9981a; size =       320; name = DATA\PRESS\BEN_B.CHK
+    file[]: crc = 601df562; size =    158614; name = DATA\PRESS\BEN_B.NUT
+    file[]: crc = 075f7243; size =       148; name = DATA\PRESS\PR_BACK.CHK
+    file[]: crc = c97dec39; size =     71192; name = DATA\PRESS\PR_BACK.NUT
+    file[]: crc = 0d4ad7af; size =       292; name = DATA\PRESS\PR_MENU.CHK
+    file[]: crc = 3e50b050; size =    143816; name = DATA\PRESS\PR_MENU.SAN
+    file[]: crc = c07b2dce; size =        16; name = DATA\SYSTEM\CURSOR.CHK
+    file[]: crc = 2599ff58; size =      2136; name = DATA\SYSTEM\CURSOR.NUT
+    file[]: crc = b6d027ef; size =      6610; name = DATA\SYSTEM\FINALS.S
+    file[]: crc = aa58ed6a; size =      9879; name = DATA\SYSTEM\HOPE.BAD; optional = true
+    file[]: crc = 52778839; size =     29671; name = DATA\SYSTEM\HOPE.SPJ
+    file[]: crc = 3bb67e0c; size =     58949; name = DATA\SYSTEM\HOPE.TRS
+    file[]: crc = fe2325b1; size =     21310; name = DATA\SYSTEM\HOPE2.SPJ; optional = true
+    file[]: crc = b7a68b85; size =       306; name = DATA\SYSTEM\STATE.RST; optional = true
+    file[]: crc = ea277cda; size =      7939; name = DATA\SYSTEM\SUBBOARD.S
+    file[]: crc = 6318612f; size =     10560; name = DATA\SYSTEM\SUBCREW.S
+    file[]: crc = c62f4dc1; size =      7054; name = DATA\SYSTEM\SUBNSEQ.S
+    file[]: crc = 1c861796; size =      6276; name = DATA\SYSTEM\SUBPHOTO.S
+    file[]: crc = c1374c5d; size =        92; name = DATA\SYSTEM\TALKFONT.CHK
+    file[]: crc = caa4f1c9; size =     42256; name = DATA\SYSTEM\TALKFONT.NUT
+    file[]: crc = d44bcaf0; size =       104; name = DATA\SYSTEM\TEXTFONT.CHK
+    file[]: crc = 6c6c7616; size =     48848; name = DATA\SYSTEM\TEXTFONT.NUT
+    file[]: crc = 2ada2772; size =       212; name = DATA\SYSTEM\TITLFONT.CHK
+    file[]: crc = 616b7c02; size =    103092; name = DATA\SYSTEM\TITLFONT.NUT
+    file[]: crc = bf1a6d47; size =       132; name = DATA\SYSTEM\TKHIFONT.CHK
+    file[]: crc = af4dddb5; size =     62148; name = DATA\SYSTEM\TKHIFONT.NUT
+    file[]: crc = de310a64; size =     15332; name = DATA\TATOOINE\TA_AN.CHK
+    file[]: crc = fcdb0995; size =   7844458; name = DATA\TATOOINE\TA_AN.SAN
+    file[]: crc = 11bfc48e; size =       412; name = DATA\TATOOINE\TA_BACK.CHK
+    file[]: crc = 96de815b; size =    205718; name = DATA\TATOOINE\TA_BACK.NUT
+    file[]: crc = e44c906a; size =     17056; name = DATA\TATOOINE\TA_BEF.CHK
+    file[]: crc = 9eec0544; size =   8727186; name = DATA\TATOOINE\TA_BEF.SAN
+    file[]: crc = 63a7c832; size =     26192; name = DATA\TATOOINE\TA_BS.CHK
+    file[]: crc = 0b3ed561; size =  13405272; name = DATA\TATOOINE\TA_BS.SAN
+    file[]: crc = 2039b6b0; size =      3664; name = DATA\TATOOINE\TA_FIN.CHK
+    file[]: crc = 0e565700; size =   1871780; name = DATA\TATOOINE\TA_FIN.SAN
+    file[]: crc = ee7ba94b; size =      3308; name = DATA\TATOOINE\TA_MENU.CHK
+    file[]: crc = 0e6a02ce; size =   1688862; name = DATA\TATOOINE\TA_MENU.SAN
+    file[]: crc = 0cbe5468; size =     33872; name = DATA\TATOOINE\TA_TRANS.CHK
+    file[]: crc = b4ed45bf; size =  17337708; name = DATA\TATOOINE\TA_TRANS.SAN
+    file[]: crc = 02a400ae; size =       100; name = DATA\TITLE\TI_CONT.CHK
+    file[]: crc = 3476d9a3; size =     46296; name = DATA\TITLE\TI_CONT.SAN
+    file[]: crc = 13b82641; size =      1516; name = DATA\TITLE\TI_TITLE.CHK
+    file[]: crc = 60f48896; size =    771778; name = DATA\TITLE\TI_TITLE.SAN
+    file[]: crc = 5b7c5f8a; size =      4148; name = DATA\TURNTABL\TURN01A.CHK
+    file[]: crc = 8af147d0; size =   2118672; name = DATA\TURNTABL\TURN01A.NUT
+    file[]: crc = 49a80239; size =      4484; name = DATA\TURNTABL\TURN02A.CHK
+    file[]: crc = be98bd12; size =   2290714; name = DATA\TURNTABL\TURN02A.NUT
+    file[]: crc = 4ae2720b; size =      6308; name = DATA\TURNTABL\TURN03A.CHK
+    file[]: crc = 01f99b44; size =   3225562; name = DATA\TURNTABL\TURN03A.NUT
+    file[]: crc = d372f0f0; size =      7844; name = DATA\TURNTABL\TURN04A.CHK
+    file[]: crc = 6bddf322; size =   4011778; name = DATA\TURNTABL\TURN04A.NUT
+    file[]: crc = 281273d6; size =      3444; name = DATA\TURNTABL\TURN05A.CHK
+    file[]: crc = 48e3c9e4; size =   1758084; name = DATA\TURNTABL\TURN05A.NUT
+    file[]: crc = 2890a0fb; size =      6980; name = DATA\TURNTABL\TURN06A.CHK
+    file[]: crc = e0d16464; size =   3569126; name = DATA\TURNTABL\TURN06A.NUT
+    file[]: crc = f3ada068; size =      6472; name = DATA\TURNTABL\TURN07A.CHK
+    file[]: crc = 5af910bc; size =   3308984; name = DATA\TURNTABL\TURN07A.NUT
+    file[]: crc = a7b2bbc4; size =      1804; name = DATA\TURNTABL\TURN08.CHK
+    file[]: crc = 73e2bed5; size =    917818; name = DATA\TURNTABL\TURN08.NUT
+    file[]: crc = ab380475; size =      6604; name = DATA\TURNTABL\TURN09.CHK
+    file[]: crc = 9c286d25; size =   3375852; name = DATA\TURNTABL\TURN09.NUT
+    file[]: crc = dbc48e06; size =      9304; name = DATA\TURNTABL\TURN10.CHK
+    file[]: crc = 1bf1147f; size =   4758058; name = DATA\TURNTABL\TURN10.NUT
+    file[]: crc = ddc0f1ab; size =      9548; name = DATA\TURNTABL\TURN11.CHK
+    file[]: crc = f7cae8ab; size =   4883128; name = DATA\TURNTABL\TURN11.NUT
+    file[]: crc = dfdc98e6; size =      8340; name = DATA\TURNTABL\TURN12.CHK
+    file[]: crc = 6cd5327b; size =   4265838; name = DATA\TURNTABL\TURN12.NUT
+    file[]: crc = 68eb36a4; size =      9004; name = DATA\TURNTABL\TURN13.CHK
+    file[]: crc = b883f538; size =   4604094; name = DATA\TURNTABL\TURN13.NUT
+    file[]: crc = 2bbf18ce; size =      9080; name = DATA\TURNTABL\TURN14.CHK
+    file[]: crc = 279d94f8; size =   4643044; name = DATA\TURNTABL\TURN14.NUT
+    file[]: crc = fa62511d; size =       288; name = DATA\CREW\EMPIRE\BOB_F.CHK
+    file[]: crc = 350c8726; size =    142960; name = DATA\CREW\EMPIRE\BOB_F.NUT
+    file[]: crc = f1c3e619; size =       516; name = DATA\CREW\EMPIRE\CHARLIB2.CHK
+    file[]: crc = b995fe45; size =    259766; name = DATA\CREW\EMPIRE\CHARLIB2.NUT
+    file[]: crc = f6b237fb; size =       296; name = DATA\CREW\EMPIRE\CHARLIEB.CHK
+    file[]: crc = 37f7ec2b; size =    146106; name = DATA\CREW\EMPIRE\CHARLIEB.NUT
+    file[]: crc = 057e04d3; size =       324; name = DATA\CREW\EMPIRE\DAVE_C.CHK
+    file[]: crc = 040a6fb8; size =    160256; name = DATA\CREW\EMPIRE\DAVE_C.NUT
+    file[]: crc = 2f6d8c87; size =       428; name = DATA\CREW\EMPIRE\DAVE_C2.CHK
+    file[]: crc = b60a07c9; size =    214114; name = DATA\CREW\EMPIRE\DAVE_C2.NUT
+    file[]: crc = 80819677; size =       596; name = DATA\CREW\EMPIRE\DENNISM2.CHK
+    file[]: crc = 706f9f79; size =    299516; name = DATA\CREW\EMPIRE\DENNISM2.NUT
+    file[]: crc = 7a3b78a2; size =       324; name = DATA\CREW\EMPIRE\DENNIS_M.CHK
+    file[]: crc = 1731d012; size =    159998; name = DATA\CREW\EMPIRE\DENNIS_M.NUT
+    file[]: crc = cd9708d3; size =       312; name = DATA\CREW\EMPIRE\DICK_D.CHK
+    file[]: crc = 728dc122; size =    155634; name = DATA\CREW\EMPIRE\DICK_D.NUT
+    file[]: crc = e1fc6eb7; size =       620; name = DATA\CREW\EMPIRE\DICK_D2.CHK
+    file[]: crc = 6c1bc471; size =    311992; name = DATA\CREW\EMPIRE\DICK_D2.NUT
+    file[]: crc = 9dc40265; size =       308; name = DATA\CREW\EMPIRE\ED_H.CHK
+    file[]: crc = 74b696cf; size =    152770; name = DATA\CREW\EMPIRE\ED_H.NUT
+    file[]: crc = 73d86fe1; size =       564; name = DATA\CREW\EMPIRE\ED_H2.CHK
+    file[]: crc = 8f24fe62; size =    284142; name = DATA\CREW\EMPIRE\ED_H2.NUT
+    file[]: crc = ebac40ab; size =       312; name = DATA\CREW\EMPIRE\GREG_B.CHK; optional = true
+    file[]: crc = 2e81e65e; size =    154492; name = DATA\CREW\EMPIRE\GREG_B.NUT; optional = true
+    file[]: crc = baedfaea; size =       212; name = DATA\CREW\EMPIRE\GREG_B2.CHK; optional = true
+    file[]: crc = 318500d8; size =    103000; name = DATA\CREW\EMPIRE\GREG_B2.NUT; optional = true
+    file[]: crc = 0f392d6a; size =       256; name = DATA\CREW\EMPIRE\JAMES_L.CHK
+    file[]: crc = 060a3abb; size =    125946; name = DATA\CREW\EMPIRE\JAMES_L.NUT
+    file[]: crc = fd011da3; size =       608; name = DATA\CREW\EMPIRE\JAMES_L2.CHK
+    file[]: crc = ae5a0bfe; size =    306536; name = DATA\CREW\EMPIRE\JAMES_L2.NUT
+    file[]: crc = 35d8eb66; size =       240; name = DATA\CREW\EMPIRE\KEN_S.CHK
+    file[]: crc = 9e1bc093; size =    117438; name = DATA\CREW\EMPIRE\KEN_S.NUT
+    file[]: crc = 8aec86d9; size =       304; name = DATA\CREW\EMPIRE\MICHAELB.CHK
+    file[]: crc = ad3e2660; size =    149662; name = DATA\CREW\EMPIRE\MICHAELB.NUT
+    file[]: crc = 8b5d8760; size =       608; name = DATA\CREW\EMPIRE\MIKE_B2.CHK
+    file[]: crc = 0d8f7ad6; size =    307016; name = DATA\CREW\EMPIRE\MIKE_B2.NUT
+    file[]: crc = 3e304c33; size =       312; name = DATA\CREW\EMPIRE\MIKE_M.CHK
+    file[]: crc = 29e14682; size =    153926; name = DATA\CREW\EMPIRE\MIKE_M.NUT
+    file[]: crc = 9b40114d; size =       612; name = DATA\CREW\EMPIRE\MIKE_M2.CHK
+    file[]: crc = 5b0e0c1c; size =    309036; name = DATA\CREW\EMPIRE\MIKE_M2.NUT
+    file[]: crc = fdb01924; size =       316; name = DATA\CREW\EMPIRE\PATTY_B.CHK
+    file[]: crc = fe51263d; size =    157598; name = DATA\CREW\EMPIRE\PATTY_B.NUT
+    file[]: crc = 040c49de; size =       612; name = DATA\CREW\EMPIRE\PATTY_B2.CHK
+    file[]: crc = b5e8d966; size =    308664; name = DATA\CREW\EMPIRE\PATTY_B2.NUT
+    file[]: crc = f19611a7; size =       304; name = DATA\CREW\EMPIRE\TERRY_C.CHK; optional = true
+    file[]: crc = 83fd36f6; size =    150732; name = DATA\CREW\EMPIRE\TERRY_C.NUT; optional = true
+    file[]: crc = 6db3bbfc; size =       404; name = DATA\CREW\EMPIRE\TERRY_C2.CHK; optional = true
+    file[]: crc = f93aa92a; size =    201650; name = DATA\CREW\EMPIRE\TERRY_C2.NUT; optional = true
+    file[]: crc = 87c0d3a7; size =       328; name = DATA\CREW\EMPIRE\TOM_R.CHK
+    file[]: crc = d453e53d; size =    162846; name = DATA\CREW\EMPIRE\TOM_R.NUT
+    file[]: crc = bdf6228e; size =       312; name = DATA\CREW\EMPIRE\TOM_R2.CHK
+    file[]: crc = 4ade18cc; size =    155044; name = DATA\CREW\EMPIRE\TOM_R2.NUT
+    file[]: crc = b6bb5fea; size =       336; name = DATA\CREW\EMPIRE\UDO_P.CHK
+    file[]: crc = 51651e42; size =    166460; name = DATA\CREW\EMPIRE\UDO_P.NUT
+    file[]: crc = 416c1f8b; size =       304; name = DATA\CREW\EMPIRE\UDO_P2.CHK
+    file[]: crc = 07562855; size =    150728; name = DATA\CREW\EMPIRE\UDO_P2.NUT
+    file[]: crc = 47d83fb8; size =       468; name = DATA\CREW\JEDI\BARBA2.CHK
+    file[]: crc = 90e80fc2; size =    233968; name = DATA\CREW\JEDI\BARBA2.NUT
+    file[]: crc = c653ced4; size =       280; name = DATA\CREW\JEDI\BARBARAA.CHK
+    file[]: crc = e1e4669a; size =    137516; name = DATA\CREW\JEDI\BARBARAA.NUT
+    file[]: crc = 01331a3b; size =       264; name = DATA\CREW\JEDI\BILL_G.CHK
+    file[]: crc = 8567b14e; size =    130384; name = DATA\CREW\JEDI\BILL_G.NUT
+    file[]: crc = 7423f54e; size =       568; name = DATA\CREW\JEDI\BILL_G2.CHK
+    file[]: crc = 5f9e4137; size =    285134; name = DATA\CREW\JEDI\BILL_G2.NUT
+    file[]: crc = bd109925; size =       312; name = DATA\CREW\JEDI\BILL_K.CHK
+    file[]: crc = 1548aa93; size =    154820; name = DATA\CREW\JEDI\BILL_K.NUT
+    file[]: crc = c0c6aefd; size =       548; name = DATA\CREW\JEDI\BILL_K2.CHK
+    file[]: crc = 57e403eb; size =    275454; name = DATA\CREW\JEDI\BILL_K2.NUT
+    file[]: crc = b9ad2474; size =       284; name = DATA\CREW\JEDI\BOB_F.CHK
+    file[]: crc = a099db52; size =    139482; name = DATA\CREW\JEDI\BOB_F.NUT
+    file[]: crc = 55f99308; size =       552; name = DATA\CREW\JEDI\BOB_F2.CHK
+    file[]: crc = b6cbd789; size =    276498; name = DATA\CREW\JEDI\BOB_F2.NUT
+    file[]: crc = a3949698; size =       288; name = DATA\CREW\JEDI\BOB_H.CHK
+    file[]: crc = 325a65be; size =    142924; name = DATA\CREW\JEDI\BOB_H.NUT
+    file[]: crc = 09f8d693; size =       428; name = DATA\CREW\JEDI\BOB_H2.CHK
+    file[]: crc = d3707206; size =    213820; name = DATA\CREW\JEDI\BOB_H2.NUT
+    file[]: crc = 7856ed79; size =       336; name = DATA\CREW\JEDI\CHRIS_E.CHK
+    file[]: crc = 3cc33c84; size =    166686; name = DATA\CREW\JEDI\CHRIS_E.NUT
+    file[]: crc = b142612b; size =       440; name = DATA\CREW\JEDI\CHRIS_E2.CHK
+    file[]: crc = 9bcab123; size =    220650; name = DATA\CREW\JEDI\CHRIS_E2.NUT
+    file[]: crc = bc0d09e1; size =       184; name = DATA\CREW\JEDI\JOE_F.CHK
+    file[]: crc = 579124b9; size =     89130; name = DATA\CREW\JEDI\JOE_F.NUT
+    file[]: crc = e05d6404; size =       284; name = DATA\CREW\JEDI\KIM_M.CHK
+    file[]: crc = 501403d8; size =    139532; name = DATA\CREW\JEDI\KIM_M.NUT
+    file[]: crc = cbc1ec95; size =       576; name = DATA\CREW\JEDI\KIM_M2.CHK
+    file[]: crc = 898e2803; size =    289076; name = DATA\CREW\JEDI\KIM_M2.NUT
+    file[]: crc = 8011d7d3; size =       312; name = DATA\CREW\JEDI\LANCE_B.CHK
+    file[]: crc = b272ba5c; size =    154970; name = DATA\CREW\JEDI\LANCE_B.NUT
+    file[]: crc = 4bea9ee7; size =       316; name = DATA\CREW\JEDI\MARTY_B.CHK
+    file[]: crc = 89ac18d8; size =    157646; name = DATA\CREW\JEDI\MARTY_B.NUT
+    file[]: crc = 7f1a20db; size =       296; name = DATA\CREW\JEDI\MARTY_B2.CHK
+    file[]: crc = 1d123a95; size =    145986; name = DATA\CREW\JEDI\MARTY_B2.NUT
+    file[]: crc = 64ec32f9; size =       340; name = DATA\CREW\JEDI\MIKE_G.CHK
+    file[]: crc = 57c12699; size =    168266; name = DATA\CREW\JEDI\MIKE_G.NUT
+    file[]: crc = e4671cf0; size =       528; name = DATA\CREW\JEDI\MIKE_G2.CHK
+    file[]: crc = b4d5bbb0; size =    265810; name = DATA\CREW\JEDI\MIKE_G2.NUT
+    file[]: crc = 87ac710c; size =       304; name = DATA\CREW\JEDI\MIKE_O.CHK
+    file[]: crc = c9a1569f; size =    150070; name = DATA\CREW\JEDI\MIKE_O.NUT
+    file[]: crc = f8ced447; size =       464; name = DATA\CREW\JEDI\MIKE_O2.CHK
+    file[]: crc = 55ae3c1e; size =    231802; name = DATA\CREW\JEDI\MIKE_O2.NUT
+    file[]: crc = 8d57b54e; size =       312; name = DATA\CREW\JEDI\PAT_F.CHK
+    file[]: crc = d7c2c582; size =    154020; name = DATA\CREW\JEDI\PAT_F.NUT
+    file[]: crc = 058eab60; size =       588; name = DATA\CREW\JEDI\PAT_F2.CHK
+    file[]: crc = 14123683; size =    295506; name = DATA\CREW\JEDI\PAT_F2.NUT
+    file[]: crc = eba45fac; size =       328; name = DATA\CREW\JEDI\PAT_S.CHK
+    file[]: crc = bbae8bdd; size =    163820; name = DATA\CREW\JEDI\PAT_S.NUT
+    file[]: crc = 70d6e131; size =       288; name = DATA\CREW\JEDI\PAT_S2.CHK
+    file[]: crc = fbc17a19; size =    143222; name = DATA\CREW\JEDI\PAT_S2.NUT
+    file[]: crc = f7f53c71; size =       312; name = DATA\CREW\JEDI\PAULA_K.CHK
+    file[]: crc = 1d4630f8; size =    155266; name = DATA\CREW\JEDI\PAULA_K.NUT
+    file[]: crc = 597050ad; size =       316; name = DATA\CREW\JEDI\RANDY_O.CHK
+    file[]: crc = a4b5373b; size =    157418; name = DATA\CREW\JEDI\RANDY_O.NUT
+    file[]: crc = 85692bc2; size =       580; name = DATA\CREW\JEDI\RANDY_O2.CHK
+    file[]: crc = 7d279df0; size =    291604; name = DATA\CREW\JEDI\RANDY_O2.NUT
+    file[]: crc = fd133472; size =       308; name = DATA\CREW\JEDI\SCOTT_F.CHK
+    file[]: crc = f8673bba; size =    151868; name = DATA\CREW\JEDI\SCOTT_F.NUT
+    file[]: crc = ce2b2aa8; size =       576; name = DATA\CREW\JEDI\SCOTT_F2.CHK
+    file[]: crc = fbab8570; size =    288870; name = DATA\CREW\JEDI\SCOTT_F2.NUT
+    file[]: crc = 39f44aa1; size =       296; name = DATA\CREW\NEW_HOPE\ALEX_S.CHK
+    file[]: crc = d1845707; size =    147266; name = DATA\CREW\NEW_HOPE\ALEX_S.NUT
+    file[]: crc = 1d0ca92b; size =       224; name = DATA\CREW\NEW_HOPE\BRUCE_V.CHK
+    file[]: crc = 59937228; size =    109910; name = DATA\CREW\NEW_HOPE\BRUCE_V.NUT
+    file[]: crc = 064ceaa3; size =       288; name = DATA\CREW\NEW_HOPE\CHARLIEB.CHK
+    file[]: crc = b8e716cb; size =    142606; name = DATA\CREW\NEW_HOPE\CHARLIEB.NUT
+    file[]: crc = 808568e0; size =       304; name = DATA\CREW\NEW_HOPE\DAVID_D.CHK
+    file[]: crc = fb99bf97; size =    150440; name = DATA\CREW\NEW_HOPE\DAVID_D.NUT
+    file[]: crc = 55b49c96; size =       296; name = DATA\CREW\NEW_HOPE\DENNIS_M.CHK
+    file[]: crc = 2b4f7986; size =    145972; name = DATA\CREW\NEW_HOPE\DENNIS_M.NUT
+    file[]: crc = 4614c43e; size =       288; name = DATA\CREW\NEW_HOPE\ED_H.CHK
+    file[]: crc = 32b77017; size =    141682; name = DATA\CREW\NEW_HOPE\ED_H.NUT
+    file[]: crc = ef2a225b; size =       288; name = DATA\CREW\NEW_HOPE\HOWARD_G.CHK
+    file[]: crc = d409ccf6; size =    141802; name = DATA\CREW\NEW_HOPE\HOWARD_G.NUT
+    file[]: crc = 05ce26e8; size =       256; name = DATA\CREW\NEW_HOPE\JOE_F.CHK
+    file[]: crc = cc78d490; size =    125638; name = DATA\CREW\NEW_HOPE\JOE_F.NUT
+    file[]: crc = 7afde325; size =       244; name = DATA\CREW\NEW_HOPE\JOE_L.CHK
+    file[]: crc = 98a21f48; size =    120132; name = DATA\CREW\NEW_HOPE\JOE_L.NUT
+    file[]: crc = 3dcbd4c8; size =       276; name = DATA\CREW\NEW_HOPE\JOHN_B.CHK
+    file[]: crc = 89d48f35; size =    136990; name = DATA\CREW\NEW_HOPE\JOHN_B.NUT
+    file[]: crc = 3650d0cc; size =       304; name = DATA\CREW\NEW_HOPE\JOHN_K.CHK
+    file[]: crc = 99f4b894; size =    149802; name = DATA\CREW\NEW_HOPE\JOHN_K.NUT
+    file[]: crc = 00d8fa7f; size =       264; name = DATA\CREW\NEW_HOPE\JOHN_K2.CHK
+    file[]: crc = 6da52502; size =    130582; name = DATA\CREW\NEW_HOPE\JOHN_K2.NUT
+    file[]: crc = 12992198; size =       288; name = DATA\CREW\NEW_HOPE\JON_F.CHK
+    file[]: crc = af694b0b; size =    141314; name = DATA\CREW\NEW_HOPE\JON_F.NUT
+    file[]: crc = 1cb7a079; size =       268; name = DATA\CREW\NEW_HOPE\JOSH_P.CHK
+    file[]: crc = 1054d6db; size =    132116; name = DATA\CREW\NEW_HOPE\JOSH_P.NUT
+    file[]: crc = d2cca170; size =       260; name = DATA\CREW\NEW_HOPE\LORNE_P.CHK
+    file[]: crc = 871d7595; size =    128184; name = DATA\CREW\NEW_HOPE\LORNE_P.NUT
+    file[]: crc = 4a2e62e8; size =       288; name = DATA\CREW\NEW_HOPE\MARK_M.CHK
+    file[]: crc = af77c29b; size =    142370; name = DATA\CREW\NEW_HOPE\MARK_M.NUT
+    file[]: crc = 27ff6263; size =       300; name = DATA\CREW\NEW_HOPE\MICHAELO.CHK
+    file[]: crc = c397bdcd; size =    147980; name = DATA\CREW\NEW_HOPE\MICHAELO.NUT
+    file[]: crc = cd8f0f9d; size =       296; name = DATA\CREW\NEW_HOPE\PAT_F.CHK
+    file[]: crc = a08d5bcc; size =    146100; name = DATA\CREW\NEW_HOPE\PAT_F.NUT
+    file[]: crc = e8a75588; size =       320; name = DATA\CREW\NEW_HOPE\PAUL_H.CHK
+    file[]: crc = a3de3b8b; size =    159266; name = DATA\CREW\NEW_HOPE\PAUL_H.NUT
+    file[]: crc = 18439879; size =       480; name = DATA\CREW\NEW_HOPE\PAUL_H2.CHK
+    file[]: crc = 5b6d1122; size =    240050; name = DATA\CREW\NEW_HOPE\PAUL_H2.NUT
+    file[]: crc = 4e22e9b2; size =       280; name = DATA\CREW\NEW_HOPE\RICH_M.CHK
+    file[]: crc = bb40c4bc; size =    137588; name = DATA\CREW\NEW_HOPE\RICH_M.NUT
+    file[]: crc = dd6d741a; size =       332; name = DATA\CREW\NEW_HOPE\STEVE_W.CHK
+    file[]: crc = 0079d905; size =    165340; name = DATA\CREW\NEW_HOPE\STEVE_W.NUT
+    file[]: crc = 3c0f02dd; size =       296; name = DATA\CREW\NEW_HOPE\STEVE_W2.CHK
+    file[]: crc = 73aa9f90; size =    145554; name = DATA\CREW\NEW_HOPE\STEVE_W2.NUT
+    file[]: crc = 92d7e3cc; size =       308; name = DATA\CREW\NEW_HOPE\STU_M.CHK
+    file[]: crc = b21136e6; size =    152492; name = DATA\CREW\NEW_HOPE\STU_M.NUT
+    file[]: crc = bc40b0c7; size =       316; name = DATA\CREW\NEW_HOPE\TIM_W.CHK
+    file[]: crc = 23fd73ab; size =    156440; name = DATA\CREW\NEW_HOPE\TIM_W.NUT
+    file[]: crc = 548f5ddf; size =       324; name = DATA\CREW\NEW_HOPE\TOM_K.CHK
+    file[]: crc = 701556c6; size =    161318; name = DATA\CREW\NEW_HOPE\TOM_K.NUT
+    file[]: crc = 7cf4ec1b; size =       580; name = DATA\CREW\NEW_HOPE\TOM_K2.CHK
+    file[]: crc = f6be4e7a; size =    291678; name = DATA\CREW\NEW_HOPE\TOM_K2.NUT
+    file[]: crc = 9ffe1413; size =       316; name = DATA\CREW\NEW_HOPE\YUSEI_U.CHK
+    file[]: crc = abc65344; size =    157348; name = DATA\CREW\NEW_HOPE\YUSEI_U.NUT
+    file[]: crc = db0ecdec; size =       316; name = DATA\CREW\STARWARS\BRUCE_N.CHK
+    file[]: crc = fee67f00; size =    157466; name = DATA\CREW\STARWARS\BRUCE_N.NUT
+    file[]: crc = d6650242; size =       588; name = DATA\CREW\STARWARS\BRUCE_N2.CHK
+    file[]: crc = 5a7b72fa; size =    295198; name = DATA\CREW\STARWARS\BRUCE_N2.NUT
+    file[]: crc = b5d9f28e; size =       284; name = DATA\CREW\STARWARS\LORNE_P.CHK
+    file[]: crc = da68d4d4; size =    140212; name = DATA\CREW\STARWARS\LORNE_P.NUT
+    file[]: crc = 8dded334; size =       228; name = DATA\CREW\STARWARS\LORNE_P2.CHK
+    file[]: crc = 28dcc6b6; size =    112528; name = DATA\CREW\STARWARS\LORNE_P2.NUT
+    file[]: crc = 08857c05; size =       328; name = DATA\CREW\STARWARS\PAUL_H.CHK
+    file[]: crc = 6780da80; size =    163566; name = DATA\CREW\STARWARS\PAUL_H.NUT
+    file[]: crc = 2aff1cd4; size =       592; name = DATA\CREW\STARWARS\PAUL_H2.CHK
+    file[]: crc = 6b20e1d2; size =    298162; name = DATA\CREW\STARWARS\PAUL_H2.NUT
+    file[]: crc = 4539da64; size =       320; name = DATA\CREW\STARWARS\STEVE_G.CHK
+    file[]: crc = f2cd19db; size =    159464; name = DATA\CREW\STARWARS\STEVE_G.NUT
+    file[]: crc = 054b9b7f; size =       272; name = DATA\CREW\STARWARS\STEVE_G2.CHK
+    file[]: crc = e508d5db; size =    134954; name = DATA\CREW\STARWARS\STEVE_G2.NUT
+    file[]: crc = 8170e1e5; size =       296; name = DATA\CREW\STARWARS\STEVE_G3.CHK
+    file[]: crc = d0284af6; size =    146636; name = DATA\CREW\STARWARS\STEVE_G3.NUT
+    file[]: crc = 16329e4e; size =       312; name = DATA\FINALBAT\FINAL\FBFINA.CHK
+    file[]: crc = 6c772cb4; size =    154532; name = DATA\FINALBAT\FINAL\FBFINA.NUT
+    file[]: crc = 235b90e5; size =       268; name = DATA\FINALBAT\FINAL\FBFINB.CHK
+    file[]: crc = 200c83f5; size =    131928; name = DATA\FINALBAT\FINAL\FBFINB.NUT
+    file[]: crc = 213bcb46; size =       288; name = DATA\FINALBAT\FINAL\FBFINC.CHK
+    file[]: crc = 76fa9ef8; size =    141464; name = DATA\FINALBAT\FINAL\FBFINC.NUT
+    file[]: crc = d5ad9ada; size =       196; name = DATA\FINALBAT\FINAL\FBFIND.CHK
+    file[]: crc = fd0bca5d; size =     95114; name = DATA\FINALBAT\FINAL\FBFIND.NUT
+    file[]: crc = e82efa67; size =       200; name = DATA\FINALBAT\FINAL\FBFINE.CHK
+    file[]: crc = 7ab89cec; size =     97734; name = DATA\FINALBAT\FINAL\FBFINE.NUT
+    file[]: crc = 2530bb0c; size =       168; name = DATA\FINALBAT\FINAL\FBFINF.CHK
+    file[]: crc = 5defb30a; size =     81394; name = DATA\FINALBAT\FINAL\FBFINF.NUT
+    file[]: crc = a1e72073; size =       320; name = DATA\JABBAHAN\BOARDS\NHJB.CHK
+    file[]: crc = 99dbdc0a; size =    158032; name = DATA\JABBAHAN\BOARDS\NHJB.NUT
+    file[]: crc = fc2bd0fa; size =       312; name = DATA\JABBAHAN\BOARDS\NHJB2.CHK
+    file[]: crc = 164bc054; size =    153734; name = DATA\JABBAHAN\BOARDS\NHJB2.NUT
+    file[]: crc = 89b98a41; size =       324; name = DATA\JABBAHAN\BOARDS\NHJB3.CHK
+    file[]: crc = dc51ca9f; size =    161144; name = DATA\JABBAHAN\BOARDS\NHJB3.NUT
+    file[]: crc = d0041c5f; size =       308; name = DATA\JABBAHAN\BOARDS\NHJB4A.CHK
+    file[]: crc = 4f64628b; size =    151678; name = DATA\JABBAHAN\BOARDS\NHJB4A.NUT
+    file[]: crc = 5b6118ab; size =       300; name = DATA\JABBAHAN\BOARDS\NHJB4B.CHK
+    file[]: crc = 426e9dd7; size =    148434; name = DATA\JABBAHAN\BOARDS\NHJB4B.NUT
+    file[]: crc = f8b4dc14; size =       328; name = DATA\JABBAHAN\FINAL\JABFINA.CHK
+    file[]: crc = 9e07079f; size =    162768; name = DATA\JABBAHAN\FINAL\JABFINA.NUT
+    file[]: crc = 46c3acf3; size =       328; name = DATA\JABBAHAN\FINAL\JABFINB.CHK
+    file[]: crc = 63e8066f; size =    162146; name = DATA\JABBAHAN\FINAL\JABFINB.NUT
+    file[]: crc = ad24629e; size =       328; name = DATA\JABBAHAN\FINAL\JABFINC.CHK
+    file[]: crc = 8a08ed86; size =    163810; name = DATA\JABBAHAN\FINAL\JABFINC.NUT
+    file[]: crc = a4b70af2; size =       336; name = DATA\JABBAHAN\FINAL\JABFIND.CHK
+    file[]: crc = 824a0b1d; size =    166566; name = DATA\JABBAHAN\FINAL\JABFIND.NUT
+    file[]: crc = c1490d64; size =       332; name = DATA\JABBAHAN\FINAL\JABFINE.CHK
+    file[]: crc = dbca1005; size =    164496; name = DATA\JABBAHAN\FINAL\JABFINE.NUT
+    file[]: crc = 45ef717a; size =       332; name = DATA\JABBAHAN\FINAL\JABFINF.CHK
+    file[]: crc = 0e54a391; size =    164088; name = DATA\JABBAHAN\FINAL\JABFINF.NUT
+    file[]: crc = 9b19b259; size =       328; name = DATA\JABBAHAN\FINAL\JABFING.CHK
+    file[]: crc = e43cb9cc; size =    162800; name = DATA\JABBAHAN\FINAL\JABFING.NUT
+    file[]: crc = 03bb5f17; size =       324; name = DATA\JABBAHAN\FINAL\JABFINH.CHK
+    file[]: crc = ba1cc4e0; size =    161262; name = DATA\JABBAHAN\FINAL\JABFINH.NUT
+    file[]: crc = a84dc28c; size =       336; name = DATA\JABBAHAN\FINAL\JABFINI.CHK
+    file[]: crc = 2a8e03fe; size =    166520; name = DATA\JABBAHAN\FINAL\JABFINI.NUT
+    file[]: crc = c1f1c45b; size =       336; name = DATA\JABBAHAN\FINAL\JABFINJ.CHK
+    file[]: crc = 509ef999; size =    166072; name = DATA\JABBAHAN\FINAL\JABFINJ.NUT
+    file[]: crc = 180d047d; size =       336; name = DATA\JABBAHAN\FINAL\JABFINK.CHK
+    file[]: crc = 996e02d6; size =    166458; name = DATA\JABBAHAN\FINAL\JABFINK.NUT
+    file[]: crc = e688d003; size =       332; name = DATA\JABBAHAN\FINAL\JABFINL.CHK
+    file[]: crc = 41f6515c; size =    165368; name = DATA\JABBAHAN\FINAL\JABFINL.NUT
+    file[]: crc = bb57bada; size =       332; name = DATA\JABBAHAN\FINAL\JABFINM.CHK
+    file[]: crc = 141c562b; size =    165766; name = DATA\JABBAHAN\FINAL\JABFINM.NUT
+    file[]: crc = 9396e2c2; size =       332; name = DATA\JABBAHAN\FINAL\JABFINN.CHK
+    file[]: crc = 2425da5a; size =    165452; name = DATA\JABBAHAN\FINAL\JABFINN.NUT
+    file[]: crc = 4e52caf9; size =       336; name = DATA\JABBAHAN\FINAL\JABFINO.CHK
+    file[]: crc = 54f2101d; size =    166044; name = DATA\JABBAHAN\FINAL\JABFINO.NUT
+    file[]: crc = 857d2d23; size =       332; name = DATA\JEDIROCK\DRUMMERS\RJDRUM.CHK
+    file[]: crc = 6208dee8; size =    165792; name = DATA\JEDIROCK\DRUMMERS\RJDRUM.NUT
+    file[]: crc = 103eb0a4; size =       256; name = DATA\JEDIROCK\DRUMMERS\RJDRUM1.CHK
+    file[]: crc = 22291ba4; size =    125430; name = DATA\JEDIROCK\DRUMMERS\RJDRUM1.NUT
+    file[]: crc = be4009cc; size =       292; name = DATA\JEDIROCK\DRUMMERS\RJDRUM2.CHK
+    file[]: crc = 36820fa2; size =    144912; name = DATA\JEDIROCK\DRUMMERS\RJDRUM2.NUT
+    file[]: crc = 96922c44; size =       164; name = DATA\JEDIROCK\DRUMMERS\RJDRUM3.CHK
+    file[]: crc = deca6901; size =     78444; name = DATA\JEDIROCK\DRUMMERS\RJDRUM3.NUT
+    file[]: crc = 048ac59d; size =       256; name = DATA\JEDIROCK\DRUMMERS\RJDRUM4.CHK
+    file[]: crc = 9c0d6f9f; size =    125592; name = DATA\JEDIROCK\DRUMMERS\RJDRUM4.NUT
+    file[]: crc = ad0e6fb4; size =       152; name = DATA\JEDIROCK\DRUMMERS\RJDRUM5.CHK
+    file[]: crc = 4f2585b2; size =     72564; name = DATA\JEDIROCK\DRUMMERS\RJDRUM5.NUT
+    file[]: crc = 25ced159; size =       152; name = DATA\JEDIROCK\DRUMMERS\RJDRUM6.CHK
+    file[]: crc = 2e10e803; size =     72378; name = DATA\JEDIROCK\DRUMMERS\RJDRUM6.NUT
+    file[]: crc = 87edefac; size =       524; name = DATA\JEDIROCK\DRUMMERS\RJDRUMRS.CHK
+    file[]: crc = 3d0c5431; size =    262478; name = DATA\JEDIROCK\DRUMMERS\RJDRUMRS.NUT
+    file[]: crc = dcc603d3; size =       220; name = DATA\JEDIROCK\RAPPER\RJRAP1.CHK
+    file[]: crc = 9623149a; size =    106866; name = DATA\JEDIROCK\RAPPER\RJRAP1.NUT
+    file[]: crc = 2cf1b912; size =       256; name = DATA\JEDIROCK\RAPPER\RJRAP2.CHK
+    file[]: crc = b03b07ce; size =    126764; name = DATA\JEDIROCK\RAPPER\RJRAP2.NUT
+    file[]: crc = 0dc94ed5; size =       332; name = DATA\JEDIROCK\RAPPER\RJRAP3.CHK
+    file[]: crc = 99be6b23; size =    164814; name = DATA\JEDIROCK\RAPPER\RJRAP3.NUT
+    file[]: crc = c8aef11e; size =       284; name = DATA\JEDIROCK\SINGERS\RJBSING1.CHK
+    file[]: crc = ca712b28; size =    141202; name = DATA\JEDIROCK\SINGERS\RJBSING1.NUT
+    file[]: crc = b035156d; size =       272; name = DATA\JEDIROCK\SINGERS\RJBSING2.CHK
+    file[]: crc = ec7a4982; size =    134430; name = DATA\JEDIROCK\SINGERS\RJBSING2.NUT
+    file[]: crc = f37380ae; size =       312; name = DATA\JEDIROCK\SINGERS\RJBSING3.CHK
+    file[]: crc = 7be4c201; size =    154508; name = DATA\JEDIROCK\SINGERS\RJBSING3.NUT
+    file[]: crc = 924e601d; size =       280; name = DATA\JEDIROCK\SINGERS\RJBSING4.CHK
+    file[]: crc = 9d7cfcdd; size =    137974; name = DATA\JEDIROCK\SINGERS\RJBSING4.NUT
+    file[]: crc = 5070ca79; size =        84; name = DATA\JEDIROCK\SINGERS\RJSING1.CHK
+    file[]: crc = 1ac3a62a; size =     37322; name = DATA\JEDIROCK\SINGERS\RJSING1.NUT
+    file[]: crc = 77290677; size =       112; name = DATA\JEDIROCK\SINGERS\RJSING2.CHK
+    file[]: crc = 0a36af89; size =     53164; name = DATA\JEDIROCK\SINGERS\RJSING2.NUT
+    file[]: crc = 08d5a659; size =        92; name = DATA\JEDIROCK\SINGERS\RJSING3.CHK
+    file[]: crc = 1a8499ec; size =     42804; name = DATA\JEDIROCK\SINGERS\RJSING3.NUT
+    file[]: crc = 075ac613; size =       228; name = DATA\JEDIROCK\YUZZUM\RJYZHAND.CHK
+    file[]: crc = 45518387; size =    111620; name = DATA\JEDIROCK\YUZZUM\RJYZHAND.NUT
+    file[]: crc = 64699dcd; size =       276; name = DATA\JEDIROCK\YUZZUM\RJYZVIEW.CHK
+    file[]: crc = c3f3c7a0; size =    135440; name = DATA\JEDIROCK\YUZZUM\RJYZVIEW.NUT
+    file[]: crc = cfbc5d8a; size =       232; name = DATA\JEDIROCK\YUZZUM\YUZZUM1.CHK
+    file[]: crc = 2b9bf581; size =    114222; name = DATA\JEDIROCK\YUZZUM\YUZZUM1.NUT
+    file[]: crc = fcef6f72; size =       228; name = DATA\JEDIROCK\YUZZUM\YUZZUM2.CHK
+    file[]: crc = ccde3ccb; size =    110642; name = DATA\JEDIROCK\YUZZUM\YUZZUM2.NUT
+    file[]: crc = 149f6ca0; size =       148; name = DATA\JEDIROCK\YUZZUM\YUZZUM3.CHK
+    file[]: crc = 6a977486; size =     71640; name = DATA\JEDIROCK\YUZZUM\YUZZUM3.NUT
+    file[]: crc = af2e262d; size =       248; name = DATA\JEDIROCK\YUZZUM\YUZZUM4.CHK
+    file[]: crc = f1711301; size =    122072; name = DATA\JEDIROCK\YUZZUM\YUZZUM4.NUT
+    file[]: crc = 937c1c08; size =       204; name = DATA\MOSEISLY\BOARDS\LOWRIDER.CHK
+    file[]: crc = e3dda60c; size =     98782; name = DATA\MOSEISLY\BOARDS\LOWRIDER.NUT
+    file[]: crc = b3c71a4a; size =       488; name = DATA\MOSEISLY\BOARDS\MOSEISLY.CHK
+    file[]: crc = 71868d74; size =    244204; name = DATA\MOSEISLY\BOARDS\MOSEISLY.NUT
+    file[]: crc = 8b49c6fe; size =       292; name = DATA\MOSEISLY\BOARDS\NH11.CHK
+    file[]: crc = 30695d35; size =    144280; name = DATA\MOSEISLY\BOARDS\NH11.NUT
+    file[]: crc = b0a0a317; size =       276; name = DATA\MOSEISLY\BOARDS\NH12.CHK
+    file[]: crc = d975dfa4; size =    136216; name = DATA\MOSEISLY\BOARDS\NH12.NUT
+    file[]: crc = 2a89ee97; size =       244; name = DATA\MOSEISLY\BOARDS\NH13.CHK
+    file[]: crc = 601ed3d9; size =    119546; name = DATA\MOSEISLY\BOARDS\NH13.NUT
+    file[]: crc = fbbf0f7f; size =       232; name = DATA\MOSEISLY\BOARDS\NH14.CHK
+    file[]: crc = 48889bd0; size =    114420; name = DATA\MOSEISLY\BOARDS\NH14.NUT
+    file[]: crc = fe3a6933; size =       316; name = DATA\MOSEISLY\BOARDS\NH14B.CHK
+    file[]: crc = 8042ebb0; size =    155986; name = DATA\MOSEISLY\BOARDS\NH14B.NUT
+    file[]: crc = f9214a86; size =       264; name = DATA\MOSEISLY\BOARDS\NH15.CHK
+    file[]: crc = c80069ca; size =    129272; name = DATA\MOSEISLY\BOARDS\NH15.NUT
+    file[]: crc = 9f8ab837; size =       240; name = DATA\MOSEISLY\BOARDS\NH16.CHK
+    file[]: crc = 666a1e93; size =    117866; name = DATA\MOSEISLY\BOARDS\NH16.NUT
+    file[]: crc = 4e521833; size =       264; name = DATA\MOSEISLY\BOARDS\NH17.CHK
+    file[]: crc = 018b839b; size =    130666; name = DATA\MOSEISLY\BOARDS\NH17.NUT
+    file[]: crc = 57fe1f4e; size =       232; name = DATA\MOSEISLY\BOARDS\NH18.CHK
+    file[]: crc = 8f7bd4b7; size =    113166; name = DATA\MOSEISLY\BOARDS\NH18.NUT
+    file[]: crc = 2ecc1aab; size =       268; name = DATA\MOSEISLY\BOARDS\NH19.CHK
+    file[]: crc = 754eb961; size =    131560; name = DATA\MOSEISLY\BOARDS\NH19.NUT
+    file[]: crc = f72d68f7; size =       232; name = DATA\MOSEISLY\BOARDS\NH20.CHK
+    file[]: crc = 8d6273a9; size =    114224; name = DATA\MOSEISLY\BOARDS\NH20.NUT
+    file[]: crc = 0e38dcad; size =       176; name = DATA\MOSEISLY\BOARDS\NH6.CHK
+    file[]: crc = 6ac5d037; size =     85138; name = DATA\MOSEISLY\BOARDS\NH6.NUT
+    file[]: crc = 183ee6b8; size =       208; name = DATA\MOSEISLY\BOARDS\NH6CONT.CHK
+    file[]: crc = 9b47223b; size =    101548; name = DATA\MOSEISLY\BOARDS\NH6CONT.NUT
+    file[]: crc = e59d7cb5; size =       176; name = DATA\MOSEISLY\BOARDS\NH7.CHK
+    file[]: crc = 2e5aa2b6; size =     84370; name = DATA\MOSEISLY\BOARDS\NH7.NUT
+    file[]: crc = 89cf0782; size =       260; name = DATA\MOSEISLY\BOARDS\NH8.CHK
+    file[]: crc = 13fd6897; size =    127430; name = DATA\MOSEISLY\BOARDS\NH8.NUT
+    file[]: crc = a21d6218; size =       332; name = DATA\MOSEISLY\BOARDS\NH8STUDY.CHK
+    file[]: crc = 6e6141a1; size =    164834; name = DATA\MOSEISLY\BOARDS\NH8STUDY.NUT
+    file[]: crc = fdea72c6; size =       260; name = DATA\MOSEISLY\BOARDS\NH9_10.CHK
+    file[]: crc = 6d28406a; size =    128408; name = DATA\MOSEISLY\BOARDS\NH9_10.NUT
+    file[]: crc = 2d4c7695; size =       332; name = DATA\MOSEISLY\FINAL\MOSFINA.CHK
+    file[]: crc = f25e045f; size =    164260; name = DATA\MOSEISLY\FINAL\MOSFINA.NUT
+    file[]: crc = c818c355; size =       324; name = DATA\MOSEISLY\FINAL\MOSFINB.CHK
+    file[]: crc = 14653534; size =    161154; name = DATA\MOSEISLY\FINAL\MOSFINB.NUT
+    file[]: crc = 4d473353; size =       328; name = DATA\MOSEISLY\FINAL\MOSFINC.CHK
+    file[]: crc = 1a4493c4; size =    163048; name = DATA\MOSEISLY\FINAL\MOSFINC.NUT
+    file[]: crc = e4363b6a; size =       328; name = DATA\MOSEISLY\FINAL\MOSFIND.CHK
+    file[]: crc = 241246bf; size =    162398; name = DATA\MOSEISLY\FINAL\MOSFIND.NUT
+    file[]: crc = 2428b076; size =       328; name = DATA\MOSEISLY\FINAL\MOSFINE.CHK
+    file[]: crc = 93545862; size =    161796; name = DATA\MOSEISLY\FINAL\MOSFINE.NUT
+    file[]: crc = fe23cfd0; size =       320; name = DATA\MOSEISLY\FINAL\MOSFINF.CHK
+    file[]: crc = 25d2902b; size =    158600; name = DATA\MOSEISLY\FINAL\MOSFINF.NUT
+    file[]: crc = c09fc757; size =       320; name = DATA\MOSEISLY\FINAL\MOSFING.CHK
+    file[]: crc = 3a93bb9d; size =    159580; name = DATA\MOSEISLY\FINAL\MOSFING.NUT
+    file[]: crc = 6e445676; size =       320; name = DATA\MOSEISLY\FINAL\MOSFINH.CHK
+    file[]: crc = 7e45dd0d; size =    159120; name = DATA\MOSEISLY\FINAL\MOSFINH.NUT
+    file[]: crc = 426ca674; size =       328; name = DATA\MOSEISLY\FINAL\MOSFINI.CHK
+    file[]: crc = d96884df; size =    162856; name = DATA\MOSEISLY\FINAL\MOSFINI.NUT
+    file[]: crc = 96d10808; size =       328; name = DATA\MOSEISLY\FINAL\MOSFINJ.CHK
+    file[]: crc = ea23f6aa; size =    162210; name = DATA\MOSEISLY\FINAL\MOSFINJ.NUT
+    file[]: crc = 96c9a398; size =       328; name = DATA\MOSEISLY\FINAL\MOSFINK.CHK
+    file[]: crc = 97e0ca97; size =    162086; name = DATA\MOSEISLY\FINAL\MOSFINK.NUT
+    file[]: crc = 5a236e58; size =       328; name = DATA\MOSEISLY\FINAL\MOSFINL.CHK
+    file[]: crc = 8662b48c; size =    162848; name = DATA\MOSEISLY\FINAL\MOSFINL.NUT
+    file[]: crc = 75ac1778; size =       316; name = DATA\MOSEISLY\FINAL\MOSFINM.CHK
+    file[]: crc = a2337e6c; size =    157020; name = DATA\MOSEISLY\FINAL\MOSFINM.NUT
+    file[]: crc = 4f10d57d; size =       320; name = DATA\MOSEISLY\FINAL\MOSFINN.CHK
+    file[]: crc = 200bcf44; size =    158700; name = DATA\MOSEISLY\FINAL\MOSFINN.NUT
+    file[]: crc = fe5f7f42; size =       332; name = DATA\MOSEISLY\FINAL\MOSFINO.CHK
+    file[]: crc = abf1542b; size =    164688; name = DATA\MOSEISLY\FINAL\MOSFINO.NUT
+    file[]: crc = 0cccd77b; size =       328; name = DATA\MOSEISLY\FINAL\MOSFINP.CHK
+    file[]: crc = 1b1a8231; size =    162800; name = DATA\MOSEISLY\FINAL\MOSFINP.NUT
+    file[]: crc = e3fa7692; size =       332; name = DATA\MOSEISLY\FINAL\MOSFINQ.CHK
+    file[]: crc = b8b9175a; size =    164374; name = DATA\MOSEISLY\FINAL\MOSFINQ.NUT
+    file[]: crc = 302c737b; size =       320; name = DATA\MOSEISLY\FINAL\MOSFINR.CHK
+    file[]: crc = 2b5e6bec; size =    158886; name = DATA\MOSEISLY\FINAL\MOSFINR.NUT
+    file[]: crc = 3aa03b0e; size =       320; name = DATA\MOSEISLY\FINAL\MOSFINS.CHK
+    file[]: crc = 33096150; size =    159038; name = DATA\MOSEISLY\FINAL\MOSFINS.NUT
+    file[]: crc = 6d6abe6f; size =       320; name = DATA\MOSEISLY\FINAL\MOSFINT.CHK
+    file[]: crc = 728d1986; size =    158358; name = DATA\MOSEISLY\FINAL\MOSFINT.NUT
+    file[]: crc = 63635405; size =       300; name = DATA\MOSEISLY\FINAL\MOSFINU.CHK
+    file[]: crc = 47d834e5; size =    148928; name = DATA\MOSEISLY\FINAL\MOSFINU.NUT
+    file[]: crc = eb258fee; size =       324; name = DATA\MOSEISLY\FINAL\MOSFINV.CHK
+    file[]: crc = 2bec5201; size =    159880; name = DATA\MOSEISLY\FINAL\MOSFINV.NUT
+    file[]: crc = a51d2a82; size =       320; name = DATA\MOSEISLY\FINAL\MOSFINW.CHK
+    file[]: crc = 902558c9; size =    158744; name = DATA\MOSEISLY\FINAL\MOSFINW.NUT
+    file[]: crc = d6e39aed; size =       316; name = DATA\MOSEISLY\FINAL\MOSFINX.CHK
+    file[]: crc = 56551e9a; size =    157106; name = DATA\MOSEISLY\FINAL\MOSFINX.NUT
+    file[]: crc = 4ad6ed9b; size =       416; name = DATA\MOSEISLY\MATTES\CA1_AFTR.CHK
+    file[]: crc = c9ca38af; size =    207442; name = DATA\MOSEISLY\MATTES\CA1_AFTR.NUT
+    file[]: crc = 69a6e8c9; size =       344; name = DATA\MOSEISLY\MATTES\MA3.CHK
+    file[]: crc = ae1ac8f0; size =    170966; name = DATA\MOSEISLY\MATTES\MA3.NUT
+    file[]: crc = 787648ed; size =       348; name = DATA\MOSEISLY\MATTES\MA4.CHK
+    file[]: crc = f5b05cbc; size =    172678; name = DATA\MOSEISLY\MATTES\MA4.NUT
+    file[]: crc = ded6b536; size =       344; name = DATA\MOSEISLY\MATTES\MA4_BEFR.CHK
+    file[]: crc = 7e679468; size =    171522; name = DATA\MOSEISLY\MATTES\MA4_BEFR.NUT
+    file[]: crc = 7d06c5e2; size =       484; name = DATA\PHOTOS\ESB\PS_00_22.CHK
+    file[]: crc = 9c6cf78d; size =    243508; name = DATA\PHOTOS\ESB\PS_00_22.NUT
+    file[]: crc = ed43e70c; size =       288; name = DATA\PHOTOS\ESB\PS_06_35.CHK
+    file[]: crc = 2010515d; size =    143310; name = DATA\PHOTOS\ESB\PS_06_35.NUT
+    file[]: crc = 1c8b0e96; size =       292; name = DATA\PHOTOS\ESB\PS_07_31.CHK
+    file[]: crc = 5194a477; size =    144644; name = DATA\PHOTOS\ESB\PS_07_31.NUT
+    file[]: crc = 56b67f7a; size =       316; name = DATA\PHOTOS\ESB\PS_19_29.CHK
+    file[]: crc = 24ebe892; size =    156900; name = DATA\PHOTOS\ESB\PS_19_29.NUT
+    file[]: crc = 3a0666a3; size =       316; name = DATA\PHOTOS\ESB\PS_20_15.CHK
+    file[]: crc = 2a9d5a72; size =    155896; name = DATA\PHOTOS\ESB\PS_20_15.NUT
+    file[]: crc = e23264ca; size =       300; name = DATA\PHOTOS\ESB\PS_25_20.CHK
+    file[]: crc = d4e0e7a0; size =    147536; name = DATA\PHOTOS\ESB\PS_25_20.NUT
+    file[]: crc = 1f1c2436; size =       316; name = DATA\PHOTOS\ESB\PS_27_E.CHK
+    file[]: crc = b362eca7; size =    156506; name = DATA\PHOTOS\ESB\PS_27_E.NUT
+    file[]: crc = 144febbe; size =       232; name = DATA\PHOTOS\ESB\PS_35_31.CHK
+    file[]: crc = 8552e33f; size =    113808; name = DATA\PHOTOS\ESB\PS_35_31.NUT
+    file[]: crc = dd2a3632; size =       544; name = DATA\PHOTOS\NH\PS_01_1A.CHK
+    file[]: crc = 7e7832f8; size =    274186; name = DATA\PHOTOS\NH\PS_01_1A.NUT
+    file[]: crc = cd1a0feb; size =       556; name = DATA\PHOTOS\NH\PS_02_07.CHK
+    file[]: crc = 5422c6ba; size =    279826; name = DATA\PHOTOS\NH\PS_02_07.NUT
+    file[]: crc = fa1ce8ea; size =       584; name = DATA\PHOTOS\NH\PS_03_19.CHK
+    file[]: crc = 8e171e80; size =    292944; name = DATA\PHOTOS\NH\PS_03_19.NUT
+    file[]: crc = fc06466a; size =       560; name = DATA\PHOTOS\NH\PS_04_32.CHK
+    file[]: crc = c43be6e1; size =    282512; name = DATA\PHOTOS\NH\PS_04_32.NUT
+    file[]: crc = 408a06c5; size =       488; name = DATA\PHOTOS\NH\PS_05_14.CHK
+    file[]: crc = b93255ea; size =    244348; name = DATA\PHOTOS\NH\PS_05_14.NUT
+    file[]: crc = c9f455db; size =       364; name = DATA\PHOTOS\NH\PS_05_22.CHK
+    file[]: crc = 5402a943; size =    182236; name = DATA\PHOTOS\NH\PS_05_22.NUT
+    file[]: crc = aeb6994c; size =       508; name = DATA\PHOTOS\NH\PS_06_11.CHK
+    file[]: crc = 06863452; size =    255684; name = DATA\PHOTOS\NH\PS_06_11.NUT
+    file[]: crc = 932e7d94; size =       540; name = DATA\PHOTOS\NH\PS_07_20.CHK
+    file[]: crc = 69712956; size =    271868; name = DATA\PHOTOS\NH\PS_07_20.NUT
+    file[]: crc = dde611d5; size =       484; name = DATA\PHOTOS\NH\PS_08_21.CHK
+    file[]: crc = 32cd79be; size =    242524; name = DATA\PHOTOS\NH\PS_08_21.NUT
+    file[]: crc = 47ab43a9; size =       544; name = DATA\PHOTOS\NH\PS_09_12.CHK
+    file[]: crc = 674af2ac; size =    272776; name = DATA\PHOTOS\NH\PS_09_12.NUT
+    file[]: crc = 35f67f29; size =       304; name = DATA\PHOTOS\NH\PS_11_9A.CHK
+    file[]: crc = 5a3764fe; size =    150468; name = DATA\PHOTOS\NH\PS_11_9A.NUT
+    file[]: crc = 5d7fdb7e; size =       592; name = DATA\PHOTOS\NH\PS_12_23.CHK
+    file[]: crc = 36883952; size =    297570; name = DATA\PHOTOS\NH\PS_12_23.NUT
+    file[]: crc = f7523942; size =       448; name = DATA\PHOTOS\NH\PS_12_36.CHK
+    file[]: crc = 384c943e; size =    223938; name = DATA\PHOTOS\NH\PS_12_36.NUT
+    file[]: crc = 4483a222; size =       300; name = DATA\PHOTOS\NH\PS_13_35.CHK
+    file[]: crc = 53f42692; size =    149326; name = DATA\PHOTOS\NH\PS_13_35.NUT
+    file[]: crc = 211848e7; size =       592; name = DATA\PHOTOS\NH\PS_17_31.CHK
+    file[]: crc = 75074b88; size =    297642; name = DATA\PHOTOS\NH\PS_17_31.NUT
+    file[]: crc = fe62c3d1; size =       580; name = DATA\PHOTOS\NH\PS_17_35.CHK
+    file[]: crc = c0b3a5bd; size =    292192; name = DATA\PHOTOS\NH\PS_17_35.NUT
+    file[]: crc = 68d8fb55; size =       568; name = DATA\PHOTOS\NH\PS_21_04.CHK
+    file[]: crc = 148bca59; size =    284962; name = DATA\PHOTOS\NH\PS_21_04.NUT
+    file[]: crc = cd1b0887; size =       556; name = DATA\PHOTOS\NH\PS_23_27.CHK
+    file[]: crc = 44cceb45; size =    279510; name = DATA\PHOTOS\NH\PS_23_27.NUT
+    file[]: crc = 6229bb2c; size =       576; name = DATA\PHOTOS\NH\PS_24_1A.CHK
+    file[]: crc = a1f4b984; size =    290032; name = DATA\PHOTOS\NH\PS_24_1A.NUT
+    file[]: crc = a840b32a; size =       580; name = DATA\PHOTOS\NH\PS_24_28.CHK
+    file[]: crc = 9443cb90; size =    292500; name = DATA\PHOTOS\NH\PS_24_28.NUT
+    file[]: crc = 659ca595; size =       304; name = DATA\PHOTOS\NH\PS_28_27.CHK
+    file[]: crc = 18992305; size =    149612; name = DATA\PHOTOS\NH\PS_28_27.NUT
+    file[]: crc = 6405097b; size =       304; name = DATA\PHOTOS\NH\PS_34_12.CHK
+    file[]: crc = 35a56e07; size =    151352; name = DATA\PHOTOS\NH\PS_34_12.NUT
+    file[]: crc = af8f3450; size =       504; name = DATA\PHOTOS\NH\PS_43_36.CHK
+    file[]: crc = 98d30ce8; size =    252572; name = DATA\PHOTOS\NH\PS_43_36.NUT
+    file[]: crc = 7fdc457a; size =       216; name = DATA\PHOTOS\NH\PS_45_11.CHK
+    file[]: crc = 555fa683; size =    106414; name = DATA\PHOTOS\NH\PS_45_11.NUT
+    file[]: crc = 109e06c6; size =       540; name = DATA\PHOTOS\NH\R_01_6.CHK
+    file[]: crc = 681784c0; size =    272324; name = DATA\PHOTOS\NH\R_01_6.NUT
+    file[]: crc = cc7873c3; size =       476; name = DATA\PHOTOS\RJ\PS_01_11.CHK
+    file[]: crc = 96b2afbc; size =    238972; name = DATA\PHOTOS\RJ\PS_01_11.NUT
+    file[]: crc = 55e2df8f; size =       520; name = DATA\PHOTOS\RJ\PS_03_3A.CHK
+    file[]: crc = cdc21ee5; size =    261684; name = DATA\PHOTOS\RJ\PS_03_3A.NUT
+    file[]: crc = 0206dd40; size =       540; name = DATA\PHOTOS\RJ\PS_05_29.CHK
+    file[]: crc = bf096cea; size =    270624; name = DATA\PHOTOS\RJ\PS_05_29.NUT
+    file[]: crc = feb8e1a4; size =       260; name = DATA\PHOTOS\RJ\PS_07_20.CHK
+    file[]: crc = c26ef1ff; size =    128058; name = DATA\PHOTOS\RJ\PS_07_20.NUT
+    file[]: crc = cfbd0765; size =       564; name = DATA\PHOTOS\RJ\PS_08_25.CHK
+    file[]: crc = 0d58c456; size =    283974; name = DATA\PHOTOS\RJ\PS_08_25.NUT
+    file[]: crc = 4f8bee8a; size =       508; name = DATA\PHOTOS\RJ\PS_08_32.CHK
+    file[]: crc = 08c0c82c; size =    254610; name = DATA\PHOTOS\RJ\PS_08_32.NUT
+    file[]: crc = cefc1ef0; size =       528; name = DATA\PHOTOS\RJ\PS_09_2A.CHK
+    file[]: crc = 1cdd64e6; size =    265032; name = DATA\PHOTOS\RJ\PS_09_2A.NUT
+    file[]: crc = 3923d2da; size =       496; name = DATA\PHOTOS\RJ\PS_10_06.CHK
+    file[]: crc = 10ecc7c1; size =    249222; name = DATA\PHOTOS\RJ\PS_10_06.NUT
+    file[]: crc = 29d07281; size =       528; name = DATA\PHOTOS\RJ\PS_11_03.CHK
+    file[]: crc = ff84f4de; size =    264736; name = DATA\PHOTOS\RJ\PS_11_03.NUT
+    file[]: crc = 70afed13; size =       400; name = DATA\PHOTOS\RJ\PS_12_24.CHK
+    file[]: crc = 9d475b29; size =    199248; name = DATA\PHOTOS\RJ\PS_12_24.NUT
+    file[]: crc = 196be1c4; size =       528; name = DATA\PHOTOS\RJ\PS_13_22.CHK
+    file[]: crc = d7c03696; size =    265018; name = DATA\PHOTOS\RJ\PS_13_22.NUT
+    file[]: crc = d472abc0; size =       456; name = DATA\PHOTOS\RJ\PS_14_22.CHK
+    file[]: crc = c8b65ae2; size =    227878; name = DATA\PHOTOS\RJ\PS_14_22.NUT
+    file[]: crc = fab8d6f1; size =       540; name = DATA\PHOTOS\RJ\PS_16_19.CHK
+    file[]: crc = 13a132f2; size =    271066; name = DATA\PHOTOS\RJ\PS_16_19.NUT
+    file[]: crc = 1184ac5b; size =       500; name = DATA\PHOTOS\RJ\PS_20_18.CHK
+    file[]: crc = acbfee68; size =    250230; name = DATA\PHOTOS\RJ\PS_20_18.NUT
+    file[]: crc = f57092d4; size =       560; name = DATA\PHOTOS\RJ\PS_25_15.CHK
+    file[]: crc = 204575dd; size =    280910; name = DATA\PHOTOS\RJ\PS_25_15.NUT
+    file[]: crc = 60d39bee; size =       568; name = DATA\PHOTOS\RJ\PS_25_2A.CHK
+    file[]: crc = f1251b03; size =    285870; name = DATA\PHOTOS\RJ\PS_25_2A.NUT
+    file[]: crc = 86dd11eb; size =       564; name = DATA\PHOTOS\RJ\PS_27_08.CHK
+    file[]: crc = c6a573d9; size =    283752; name = DATA\PHOTOS\RJ\PS_27_08.NUT
+    file[]: crc = 0bdbddf6; size =       552; name = DATA\PHOTOS\RJ\PS_28_9A.CHK
+    file[]: crc = a66ace89; size =    276512; name = DATA\PHOTOS\RJ\PS_28_9A.NUT
+    file[]: crc = e4c15312; size =       312; name = DATA\PHOTOS\RJ\PS_31_16.CHK
+    file[]: crc = a16a60ed; size =    154362; name = DATA\PHOTOS\RJ\PS_31_16.NUT
+    file[]: crc = 3bd6e5a9; size =       536; name = DATA\PHOTOS\RJ\PS_38_30.CHK
+    file[]: crc = d41bb672; size =    268988; name = DATA\PHOTOS\RJ\PS_38_30.NUT
+    file[]: crc = 58326eeb; size =       564; name = DATA\PHOTOS\RJ\PS_51_35.CHK
+    file[]: crc = 459ce960; size =    284568; name = DATA\PHOTOS\RJ\PS_51_35.NUT
+    file[]: crc = 7b52fe55; size =       324; name = DATA\PHOTOS\RJ\PS_64_03.CHK
+    file[]: crc = c065c568; size =    159866; name = DATA\PHOTOS\RJ\PS_64_03.NUT
+    file[]: crc = cbdbb4b8; size =       256; name = DATA\PHOTOS\RJ\PS_65_08.CHK
+    file[]: crc = 886b3235; size =    125118; name = DATA\PHOTOS\RJ\PS_65_08.NUT
+    file[]: crc = d84f3775; size =       120; name = DATA\TATOOINE\BOARDS\NH1.CHK
+    file[]: crc = e4a63859; size =     55460; name = DATA\TATOOINE\BOARDS\NH1.NUT
+    file[]: crc = 046d9a11; size =       152; name = DATA\TATOOINE\BOARDS\NH1CONT.CHK
+    file[]: crc = a085963c; size =     72034; name = DATA\TATOOINE\BOARDS\NH1CONT.NUT
+    file[]: crc = 05d44b9c; size =       160; name = DATA\TATOOINE\BOARDS\NH2.CHK
+    file[]: crc = 2d83f9f5; size =     76348; name = DATA\TATOOINE\BOARDS\NH2.NUT
+    file[]: crc = f8d4dd28; size =       168; name = DATA\TATOOINE\BOARDS\NH3.CHK
+    file[]: crc = 8a2992a6; size =     79880; name = DATA\TATOOINE\BOARDS\NH3.NUT
+    file[]: crc = fa16689f; size =       220; name = DATA\TATOOINE\BOARDS\NH4.CHK
+    file[]: crc = 009188c8; size =    106882; name = DATA\TATOOINE\BOARDS\NH4.NUT
+    file[]: crc = 9f010baa; size =       308; name = DATA\TATOOINE\FINAL\DESFINA.CHK
+    file[]: crc = a182beca; size =    151992; name = DATA\TATOOINE\FINAL\DESFINA.NUT
+    file[]: crc = 5e10dc51; size =       292; name = DATA\TATOOINE\FINAL\DESFINB.CHK
+    file[]: crc = decf93ac; size =    145346; name = DATA\TATOOINE\FINAL\DESFINB.NUT
+    file[]: crc = 84343458; size =       300; name = DATA\TATOOINE\FINAL\DESFINC.CHK
+    file[]: crc = 8e8c1954; size =    147786; name = DATA\TATOOINE\FINAL\DESFINC.NUT
+    file[]: crc = 7e7fafad; size =       312; name = DATA\TATOOINE\FINAL\DESFIND.CHK
+    file[]: crc = cfba0d19; size =    154510; name = DATA\TATOOINE\FINAL\DESFIND.NUT
+    file[]: crc = bfa98451; size =       308; name = DATA\TATOOINE\FINAL\DESFINE.CHK
+    file[]: crc = 86cf5d5e; size =    152828; name = DATA\TATOOINE\FINAL\DESFINE.NUT
+    file[]: crc = 311a4186; size =       312; name = DATA\TATOOINE\FINAL\DESFINF.CHK
+    file[]: crc = 5f3bd424; size =    154092; name = DATA\TATOOINE\FINAL\DESFINF.NUT
+    file[]: crc = 505f27e8; size =       332; name = DATA\TATOOINE\FINAL\DESFING.CHK
+    file[]: crc = b896b91a; size =    165070; name = DATA\TATOOINE\FINAL\DESFING.NUT
+    file[]: crc = 662d960b; size =       312; name = DATA\TATOOINE\FINAL\DESFINH.CHK
+    file[]: crc = fd1cf6e9; size =    154464; name = DATA\TATOOINE\FINAL\DESFINH.NUT
+    file[]: crc = 09676190; size =       312; name = DATA\TATOOINE\FINAL\DESFINI.CHK
+    file[]: crc = 4efe8915; size =    154550; name = DATA\TATOOINE\FINAL\DESFINI.NUT
+end
+
+//
+// German
+//
+game[pc-de]:
+    name = German
+    imports = pc-en
+    file[]: crc = a4009078; size =     65674; name = DATA\LAUNCH\LAUNCH.TRS
+    file[]: crc = 692306eb; size =    638729; name = DATA\LAUNCH\NH.EXE
+    file[]: crc = f436d99c; size =     31407; name = DATA\SYSTEM\HOPE.SPJ
+    file[]: crc = 6bca1c72; size =     61725; name = DATA\SYSTEM\HOPE.TRS
+    file[]: crc = 7bd2e0bf; size =       316; name = DATA\BOARDS\BD_MENUI.CHK
+    file[]: crc = 43b55f8d; size =    156912; name = DATA\BOARDS\BD_MENUI.SAN
+    file[]: crc = 88649252; size =      2244; name = DATA\CREW\CR_MENUI.CHK
+    file[]: crc = 8d601f72; size =   1144692; name = DATA\CREW\CR_MENUI.SAN
+    file[]: crc = e9a6a0ed; size =      1788; name = DATA\FINALBAT\FB_MENUI.CHK
+    file[]: crc = 43af72d7; size =    911344; name = DATA\FINALBAT\FB_MENUI.SAN
+    file[]: crc = 5eb982aa; size =      3144; name = DATA\JABBAHAN\JB_MENUI.CHK
+    file[]: crc = 38af613b; size =   1604848; name = DATA\JABBAHAN\JB_MENUI.SAN
+    file[]: crc = 955c6b75; size =    262144; name = DATA\LAUNCH\KANJI.FNT
+    file[]: crc = 329208b6; size =     70504; name = DATA\LAUNCH\KOREAN.FNT
+    file[]: crc = a4195c45; size =       356; name = DATA\MAIN\MN_ARCHI.CHK
+    file[]: crc = b423d3d2; size =    177722; name = DATA\MAIN\MN_ARCHI.SAN
+    file[]: crc = 67b6a369; size =       340; name = DATA\MAIN\MN_MENUI.CHK
+    file[]: crc = 78ba571b; size =    169294; name = DATA\MAIN\MN_MENUI.SAN
+    file[]: crc = 75ca8c7d; size =       512; name = DATA\MAIN\MN_NSEQI.CHK
+    file[]: crc = e2f3f12f; size =    256056; name = DATA\MAIN\MN_NSEQI.SAN
+    file[]: crc = f55c8795; size =      1316; name = DATA\MOSEISLY\ME_MENUI.CHK
+    file[]: crc = cc9eeb57; size =    669312; name = DATA\MOSEISLY\ME_MENUI.SAN
+    file[]: crc = 0883ed6a; size =       360; name = DATA\PHOTOS\PH_MENUI.CHK
+    file[]: crc = 9646428f; size =    180118; name = DATA\PHOTOS\PH_MENUI.SAN
+    file[]: crc = f48ea804; size =       288; name = DATA\PRESS\PR_MENUI.CHK
+    file[]: crc = d9d0c589; size =    141550; name = DATA\PRESS\PR_MENUI.SAN
+    file[]: crc = 52778839; size =     29671; name = DATA\SYSTEM\HOPE_ENG.SPJ
+    file[]: crc = ec7a24c5; size =        44; name = DATA\SYSTEM\SMALFONT.CHK
+    file[]: crc = af88e99f; size =     11917; name = DATA\SYSTEM\SMALFONT.LOG
+    file[]: crc = 8fd5bd16; size =     17108; name = DATA\SYSTEM\SMALFONT.NUT
+    file[]: crc = d32109f1; size =      7306; name = DATA\SYSTEM\SUBNSEQ.SI
+    file[]: crc = 2576c8ff; size =      3356; name = DATA\TATOOINE\TA_MENUI.CHK
+    file[]: crc = f2dd5cba; size =   1712348; name = DATA\TATOOINE\TA_MENUI.SAN
+    file[]: crc = f6d9d2ed; size =      1432; name = DATA\TITLE\TITITLEI.CHK
+    file[]: crc = b2acd357; size =    728170; name = DATA\TITLE\TITITLEI.SAN
+end
+
+//
+// French
+//
+game[pc-fr]:
+    name = French
+    imports = pc-de
+    file[]: crc = f2e1aa1a; size =     89807; name = DATA\LAUNCH\LAUNCH.TRS
+    file[]: crc = 77ba0805; size =     64190; name = DATA\SYSTEM\HOPE.TRS
+end
+
+//
+// Italian
+//
+game[pc-it]:
+    name = Italian
+    imports = pc-de
+    file[]: crc = c6d6db7a; size =     77579; name = DATA\LAUNCH\LAUNCH.TRS
+    file[]: crc = cd7f7ce4; size =     31407; name = DATA\SYSTEM\HOPE.SPJ
+    file[]: crc = 110355e2; size =     60031; name = DATA\SYSTEM\HOPE.TRS
+end
+
+//
+// Spanish
+//
+game[pc-es]:
+    name = Spanish
+    imports = pc-de
+    file[]: crc = 96ffcd3f; size =     78091; name = DATA\LAUNCH\LAUNCH.TRS
+    file[]: crc = bed58914; size =     64514; name = DATA\SYSTEM\HOPE.TRS
+end
+
+//
+// Portuguese (Brazil)
+//
+game[pc-pt]:
+    name = Portuguese (Brazil)
+    imports = pc-de
+    file[]: crc = 159138b4; size =     78725; name = DATA\LAUNCH\LAUNCH.TRS
+    file[]: crc = cd7f7ce4; size =     31407; name = DATA\SYSTEM\HOPE.SPJ
+    file[]: crc = 255e2f27; size =     62696; name = DATA\SYSTEM\HOPE.TRS
+end
+
+//
+// Japanese
+//
+game[pc-jp]:
+    name = Japanese (Windows)
+    imports = pc-de, win32-base
+    anchorfile = MAGIC.EXE
+    launch = D:\DATA\MKGMAGIC.EXE
+    file[]: crc = acfb2dc9; size =    276992; name = MAGIC.EXE
+    file[]: remove = MKGMAGIC.EXE
+    file[]: remove = UVCONFIG.EXE
+    file[]: crc = 7a6df5ba; size =      1792; name = DATA\FINALBAT\FB_MENUI.CHK
+    file[]: crc = bc09dd11; size =    912522; name = DATA\FINALBAT\FB_MENUI.SAN
+    file[]: crc = 1bca89a9; size =     53047; name = DATA\LAUNCH\LAUNCH.TRS
+    file[]: crc = 9c615163; size =    649797; name = DATA\LAUNCH\NH.EXE
+    file[]: crc = 8e358ced; size =    313856; name = DATA\MKGMAGIC.EXE
+    file[]: crc = 2abe0bac; size =     31413; name = DATA\SYSTEM\HOPE.SPJ
+    file[]: crc = 5fca7aad; size =     61535; name = DATA\SYSTEM\HOPE.TRS
+    file[]: remove = DATA\CREW\EMPIRE\GREG_B.CHK
+    file[]: remove = DATA\CREW\EMPIRE\GREG_B.NUT
+    file[]: remove = DATA\CREW\EMPIRE\GREG_B2.CHK
+    file[]: remove = DATA\CREW\EMPIRE\GREG_B2.NUT
+    file[]: remove = DATA\CREW\EMPIRE\TERRY_C.CHK
+    file[]: remove = DATA\CREW\EMPIRE\TERRY_C.NUT
+    file[]: remove = DATA\CREW\EMPIRE\TERRY_C2.CHK
+    file[]: remove = DATA\CREW\EMPIRE\TERRY_C2.NUT
+    file[]: remove = DATA\DRIVERS\4GW180.EXE
+    file[]: remove = DATA\DRIVERS\4GW192.EXE
+    file[]: remove = DATA\DRIVERS\4GW195.EXE
+    file[]: remove = DATA\DRIVERS\4GW197.EXE
+    file[]: remove = DATA\DRIVERS\BOOTDISK.EXE
+    file[]: remove = DATA\DRIVERS\DOS4GW.EXE
+    file[]: remove = DATA\DRIVERS\SDTCT.EXE
+    file[]: remove = DATA\DRIVERS\UVCONFIG.DAT
+    file[]: remove = DATA\MAIN\MN_MENU.NUT
+    file[]: remove = DATA\MAIN\WORK2.NUT
+    file[]: remove = DATA\PHOTOS\PH_MENU.NUT
+    file[]: remove = DATA\SYSTEM\HOPE.BAD
+    file[]: remove = DATA\SYSTEM\HOPE2.SPJ
+    file[]: remove = DATA\SYSTEM\STATE.RST
+end
+
+//
+// French demo
+//
+// Sources:
+//   Archive.org: Joystick French December 1996, Blue CD, https://archive.org/details/bluecd_202509
+//
+demo[pc-fr-demo]:
+    name = French demo
+    anchorfile = SHOW.SMK
+    launch = D:\SMACKPLY.EXE SHOW.SMK
+    file[]: crc = 8c80de04; size =  33595992; name = SHOW.SMK
+    file[]: crc = 623f7d9d; size =     95315; name = SMACKPLY.EXE
+end
+
+end

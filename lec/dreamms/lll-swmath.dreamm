@@ -1,0 +1,102 @@
+//
+// Star Wars Math: Jabba's Game Galaxy
+//
+desc[lll-swmath]:
+
+name = Star Wars Math: Jabba’s Game Galaxy
+icon = lll-swmath.png
+machine = pc
+osenv = windows
+rootpath = C:\Program Files\Lucas Learning\Star Wars Math
+EXENAME = Star Wars Math
+launch = "$(rootpath)\$(EXENAME).exe"
+filter = lucaslearning, kids, starwars
+
+//
+// filesystem
+//
+mount[]: vpath = C:\;                                     srcpath = $(ifsdeltapath); writable = true
+mount[]: vpath = $(rootpath);                             srcpath = $(ifsinstallpath)
+mount[]: vpath = D:\Lucas Learning Folder\Star Wars Math; srcpath = $(ifsinstallpath)
+
+//
+// registry
+//
+REGKEY = HKEY_LOCAL_MACHINE\Software\Lucas Learning\Star Wars Math\1.0
+REGISTRY = [[[$(CRLF)
+    REGEDIT4
+    [$(REGKEY)]
+    "InstallPath"="$$(rootpath)"
+    "SourcePath"="D:\\Lucas Learning Folder\\Star Wars Math\\"
+]]]
+
+//
+// initialization script
+//
+script[init]:
+    code = [[[$(CRLF)
+        winregistry_import_raw("$$(REGISTRY)");
+    ]]]
+end
+
+//
+// English
+//
+game[pc-1.0-en]:
+    name = English
+    anchorfile = Star Wars Math.exe
+    file[]: crc = f2e911c1; size =       120; name = DATA.TAG
+    file[]: crc = 5d558e7e; size =      5871; name = data1.cab
+    file[]: crc = ba7ee667; size =      4557; name = lang.dat
+    file[]: crc = 08d25c55; size =       334; name = layout.bin
+    file[]: crc = f9edc7a9; size =       417; name = os.dat
+    file[]: crc = 84998685; size =     45056; name = QTTestDLL.dll
+    file[]:                                   name = Readme.txt
+    file[]: crc = 496837eb; size =    765952; name = Star Wars Math.exe
+    file[]:                                   name = Troubleshooting Guide.doc
+    file[]: crc = d079e7d6; size =   7854488; name = Data\Lang.dat
+    file[]: crc = 3a75169f; size =  85776229; name = Data\LangCD.dat
+    file[]: crc = 69ef0563; size =  44991046; name = Data\Main.dat
+    file[]: crc = 11493e41; size = 237469281; name = Data\MainCD.dat
+    file[]: crc = 4575f936; size =  10574159; name = Data\Movies\Best.dat
+    file[]: crc = 03918fba; size =   9605911; name = Data\Movies\Better.dat
+    file[]: crc = aee33dfc; size =  10694731; name = Data\Movies\Good.dat
+end
+
+//
+// German
+//
+game[pc-1.0-de]:
+    name = German
+    imports = pc-1.0-en
+    REGKEY = HKEY_LOCAL_MACHINE\Software\Lucas Learning\Star Wars Der Mathe Meister\1.0
+    file[]: crc = 99d86d3a; size =       123; name = DATA.TAG
+    file[]: crc = b060454f; size =       469; name = data1.cab
+    file[]: crc = d9e72371; size =      6074; name = data1.hdr
+    file[]: crc = 8ef0daef; size =     23541; name = lang.dat
+    file[]: crc = 229931d7; size =       609; name = layout.bin
+    file[]: crc = 2d71e76e; size =       450; name = os.dat
+    file[]: crc = 737d8dd7; size =    778240; name = Star Wars Math.exe
+    file[]: crc = 57a76ce8; size =   8056711; name = Data\Lang.dat
+    file[]: crc = 9adef583; size =  93825187; name = Data\LangCD.dat
+end
+
+//
+// Italian
+//
+game[pc-1.0-it]:
+    name = Italian
+    imports = pc-1.0-en
+    REGKEY = HKEY_LOCAL_MACHINE\Software\Lucas Learning\La Forza nella Matematica\1.0
+    file[]: crc = a4eb4fe4; size =       131; name = DATA.TAG
+    file[]: crc = db00f399; size =       469; name = data1.cab
+    file[]: crc = bbb6007e; size =      6066; name = data1.hdr
+    file[]: crc = 8ef0daef; size =     23541; name = lang.dat
+    file[]: crc = 0bc8614d; size =       609; name = layout.bin
+    file[]: crc = 2d71e76e; size =       450; name = os.dat
+    file[]: crc = d7b1a916; size =    778240; name = Star Wars Math.exe
+    file[]: crc = 17c25190; size =   8174918; name = Data\Lang.dat
+    file[]: crc = 474d1811; size =  95982183; name = Data\LangCD.dat
+end
+
+end

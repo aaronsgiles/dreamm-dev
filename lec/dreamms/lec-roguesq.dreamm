@@ -1,0 +1,460 @@
+//
+// Star Wars: Rogue Squadron
+//
+desc[lec-roguesq]:
+
+name = Star Wars: Rogue Squadron
+icon = lec-roguesq.png
+machine = pc
+osenv = windows
+rootpath = C:\Program Files\LucasArts\ROGUE
+EXENAME = ROGUE SQUADRON
+MAGIC10 = -
+MAGIC101 = dword:00092711
+MAGIC12 = dword:0009283c
+launch = "$(rootpath)\$(EXENAME).EXE"
+filter = lucasarts, action, starwars
+
+//
+// filesystem
+//
+mount[]: vpath = $(rootpath);  srcpath = $(ifsupgradepath); writable = true; condition = is_upgrader()
+mount[]: vpath = C:\;          srcpath = $(ifsdeltapath); writable = true
+mount[]: vpath = $(rootpath);  srcpath = $(ifsinstallpath)
+mount[]: vpath = D:\ROGUE;     srcpath = $(ifsinstallpath)
+
+//
+// registry
+//
+REGROOT = HKEY_LOCAL_MACHINE
+REGVER = v1.0
+REGISTRY = [[[$(CRLF)
+    REGEDIT4
+    [$(REGROOT)\Software\LucasArts Entertainment Company LLC\Rogue Squadron\$(REGVER)]
+    "CD Path"="D:"
+    "Executable"="$$(rootpath)\\Rogue Squadron.exe"
+    "Install Path"="$$(rootpath)"
+    "InstallType"=dword:00000009
+    "Magic"=$(MAGIC)
+    "SoundCard"="TRUE"
+    "Source Dir"="D:\\"
+    "Source Path"="D:"
+]]]
+
+//
+// initialization script
+//
+FAKE_LANGUAGE_TAB = false
+script[init]:
+    code = [[[$(CRLF)
+        // import registry
+        winregistry_import_raw("$$(REGISTRY)");
+
+        // set CD volume label
+        drive_set_label("D", "ROGUE_1_000");
+
+        // fake language.tab file, needed to prevent the demo versions from crashing
+        // if this file isn't present, the game leaves some variables uninitialized which leads to
+        // a crash when displaying the main menu screen
+        if ($(FAKE_LANGUAGE_TAB))
+            file_save("$$(rootpath)\\language.tab", "foo$$(TAB)bar$$(CRLF)");
+    ]]]
+end
+
+//
+// warnings
+//
+SECUROM_WARNING = false
+warning[securom]:
+    condition = is_game() && $(SECUROM_WARNING)
+    text = This release was packaged with SecuROM copy protection, which isn’t currently supported in DREAMM. It will either crash or hang at a black screen upon launch.
+end
+
+//
+// English v1.0
+//
+game[pc-1.0-en]:
+    name = English v1.0
+    anchorfile = ROGUE SQUADRON.EXE
+    anchordepth = 1
+    MAGIC = $(MAGIC10)
+    file[]: crc = ad5ac98c; size =  12976445; name = BUNDLE.000; exactonly = true
+    file[]: crc = 12ecddf1; size =     96834; name = BUNDLE.001; exactonly = true
+    file[]: crc = 1cb8a069; size =      6149; name = BUNDLE.003; exactonly = true
+    file[]: crc = 85c4c34a; size =     75264; name = IFORCE2.DLL
+    file[]: crc = cb746426; size =   2415616; name = ROGUE SQUADRON.EXE
+    file[]: crc = 4c25c226; size =     76170; name = DATA\BUNDLE.000; exactonly = true
+    file[]: crc = 09447a8b; size =  20615983; name = DATA\BUNDLE.001; exactonly = true
+    file[]: crc = 6ba1eb3b; size =  31577904; name = DATA\OUT\DATA.DAT
+    file[]: crc = 0a4a9724; size =        64; name = DATA\OUT\DATA.HDR
+end
+
+//
+// English v1.0.1 (updated)
+//
+game[pc-1.0.1-en]:
+    name = English v1.0.1
+    imports = pc-1.0-en
+    MAGIC = $(MAGIC101)
+    file[]: crc = 024495c7; size =   2489856; name = ROGUE SQUADRON.EXE
+end
+
+//
+// English v1.2 (99-07-15)
+//
+game[pc-1.2-990715-en]:
+    name = English v1.2 (99-07-15)
+    imports = pc-1.0-en
+    MAGIC = $(MAGIC101)
+    file[]: crc = 3a1a711b; size =    525546; name = BUNDLE.002; exactonly = true
+    file[]: crc = e3cadcfc; size =   2492928; name = ROGUE SQUADRON.EXE
+    file[]: crc = fc1a7b59; size =  31670192; name = DATA\OUT\DATA.DAT
+    file[]: crc = 5f6479d8; size =        96; name = DATA\OUT\DATA.HDR
+end
+
+//
+// English v1.2 (99-07-26)
+//
+game[pc-1.2-990726-en]:
+    name = English v1.2 (99-07-26)
+    imports = pc-1.2-990715-en
+    MAGIC = $(MAGIC12)
+    file[]: crc = 5e476e80; size =   2492928; name = ROGUE SQUADRON.EXE
+end
+
+//
+// English GOG version
+//
+game[pc-1.2-en-gog]:
+    name = English v1.2 (GOG)
+    imports = pc-1.2-990715-en
+    file[]: crc = 0e796a69; size =   2492928; name = ROGUE SQUADRON.EXE
+end
+
+//
+// English Amazon version
+//
+game[pc-1.2-en-amazon]:
+    name = English v1.2 (Amazon)
+    imports = pc-1.2-990715-en
+    REGROOT = HKEY_CURRENT_USER
+    file[]: crc = 8c06b506; size =   2511112; name = ROGUE SQUADRON.EXE
+end
+
+//
+// German v1.0
+//
+game[pc-1.0-de]:
+    name = German v1.0
+    imports = pc-1.0-en
+    file[]: crc = 359b3a16; size =     96834; name = BUNDLE.001; exactonly = true
+    file[]: crc = 0620ac70; size =   2422272; name = ROGUE SQUADRON.EXE
+    file[]: crc = a9cb9a89; size =  20599775; name = DATA\BUNDLE.001; exactonly = true
+    file[]: crc = 56d6973e; size =  31577904; name = DATA\OUT\DATA.DAT
+    file[]: crc = b78ba019; size =     20504; name = LANGUAGE.TAB
+    file[]: crc = e91cfc6c; size =     62731; name = LNGM.DAT
+end
+
+//
+// German v1.2 (99-07-15)
+//
+game[pc-1.2-990715-de]:
+    name = German v1.2 (99-07-15)
+    imports = pc-1.0-de
+    file[]: crc = dbbc566a; size =    531651; name = BUNDLE.002; exactonly = true
+    file[]: crc = e3cadcfc; size =   2492928; name = ROGUE SQUADRON.EXE
+    file[]: crc = 836bcaba; size =  31670192; name = DATA\OUT\DATA.DAT
+    file[]: crc = 5f6479d8; size =        96; name = DATA\OUT\DATA.HDR
+end
+
+//
+// German v1.2 (99-07-26)
+//
+game[pc-1.2-990726-de]:
+    name = German v1.2 (99-07-26)
+    imports = pc-1.2-990715-de
+    file[]: crc = 5e476e80; size =   2492928; name = ROGUE SQUADRON.EXE
+end
+
+//
+// German GOG version
+//
+game[pc-1.2-de-gog]:
+    name = German v1.2 (GOG/Steam)
+    imports = pc-1.2-990715-de
+    file[]: crc = 0e796a69; size =   2492928; name = ROGUE SQUADRON.EXE
+end
+
+//
+// French v1.0
+//
+game[pc-1.0-fr]:
+    name = French v1.0
+    imports = pc-1.0-en
+    file[]: crc = f533add7; size =     96834; name = BUNDLE.001; exactonly = true
+    file[]: crc = 705df735; size =   2533888; name = ROGUE SQUADRON.EXE
+    file[]: crc = 0b1bff45; size =  20599407; name = DATA\BUNDLE.001; exactonly = true
+    file[]: crc = 56d6973e; size =  31577904; name = DATA\OUT\DATA.DAT
+    file[]: crc = 6214e70a; size =     21045; name = LANGUAGE.TAB
+    file[]: crc = ce4efe2b; size =     59273; name = LNGM.DAT
+end
+
+//
+// French v1.2 (99-07-15)
+//
+game[pc-1.2-990715-fr]:
+    name = French v1.2 (99-07-15)
+    imports = pc-1.0-fr
+    file[]: crc = dbbc566a; size =    531651; name = Bundle.002; exactonly = true
+    file[]: crc = e3cadcfc; size =   2492928; name = ROGUE SQUADRON.EXE
+    file[]: crc = 836bcaba; size =  31670192; name = DATA\OUT\DATA.DAT
+    file[]: crc = 5f6479d8; size =        96; name = DATA\OUT\DATA.HDR
+end
+
+//
+// French v1.2 (99-07-26)
+//
+game[pc-1.2-990726-fr]:
+    name = French v1.2 (99-07-26)
+    imports = pc-1.2-990715-fr
+    file[]: crc = 5e476e80; size =   2492928; name = ROGUE SQUADRON.EXE
+end
+
+//
+// French GOG version
+//
+game[pc-1.2-fr-gog]:
+    name = French v1.2 (GOG/Steam)
+    imports = pc-1.2-990715-fr
+    file[]: crc = 0e796a69; size =   2492928; name = ROGUE SQUADRON.EXE
+    file[]: crc = f533add7; size =     96834; name = BUNDLE.001; exactonly = true
+    file[]: crc = 1cb8a069; size =      6149; name = BUNDLE.003; exactonly = true
+    file[]: crc = e4e8e8f6; size =  20599407; name = DATA\BUNDLE.001; exactonly = true
+end
+
+//
+// Italian v1.0
+//
+game[pc-1.0-it]:
+    name = Italian v1.0
+    imports = pc-1.0-en
+    SECUROM_WARNING = true
+    file[]: crc = ad5ac98c; size =  12976445; name = BUNDLE.000; exactonly = true
+    file[]: crc = 24bb66b3; size =     96834; name = BUNDLE.001; exactonly = true
+    file[]: crc = 0ddd4969; size =   1153024; name = ROGUE SQUADRON.EXE
+    file[]: crc = 0a3783fb; size =  20599554; name = DATA\BUNDLE.001; exactonly = true
+    file[]: crc = 56d6973e; size =  31577904; name = DATA\OUT\DATA.DAT
+    file[]: crc = b88be339; size =     20535; name = LANGUAGE.TAB
+    file[]: crc = bcda14c5; size =     56818; name = LNGM.DAT
+end
+
+//
+// Italian v1.2 (99-07-15)
+//
+game[pc-1.2-990715-it]:
+    name = Italian v1.2 (99-07-15)
+    imports = pc-1.0-it
+    file[]: crc = dbbc566a; size =    531651; name = BUNDLE.002; exactonly = true
+    file[]: crc = e4c74aaa; size =   2713919; name = ROGUE SQUADRON.EXE
+    file[]: crc = 836bcaba; size =  31670192; name = DATA\OUT\DATA.DAT
+    file[]: crc = 5f6479d8; size =        96; name = DATA\OUT\DATA.HDR
+end
+
+//
+// Italian v1.2 (99-07-26)
+//
+game[pc-1.2-990726-it]:
+    name = Italian v1.2 (99-07-26)
+    imports = pc-1.2-990715-it
+    file[]: crc = 764b92e1; size =   2717503; name = ROGUE SQUADRON.EXE
+end
+
+//
+// Italian GOG version
+//
+game[pc-1.2-it-gog]:
+    name = Italian v1.2 (GOG/Steam)
+    imports = pc-1.2-990715-it
+    SECUROM_WARNING = false
+    file[]: crc = 0e796a69; size =   2492928; name = ROGUE SQUADRON.EXE
+end
+
+//
+// Spanish
+//
+game[pc-1.0-es]:
+    name = Spanish v1.0
+    imports = pc-1.0-en
+    anchorfile = LNGM.DAT
+    anchordepth = 1
+    file[]: crc = a0125ce1; size =     96834; name = BUNDLE.001; exactonly = true
+    file[]: crc = f4d92d34; size =   2377216; name = ROGUE_SQ.EXE
+    file[]: crc = f4d92d34; size =   2377216; name = ROGUE SQUADRON.EXE
+    file[]: crc = a4296f0d; size =  20604258; name = DATA\BUNDLE.001
+    file[]: crc = 4f1c180b; size =  31535872; name = DATA\OUT\DATA.DAT
+    file[]: crc = 6face0fa; size =        64; name = DATA\OUT\DATA.HDR
+    file[]: crc = a32492b9; size =     21279; name = LANGUAGE.TAB
+    file[]: crc = 4bac08da; size =     57139; name = LNGM.DAT
+end
+
+//
+// Spanish v1.2
+//
+game[pc-1.2-es]:
+    name = Spanish v1.2
+    imports = pc-1.0-es
+    file[]: crc = dbbc566a; size =    531651; name = BUNDLE.002; exactonly = true
+    file[]: crc = e127c614; size =     57140; name = LNGM.DAT
+    file[]: crc = 5e476e80; size =   2492928; name = ROGUE SQUADRON.EXE
+    file[]: crc = 94d670cc; size =  31628160; name = DATA\OUT\DATA.DAT
+    file[]: crc = 32b5fa69; size =        96; name = DATA\OUT\DATA.HDR
+end
+
+//
+// Spanish GOG version
+//
+game[pc-1.2-es-gog]:
+    name = Spanish v1.2 (GOG/Steam)
+    imports = pc-1.2-es
+    anchorfile = ROGUE SQUADRON.EXE
+    anchordepth = 1
+    file[]: crc = 0e796a69; size =   2492928; name = ROGUE SQUADRON.EXE
+    file[]:                                   remove = ROGUE_SQ.EXE
+end
+
+//
+// autoinstall script for upgraders
+//
+script[autoinstall]:
+    condition = is_upgrader()
+    code = [[[$(CRLF)
+        if (!prop("noautoinstall"))
+        {
+            input_lockout(true);
+            wait("wintitle", "~LucasArts");   // info dialog
+            sleep(250); wincontrol_click(1);  // click ok
+            wait("wintitle", "~LucasArts");   // progress
+            wait("wintitle", "~LucasArts");   // complete dialog
+            sleep(250); wincontrol_click(1);  // click ok
+            input_lockout(false);
+        }
+    ]]]
+end
+
+//
+// Upgrader
+//
+upgrader[pc-1.01-upgrade]:
+    name = Version 1.0.1 Upgrader
+    anchorfile = Rogueupd.exe
+    launch = "$(rootpath)\Rogueupd.exe"
+    upgradeids = pc-1.0-en
+    MAGIC = $(MAGIC10)
+    file[]: crc = 88b3dd1b; size =   1224174; name = Rogueupd.exe; exactonly = true
+end
+
+//
+// Upgrader, found on German CD
+// dated 7/15/99
+//
+upgrader[pc-1.2-upgrade-990715]:
+    name = Version 1.2 Upgrader (English/German/French)
+    anchorfile = rogueupd12.exe
+    launch = "$(rootpath)\rogueupd12.exe"
+    upgradeids = [[[,
+        pc-1.0-en
+        pc-1.0.1-en
+        pc-1.0-de
+        pc-1.0-fr
+    ]]]
+    MAGIC = $(MAGIC10)
+    file[]: crc = 95cfc183; size =   1316556; name = rogueupd12.exe; exactonly = true
+end
+
+//
+// Upgrader, from DoutorHouse collection
+// dated 7/26/99
+//
+upgrader[pc-1.2-upgrade-990726]:
+    name = Version 1.2 Upgrader (English/German/French/Italian)
+    anchorfile = rogueupd12.exe
+    launch = "$(rootpath)\rogueupd12.exe"
+    upgradeids = [[[,
+        pc-1.0-en
+        pc-1.0.1-en
+        pc-1.0-de
+        pc-1.0-fr
+        pc-1.0-it
+    ]]]
+    MAGIC = $(MAGIC10)
+    file[]: crc = 50d96aec; size =   2510662; name = rogueupd12.exe; exactonly = true
+end
+
+//
+// Upgrader, from LEC FTP site
+// dated 9/27/99
+//
+upgrader[pc-1.2-upgrade-990927]:
+    name = Version 1.2 Upgrader (Universal)
+    anchorfile = rogueupd12.exe
+    launch = "$(rootpath)\rogueupd12.exe"
+    upgradeids = [[[,
+        pc-1.0-en
+        pc-1.0.1-en
+        pc-1.0-de
+        pc-1.0-fr
+        pc-1.0-it
+        pc-1.0-es
+    ]]]
+    MAGIC = $(MAGIC10)
+    file[]: crc = 8903b1b4; size =   2535184; name = rogueupd12.exe; exactonly = true
+end
+
+//
+// English Elite Missions demo
+//
+// Sources:
+//   Redump: Star Wars - Rogue Squadron 3D - Elite Missions (USA)
+//
+demo[pc-elite-en]:
+    name = English Elite Missions Demo
+    imports = pc-1.0-en
+    anchorfile = ROGUE SQUADRON ELITE.EXE
+    REGVER = oem
+    EXENAME = ROGUE SQUADRON ELITE
+    FAKE_LANGUAGE_TAB = true
+    file[]: crc = 71c4f91f; size =     97338; name = BUNDLE.001; exactonly = true
+    file[]: crc = 1cb8a069; size =      6149; name = BUNDLE.003; exactonly = true
+    file[]: crc = 0f811c42; size =   2339840; name = ROGUE SQUADRON ELITE.EXE; replace = ROGUE SQUADRON.EXE
+    file[]: crc = 87ab7260; size =  21233065; name = DATA\BUNDLE.001; exactonly = true
+    file[]: crc = 3c31d60c; size =  23144624; name = DATA\OUT\DATA.DAT
+    file[]: crc = 7fec44fe; size =        64; name = DATA\OUT\DATA.HDR
+end
+
+//
+// English Web demo
+//
+// Sources:
+//   Redump: PC Games Sonderheft 1-99 (Germany) (Best of Star Wars)
+//   Redump: Star Wars - Rogue Squadron 3D (USA) (Demo)
+//   Archive.org: PC Gamer Issue 66 - Star Wars, https://archive.org/details/pc-gamer-issue-66-star-wars
+//   Archive.org: PC Games Best of Star Wars, https://archive.org/details/BestOfStarWars
+//
+demo[pc-demo-en]:
+    name = Web Demo
+    anchorfile = Rogue Squadron Demo.exe
+    REGVER = demo
+    EXENAME = Rogue Squadron Demo
+    FAKE_LANGUAGE_TAB = true
+    MAGIC = $(MAGIC10)
+    file[]: crc = f35a8288; size =  22609278; name = bundle.000; exactonly = true
+    file[]: crc = 1cb8a069; size =      6149; name = bundle.fcr
+    file[]: crc = 85c4c34a; size =     75264; name = IFORCE2.dll
+    file[]: crc = 04bcf820; size =   2339840; name = Rogue Squadron Demo.exe
+    file[]: crc = cf406385; size =    618496; name = ROGUE_DEMO.EXE
+    file[]: crc = b5a7b728; size =     28672; name = rsfinish.exe
+    file[]: crc = eccc62c7; size =  21953904; name = data\out\data.dat
+    file[]: crc = 7e22071b; size =        64; name = data\out\data.hdr
+end
+
+end

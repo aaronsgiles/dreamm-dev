@@ -1,0 +1,648 @@
+//
+// Grim Fandango
+//
+desc[lec-grim]:
+
+name = Grim Fandango
+icon = lec-grim.png
+machine = pc
+osenv = windows
+rootpath = C:\Program Files\LucasArts\Grim
+launch = "$(rootpath)\$(EXENAME).EXE" -r
+EXENAME = GRIMFANDANGO
+CDBASED = 1
+GOODTIMES = -
+filter = lucasarts, adventure
+
+// filesystem
+//
+mount[]: vpath = $(rootpath); srcpath = $(ifsupgradepath)/LOCAL; writable = true; condition = is_upgrader()
+mount[]: vpath = C:\;         srcpath = $(ifsdeltapath); writable = true
+
+// use normal installpath for demos/upgraders
+mount[]: vpath = $(rootpath); srcpath = $(ifsinstallpath); condition = !$(CDBASED)
+mount[]: vpath = D:\GRIMDATA; srcpath = $(ifsinstallpath); condition = !$(CDBASED)
+
+// the full CD-based game is very touchy about what files are local
+// use $(ifsinstallpath)/local for locally-installed files (these are duplicated from disk 1)
+// use $(ifsinstallpath)/disk0 for files that are shared between disk 1 and 2
+// use $(ifsinstallpath)/disk1 for files that are on disk 1 only
+// use $(ifsinstallpath)/disk2 for files that are on disk 2 only
+mount[]: vpath = $(rootpath); srcpath = $(ifsinstallpath)/LOCAL; condition = $(CDBASED)
+mount[]: vpath = D:\GRIMDATA; srcpath = $(ifsinstallpath)/DISK0; condition = $(CDBASED)
+mount[]: vpath = D:\GRIMDATA; srcpath = $(ifsinstallpath)/DISK1; disc = 1; condition = $(CDBASED)
+mount[]: vpath = D:\GRIMDATA; srcpath = $(ifsinstallpath)/DISK2; disc = 2; condition = $(CDBASED)
+
+//
+// graphics configuration
+//
+config[developer]:
+    title = Developer Mode
+    option[enabled]:  name = Enabled; GOODTIMES = "true"
+    option[disabled]: name = Disabled; GOODTIMES = -; priority = 1
+end
+
+//
+// registry
+//
+REGKEY = HKEY_LOCAL_MACHINE\SOFTWARE\LucasArts Entertainment Company LLC\$(REGNAME)\v1.0
+REGNAME = Grim Fandango
+MAGIC = dword:00092774
+REGISTRY = [[[$(CRLF)
+    REGEDIT4
+    [$(REGKEY)]
+    "CD Path"="D:"
+    "Executable"="$$(rootpath)\\GRIMFANDANGO.EXE"
+    "ExperimentalDisplay"=hex:00,00,00,00
+    "good_times"=$(GOODTIMES)
+    "GrimDataDir"="D:\\GRIMDATA"
+    "Install Path"="$$(rootpath)"
+    "InstallType"=dword:00000009
+    "Last3DDevice"=hex:9c,52,ce,c4,a3,26,21,45,aa,45,af,9a,28,e9,2c,d4
+    "LastDisplayDevice"=hex:00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00
+    "Magic"=$(MAGIC)
+    "Source Dir"="D:\\"
+    "Source Path"="D:"
+    "Version"="1.0"
+]]]
+
+//
+// initialization script
+//
+script[init]:
+    code = [[[$(CRLF)
+        winregistry_import_raw("$$(REGISTRY)");
+    ]]]
+end
+
+//
+// autoinstall script for upgrader
+//
+script[autoinstall]:
+    condition = is_upgrader()
+    code = [[[$(CRLF)
+        if (!prop("noautoinstall"))
+        {
+            input_lockout(true);
+            wait("wintitle", "~LucasArts");   // info dialog
+            sleep(250); wincontrol_click(1);  // click ok
+            wait("wintitle", "~LucasArts");   // progress
+            wait("wintitle", "~LucasArts");   // complete dialog
+            sleep(250); wincontrol_click(1);  // click ok
+            input_lockout(false);
+        }
+    ]]]
+end
+
+//
+// warnings
+//
+warning[discs]:
+    condition = is_game() && $(CDBASED)
+    text = This game requires manual disc swapping. You will need to manually change discs when asked. Use the in-game menu or Alt/Cmd+1 to insert disc 1 and Alt/Cmd+2 to insert disc 2.
+end
+
+V1_WARNING = true
+warning[v1]:
+    condition = is_game() && $(V1_WARNING)
+    text = LucasArts has released an update for this version of the game. You are strongly encouraged to *[download it here~900$(SEMI)https://appsupport.disney.com/hc/en-us/articles/360000760746-Where-can-I-find-updates-and-patches-for-Lucasfilm-games-]*. To apply the patch, drag the downloaded EXE onto this window.
+end
+
+SECUROM_WARNING = false
+warning[securom]:
+    condition = is_game() && $(SECUROM_WARNING)
+    text = This release was packaged with SecuROM copy protection, which isn’t currently supported in DREAMM. It will either crash or hang at a black screen upon launch.
+end
+
+//
+// English v1.0
+// Magic value 00092010
+//
+game[pc-1.0-en]:
+    name = English v1.0
+    anchorfile = GRIMFANDANGO.EXE
+    anchordepth = 1
+    file[]: crc = 85971409; size =     81408; name = LOCAL\CHORE.DLL
+    file[]: crc = 968d9da0; size =     19399; name = LOCAL\CREDITS.LAB
+    file[]: crc = b1d61ca2; size =  29163069; name = LOCAL\DATA000.LAB
+    file[]: crc = ccd829cc; size =   7121597; name = LOCAL\MOVIE00.LAB
+    file[]: crc = ce54d7a5; size =    362164; name = LOCAL\GRIM.TAB
+    file[]: crc = 70174d89; size =   1010176; name = LOCAL\GRIMFANDANGO.EXE
+    file[]: crc = 958297ef; size =    100352; name = LOCAL\HMIFXFP.DLL
+    file[]: crc = d485ef8d; size =     66560; name = LOCAL\HMIFXLIB.DLL
+    file[]: crc = 4d2b212f; size =        40; name = LOCAL\HMILIBS.INI
+    file[]: crc = ef644de6; size =    141824; name = LOCAL\IMUSE.DLL
+    file[]: crc = 9f696ed0; size =       848; name = LOCAL\IMUSE.PSL
+    file[]: crc = b005e79e; size =    182784; name = LOCAL\LUA.DLL
+    file[]: crc = 8ebc1aaa; size =     18432; name = LOCAL\NULLMUSE.DLL
+
+    file[]: crc = 968d9da0; size =     19399; name = DISK0\CREDITS.LAB
+    file[]: crc = 198c943e; size =   4315773; name = DISK0\VOX0000.LAB
+    file[]: crc = 1fc5f44b; size =   6995569; name = DISK0\YEAR0MUS.LAB
+
+    file[]: crc = 85971409; size =     81408; name = DISK1\CHORE.DLL
+    file[]: crc = b1d61ca2; size =  29163069; name = DISK1\DATA000.LAB
+    file[]: crc = e5aa6a1b; size = 116140627; name = DISK1\DATA001.LAB
+    file[]: crc = 0f0a30b1; size =  65997693; name = DISK1\DATA003.LAB
+    file[]: crc = ce54d7a5; size =    362164; name = DISK1\GRIM.TAB
+    file[]: crc = 70174d89; size =   1010176; name = DISK1\GRIMFANDANGO.EXE
+    file[]: crc = 958297ef; size =    100352; name = DISK1\HMIFXFP.DLL
+    file[]: crc = d485ef8d; size =     66560; name = DISK1\HMIFXLIB.DLL
+    file[]: crc = 4d2b212f; size =        40; name = DISK1\HMILIBS.INI
+    file[]: crc = ef644de6; size =    141824; name = DISK1\IMUSE.DLL
+    file[]: crc = 9f696ed0; size =       848; name = DISK1\IMUSE.PSL
+    file[]: crc = b005e79e; size =    182784; name = DISK1\LUA.DLL
+    file[]: crc = ccd829cc; size =   7121597; name = DISK1\MOVIE00.LAB
+    file[]: crc = 2f4a8e78; size = 119199457; name = DISK1\MOVIE01.LAB
+    file[]: crc = fffaf8dd; size =  88576747; name = DISK1\MOVIE03.LAB
+    file[]: crc = 8ebc1aaa; size =     18432; name = DISK1\NULLMUSE.DLL
+    file[]: crc = 68447c20; size =  58011176; name = DISK1\VOX0001.LAB
+    file[]: crc = 3385c8dc; size =  38906667; name = DISK1\VOX0003.LAB
+    file[]: crc = 3978e752; size =  61363647; name = DISK1\YEAR1MUS.LAB
+    file[]: crc = 7939b7da; size =  43866360; name = DISK1\YEAR3MUS.LAB
+
+    file[]: crc = 2b3487a3; size = 115377732; name = DISK2\DATA002.LAB
+    file[]: crc = 22f2057d; size =  81392084; name = DISK2\DATA004.LAB
+    file[]: crc = 912aadaa; size =  70712720; name = DISK2\MOVIE02.LAB
+    file[]: crc = eee2f06d; size = 107184933; name = DISK2\MOVIE04.LAB
+    file[]: crc = 75b53ecd; size =  93358525; name = DISK2\VOX0002.LAB
+    file[]: crc = 88fd3614; size =  38561440; name = DISK2\VOX0004.LAB
+    file[]: crc = 2acc2c22; size =  81147716; name = DISK2\YEAR2MUS.LAB
+    file[]: crc = 52f03e3d; size =  63489389; name = DISK2\YEAR4MUS.LAB
+end
+
+//
+// English v1.01
+// (no magic value)
+//
+game[pc-1.01-en]:
+    name = English v1.01
+    imports = pc-1.0-en
+    V1_WARNING = false
+    file[]: crc = cd5c2205; size =  29197049; name = LOCAL\DATA000.LAB
+    file[]: crc = 1067f31a; size =    362212; name = LOCAL\GRIM.TAB
+    file[]: crc = c72342ca; size =   1136674; name = LOCAL\GRIMFANDANGO.EXE
+
+    file[]: crc = 95085d43; size =   4333790; name = DISK0\VOX0000.LAB
+
+    file[]: crc = cd5c2205; size =  29197049; name = DISK1\DATA000.LAB
+    file[]: crc = 1067f31a; size =    362212; name = DISK1\GRIM.TAB
+    file[]: crc = c72342ca; size =   1136674; name = DISK1\GRIMFANDANGO.EXE
+    file[]: crc = 7fc349ce; size =  57993159; name = DISK1\VOX0001.LAB
+end
+
+//
+// Universal 1.01 updater
+//
+upgrader[pc-1.01-update]:
+    name = Universal v1.01 Updater
+    upgradeids = [[[,
+        pc-1.0-en
+        pc-1.0-de
+        pc-1.0-pt
+        pc-1.0-fr
+        pc-1.0-es
+        pc-1.0-it
+    ]]]
+    anchorfile = Gfupd101.exe
+    launch = "$(rootpath)\Gfupd101.exe"
+    CDBASED = 0
+    MAGIC = -
+    file[]: crc = bcffcf41; size = 2272959; name = Gfupd101.exe; exactonly = true
+end
+
+//
+// English v1.01 (updated)
+// Magic value 00092774
+//
+game[pc-1.01-en-up]:
+    name = English v1.01 (updated)
+    imports = pc-1.0-en
+    V1_WARNING = false
+    anchorfile = patch05.bin
+    file[]: crc = 1067f31a; size =    362212; name = LOCAL\GRIM.TAB
+    file[]: crc = 94219034; size =   1136640; name = LOCAL\GRIMFANDANGO.EXE
+    file[]: crc = 21d7b5ba; size =    438267; name = LOCAL\Data005.lab
+    file[]: crc = 820814db; size =     53730; name = LOCAL\Patch05.bin
+end
+
+//
+// German v1.0
+// As copy protection; some files can be way longer.
+//
+game[pc-1.0-de]:
+    name = German v1.0
+    imports = pc-1.0-en
+
+    file[]: crc = 76041894; size =     22410; name = LOCAL\CREDITS.LAB; truncate = true
+    file[]: crc = 5ab33c17; size =    398592; name = LOCAL\GRIM.TAB
+    file[]: crc = e1b8dfe9; size =       608; name = LOCAL\LOCAL.LAB
+
+    file[]: crc = 76041894; size =     22410; name = DISK0\CREDITS.LAB; truncate = true
+    file[]: crc = b5ee7334; size =   4456393; name = DISK0\VOX0000.LAB; truncate = true
+    file[]: crc = 1fc5f44b; size =   6995569; name = DISK0\YEAR0MUS.LAB; truncate = true
+
+    file[]: crc = e5aa6a1b; size = 116140627; name = DISK1\DATA001.LAB; truncate = true
+    file[]: crc = 0f0a30b1; size =  65997693; name = DISK1\DATA003.LAB; truncate = true
+    file[]: crc = e9399895; size =  30042112; name = DISK1\DATA005.LAB; optional = true
+    file[]: crc = 5ab33c17; size =    398592; name = DISK1\GRIM.TAB
+    file[]: crc = e1b8dfe9; size =       608; name = DISK1\LOCAL.LAB
+    file[]: crc = 5f732cd0; size = 121032679; name = DISK1\MOVIE01.LAB; truncate = true
+    file[]: crc = 1af2b6e6; size =  89237151; name = DISK1\MOVIE03.LAB; truncate = true
+    file[]: crc = 21a2f256; size =  66829347; name = DISK1\VOX0001.LAB; truncate = true
+    file[]: crc = f6cc0f25; size =  46150860; name = DISK1\VOX0003.LAB; truncate = true
+    file[]: crc = 3978e752; size =  61363647; name = DISK1\YEAR1MUS.LAB; truncate = true
+    file[]: crc = 7939b7da; size =  43866360; name = DISK1\YEAR3MUS.LAB; truncate = true
+
+    file[]: crc = c37a93df; size =  68042073; name = DISK2\MOVIE02.LAB
+    file[]: crc = f96b182d; size = 108330269; name = DISK2\MOVIE04.LAB
+    file[]: crc = 56499dee; size = 105318939; name = DISK2\VOX0002.LAB
+    file[]: crc = c302c160; size =  45076847; name = DISK2\VOX0004.LAB
+end
+
+//
+// German v1.01 (updated)
+// (no magic value)
+//
+game[pc-1.01-de-up]:
+    name = German v1.01 (updated)
+    imports = pc-1.0-de
+    V1_WARNING = false
+    anchorfile = patch05.bin
+    file[]: crc = b296ce2a; size =    398671; name = LOCAL\GRIM.TAB
+    file[]: crc = 94219034; size =   1136640; name = LOCAL\GRIMFANDANGO.EXE
+    file[]: crc = 21d7b5ba; size =    438267; name = LOCAL\Data005.lab
+    file[]: crc = 820814db; size =     53730; name = LOCAL\Patch05.bin
+end
+
+//
+// Italian v1.0
+//
+game[pc-1.0-it]:
+    name = Italian v1.0
+    imports = pc-1.0-en
+    SECUROM_WARNING = true
+    file[]: crc = 4f5f4dcb; size =     11970; name = LOCAL\CMS16.DLL
+    file[]: crc = b4cc222d; size =     23040; name = LOCAL\CMS32_95.DLL
+    file[]: crc = 82978be9; size =     32768; name = LOCAL\CMS32_NT.DLL
+    file[]: crc = e5aaf04e; size =     20443; name = LOCAL\CREDITS.LAB
+    file[]: crc = 833d348f; size =    369071; name = LOCAL\GRIM.TAB
+    file[]: crc = d5bf1dea; size =    583168; name = LOCAL\GrimFandango.exe
+    file[]: crc = ef644de6; size =    141824; name = LOCAL\IMUSE.DLL
+    file[]: crc = 9f696ed0; size =       848; name = LOCAL\IMUSE.PSL
+    file[]: crc = fe2e998e; size =       608; name = LOCAL\LOCAL.LAB
+
+    file[]: crc = e5aaf04e; size =     20443; name = DISK0\CREDITS.LAB
+    file[]: crc = 1a7df035; size =   4198635; name = DISK0\VOX0000.LAB
+
+    file[]: crc = 4f5f4dcb; size =     11970; name = DISK1\CMS16.DLL
+    file[]: crc = b4cc222d; size =     23040; name = DISK1\CMS32_95.DLL
+    file[]: crc = 82978be9; size =     32768; name = DISK1\CMS32_NT.DLL
+    file[]: crc = 833d348f; size =    369071; name = DISK1\GRIM.TAB
+    file[]: crc = d5bf1dea; size =    583168; name = DISK1\GrimFandango.exe
+    file[]: crc = ef644de6; size =    141824; name = DISK1\IMUSE.DLL
+    file[]: crc = 9f696ed0; size =       848; name = DISK1\IMUSE.PSL
+    file[]: crc = fe2e998e; size =       608; name = DISK1\LOCAL.LAB
+    file[]: crc = 4d19607d; size = 119782233; name = DISK1\MOVIE01.LAB
+    file[]: crc = 5199647a; size =  88938419; name = DISK1\MOVIE03.LAB
+    file[]: crc = 58a73798; size =  62185775; name = DISK1\VOX0001.LAB
+    file[]: crc = 94bef0c4; size =  40819529; name = DISK1\VOX0003.LAB
+
+    file[]: crc = e5cdd16a; size =  67785654; name = DISK2\MOVIE02.LAB
+    file[]: crc = 3d5f7425; size = 107969541; name = DISK2\MOVIE04.LAB
+    file[]: crc = c6967440; size =  97693353; name = DISK2\VOX0002.LAB
+    file[]: crc = 076d5b33; size =  41316151; name = DISK2\VOX0004.LAB
+end
+
+//
+// Italian v1.01
+//
+game[pc-1.01-it]:
+    name = Italian v1.01
+    imports = pc-1.0-it
+    V1_WARNING = false
+    file[]: crc = d7bf790d; size =   1134592; name = LOCAL\GRIMFANDANGO.EXE
+
+    file[]: crc = d7bf790d; size =   1134592; name = DISK1\GRIMFANDANGO.EXE
+end
+
+//
+// Italian v1.01 (updated)
+// (no magic value)
+//
+game[pc-1.01-it-up]:
+    name = Italian v1.01 (updated)
+    imports = pc-1.0-it
+    V1_WARNING = false
+    anchorfile = patch05.bin
+    file[]: crc = 8bdfacad; size =     11988; name = LOCAL\CMS16.DLL
+    file[]: crc = dd5e696b; size =     22643; name = LOCAL\CMS32_95.DLL
+    file[]: crc = 96a3f3fa; size =     32256; name = LOCAL\CMS32_NT.DLL
+    file[]: crc = a4a8cb0b; size =    369242; name = LOCAL\GRIM.TAB
+    file[]: crc = 882ea31c; size =    583168; name = LOCAL\GrimFandango.exe
+    file[]: crc = 21d7b5ba; size =    438267; name = LOCAL\Data005.lab
+    file[]: crc = 820814db; size =     53730; name = LOCAL\Patch05.bin
+end
+
+//
+// French v1.0
+//
+game[pc-1.0-fr]:
+    name = French v1.0
+    imports = pc-1.0-en
+    file[]: crc = d92289bd; size =     22827; name = LOCAL\CREDITS.LAB
+    file[]: crc = d94ba5be; size =    385763; name = LOCAL\GRIM.TAB
+    file[]: crc = 81ded46e; size =       608; name = LOCAL\LOCAL.LAB
+
+    file[]: crc = d92289bd; size =     22827; name = DISK0\CREDITS.LAB
+    file[]: crc = 019d215d; size =   4006869; name = DISK0\VOX0000.LAB
+
+    file[]: crc = d94ba5be; size =    385763; name = DISK1\GRIM.TAB
+    file[]: crc = 81ded46e; size =       608; name = DISK1\LOCAL.LAB
+    file[]: crc = d1b41cab; size = 120698568; name = DISK1\MOVIE01.LAB
+    file[]: crc = cc591ece; size =  89023244; name = DISK1\MOVIE03.LAB
+    file[]: crc = 0c59d564; size =  56268691; name = DISK1\VOX0001.LAB
+    file[]: crc = eba0a6c0; size =  37188834; name = DISK1\VOX0003.LAB
+
+    file[]: crc = 6f2e7532; size =  67922585; name = DISK2\MOVIE02.LAB
+    file[]: crc = 4d23db5f; size = 108272734; name = DISK2\MOVIE04.LAB
+    file[]: crc = 999ba298; size =  90380806; name = DISK2\VOX0002.LAB
+    file[]: crc = 032b1ccd; size =  35932906; name = DISK2\VOX0004.LAB
+end
+
+//
+// French v1.01 (updated)
+//
+game[pc-1.01-fr-up]:
+    name = French v1.01 (updated)
+    imports = pc-1.0-fr
+    V1_WARNING = false
+    anchorfile = patch05.bin
+    file[]: crc = 061bc946; size =    386292; name = LOCAL\GRIM.TAB
+    file[]: crc = 94219034; size =   1136640; name = LOCAL\GrimFandango.exe
+    file[]: crc = 21d7b5ba; size =    438267; name = LOCAL\Data005.lab
+    file[]: crc = 820814db; size =     53730; name = LOCAL\Patch05.bin
+end
+
+//
+// Spanish v1.0
+//
+game[pc-1.0-es]:
+    name = Spanish v1.0
+    imports = pc-1.0-en
+    file[]: crc = 0593aa78; size =     20117; name = LOCAL\CREDITS.LAB
+    file[]: crc = 6d522bb9; size =    372709; name = LOCAL\GRIM.TAB
+    file[]: crc = 70174d89; size =   1010176; name = LOCAL\GrimFandango.exe
+    file[]: crc = 72775127; size =       608; name = LOCAL\LOCAL.LAB
+
+    file[]: crc = 0593aa78; size =     20117; name = DISK0\CREDITS.LAB
+    file[]: crc = 332ed61c; size =   4095899; name = DISK0\VOX0000.LAB
+
+    file[]: crc = 6d522bb9; size =    372709; name = DISK1\GRIM.TAB
+    file[]: crc = 70174d89; size =   1010176; name = DISK1\GrimFandango.exe
+    file[]: crc = 72775127; size =       608; name = DISK1\LOCAL.LAB
+    file[]: crc = da00d55d; size = 120129023; name = DISK1\MOVIE01.LAB
+    file[]: crc = 6a4a591a; size =  88912073; name = DISK1\MOVIE03.LAB
+    file[]: crc = 5f1897c1; size =  53831340; name = DISK1\VOX0001.LAB
+    file[]: crc = 8f8aa335; size =  36960437; name = DISK1\VOX0003.LAB
+
+    file[]: crc = 235254bc; size =  67816506; name = DISK2\MOVIE02.LAB
+    file[]: crc = ea62fe85; size = 107955623; name = DISK2\MOVIE04.LAB
+    file[]: crc = 793987a5; size =  89132266; name = DISK2\VOX0002.LAB
+    file[]: crc = bb36711b; size =  35626091; name = DISK2\VOX0004.LAB
+end
+
+//
+// Spanish v1.01 (updated)
+//
+game[pc-1.01-es-up]:
+    name = Spanish v1.01 (updated)
+    imports = pc-1.0-es
+    V1_WARNING = false
+    anchorfile = patch05.bin
+    file[]: crc = 4bc41d56; size =    372020; name = LOCAL\GRIM.TAB
+    file[]: crc = 94219034; size =   1136640; name = LOCAL\GrimFandango.exe
+    file[]: crc = 21d7b5ba; size =    438267; name = LOCAL\Data005.lab
+    file[]: crc = 820814db; size =     53730; name = LOCAL\Patch05.bin
+end
+
+//
+// Portuguese (Brazil) v1.0
+// (no magic value)
+//
+game[pc-1.0-pt]:
+    name = Portuguese (Brazil) v1.0
+    imports = pc-1.0-en
+    file[]: crc = 5ad2763f; size =     21082; name = LOCAL\CREDITS.LAB
+    file[]: crc = 7025b30b; size =    362808; name = LOCAL\GRIM.TAB
+    file[]: crc = 70174d89; size =   1010176; name = LOCAL\GrimFandango.exe
+    file[]: crc = 86268293; size =       608; name = LOCAL\LOCAL.LAB
+
+    file[]: crc = 5ad2763f; size =     21082; name = DISK0\CREDITS.LAB
+    file[]: crc = cce8296d; size =   4014934; name = DISK0\VOX0000.LAB
+
+    file[]: crc = 7025b30b; size =    362808; name = DISK1\GRIM.TAB
+    file[]: crc = 70174d89; size =   1010176; name = DISK1\GrimFandango.exe
+    file[]: crc = 86268293; size =       608; name = DISK1\LOCAL.LAB
+    file[]: crc = 75f4c934; size = 120178549; name = DISK1\MOVIE01.LAB
+    file[]: crc = c0f1c5d4; size =  88860971; name = DISK1\MOVIE03.LAB
+    file[]: crc = 904cdbc0; size =  57875710; name = DISK1\VOX0001.LAB
+    file[]: crc = 7933d74b; size =  39666932; name = DISK1\VOX0003.LAB
+
+    file[]: crc = 8f9511da; size =  67752668; name = DISK2\MOVIE02.LAB
+    file[]: crc = c79391ca; size = 107966760; name = DISK2\MOVIE04.LAB
+    file[]: crc = 93b29c55; size =  93221846; name = DISK2\VOX0002.LAB
+    file[]: crc = e93025de; size =  38307536; name = DISK2\VOX0004.LAB
+end
+
+//
+// Portuguese (Brazil) v1.01 (updated)
+//
+game[pc-1.01-pt-up]:
+    name = Portuguese (Brazil) v1.01 (updated)
+    imports = pc-1.0-pt
+    V1_WARNING = false
+    anchorfile = patch05.bin
+    file[]: crc = c4599c63; size =    362994; name = LOCAL\GRIM.TAB
+    file[]: crc = 94219034; size =   1136640; name = LOCAL\GRIMFANDANGO.EXE
+    file[]: crc = 21d7b5ba; size =    438267; name = LOCAL\Data005.lab
+    file[]: crc = 820814db; size =     53730; name = LOCAL\Patch05.bin
+end
+
+//
+// English Demo
+//
+// Sources:
+//   Redump: Grim Fandango (USA) (Demo)
+//
+demo[pc-demo-en]:
+    name = English Demo
+    anchorfile = grimdemo.exe
+    CDBASED = 0
+    EXENAME = grimdemo
+    REGNAME = Grim Fandango Demo
+    file[]: crc = a0104ee5; size =    136704; name = A3D.DLL
+    file[]: crc = 8fc6568e; size =     82944; name = CHORE.DLL
+    file[]: crc = d5f56066; size =  46615911; name = GDEMO001.LAB
+    file[]: crc = d25760b2; size =    412672; name = GRIM.EXE; optional = true
+    file[]: crc = ebb2517e; size =   1264128; name = GRIMDEMO.EXE
+    file[]: crc = 9ca8be71; size =  20366437; name = GRIMDEMO.MUS
+    file[]: crc = 5d38edb4; size =       787; name = GRIMDEMO.SUP
+    file[]: crc = 23cc2e42; size =     91648; name = IMUSE.DLL
+    file[]: crc = 911e9a92; size =    171008; name = LUA.DLL
+    file[]: crc = 083c4073; size =     18432; name = NULLMUSE.DLL
+    file[]: crc = fce2fd56; size =   1614692; name = MOVIES\AL_CLOSE.SAN
+    file[]: crc = 155f3e78; size =   1200420; name = MOVIES\AL_OPEN.SAN
+    file[]: crc = 325c19eb; size =  32032600; name = MOVIES\DEMO_BACKEND.SAN
+    file[]: crc = e9c0a346; size =  42079548; name = MOVIES\DEMO_FRONTEND.SAN
+    file[]: crc = eb541585; size =    706118; name = MOVIES\HQ_CLOSE.SAN
+    file[]: crc = d6842c4b; size =    721192; name = MOVIES\HQ_OPEN.SAN
+end
+
+//
+// English Demo (PC Games 8/98)
+// exactly the same as pc-demo-en except a couple of strings have uppercase letters(?!)
+//
+// Sources:
+//   Archive.org: PC Games.EXE (PC Games) (July-August 1998), https://archive.org/details/cdrom-pcgamesexe-1998-07
+//
+demo[pc-demo-en-pcgames]:
+    name = English Demo (PC Games 8/98)
+    imports = pc-demo-en
+    file[]: crc = 83a7a993; size =    412672; name = GRIM.EXE; optional = true
+    file[]: crc = 8472b9bc; size =   1264128; name = GRIMDEMO.EXE
+end
+
+//
+// English Demo (GameStar 8/98)
+// exactly the same as pc-demo-en except a couple of strings have uppercase letters(?!)
+//
+// Sources:
+//   Archive.org: Grim Fandango Demo GameStar 1998-08, https://archive.org/details/grim-fandango-demo-game-star-1998-08
+//
+demo[pc-demo-en-gamestar]:
+    name = English Demo (GameStar 8/98)
+    imports = pc-demo-en
+    file[]: crc = 480791da; size =    412672; name = GRIM.EXE; optional = true
+    file[]: crc = f1dde312; size =   1264128; name = GRIMDEMO.EXE
+end
+
+//
+// English Demo (web version, released later)
+//
+// Sources needed
+//   Archive.org: Grim Fandango PC Demo EN FR DE IT ES, https://archive.org/details/grim-fandango-pc-demo-en-fr-de-it-es
+//
+demo[pc-demo-en-web]:
+    name = English Demo (Web Version)
+    REGNAME = Fandango Web Demo
+    imports = pc-demo-en
+    file[]: crc = 5d003643; size =  29489930; name = gfdemo01.lab; replace = GDEMO001.LAB
+    file[]: crc = 0b395022; size =     25088; name = gffinish.exe; optional = true
+    file[]: crc = ea1085bf; size =    421888; name = Grim.exe; optional = true
+    file[]: crc = 534c0411; size =   1264128; name = grimdemo.exe
+    file[]: crc = 90cb423b; size =   3405950; name = sound001.lab
+    file[]: crc = 4d140d85; size =     21504; name = Survey.exe; optional = true
+    file[]: crc = 2157e1a0; size =  13722714; name = voice001.lab
+    file[]: crc = 203bf75f; size =     16896; name = Website.exe; optional = true
+    file[]: crc = 06a6adc0; size =     64382; name = Movies\demo_backend.san
+    file[]: crc = 2b7274d0; size =    399622; name = Movies\demo_frontend.san
+    file[]: remove = GRIMDEMO.SUP
+end
+
+//
+// German Demo
+//
+// Sources needed
+//   Archive.org: Grim Fandango PC Demo EN FR DE IT ES, https://archive.org/details/grim-fandango-pc-demo-en-fr-de-it-es
+//
+demo[pc-demo-de]:
+    name = German Demo
+    REGNAME = Grim Fandango Demo
+    imports = pc-demo-en-web
+    file[]: crc = 03d36d6b; size =  29533695; name = GFDEMO01.LAB
+    file[]: crc = 56dcc8df; size =    418816; name = GRIM.EXE; optional = true
+    file[]: crc = ebb2517e; size =   1264128; name = GRIMDEMO.EXE
+    file[]: crc = 9275d303; size =     27506; name = LANGUAGE.TAB
+    file[]: crc = 89a91d12; size =  16561196; name = VOICE001.LAB
+    file[]: crc = 1172d3e2; size =  32892580; name = MOVIES\DEMO_BACKEND.SAN
+    file[]: crc = 4bda4351; size =  44247744; name = MOVIES\DEMO_FRONTEND.SAN
+end
+
+//
+// French Demo
+//
+// Sources needed
+//   Archive.org: Grim Fandango PC Demo EN FR DE IT ES, https://archive.org/details/grim-fandango-pc-demo-en-fr-de-it-es
+//
+demo[pc-demo-fr]:
+    name = French Demo
+    REGNAME = Grim Fandango Demo
+    imports = pc-demo-en-web
+    file[]: crc = 03d36d6b; size =  29533695; name = gfdemo01.lab
+    file[]: crc = 56dcc8df; size =    418816; name = grim.exe; optional = true
+    file[]: crc = ebb2517e; size =   1264128; name = grimdemo.exe
+    file[]: crc = 4a4fcbc2; size =     26580; name = language.tab
+    file[]: crc = 14ac122c; size =  13764168; name = voice001.lab
+    file[]: crc = bc33cbca; size =  32907832; name = movies\demo_backend.san
+    file[]: crc = 3123f446; size =  44231358; name = movies\demo_frontend.san
+end
+
+//
+// Italian Demo
+//
+// Sources needed
+//   Archive.org: Grim Fandango PC Demo EN FR DE IT ES, https://archive.org/details/grim-fandango-pc-demo-en-fr-de-it-es
+//
+demo[pc-demo-it]:
+    name = Italian Demo
+    REGNAME = Grim Fandango Demo
+    imports = pc-demo-en-web
+    file[]: crc = 03d36d6b; size =  29533695; name = gfdemo01.lab
+    file[]: crc = 56dcc8df; size =    418816; name = Grim.exe; optional = true
+    file[]: crc = ebb2517e; size =   1264128; name = grimdemo.exe
+    file[]: crc = b0d27ef5; size =     25294; name = language.tab
+    file[]: crc = 4b59080f; size =  14907410; name = voice001.lab
+    file[]: crc = f2ee939b; size =  33250146; name = Movies\demo_backend.san
+    file[]: crc = 23b5e3b9; size =  44358474; name = Movies\demo_frontend.san
+end
+
+//
+// Spanish Demo
+//
+// Sources needed
+//   Archive.org: Grim Fandango PC Demo EN FR DE IT ES, https://archive.org/details/grim-fandango-pc-demo-en-fr-de-it-es
+//
+demo[pc-demo-es]:
+    name = Spanish Demo
+    REGNAME = Grim Fandango Demo
+    imports = pc-demo-en-web
+    file[]: crc = 03d36d6b; size =  29533695; name = gfdemo01.lab
+    file[]: crc = 56dcc8df; size =    418816; name = Grim.exe; optional = true
+    file[]: crc = ebb2517e; size =   1264128; name = grimdemo.exe
+    file[]: crc = e2720336; size =     25375; name = language.tab
+    file[]: crc = 91d8fad8; size =  13367206; name = voice001.lab
+    file[]: crc = 97c43034; size =  32995578; name = Movies\demo_backend.san
+    file[]: crc = 3a0603de; size =  44289652; name = Movies\demo_frontend.san
+end
+
+//
+// Portuguese Demo
+//
+// Sources needed
+//   Archive.org: Grim Fandango Demo Portguese, https://archive.org/details/grim-fandango-demo-portuguese
+//
+demo[pc-demo-pt]:
+    name = Portuguese (Brazil) Demo
+    REGNAME = Grim Fandango Demo
+    imports = pc-demo-en-web
+    file[]: crc = 03d36d6b; size =  29533695; name = gfdemo01.lab
+    file[]: crc = 56dcc8df; size =    418816; name = Grim.exe; optional = true
+    file[]: crc = ebb2517e; size =   1264128; name = grimdemo.exe
+    file[]: crc = eed9a85b; size =     24630; name = LANGUAGE.TAB
+    file[]: crc = 5a4eaacd; size =  14195397; name = VOICE001.LAB
+    file[]: crc = 0379fcfe; size =  32887660; name = MOVIES\DEMO_BACKEND.SAN
+    file[]: crc = 15a5ac61; size =  44350542; name = MOVIES\DEMO_FRONTEND.SAN
+end
+
+end

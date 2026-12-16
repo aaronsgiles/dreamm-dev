@@ -1,0 +1,365 @@
+//
+// Their Finest Hour: Battle of Britain
+//
+desc[lec-finest]:
+
+name = Their Finest Hour: Battle of Britain
+icon = lec-finest.png
+machine = pc
+osenv = dos
+mips = $(MIPS_286_10) // box says PC XT, AT, PS/2, TANDY
+ramkb = 1024
+rootpath = C:\BOB1940
+launch = $(rootpath)\BOB.EXE $(VIDEOMODE) 2 $(AUDIOMODE)
+filter = lucasfilm, flightsim
+
+//
+// filesystem
+//
+mount[]: vpath = C:\;         srcpath = $(ifsdeltapath); writable = true
+mount[]: vpath = $(rootpath); srcpath = $(ifsinstallpath)
+
+//
+// graphics configuration
+//
+config[graphics]:
+    title = Graphics Configuration
+    option[cga]:   name = $(CGA_NAME);    videohw = cga; CPID = 4COL; VIDEOMODE = C
+    option[tandy]: name = $(TVIDEO_NAME); videohw = cga; CPID = 16COL; VIDEOMODE = T; machine = tandy
+    option[ega]:   name = $(EGA_NAME);    videohw = ega; CPID = EGA; VIDEOMODE = E
+    option[vga]:   name = $(VGA_NAME);    videohw = vga; CPID = 16COL; VIDEOMODE = V; priority = 1
+end
+
+//
+// sound configuration
+//
+config[sound]:
+    title = Sound Configuration
+    option[speaker]: name = $(SPEAKER_NAME); audiohw = speaker; AUDIOMODE = I
+    option[adlib]:   name = $(ADLIB_NAME);   audiohw = adlib;   AUDIOMODE = A; priority = 1
+end
+
+//
+// mode selection for demo
+//
+script[modesel]:
+    condition = is_demo()
+    code = [[[$(CRLF)
+        input_lockout(true);
+        wait("int21", 0x0b); keyboard_type("$(VIDEOMODE)");
+        input_lockout(false);
+    ]]]
+end
+
+//
+// copy protection
+//
+$(include cp-finest.inc)
+
+//
+// English v1.0
+//
+game[pc-1.0-en]:
+    name = English v1.0
+    anchorfile = AIRFX1S.PAC
+    file[]: crc = 8deb528a; size =      1463; name = ADLIBSFX
+    file[]: crc = 8c9e1655; size =      7264; name = AIR4.PAC
+    file[]: crc = 228c3e8f; size =      3302; name = AIR4S.PAC
+    file[]: crc = 5df90470; size =     13482; name = AIRFX1.PAC
+    file[]: crc = 9bdcd30d; size =      5760; name = AIRFX1S.PAC
+    file[]: crc = 52c6aeb1; size =    220135; name = BOB.EXE
+    file[]: crc = 62c1aa47; size =      2794; name = GMAT.GOB
+    file[]: crc = d020430a; size =      2822; name = GOBS.GOB
+    file[]: crc = d99fac53; size =     26770; name = INTRO.PAC
+    file[]: crc = 9774c477; size =      1906; name = SFX.SFX
+    file[]: crc = f898b2fb; size =      9023; name = SHIPV1.PAC
+    file[]: crc = 3f585f63; size =      4302; name = SHIPV1S.PAC
+    file[]: crc = 48e71704; size =     19064; name = WTR2.PAC
+    file[]: crc = 3e4df6c2; size =      8491; name = WTR2S.PAC
+    file[]: crc = 2753ddd1; size =     11042; name = WTRFX1S.PAC
+    file[]: crc = 89b342e3; size =      2847; name = GATTACKS.CMP
+    file[]: crc = b48ae041; size =      6511; name = MAP.PAC
+    file[]: crc = 110dc7f1; size =     43609; name = MB.EXE
+    file[]: crc = 4098f23d; size =     15317; name = MBICONS.PAC
+    file[]: crc = 71092271; size =     12747; name = MBMAP.PAC
+    file[]: crc = c93606a8; size =       855; name = FLTS\BF109-1.FLT
+    file[]: crc = 4dd786e4; size =       855; name = FLTS\BF109-2.FLT
+    file[]: crc = a5d6ab71; size =       855; name = FLTS\BF109-3.FLT
+    file[]: crc = 1bd9ea24; size =       855; name = FLTS\BF109-4.FLT
+    file[]: crc = 64b5a190; size =       855; name = FLTS\BF109-5.FLT
+    file[]: crc = 07f140c3; size =       855; name = FLTS\BF109-6.FLT
+    file[]: crc = 7cb3f0c2; size =       855; name = FLTS\BF109-7.FLT
+    file[]: crc = 788883ab; size =       855; name = FLTS\BF109-8.FLT
+    file[]: crc = db6cdf80; size =       855; name = FLTS\BF110-1.FLT
+    file[]: crc = aa5d2a86; size =       855; name = FLTS\BF110-2.FLT
+    file[]: crc = 9aaa162e; size =       855; name = FLTS\BF110-3.FLT
+    file[]: crc = e9448dcd; size =       855; name = FLTS\BF110-4.FLT
+    file[]: crc = a75e8a30; size =       855; name = FLTS\BF110-5.FLT
+    file[]: crc = 4569ef25; size =       855; name = FLTS\BF110-6.FLT
+    file[]: crc = 05361676; size =       855; name = FLTS\BF110-7.FLT
+    file[]: crc = 7190d310; size =       855; name = FLTS\BF110-8.FLT
+    file[]: crc = 4ad9e4b3; size =     33157; name = FLTS\BTEXT.PAC
+    file[]: crc = ab512d05; size =      5401; name = FLTS\COMBAT.PAC
+    file[]: crc = 1d824265; size =       855; name = FLTS\DO17-1.FLT
+    file[]: crc = 3c8c62da; size =       855; name = FLTS\DO17-3.FLT
+    file[]: crc = ad319362; size =       855; name = FLTS\DO17-4.FLT
+    file[]: crc = f68e9bec; size =       855; name = FLTS\DO17-5.FLT
+    file[]: crc = 8c6fda73; size =       912; name = FLTS\FNAMES.PAC
+    file[]: crc = 0bfe0018; size =       855; name = FLTS\HE111-1A.FLT
+    file[]: crc = 61760558; size =       855; name = FLTS\HE111-2.FLT
+    file[]: crc = d5d431f0; size =       855; name = FLTS\HE111-3.FLT
+    file[]: crc = 5d99a510; size =       855; name = FLTS\HE111-4.FLT
+    file[]: crc = b3ff9bca; size =       855; name = FLTS\HURR-1.FLT
+    file[]: crc = 932d712f; size =       855; name = FLTS\HURR-2.FLT
+    file[]: crc = ce1e1a0a; size =       855; name = FLTS\HURR-3.FLT
+    file[]: crc = 04869bba; size =       855; name = FLTS\HURR-4.FLT
+    file[]: crc = 26274a80; size =       855; name = FLTS\HURR-5.FLT
+    file[]: crc = 0edf006a; size =       855; name = FLTS\HURR-6.FLT
+    file[]: crc = 164c12f3; size =       855; name = FLTS\HURR-7.FLT
+    file[]: crc = dd209138; size =       855; name = FLTS\HURR-8.FLT
+    file[]: crc = f760fa40; size =       855; name = FLTS\JU88-1.FLT
+    file[]: crc = 4129bd19; size =       855; name = FLTS\JU88-2.FLT
+    file[]: crc = 43023930; size =       855; name = FLTS\JU88-3A.FLT
+    file[]: crc = d078bd96; size =       855; name = FLTS\JU88-B2.FLT
+    file[]: crc = 94d09eec; size =       855; name = FLTS\SPIT-1.FLT
+    file[]: crc = 99789797; size =       855; name = FLTS\SPIT-2.FLT
+    file[]: crc = a1ca32be; size =       855; name = FLTS\SPIT-3.FLT
+    file[]: crc = 2c491864; size =       855; name = FLTS\SPIT-4.FLT
+    file[]: crc = 7e72fb6d; size =       855; name = FLTS\SPIT-5.FLT
+    file[]: crc = b4f1b29d; size =       855; name = FLTS\SPIT-6.FLT
+    file[]: crc = 2cdf7b10; size =       855; name = FLTS\SPIT-7.FLT
+    file[]: crc = f5f19863; size =       855; name = FLTS\SPIT-8.FLT
+    file[]: crc = d4ed685e; size =       855; name = FLTS\STUKA-1.FLT
+    file[]: crc = ef0061d1; size =       855; name = FLTS\STUKA-2.FLT
+    file[]: crc = b01e0175; size =       855; name = FLTS\STUKA-3.FLT
+    file[]: crc = 1c106fd9; size =       855; name = FLTS\STUKA-4.FLT
+    file[]: crc = 59512493; size =       855; name = FLTS\STUKA-5.FLT
+    file[]: crc = 89361fe0; size =       855; name = FLTS\STUKA-6.FLT
+    file[]: crc = 2b48bd4a; size =       855; name = FLTS\STUKA-7.FLT
+    file[]: crc = 3e11600f; size =       855; name = FLTS\STUKA-8.FLT
+    file[]: crc = 41bf7e67; size =       855; name = FLTS\TBF1091.FLT
+    file[]: crc = e9a81b1e; size =       855; name = FLTS\TBF1092.FLT
+    file[]: crc = a9a21953; size =       855; name = FLTS\TBF1093.FLT
+    file[]: crc = e0692de7; size =       855; name = FLTS\TBF1094.FLT
+    file[]: crc = b277eee3; size =       855; name = FLTS\TBF1101.FLT
+    file[]: crc = 73dce3f5; size =       855; name = FLTS\TBF1102.FLT
+    file[]: crc = 22a7ee68; size =       855; name = FLTS\TBF1103.FLT
+    file[]: crc = efb83516; size =       855; name = FLTS\TBF1104.FLT
+    file[]: crc = 7551b5c1; size =       855; name = FLTS\TDO171.FLT
+    file[]: crc = 092b3b8a; size =       855; name = FLTS\TDO172.FLT
+    file[]: crc = 52585691; size =       855; name = FLTS\TDO173.FLT
+    file[]: crc = ec64ef12; size =       855; name = FLTS\TDO174.FLT
+    file[]: crc = 31c9cee1; size =       855; name = FLTS\THE1111.FLT
+    file[]: crc = 7c0d9493; size =       855; name = FLTS\THE1112.FLT
+    file[]: crc = ce8da3a0; size =       855; name = FLTS\THE1113.FLT
+    file[]: crc = f64d60c1; size =       855; name = FLTS\THE1114.FLT
+    file[]: crc = a0f850a2; size =       855; name = FLTS\THURR1.FLT
+    file[]: crc = fb0ab917; size =       855; name = FLTS\THURR2.FLT
+    file[]: crc = f962f1b0; size =       855; name = FLTS\THURR3.FLT
+    file[]: crc = d162ec91; size =       855; name = FLTS\THURR4.FLT
+    file[]: crc = e355b3f8; size =       855; name = FLTS\TJU881.FLT
+    file[]: crc = 5b98dcbb; size =       855; name = FLTS\TJU882.FLT
+    file[]: crc = 37adc0ae; size =       855; name = FLTS\TJU883.FLT
+    file[]: crc = e2766a18; size =       855; name = FLTS\TJU884.FLT
+    file[]: crc = 405eb6ff; size =      3359; name = FLTS\TRAIN.PAC
+    file[]: crc = d4dc4153; size =       855; name = FLTS\TSPIT1.FLT
+    file[]: crc = c6d14580; size =       855; name = FLTS\TSPIT2.FLT
+    file[]: crc = 20bed76c; size =       855; name = FLTS\TSPIT3.FLT
+    file[]: crc = 7c4503ee; size =       855; name = FLTS\TSPIT4.FLT
+    file[]: crc = 41a81a69; size =       855; name = FLTS\TSTUK1.FLT
+    file[]: crc = 02c1dd89; size =       855; name = FLTS\TSTUK2.FLT
+    file[]: crc = 26ae1cb0; size =       855; name = FLTS\TSTUK3.FLT
+    file[]: crc = 091890c7; size =       855; name = FLTS\TSTUK4.FLT
+    file[]: crc = 4f13700f; size =     12328; name = FLTS\TTEXT.PAC
+    file[]: crc = 035459f0; size =     37560; name = SCREENS\BCRASH.PAC
+    file[]: crc = 1b756a84; size =      4550; name = SCREENS\BRIEF.PAC
+    file[]: crc = c8dfc4ad; size =     11252; name = SCREENS\BRIEFMAP.PAC
+    file[]: crc = 841b769a; size =      8946; name = SCREENS\CAMPICON.PAC
+    file[]: crc = 4edc65c1; size =     11983; name = SCREENS\CAMPMAP.PAC
+    file[]: crc = f5f26eb6; size =      1411; name = SCREENS\CMPICONS.PAC
+    file[]: crc = 7bb08ae5; size =      6076; name = SCREENS\END.PAC
+    file[]: crc = b28aa855; size =     38044; name = SCREENS\GCRASH.PAC
+    file[]: crc = e0edfdf5; size =      4191; name = SCREENS\ICONS.PAC
+    file[]: crc = 93a63c0c; size =      6516; name = SCREENS\MAP.PAC
+    file[]: crc = c1a76b07; size =     12061; name = SCREENS\MENU.PAC
+    file[]: crc = dfac40e0; size =     11139; name = SCREENS\REC.PAC
+    file[]: crc = 02986143; size =      1411; name = SCREENS\RECORDS.PAC
+    file[]: crc = 3ca7000b; size =     14259; name = SCREENS\REW.PAC
+    file[]: crc = b69619c9; size =      4229; name = SCREENS\ROSTER.PAC
+    file[]: crc = ca586b06; size =      1060; name = SCREENS\SCICONS.PAC
+    file[]: crc = 8c9e1655; size =      7264; name = PI\AIR4.PAC
+    file[]: crc = 228c3e8f; size =      3302; name = PI\AIR4S.PAC
+    file[]: crc = 5df90470; size =     13482; name = PI\AIRFX1.PAC
+    file[]: crc = 9bdcd30d; size =      5760; name = PI\AIRFX1S.PAC
+    file[]: crc = e949303a; size =     21715; name = PI\DO17.PAC
+    file[]: crc = c3944ebc; size =      9962; name = PI\DO17S.PAC
+    file[]: crc = c3d903fd; size =     21106; name = PI\HE111D.PAC
+    file[]: crc = b0f1c01b; size =      9650; name = PI\HE111DS.PAC
+    file[]: crc = f742ee83; size =     15840; name = PI\HURR2.PAC
+    file[]: crc = 3f5e3802; size =      7408; name = PI\HURR2S.PAC
+    file[]: crc = 86a0f5a4; size =     21927; name = PI\JU88A1.PAC
+    file[]: crc = 54d04060; size =      9930; name = PI\JU88A1S.PAC
+    file[]: crc = 964377f6; size =     19652; name = PI\ME109C.PAC
+    file[]: crc = 0db9239b; size =      8854; name = PI\ME109CS.PAC
+    file[]: crc = 0e1cd45a; size =     16951; name = PI\ME110A.PAC
+    file[]: crc = 62e45103; size =      7739; name = PI\ME110AS.PAC
+    file[]: crc = f898b2fb; size =      9023; name = PI\SHIPV1.PAC
+    file[]: crc = 3f585f63; size =      4302; name = PI\SHIPV1S.PAC
+    file[]: crc = 76e3daad; size =     19858; name = PI\SPIT4.PAC
+    file[]: crc = 25419be4; size =      9294; name = PI\SPIT4S.PAC
+    file[]: crc = d67dc103; size =     20147; name = PI\STUKA3.PAC
+    file[]: crc = d983efd4; size =      8780; name = PI\STUKA3S.PAC
+    file[]: crc = 48e71704; size =     19064; name = PI\WTR2.PAC
+    file[]: crc = 3e4df6c2; size =      8491; name = PI\WTR2S.PAC
+    file[]: crc = 2753ddd1; size =     11042; name = PI\WTRFX1S.PAC
+    file[]: crc = 1d60fe71; size =     10243; name = SCREENS\111GUND.PAC
+    file[]: crc = 683bcf86; size =     11897; name = SCREENS\111GUNN.PAC
+    file[]: crc = b9fd0544; size =     11955; name = SCREENS\111GUNV.PAC
+    file[]: crc = 0892e7ed; size =     15969; name = SCREENS\110DASH.PAC
+    file[]: crc = 17eebf33; size =      8856; name = SCREENS\110PARTS.PAC
+    file[]: crc = 8a25e8da; size =      9213; name = SCREENS\110WINGL.PAC
+    file[]: crc = bb2fd0f9; size =      9191; name = SCREENS\110WINGR.PAC
+    file[]: crc = 0d9bd2a6; size =     11722; name = SCREENS\111GUNS.PAC
+    file[]: crc = 580ff4f1; size =     12724; name = SCREENS\BBPARTS.PAC
+    file[]: crc = 28134ef8; size =     13128; name = SCREENS\BFDASH.PAC
+    file[]: crc = 99569d8a; size =      4775; name = SCREENS\BFLWING.PAC
+    file[]: crc = 7122e709; size =      8459; name = SCREENS\BFPARTS.PAC
+    file[]: crc = d30098ff; size =      4792; name = SCREENS\BFRWING.PAC
+    file[]: crc = 7fa6f74e; size =     14535; name = SCREENS\BOMBBAY.PAC
+    file[]: crc = 35b05781; size =     14694; name = SCREENS\BOMBDASH.PAC
+    file[]: crc = a73e3346; size =     13711; name = SCREENS\GFDASH.PAC
+    file[]: crc = 6556e3a3; size =      8920; name = SCREENS\GFPARTS.PAC
+    file[]: crc = f209bd8e; size =      4988; name = SCREENS\GFWINGL.PAC
+    file[]: crc = fa98437b; size =      4988; name = SCREENS\GFWINGR.PAC
+    file[]: crc = 2b6a62dd; size =     10172; name = SCREENS\INFMAP.PAC
+    file[]: crc = 2fb938a6; size =     17212; name = SCREENS\J87DASH.PAC
+    file[]: crc = 4b4f3b26; size =     10135; name = SCREENS\J87PARTS.PAC
+    file[]: crc = e8647c3e; size =      5732; name = SCREENS\J87WINGL.PAC
+    file[]: crc = 53c056f5; size =      4607; name = SCREENS\J87WINGR.PAC
+    file[]: crc = af9b5541; size =      7665; name = SCREENS\MIRROR.PAC
+    file[]: crc = cc63c763; size =      9000; name = SCREENS\MOVIE.PAC
+    file[]: crc = f393df76; size =       522; name = SCREENS\PANDIGS.PAC
+    file[]: crc = be6d2a99; size =       832; name = SCREENS\PLATES.PAC
+    file[]: crc = f45d1c44; size =     11720; name = SCREENS\REARGUN.PAC
+    file[]: crc = 5b2bc389; size =      8250; name = SCREENS\REVUE.PAC
+end
+
+//
+// English v1.1 (1990-07-24)
+//
+game[pc-1.1-900724-en]:
+    name = English v1.1 (1990-07-24)
+    imports = pc-1.0-en
+    file[]: crc = 37867878; size =    220249; name = BOB.EXE
+end
+
+//
+// English v1.1 (1993-08-26)
+//
+game[pc-1.1-930826-en]:
+    name = English v1.1 (1993-08-26)
+    imports = pc-1.1-900724-en
+    file[]: crc = d816a79a; size =    220059; name = BOB.EXE
+end
+
+//
+// Their Finest Missons Expansion
+//
+addon[missions]:
+    name = Their Finest Missions
+    anchorfile = BOUNCE!.FLT
+    upgradeids = [[[,
+        pc-1.0-en
+        pc-1.1-900724-en
+        pc-1.1-930826-en
+    ]]]
+    file[]: crc = bff9e538; size =       855; name = 123PUNCH.FLT
+    file[]: crc = 087ba251; size =       855; name = AUDACITY.FLT
+    file[]: crc = 63f4174a; size =        58; name = BIGBOB.BAK
+    file[]: crc = 63f4174a; size =        58; name = BIGBOB.RAF
+    file[]: crc = f9f3fa2b; size =       855; name = BOUNCE!.FLT
+    file[]: crc = d94e49c4; size =       855; name = CLEANUP.FLT
+    file[]: crc = 497b7cc6; size =       855; name = DAVYJONZ.FLT
+    file[]: crc = 1598d84c; size =       855; name = DODOBIRD.FLT
+    file[]: crc = 637b0f57; size =       855; name = DODODOWN.FLT
+    file[]: crc = 635cb8b1; size =       855; name = ESPIONAJ.FLT
+    file[]: crc = df18538c; size =        58; name = FRANZ.110
+    file[]: crc = df18538c; size =        58; name = FRANZ.BAK
+    file[]: crc = 49a19414; size =       855; name = GOODHVNZ.FLT
+    file[]: crc = 338df445; size =        58; name = HANS.109
+    file[]: crc = 338df445; size =        58; name = HANS.BAK
+    file[]: crc = dbe10249; size =       855; name = HEVYRAIN.FLT
+    file[]: crc = f92f4af3; size =       855; name = HURRI-UP.FLT
+    file[]: crc = 0693399e; size =       855; name = JIM2.FLT
+    file[]: crc = 0dff2f7c; size =       855; name = LORDHAHA.FLT
+    file[]: crc = fd707916; size =       855; name = NITERAID.FLT
+    file[]: crc = 3e514593; size =       855; name = PANIC!.FLT
+    file[]: crc = da2a0ec1; size =       855; name = SNEAKERS.FLT
+    file[]: crc = b0e29a6f; size =       855; name = SPOILER.FLT
+    file[]: crc = 6b2c1ebd; size =        58; name = STUKAMAN.BAK
+    file[]: crc = a1c8b10a; size =       855; name = STUKAMAN.FLT
+    file[]: crc = 6b2c1ebd; size =        58; name = STUKAMAN.J87
+    file[]: crc = a4675b4e; size =       855; name = SUICIDE.FLT
+    file[]: crc = a3a9d5cb; size =       855; name = SWEEP1.FLT
+    file[]: crc = f4709848; size =       855; name = TOUGH2.FLT
+    file[]: crc = 050380db; size =       855; name = UCANDOIT.FLT
+    file[]: crc = d6c58de4; size =       855; name = WHAM-BAM.FLT
+    file[]: crc = c8714e48; size =        58; name = WHAMMER.BAK
+    file[]: crc = c8714e48; size =        58; name = WHAMMER.BMB
+end
+
+//
+// Non-interactive demo (on same disk as SWOTL demo)
+//
+// Sources:
+//   Archive.org: Demo Sampler: Fight for Victory, https://archive.org/details/003419-DemoSamplerFightForVictory
+//
+demo[pc-en-demo]:
+    name = English Non-Interactive Demo
+    anchorfile = DEMO.EXE
+    launch = $(rootpath)\DEMO.EXE
+    file[]: crc = 81dcca69; size =     97635; name = DEMO.EXE
+    file[]:                                   name = READ.ME; optional = true
+    file[]:                                   name = README.BAT; optional = true
+    file[]: crc = 9774c477; size =      1906; name = SFX.SFX
+    file[]: crc = 8deb528a; size =      1463; name = ADLIBSFX
+    file[]: crc = 8c9e1655; size =      7264; name = AIR4.PAC
+    file[]: crc = 228c3e8f; size =      3302; name = AIR4S.PAC
+    file[]: crc = 5df90470; size =     13482; name = AIRFX1.PAC
+    file[]: crc = 9bdcd30d; size =      5760; name = AIRFX1S.PAC
+    file[]: crc = d99fac53; size =     26770; name = INTRO.PAC
+    file[]: crc = f898b2fb; size =      9023; name = SHIPV1.PAC
+    file[]: crc = 3f585f63; size =      4302; name = SHIPV1S.PAC
+    file[]: crc = 48e71704; size =     19064; name = WTR2.PAC
+    file[]: crc = 3e4df6c2; size =      8491; name = WTR2S.PAC
+    file[]: crc = 2753ddd1; size =     11042; name = WTRFX1S.PAC
+    file[]: crc = 62c1aa47; size =      2794; name = GMAT.GOB
+    file[]: crc = d020430a; size =      2822; name = GOBS.GOB
+    file[]: crc = b8f7fd5c; size =     20399; name = BF109B.RPY
+    file[]: crc = a34528f4; size =     20399; name = JU885.RPY
+    file[]: crc = 2f50684e; size =     20399; name = SPIT3.RPY
+    file[]: crc = f0bb8ce1; size =     20399; name = STUKA4.RPY
+    file[]: crc = c3d903fd; size =     21106; name = PI\HE111D.PAC
+    file[]: crc = b0f1c01b; size =      9650; name = PI\HE111DS.PAC
+    file[]: crc = 964377f6; size =     19652; name = PI\ME109C.PAC
+    file[]: crc = 0db9239b; size =      8854; name = PI\ME109CS.PAC
+    file[]: crc = 76e3daad; size =     19858; name = PI\SPIT4.PAC
+    file[]: crc = 25419be4; size =      9294; name = PI\SPIT4S.PAC
+    file[]: crc = d67dc103; size =     20147; name = PI\STUKA3.PAC
+    file[]: crc = d983efd4; size =      8780; name = PI\STUKA3S.PAC
+    file[]: crc = 580ff4f1; size =     12724; name = SCREENS\BBPARTS.PAC
+    file[]: crc = 28134ef8; size =     13128; name = SCREENS\BFDASH.PAC
+    file[]: crc = 7122e709; size =      8459; name = SCREENS\BFPARTS.PAC
+    file[]: crc = 7fa6f74e; size =     14535; name = SCREENS\BOMBBAY.PAC
+    file[]: crc = 35b05781; size =     14694; name = SCREENS\BOMBDASH.PAC
+    file[]: crc = c3d2a3e8; size =     14856; name = SCREENS\DEMO.PAC
+    file[]: crc = a73e3346; size =     13711; name = SCREENS\GFDASH.PAC
+    file[]: crc = 6556e3a3; size =      8920; name = SCREENS\GFPARTS.PAC
+    file[]: crc = 2fb938a6; size =     17212; name = SCREENS\J87DASH.PAC
+    file[]: crc = 4b4f3b26; size =     10135; name = SCREENS\J87PARTS.PAC
+    file[]: crc = f393df76; size =       522; name = SCREENS\PANDIGS.PAC
+    file[]: crc = be6d2a99; size =       832; name = SCREENS\PLATES.PAC
+    file[]: crc = f45d1c44; size =     11720; name = SCREENS\REARGUN.PAC
+end
+
+end

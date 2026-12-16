@@ -1,0 +1,2357 @@
+//
+// Star Wars: Pit Droids
+//
+desc[lll-pitdroids]:
+
+name = Star Wars: Pit Droids
+icon = lll-pitdroids.png
+machine = pc
+osenv = windows
+rootpath = C:\Program Files\Lucas Learning\Star Wars Pit Droids
+EXENAME = Pit Droids
+launch = "$(rootpath)\$(EXENAME).exe"
+filter = lucaslearning, kids, starwars, puzzle
+
+//
+// filesystem
+//
+mount[]: vpath = C:\;                                 srcpath = $(ifsdeltapath); writable = true
+mount[]: vpath = $(rootpath);                         srcpath = $(ifsinstallpath)
+mount[]: vpath = D:\Lucas Learning Folder\Pit Droids; srcpath = $(ifsinstallpath)
+
+//
+// registry
+//
+REGNAME = Star Wars Pit Droids
+REGISTRY = [[[$(CRLF)
+    REGEDIT4
+    [HKEY_LOCAL_MACHINE\Software\Lucas Learning\$(REGNAME)\1.0]
+    "InstallPath"="$$(rootpath)"
+    "SourcePath"="D:\\Lucas Learning Folder\\Pit Droids\\"
+]]]
+
+//
+// initialization script
+//
+script[init]:
+    code = [[[$(CRLF)
+        // import registry
+        winregistry_import_raw("$$(REGISTRY)");
+
+        // set CD volume value
+        drive_set_label("D", "Pit Droids CD");
+    ]]]
+end
+
+//
+// English
+//
+game[pc-1.0-en]:
+    name = English
+    anchorfile = Pit Droids.exe
+    file[]: crc = f88bc60e; size =       105; name = DATA.TAG
+    file[]: crc = c337c840; size =      6472; name = data1.cab
+    file[]: crc = ba7ee667; size =      4557; name = lang.dat
+    file[]: crc = 60a9e08c; size =       334; name = layout.bin
+    file[]: crc = f9edc7a9; size =       417; name = os.dat
+    file[]: crc = 8eff5852; size =    761901; name = Pit Droids.exe
+    file[]:                                   name = QTTestDLL.dll; optional = true
+    file[]:                                   name = Readme.txt
+    file[]: crc = 044eaf3f; size =     93654; name = smallbox.bmp
+    file[]: crc = 1ff8d1c4; size = 115683577; name = Data\Library.dat
+    file[]: crc = 72a95465; size =  13627467; name = Data\Locale.dat
+    file[]: crc = 409a4a4f; size = 149008384; name = Data\Rasters.dat
+    file[]: crc = c7dd1d7f; size =  28777565; name = Data\FDat\Ina
+    file[]: crc = 00287500; size =  18780965; name = Data\FDat\Inb
+    file[]: crc = 1bb9438b; size =  25706769; name = Data\FDat\Inc
+    file[]: crc = 2aee27ca; size =   2515309; name = Data\FDat\Loa
+    file[]: crc = e29dcfb0; size =   2515309; name = Data\FDat\Lob
+    file[]: crc = 7f8065e2; size =   5144309; name = Data\FDat\Loc
+    file[]: crc = 4417d180; size =   6581106; name = Data\FDat\Oua
+    file[]: crc = 1aed25a4; size =   4918273; name = Data\FDat\Oub
+    file[]: crc = 7c668850; size =   5344338; name = Data\FDat\Ouc
+    file[]: crc = 2cc9cf2d; size =   5990426; name = Data\FDat\Sc01a
+    file[]: crc = 46650845; size =   3183677; name = Data\FDat\Sc01b
+    file[]: crc = 7c9abb95; size =   4925864; name = Data\FDat\Sc01c
+    file[]: crc = 4b6d93a8; size =   9576030; name = Data\FDat\Sc02a
+    file[]: crc = 409292ea; size =   3660525; name = Data\FDat\Sc02b
+    file[]: crc = 5964c149; size =   5869775; name = Data\FDat\Sc02c
+    file[]: crc = d597861b; size =   3800405; name = Data\FDat\Sc03a
+    file[]: crc = b29dc822; size =   2081241; name = Data\FDat\Sc03b
+    file[]: crc = 6c884713; size =   2762681; name = Data\FDat\Sc03c
+    file[]: crc = bc7f4621; size =   4811332; name = Data\FDat\Sc04a
+    file[]: crc = 343bf3f3; size =   2318325; name = Data\FDat\Sc04b
+    file[]: crc = a3318f54; size =   3524835; name = Data\FDat\Sc04c
+    file[]: crc = 33b92c8e; size =   8500963; name = Data\FDat\Sc05a
+    file[]: crc = f8d7523b; size =   3938587; name = Data\FDat\Sc05b
+    file[]: crc = 4eb13f31; size =   6176415; name = Data\FDat\Sc05c
+    file[]: crc = 9dd99990; size =  11032134; name = Data\FDat\Sc06a
+    file[]: crc = 5d53dea1; size =   5687805; name = Data\FDat\Sc06b
+    file[]: crc = 334d219a; size =   7955880; name = Data\FDat\Sc06c
+    file[]: crc = 2531604d; size =   8943858; name = Data\FDat\Sc07a
+    file[]: crc = 488fa72f; size =   4185033; name = Data\FDat\Sc07b
+    file[]: crc = 8759e4d1; size =   6365404; name = Data\FDat\Sc07c
+    file[]: crc = 39b6d621; size =   6841607; name = Data\FDat\TC
+    file[]: crc = 4d5a6448; size =      2004; name = My Puzzles\Ed's Puzzle
+    file[]: crc = a6d569ca; size =      1284; name = My Puzzles\FindTheKeys
+    file[]: crc = 9896babc; size =      3719; name = My Puzzles\Jabba
+    file[]: crc = f34b68c1; size =       955; name = My Puzzles\Jam
+    file[]: crc = e22ae08a; size =      4330; name = My Puzzles\Maul
+    file[]: crc = bc4c1198; size =      1752; name = My Puzzles\MysteryPuzzle1
+    file[]: crc = 45b9b5c3; size =      2105; name = My Puzzles\MysteryPuzzle2
+    file[]: crc = 506994fe; size =      1100; name = My Puzzles\MysteryPuzzle3
+    file[]: crc = 4248bacd; size =      1272; name = My Puzzles\MysteryPuzzle4
+    file[]: crc = 11b29de3; size =      2790; name = My Puzzles\MysteryPuzzle5
+    file[]: crc = 2fb8699d; size =     10059; name = My Puzzles\NoWayOut
+    file[]: crc = 5140f1ef; size =      2454; name = My Puzzles\RoundAndRound
+    file[]: crc = 2530bf0b; size =      4979; name = My Puzzles\Spiral
+    file[]: crc = b35d69df; size =      3495; name = My Puzzles\Steve's Puzzle
+    file[]: crc = a5a5ee27; size =      2125; name = My Puzzles\Yumi's Puzzle
+    file[]: crc = 72ec15f2; size =       510; name = Puzzles\1-Transport Ship\BasicMaze_A1
+    file[]: crc = 510d99f9; size =       288; name = Puzzles\1-Transport Ship\BasicMaze_A2
+    file[]: crc = 0a2422e9; size =       318; name = Puzzles\1-Transport Ship\BasicMaze_A3
+    file[]: crc = 8809f2e4; size =       198; name = Puzzles\1-Transport Ship\BasicMaze_A4
+    file[]: crc = 05836b64; size =       288; name = Puzzles\1-Transport Ship\BasicMaze_A5
+    file[]: crc = 4aa13767; size =       381; name = Puzzles\1-Transport Ship\BasicMaze_B1
+    file[]: crc = 336b7a0c; size =       441; name = Puzzles\1-Transport Ship\BasicMaze_B2
+    file[]: crc = 912e57d7; size =       351; name = Puzzles\1-Transport Ship\BasicMaze_B3
+    file[]: crc = d8ec13f2; size =       465; name = Puzzles\1-Transport Ship\BasicMaze_B4
+    file[]: crc = e467eb2a; size =       555; name = Puzzles\1-Transport Ship\BasicMaze_C1
+    file[]: crc = ccc8dd19; size =       585; name = Puzzles\1-Transport Ship\BasicMaze_C2
+    file[]: crc = b97e2af6; size =       555; name = Puzzles\1-Transport Ship\BasicMaze_C3
+    file[]: crc = 5a3a3835; size =      2034; name = Puzzles\1-Transport Ship\BasicMaze_D1
+    file[]: crc = d3733a52; size =      2094; name = Puzzles\1-Transport Ship\BasicMaze_D2
+    file[]: crc = 043bc50d; size =      3375; name = Puzzles\1-Transport Ship\BasicMaze_E1
+    file[]: crc = ac717f9b; size =      4008; name = Puzzles\1-Transport Ship\BasicMaze_E2
+    file[]: crc = 5b24beb6; size =      1058; name = Puzzles\1-Transport Ship\BasicNumbersA_A1
+    file[]: crc = fce0bfac; size =       401; name = Puzzles\1-Transport Ship\BasicNumbersA_A2
+    file[]: crc = 2a701076; size =      1995; name = Puzzles\1-Transport Ship\BasicNumbersA_B1
+    file[]: crc = bb0fd378; size =      1327; name = Puzzles\1-Transport Ship\BasicNumbersA_B2
+    file[]: crc = 0c502723; size =      1005; name = Puzzles\1-Transport Ship\BasicNumbersA_B3
+    file[]: crc = 9a4599fa; size =      1208; name = Puzzles\1-Transport Ship\BasicNumbersA_C1
+    file[]: crc = 23125077; size =      1550; name = Puzzles\1-Transport Ship\BasicNumbersA_C2
+    file[]: crc = e8dfacf3; size =      1547; name = Puzzles\1-Transport Ship\BasicNumbersA_C3
+    file[]: crc = 27825bd8; size =      1831; name = Puzzles\1-Transport Ship\BasicNumbersA_D1
+    file[]: crc = 3f6e3bb0; size =      2003; name = Puzzles\1-Transport Ship\BasicNumbersA_D2
+    file[]: crc = f782717e; size =      2015; name = Puzzles\1-Transport Ship\BasicNumbersA_D3
+    file[]: crc = dd7c0ab2; size =      1729; name = Puzzles\1-Transport Ship\BasicNumbersA_E1
+    file[]: crc = c05c6d56; size =      2145; name = Puzzles\1-Transport Ship\BasicNumbersA_E2
+    file[]: crc = a5a71919; size =      3051; name = Puzzles\1-Transport Ship\BasicNumbersA_E3
+    file[]: crc = 063c5827; size =       703; name = Puzzles\1-Transport Ship\TravelingS_A1
+    file[]: crc = de84093b; size =       728; name = Puzzles\1-Transport Ship\TravelingS_A2
+    file[]: crc = b7301ff1; size =       545; name = Puzzles\1-Transport Ship\TravelingS_A3
+    file[]: crc = b840fe79; size =      1721; name = Puzzles\1-Transport Ship\TravelingS_B1
+    file[]: crc = 62b0f5ea; size =      1148; name = Puzzles\1-Transport Ship\TravelingS_B2
+    file[]: crc = ea434dc8; size =       818; name = Puzzles\1-Transport Ship\TravelingS_B3
+    file[]: crc = 8037afa0; size =      3282; name = Puzzles\1-Transport Ship\TravelingS_C1
+    file[]: crc = 0afbd5b4; size =      1562; name = Puzzles\1-Transport Ship\TravelingS_C2
+    file[]: crc = 61e382cf; size =      2731; name = Puzzles\1-Transport Ship\TravelingS_C3
+    file[]: crc = 3e8b3c47; size =      2765; name = Puzzles\1-Transport Ship\TravelingS_D1
+    file[]: crc = 3099cce6; size =      2863; name = Puzzles\1-Transport Ship\TravelingS_D2
+    file[]: crc = 3e7f66d8; size =      2708; name = Puzzles\1-Transport Ship\TravelingS_D3
+    file[]: crc = 7e001143; size =      2947; name = Puzzles\1-Transport Ship\TravelingS_E1
+    file[]: crc = 452adf8f; size =      8488; name = Puzzles\1-Transport Ship\TravelingS_E2
+    file[]: crc = 11eb5002; size =      3673; name = Puzzles\1-Transport Ship\TravelingS_E3
+    file[]: crc = bd72a7bd; size =       846; name = Puzzles\1-Transport Ship\TravLimit_A1
+    file[]: crc = fbf55d8e; size =       912; name = Puzzles\1-Transport Ship\TravLimit_A2
+    file[]: crc = 82dbf799; size =      1069; name = Puzzles\1-Transport Ship\TravLimit_B1
+    file[]: crc = 97f3cb9d; size =      1001; name = Puzzles\1-Transport Ship\TravLimit_B2
+    file[]: crc = 3f60e8d1; size =      1129; name = Puzzles\1-Transport Ship\TravLimit_B3
+    file[]: crc = bac396c2; size =      3569; name = Puzzles\1-Transport Ship\TravLimit_C1
+    file[]: crc = 69dc9110; size =      2972; name = Puzzles\1-Transport Ship\TravLimit_C2
+    file[]: crc = 364d95a1; size =      2663; name = Puzzles\1-Transport Ship\TravLimit_C3
+    file[]: crc = c19b2097; size =      6383; name = Puzzles\1-Transport Ship\TravLimit_D1
+    file[]: crc = 72f6becc; size =      3311; name = Puzzles\1-Transport Ship\TravLimit_D2
+    file[]: crc = e12a1caa; size =      2777; name = Puzzles\1-Transport Ship\TravLimit_D3
+    file[]: crc = a8ad6438; size =      6662; name = Puzzles\1-Transport Ship\TravLimit_E1
+    file[]: crc = a40b8640; size =      2181; name = Puzzles\1-Transport Ship\TravLimit_E2
+    file[]: crc = 6eab4c90; size =      3773; name = Puzzles\1-Transport Ship\TravLimit_E3
+    file[]: crc = c3b9607d; size =      1783; name = Puzzles\2-Watto's Shop\RoutingA_A1
+    file[]: crc = 930d0115; size =      2197; name = Puzzles\2-Watto's Shop\RoutingA_A2
+    file[]: crc = 490f506a; size =      1877; name = Puzzles\2-Watto's Shop\RoutingA_A3
+    file[]: crc = aa25ca32; size =      2615; name = Puzzles\2-Watto's Shop\RoutingA_B1
+    file[]: crc = 985d3026; size =      2734; name = Puzzles\2-Watto's Shop\RoutingA_B2
+    file[]: crc = c9784fcb; size =      2086; name = Puzzles\2-Watto's Shop\RoutingA_B3
+    file[]: crc = fc50b904; size =      2713; name = Puzzles\2-Watto's Shop\RoutingA_C1
+    file[]: crc = e1523906; size =      2593; name = Puzzles\2-Watto's Shop\RoutingA_C2
+    file[]: crc = 337c36ff; size =      2743; name = Puzzles\2-Watto's Shop\RoutingA_C3
+    file[]: crc = bc0902a7; size =      3473; name = Puzzles\2-Watto's Shop\RoutingA_D1
+    file[]: crc = 0d8f35af; size =      2590; name = Puzzles\2-Watto's Shop\RoutingA_D2
+    file[]: crc = 82c4148e; size =      2758; name = Puzzles\2-Watto's Shop\RoutingA_D3
+    file[]: crc = 9097f6e7; size =      2906; name = Puzzles\2-Watto's Shop\RoutingA_E1
+    file[]: crc = 64f4afd3; size =      3086; name = Puzzles\2-Watto's Shop\RoutingA_E2
+    file[]: crc = d8b206d2; size =      3138; name = Puzzles\2-Watto's Shop\RoutingA_E3
+    file[]: crc = e4b1c396; size =       699; name = Puzzles\2-Watto's Shop\SimpleSort_A1
+    file[]: crc = 1ed5f749; size =       879; name = Puzzles\2-Watto's Shop\SimpleSort_A2
+    file[]: crc = 0200a55f; size =       699; name = Puzzles\2-Watto's Shop\SimpleSort_A3
+    file[]: crc = 2a0e6be4; size =       767; name = Puzzles\2-Watto's Shop\SimpleSort_B1
+    file[]: crc = a8fdf1fb; size =       737; name = Puzzles\2-Watto's Shop\SimpleSort_B2
+    file[]: crc = 513f74d1; size =      1156; name = Puzzles\2-Watto's Shop\SimpleSort_B3
+    file[]: crc = ff52e229; size =       707; name = Puzzles\2-Watto's Shop\SimpleSort_B4
+    file[]: crc = b155120d; size =       959; name = Puzzles\2-Watto's Shop\SimpleSort_C1
+    file[]: crc = 1d61dfae; size =       929; name = Puzzles\2-Watto's Shop\SimpleSort_C2
+    file[]: crc = bf555c33; size =      1694; name = Puzzles\2-Watto's Shop\SimpleSort_C3
+    file[]: crc = 202562d2; size =      1291; name = Puzzles\2-Watto's Shop\SimpleSort_D1
+    file[]: crc = d9695e1a; size =      1501; name = Puzzles\2-Watto's Shop\SimpleSort_D2
+    file[]: crc = 2c5bf64e; size =      1411; name = Puzzles\2-Watto's Shop\SimpleSort_D3
+    file[]: crc = 43710cd5; size =      2738; name = Puzzles\2-Watto's Shop\SimpleSort_E1
+    file[]: crc = 8442b268; size =      3230; name = Puzzles\2-Watto's Shop\SimpleSort_E2
+    file[]: crc = 040d2647; size =      2489; name = Puzzles\2-Watto's Shop\SimpleSort_E3
+    file[]: crc = 9330c0e3; size =      2251; name = Puzzles\2-Watto's Shop\TransMaze_A1
+    file[]: crc = 5224e63e; size =      1805; name = Puzzles\2-Watto's Shop\TransMaze_A2
+    file[]: crc = 5377b030; size =      2550; name = Puzzles\2-Watto's Shop\TransMaze_A3
+    file[]: crc = 9ba3f7cb; size =      2100; name = Puzzles\2-Watto's Shop\TransMaze_B1
+    file[]: crc = 55597234; size =      1946; name = Puzzles\2-Watto's Shop\TransMaze_B2
+    file[]: crc = 328cbe0d; size =      3742; name = Puzzles\2-Watto's Shop\TransMaze_B3
+    file[]: crc = 792696e4; size =      2475; name = Puzzles\2-Watto's Shop\TransMaze_C1
+    file[]: crc = 5cdc055b; size =      1966; name = Puzzles\2-Watto's Shop\TransMaze_C2
+    file[]: crc = e9cc29c3; size =      2828; name = Puzzles\2-Watto's Shop\TransMaze_C3
+    file[]: crc = c0a62c1f; size =      3485; name = Puzzles\2-Watto's Shop\TransMaze_D1
+    file[]: crc = 6cacd2e5; size =      3274; name = Puzzles\2-Watto's Shop\TransMaze_D2
+    file[]: crc = 16b59666; size =      3623; name = Puzzles\2-Watto's Shop\TransMaze_D3
+    file[]: crc = c24aa893; size =      9165; name = Puzzles\2-Watto's Shop\TransMaze_E1
+    file[]: crc = 18a38942; size =      5629; name = Puzzles\2-Watto's Shop\TransMaze_E2
+    file[]: crc = e6a2ca26; size =      3798; name = Puzzles\2-Watto's Shop\TransMaze_E3
+    file[]: crc = ef4955a3; size =      3792; name = Puzzles\3-Mos Espa\RoutingB_A1
+    file[]: crc = 8d33e2de; size =      2526; name = Puzzles\3-Mos Espa\RoutingB_A2
+    file[]: crc = ab57dcf5; size =      4037; name = Puzzles\3-Mos Espa\RoutingB_A3
+    file[]: crc = e4a70168; size =      5604; name = Puzzles\3-Mos Espa\RoutingB_B1
+    file[]: crc = 747dd21f; size =      2217; name = Puzzles\3-Mos Espa\RoutingB_B2
+    file[]: crc = 97e8d298; size =      3172; name = Puzzles\3-Mos Espa\RoutingB_B3
+    file[]: crc = 0b058b72; size =      4359; name = Puzzles\3-Mos Espa\RoutingB_C1
+    file[]: crc = 070b7765; size =      2259; name = Puzzles\3-Mos Espa\RoutingB_C2
+    file[]: crc = 783f51f3; size =      4424; name = Puzzles\3-Mos Espa\RoutingB_C3
+    file[]: crc = df825c07; size =      2633; name = Puzzles\3-Mos Espa\RoutingB_D1
+    file[]: crc = 2f5bd429; size =      3258; name = Puzzles\3-Mos Espa\RoutingB_D2
+    file[]: crc = e848869f; size =      5006; name = Puzzles\3-Mos Espa\RoutingB_D3
+    file[]: crc = 692c2e9e; size =      4744; name = Puzzles\3-Mos Espa\RoutingB_E1
+    file[]: crc = e188eb51; size =      4069; name = Puzzles\3-Mos Espa\RoutingB_E2
+    file[]: crc = b22de47d; size =      3225; name = Puzzles\3-Mos Espa\RoutingB_E3
+    file[]: crc = bd882217; size =      4191; name = Puzzles\3-Mos Espa\Threading_A1
+    file[]: crc = e2df5582; size =      3438; name = Puzzles\3-Mos Espa\Threading_A2
+    file[]: crc = 7bf77cf5; size =      3519; name = Puzzles\3-Mos Espa\Threading_A3
+    file[]: crc = a1e0b7c9; size =      4261; name = Puzzles\3-Mos Espa\Threading_B1
+    file[]: crc = 8d4efca4; size =      2877; name = Puzzles\3-Mos Espa\Threading_B2
+    file[]: crc = b29bbdd8; size =      3748; name = Puzzles\3-Mos Espa\Threading_B3
+    file[]: crc = 1c6007d4; size =      2749; name = Puzzles\3-Mos Espa\Threading_C1
+    file[]: crc = 43c31375; size =      2406; name = Puzzles\3-Mos Espa\Threading_C2
+    file[]: crc = 2dbbcdfa; size =      2170; name = Puzzles\3-Mos Espa\Threading_C3
+    file[]: crc = eb763968; size =      3829; name = Puzzles\3-Mos Espa\Threading_D1
+    file[]: crc = f437e264; size =      4429; name = Puzzles\3-Mos Espa\Threading_D2
+    file[]: crc = d0c3eb23; size =      4986; name = Puzzles\3-Mos Espa\Threading_D3
+    file[]: crc = 8ebf5a1e; size =      3847; name = Puzzles\3-Mos Espa\Threading_E1
+    file[]: crc = 38132f89; size =      4421; name = Puzzles\3-Mos Espa\Threading_E2
+    file[]: crc = a60e2702; size =      4962; name = Puzzles\3-Mos Espa\Threading_E3
+    file[]: crc = 63b6fa21; size =       372; name = Puzzles\3-Mos Espa\Timing_A1
+    file[]: crc = 5f9bb032; size =      1092; name = Puzzles\3-Mos Espa\Timing_A2
+    file[]: crc = 0c0db26d; size =      1692; name = Puzzles\3-Mos Espa\Timing_A3
+    file[]: crc = 514d3700; size =      1326; name = Puzzles\3-Mos Espa\Timing_B1
+    file[]: crc = 4244ffdd; size =      1623; name = Puzzles\3-Mos Espa\Timing_B2
+    file[]: crc = eab3a4cf; size =      2487; name = Puzzles\3-Mos Espa\Timing_B3
+    file[]: crc = abfae4f4; size =      2742; name = Puzzles\3-Mos Espa\Timing_C1
+    file[]: crc = 8fd1660d; size =      3543; name = Puzzles\3-Mos Espa\Timing_C2
+    file[]: crc = df681530; size =      1983; name = Puzzles\3-Mos Espa\Timing_C3
+    file[]: crc = c59016da; size =      4377; name = Puzzles\3-Mos Espa\Timing_D1
+    file[]: crc = 907f4649; size =      3670; name = Puzzles\3-Mos Espa\Timing_D2
+    file[]: crc = 98b26842; size =      3417; name = Puzzles\3-Mos Espa\Timing_D3
+    file[]: crc = a123c0a2; size =      8919; name = Puzzles\3-Mos Espa\Timing_E1
+    file[]: crc = 3535d9ed; size =      4583; name = Puzzles\3-Mos Espa\Timing_E2
+    file[]: crc = b5cfc235; size =       891; name = Puzzles\4-Hutt Flats\BasicNumbersB_A1
+    file[]: crc = d9fcd45a; size =       675; name = Puzzles\4-Hutt Flats\BasicNumbersB_A2
+    file[]: crc = 3ac05ed6; size =       894; name = Puzzles\4-Hutt Flats\BasicNumbersB_B1
+    file[]: crc = b7caf6b6; size =       928; name = Puzzles\4-Hutt Flats\BasicNumbersB_B2
+    file[]: crc = 463ba508; size =       631; name = Puzzles\4-Hutt Flats\BasicNumbersB_C1
+    file[]: crc = 2b91867c; size =       730; name = Puzzles\4-Hutt Flats\BasicNumbersB_C2
+    file[]: crc = f7788720; size =      1404; name = Puzzles\4-Hutt Flats\BasicNumbersB_D1
+    file[]: crc = 1cd562d0; size =      1522; name = Puzzles\4-Hutt Flats\BasicNumbersB_D2
+    file[]: crc = 9b844c90; size =      4518; name = Puzzles\4-Hutt Flats\BasicNumbersB_E1
+    file[]: crc = cc3e0fb7; size =      3622; name = Puzzles\4-Hutt Flats\BasicNumbersB_E2
+    file[]: crc = 58869821; size =      2178; name = Puzzles\4-Hutt Flats\Chasm_A1
+    file[]: crc = 2796830c; size =      4068; name = Puzzles\4-Hutt Flats\Chasm_A2
+    file[]: crc = 639d74c6; size =      3359; name = Puzzles\4-Hutt Flats\Chasm_B1
+    file[]: crc = 9288cc4a; size =      2721; name = Puzzles\4-Hutt Flats\Chasm_B2
+    file[]: crc = 7d39f44c; size =      1914; name = Puzzles\4-Hutt Flats\Chasm_C1
+    file[]: crc = 3aa55c7e; size =      2553; name = Puzzles\4-Hutt Flats\Chasm_C2
+    file[]: crc = d7f2aa6c; size =      3307; name = Puzzles\4-Hutt Flats\Chasm_D1
+    file[]: crc = e5c41110; size =      3329; name = Puzzles\4-Hutt Flats\Chasm_D2
+    file[]: crc = 20dd5fe7; size =      8585; name = Puzzles\4-Hutt Flats\Chasm_E1
+    file[]: crc = 659940d6; size =      8679; name = Puzzles\4-Hutt Flats\Chasm_E2
+    file[]: crc = ca911f7f; size =      2494; name = Puzzles\4-Hutt Flats\GetMeOut_A1
+    file[]: crc = 5c825e40; size =      1812; name = Puzzles\4-Hutt Flats\GetMeOut_A2
+    file[]: crc = 4b096a36; size =      1498; name = Puzzles\4-Hutt Flats\GetMeOut_B1
+    file[]: crc = 983a1845; size =      1138; name = Puzzles\4-Hutt Flats\GetMeOut_B2
+    file[]: crc = 8f193d4e; size =      2031; name = Puzzles\4-Hutt Flats\GetMeOut_C1
+    file[]: crc = eac5fc10; size =      4283; name = Puzzles\4-Hutt Flats\GetMeOut_C2
+    file[]: crc = 52159fa7; size =      4607; name = Puzzles\4-Hutt Flats\GetMeOut_D1
+    file[]: crc = 1a48a825; size =      2858; name = Puzzles\4-Hutt Flats\GetMeOut_D2
+    file[]: crc = 6839bd19; size =      8656; name = Puzzles\4-Hutt Flats\GetMeOut_D3
+    file[]: crc = 983ec707; size =      5354; name = Puzzles\4-Hutt Flats\GetMeOut_E1
+    file[]: crc = 83547912; size =      5168; name = Puzzles\4-Hutt Flats\GetMeOut_E2
+    file[]: crc = 8d917299; size =      8296; name = Puzzles\4-Hutt Flats\GetMeOut_E3
+    file[]: crc = 7db3df3a; size =      2135; name = Puzzles\5-Watto's Junkyard\2AttMaze_A1
+    file[]: crc = 4b737ed8; size =      2666; name = Puzzles\5-Watto's Junkyard\2AttMaze_A3
+    file[]: crc = e9770898; size =      3977; name = Puzzles\5-Watto's Junkyard\2AttMaze_B1
+    file[]: crc = eb0d7d73; size =      2618; name = Puzzles\5-Watto's Junkyard\2AttMaze_B3
+    file[]: crc = 1efb4f75; size =      3644; name = Puzzles\5-Watto's Junkyard\2AttMaze_C1
+    file[]: crc = d756856a; size =      4051; name = Puzzles\5-Watto's Junkyard\2AttMaze_C3
+    file[]: crc = 641e4a1d; size =      3304; name = Puzzles\5-Watto's Junkyard\2AttMaze_D1
+    file[]: crc = b68cec32; size =      4451; name = Puzzles\5-Watto's Junkyard\2AttMaze_D2
+    file[]: crc = 83cb1052; size =      3247; name = Puzzles\5-Watto's Junkyard\2AttMaze_D3
+    file[]: crc = ab8434ec; size =      3396; name = Puzzles\5-Watto's Junkyard\2AttMaze_E1
+    file[]: crc = 4a6af2d9; size =      4116; name = Puzzles\5-Watto's Junkyard\2AttMaze_E2
+    file[]: crc = cec0e387; size =      3258; name = Puzzles\5-Watto's Junkyard\2AttMaze_E3
+    file[]: crc = 82cf6fe0; size =       865; name = Puzzles\5-Watto's Junkyard\SortBy2_A1
+    file[]: crc = d0e520cc; size =       964; name = Puzzles\5-Watto's Junkyard\SortBy2_A2
+    file[]: crc = f22287fa; size =       800; name = Puzzles\5-Watto's Junkyard\SortBy2_B1
+    file[]: crc = 69b9e9f6; size =      1048; name = Puzzles\5-Watto's Junkyard\SortBy2_B2
+    file[]: crc = 28deb487; size =      1098; name = Puzzles\5-Watto's Junkyard\SortBy2_B3
+    file[]: crc = 704df038; size =       898; name = Puzzles\5-Watto's Junkyard\SortBy2_C1
+    file[]: crc = 30e52c70; size =       781; name = Puzzles\5-Watto's Junkyard\SortBy2_C2
+    file[]: crc = 1d5ffb01; size =       940; name = Puzzles\5-Watto's Junkyard\SortBy2_C3
+    file[]: crc = 58b78ca4; size =      2242; name = Puzzles\5-Watto's Junkyard\SortBy2_D1
+    file[]: crc = ca05b923; size =      1350; name = Puzzles\5-Watto's Junkyard\SortBy2_D2
+    file[]: crc = 4578e15f; size =      2302; name = Puzzles\5-Watto's Junkyard\SortBy2_D3
+    file[]: crc = aa9e308d; size =      1764; name = Puzzles\5-Watto's Junkyard\SortBy2_E1
+    file[]: crc = 2c961ab5; size =      1426; name = Puzzles\5-Watto's Junkyard\SortBy2_E2
+    file[]: crc = 09ec7825; size =      3374; name = Puzzles\5-Watto's Junkyard\SortBy2_E3
+    file[]: crc = 803d2586; size =       926; name = Puzzles\5-Watto's Junkyard\TransMaze2_A1
+    file[]: crc = 5a5bdf83; size =      1177; name = Puzzles\5-Watto's Junkyard\TransMaze2_A2
+    file[]: crc = 40ebe6b6; size =      2206; name = Puzzles\5-Watto's Junkyard\TransMaze2_B1
+    file[]: crc = 30c23c2d; size =      2371; name = Puzzles\5-Watto's Junkyard\TransMaze2_B2
+    file[]: crc = ca03afdb; size =      3518; name = Puzzles\5-Watto's Junkyard\TransMaze2_C1
+    file[]: crc = 7e73ad41; size =      3312; name = Puzzles\5-Watto's Junkyard\TransMaze2_C2
+    file[]: crc = 162c534a; size =      6313; name = Puzzles\5-Watto's Junkyard\TransMaze2_D1
+    file[]: crc = 992bb43c; size =      3406; name = Puzzles\5-Watto's Junkyard\TransMaze2_D2
+    file[]: crc = a41e3b1a; size =      3655; name = Puzzles\5-Watto's Junkyard\TransMaze2_E1
+    file[]: crc = fceafe98; size =      3701; name = Puzzles\5-Watto's Junkyard\TransMaze2_E2
+    file[]: crc = fd05ed82; size =      3140; name = Puzzles\6-Mos Espa Market\Chasm2_A1
+    file[]: crc = 736c1086; size =      3953; name = Puzzles\6-Mos Espa Market\Chasm2_A2
+    file[]: crc = c707d293; size =      6024; name = Puzzles\6-Mos Espa Market\Chasm2_B1
+    file[]: crc = 17347ada; size =      5189; name = Puzzles\6-Mos Espa Market\Chasm2_B2
+    file[]: crc = d2377b9a; size =      6397; name = Puzzles\6-Mos Espa Market\Chasm2_C1
+    file[]: crc = 8e5082e9; size =      6650; name = Puzzles\6-Mos Espa Market\Chasm2_C2
+    file[]: crc = 4410c61e; size =      6631; name = Puzzles\6-Mos Espa Market\Chasm2_D1
+    file[]: crc = 04df5e7c; size =      6660; name = Puzzles\6-Mos Espa Market\Chasm2_D2
+    file[]: crc = 6b4fbeb9; size =      8693; name = Puzzles\6-Mos Espa Market\Chasm2_E1
+    file[]: crc = fddde6e5; size =      6763; name = Puzzles\6-Mos Espa Market\Chasm2_E2
+    file[]: crc = 60042c75; size =      1280; name = Puzzles\6-Mos Espa Market\Ratiopatern_A1
+    file[]: crc = 94e8ed2a; size =      1360; name = Puzzles\6-Mos Espa Market\Ratiopatern_A2
+    file[]: crc = dc4b7442; size =      1837; name = Puzzles\6-Mos Espa Market\Ratiopatern_B1
+    file[]: crc = 6ad366ee; size =      1070; name = Puzzles\6-Mos Espa Market\Ratiopatern_B2
+    file[]: crc = 88fdf7fb; size =      1322; name = Puzzles\6-Mos Espa Market\Ratiopatern_C1
+    file[]: crc = df3fe044; size =      2248; name = Puzzles\6-Mos Espa Market\Ratiopatern_C2
+    file[]: crc = 376e4e61; size =      1297; name = Puzzles\6-Mos Espa Market\Ratiopatern_D1
+    file[]: crc = 0643e8a5; size =      2070; name = Puzzles\6-Mos Espa Market\Ratiopatern_D2
+    file[]: crc = c7d2026e; size =      2331; name = Puzzles\6-Mos Espa Market\Ratiopatern_E1
+    file[]: crc = c7c4b79e; size =     10436; name = Puzzles\6-Mos Espa Market\Ratiopatern_E2
+    file[]: crc = 14044e1d; size =      4219; name = Puzzles\6-Mos Espa Market\TravelingSB_A3
+    file[]: crc = 6306144f; size =      5007; name = Puzzles\6-Mos Espa Market\TravelingSB_A4
+    file[]: crc = c2c91629; size =      2121; name = Puzzles\6-Mos Espa Market\TravelingSB_B2
+    file[]: crc = c1dcb56b; size =      2516; name = Puzzles\6-Mos Espa Market\TravelingSB_B4
+    file[]: crc = 69dd0798; size =      5036; name = Puzzles\6-Mos Espa Market\TravelingSB_C1
+    file[]: crc = 0ee6fe37; size =      3459; name = Puzzles\6-Mos Espa Market\TravelingSB_C2
+    file[]: crc = 35adebee; size =      2642; name = Puzzles\6-Mos Espa Market\TravelingSB_D1
+    file[]: crc = 5941c636; size =      5102; name = Puzzles\6-Mos Espa Market\TravelingSB_D2
+    file[]: crc = e2a4fa52; size =      8240; name = Puzzles\6-Mos Espa Market\TravelingSB_E1
+    file[]: crc = 782c6fcf; size =      4386; name = Puzzles\6-Mos Espa Market\TravelingSB_E2
+    file[]: crc = 526071a6; size =      2174; name = Puzzles\7-Arena Hangar\3AttMaze_A1
+    file[]: crc = 31a41370; size =      2106; name = Puzzles\7-Arena Hangar\3AttMaze_A2
+    file[]: crc = fcb06807; size =      2333; name = Puzzles\7-Arena Hangar\3AttMaze_B1
+    file[]: crc = e54bc631; size =      2472; name = Puzzles\7-Arena Hangar\3AttMaze_B3
+    file[]: crc = 2d2e1f61; size =      3026; name = Puzzles\7-Arena Hangar\3AttMaze_C1
+    file[]: crc = 126fb764; size =      1990; name = Puzzles\7-Arena Hangar\3AttMaze_C2
+    file[]: crc = 5ef81c90; size =      3961; name = Puzzles\7-Arena Hangar\3AttMaze_C3
+    file[]: crc = 08feea85; size =      7959; name = Puzzles\7-Arena Hangar\3AttMaze_D1
+    file[]: crc = af9d25a4; size =      4257; name = Puzzles\7-Arena Hangar\3AttMaze_D2
+    file[]: crc = b4c0ae3a; size =      5164; name = Puzzles\7-Arena Hangar\3AttMaze_E1
+    file[]: crc = 500d099f; size =      8730; name = Puzzles\7-Arena Hangar\3AttMaze_E3
+    file[]: crc = 0f6d4631; size =      2327; name = Puzzles\7-Arena Hangar\Sortbythree_A1
+    file[]: crc = c65ce6b1; size =       866; name = Puzzles\7-Arena Hangar\Sortbythree_A2
+    file[]: crc = a33d300d; size =      1163; name = Puzzles\7-Arena Hangar\Sortbythree_B1
+    file[]: crc = d854ae97; size =      2571; name = Puzzles\7-Arena Hangar\Sortbythree_B2
+    file[]: crc = 7251aae3; size =      1955; name = Puzzles\7-Arena Hangar\Sortbythree_C1
+    file[]: crc = 2539c8b3; size =      3827; name = Puzzles\7-Arena Hangar\Sortbythree_C2
+    file[]: crc = cac01c41; size =      3772; name = Puzzles\7-Arena Hangar\Sortbythree_D1
+    file[]: crc = 82e4a2eb; size =      2817; name = Puzzles\7-Arena Hangar\Sortbythree_D2
+    file[]: crc = 45bac26f; size =      2705; name = Puzzles\7-Arena Hangar\Sortbythree_E1
+    file[]: crc = 6fd33dab; size =      4641; name = Puzzles\7-Arena Hangar\Sortbythree_E2
+    file[]: crc = d0b12cbc; size =      3655; name = Puzzles\7-Arena Hangar\TransMaze3_A2
+    file[]: crc = 94ec8190; size =      3521; name = Puzzles\7-Arena Hangar\TransMaze3_A3
+    file[]: crc = e7fb13b4; size =      5780; name = Puzzles\7-Arena Hangar\TransMaze3_B3
+    file[]: crc = db2299ff; size =      4030; name = Puzzles\7-Arena Hangar\TransMaze3_B4
+    file[]: crc = 8834425a; size =      1531; name = Puzzles\7-Arena Hangar\TransMaze3_B6
+    file[]: crc = f27280e2; size =      7975; name = Puzzles\7-Arena Hangar\TransMaze3_C1
+    file[]: crc = fa00ac72; size =      5769; name = Puzzles\7-Arena Hangar\TransMaze3_C3
+    file[]: crc = 0b07173a; size =      3865; name = Puzzles\7-Arena Hangar\TransMaze3_D1
+    file[]: crc = d5743999; size =      5270; name = Puzzles\7-Arena Hangar\TransMaze3_D2
+    file[]: crc = 72b23850; size =      7066; name = Puzzles\7-Arena Hangar\TransMaze3_E1
+    file[]: crc = 84bbe8ca; size =      8506; name = Puzzles\7-Arena Hangar\TransMaze3_E2
+    file[]: crc = 35aa39f4; size =      1971; name = Puzzles\8-Arena Gate\ComboB_A1
+    file[]: crc = 3b0bad52; size =       758; name = Puzzles\8-Arena Gate\ComboB_A2
+    file[]: crc = afd6f9e9; size =      2799; name = Puzzles\8-Arena Gate\ComboB_B1
+    file[]: crc = 2407c70d; size =      3496; name = Puzzles\8-Arena Gate\ComboB_B2
+    file[]: crc = 52d77bff; size =      3659; name = Puzzles\8-Arena Gate\ComboB_C1
+    file[]: crc = b7aecd6d; size =      2567; name = Puzzles\8-Arena Gate\ComboB_C2
+    file[]: crc = 2ae27111; size =      1441; name = Puzzles\8-Arena Gate\ComboB_D1
+    file[]: crc = cf3fcc2d; size =      4749; name = Puzzles\8-Arena Gate\ComboB_D2
+    file[]: crc = b8422e37; size =      4387; name = Puzzles\8-Arena Gate\ComboB_E1
+    file[]: crc = 19c3d821; size =      6063; name = Puzzles\8-Arena Gate\ComboB_E2
+    file[]: crc = 82930d05; size =      4255; name = Puzzles\8-Arena Gate\ComboB_E3
+    file[]: crc = 5247d883; size =      5282; name = Puzzles\8-Arena Gate\Combo_A1
+    file[]: crc = 1742a710; size =      2738; name = Puzzles\8-Arena Gate\Combo_A2
+    file[]: crc = b4e008b2; size =      1467; name = Puzzles\8-Arena Gate\Combo_A3
+    file[]: crc = c1d4c71b; size =      5249; name = Puzzles\8-Arena Gate\Combo_B1
+    file[]: crc = 9a124b68; size =      4034; name = Puzzles\8-Arena Gate\Combo_B2
+    file[]: crc = 14327b9b; size =      3445; name = Puzzles\8-Arena Gate\Combo_B3
+    file[]: crc = 42cfd45e; size =      2194; name = Puzzles\8-Arena Gate\Combo_B4
+    file[]: crc = c1882afa; size =      3167; name = Puzzles\8-Arena Gate\Combo_C1
+    file[]: crc = b4fbc091; size =      3824; name = Puzzles\8-Arena Gate\Combo_C2
+    file[]: crc = 95f77a0e; size =      5981; name = Puzzles\8-Arena Gate\Combo_D1
+    file[]: crc = 49b9f5fc; size =      4560; name = Puzzles\8-Arena Gate\Combo_D2
+    file[]: crc = 7616e9c5; size =      3387; name = Puzzles\8-Arena Gate\Combo_E1
+    file[]: crc = bd1b916c; size =     15616; name = Puzzles\8-Arena Gate\Combo_E3
+    file[]: crc = ab2bbb56; size =      1489; name = Puzzles\8-Arena Gate\Ratiothread_A1
+    file[]: crc = 492effab; size =      2051; name = Puzzles\8-Arena Gate\Ratiothread_A2
+    file[]: crc = 614eb93e; size =      3545; name = Puzzles\8-Arena Gate\Ratiothread_B1
+    file[]: crc = 7a1e9bfd; size =      3819; name = Puzzles\8-Arena Gate\Ratiothread_B2
+    file[]: crc = 100ed831; size =      1795; name = Puzzles\8-Arena Gate\Ratiothread_C1
+    file[]: crc = 7fa7d641; size =      1800; name = Puzzles\8-Arena Gate\Ratiothread_C2
+    file[]: crc = e6e18430; size =      3353; name = Puzzles\8-Arena Gate\Ratiothread_D1
+    file[]: crc = 98b7c9c2; size =      4138; name = Puzzles\8-Arena Gate\Ratiothread_D2
+    file[]: crc = 4e581e77; size =      4824; name = Puzzles\8-Arena Gate\Ratiothread_E1
+    file[]: crc = 03d61218; size =      4527; name = Puzzles\8-Arena Gate\Ratiothread_E3
+    file[]: crc = 9911773e; size =      1820; name = Puzzles\8-Arena Gate\TravSalesC_A1
+    file[]: crc = b4674c15; size =      2251; name = Puzzles\8-Arena Gate\TravSalesC_A2
+    file[]: crc = 1f925c59; size =      4070; name = Puzzles\8-Arena Gate\TravSalesC_B1
+    file[]: crc = d6ca93fd; size =      4147; name = Puzzles\8-Arena Gate\TravSalesC_B2
+    file[]: crc = b0fe779d; size =      4587; name = Puzzles\8-Arena Gate\TravSalesC_B3
+    file[]: crc = 34afbeec; size =      3347; name = Puzzles\8-Arena Gate\TravSalesC_C1
+    file[]: crc = 312ab66d; size =      3877; name = Puzzles\8-Arena Gate\TravSalesC_C2
+    file[]: crc = f1cbd8f5; size =      3354; name = Puzzles\8-Arena Gate\TravSalesC_D1
+    file[]: crc = 373da798; size =      2948; name = Puzzles\8-Arena Gate\TravSalesC_D2
+    file[]: crc = 73ca97a5; size =      3987; name = Puzzles\8-Arena Gate\TravSalesC_E1
+    file[]: crc = de2d1aba; size =      3655; name = Puzzles\8-Arena Gate\TravSalesC_E2
+    file[]: crc = 8600b009; size =        95; name = Puzzles\Training\Build_Blank
+    file[]: crc = 1f2db59b; size =      1365; name = Puzzles\Training\Train01_a
+    file[]: crc = 708b654b; size =      1395; name = Puzzles\Training\Train01_a_sol
+    file[]: crc = 4f7a1c95; size =      1365; name = Puzzles\Training\Train01_b
+    file[]: crc = e5c2f6e4; size =      1395; name = Puzzles\Training\Train01_b_sol
+    file[]: crc = f0747dd7; size =      1365; name = Puzzles\Training\Train01_c
+    file[]: crc = e108076f; size =      1395; name = Puzzles\Training\Train01_c_sol
+    file[]: crc = a84d1400; size =       338; name = Puzzles\Training\Train02_a
+    file[]: crc = 208b2cac; size =       360; name = Puzzles\Training\Train02_a_sol
+    file[]: crc = b1ad5fc4; size =       338; name = Puzzles\Training\Train02_b
+    file[]: crc = 63c7f036; size =       360; name = Puzzles\Training\Train02_b_sol
+    file[]: crc = b0938b86; size =       338; name = Puzzles\Training\Train02_c
+    file[]: crc = a100866c; size =       360; name = Puzzles\Training\Train02_c_sol
+    file[]: crc = 4b0162bf; size =       410; name = Puzzles\Training\Train03_a
+    file[]: crc = 2e82795d; size =       470; name = Puzzles\Training\Train03_a_sol
+    file[]: crc = d0b30162; size =       413; name = Puzzles\Training\Train03_b
+    file[]: crc = 3c4b1b21; size =       500; name = Puzzles\Training\Train03_b_sol
+    file[]: crc = 8dbb03ae; size =       395; name = Puzzles\Training\Train03_c
+    file[]: crc = ac069414; size =       455; name = Puzzles\Training\Train03_c_sol
+    file[]: crc = 89ffdd8e; size =       222; name = Puzzles\Training\Train04_a
+    file[]: crc = b75edb38; size =       312; name = Puzzles\Training\Train04_a_sol
+    file[]: crc = 4c4c65a2; size =       282; name = Puzzles\Training\Train04_b
+    file[]: crc = b3347d85; size =       372; name = Puzzles\Training\Train04_b_sol
+    file[]: crc = e55f0afb; size =       282; name = Puzzles\Training\Train04_c
+    file[]: crc = 540c3314; size =       372; name = Puzzles\Training\Train04_c_sol
+    file[]: crc = c20ab68d; size =       858; name = Puzzles\Training\Train05_a
+    file[]: crc = f89a06b3; size =       918; name = Puzzles\Training\Train05_a_sol
+    file[]: crc = 6bd0d1a5; size =       978; name = Puzzles\Training\Train05_b
+    file[]: crc = 60af317d; size =      1068; name = Puzzles\Training\Train05_b_sol
+    file[]: crc = 117249cf; size =       984; name = Puzzles\Training\Train05_c
+    file[]: crc = 16321623; size =      1044; name = Puzzles\Training\Train05_c_sol
+    file[]: crc = f367b53a; size =       672; name = Puzzles\Training\Train06_a
+    file[]: crc = 2d9045a6; size =       762; name = Puzzles\Training\Train06_a_sol
+    file[]: crc = 1d0dcefe; size =       942; name = Puzzles\Training\Train06_b
+    file[]: crc = 13ed3dee; size =      1032; name = Puzzles\Training\Train06_b_sol
+    file[]: crc = c9c9ab33; size =      1092; name = Puzzles\Training\Train06_c
+    file[]: crc = 64d42b7d; size =      1185; name = Puzzles\Training\Train06_c_sol
+    file[]: crc = f4b8042d; size =       762; name = Puzzles\Training\Train06_d
+    file[]: crc = 8bb0ffe6; size =       852; name = Puzzles\Training\Train06_d_sol
+    file[]: crc = cc802b0b; size =       703; name = Puzzles\Training\Train07_a
+    file[]: crc = 2b712809; size =       733; name = Puzzles\Training\Train07_a_sol
+    file[]: crc = f462dd9a; size =       733; name = Puzzles\Training\Train07_b
+    file[]: crc = 61eac8b6; size =       763; name = Puzzles\Training\Train07_b_sol
+    file[]: crc = e92d9691; size =       643; name = Puzzles\Training\Train07_c
+    file[]: crc = e676a99c; size =       673; name = Puzzles\Training\Train07_c_sol
+    file[]: crc = d07eadff; size =      2011; name = Puzzles\Training\Train08_a
+    file[]: crc = 852058b3; size =      2227; name = Puzzles\Training\Train08_a_sol
+    file[]: crc = 09c70df0; size =      2011; name = Puzzles\Training\Train08_b
+    file[]: crc = 16806549; size =      2221; name = Puzzles\Training\Train08_b_sol
+    file[]: crc = b6b6d874; size =      2011; name = Puzzles\Training\Train08_c
+    file[]: crc = 14c28572; size =      2221; name = Puzzles\Training\Train08_c_sol
+    file[]: crc = bb67858b; size =      1566; name = Puzzles\Training\Train09_a
+    file[]: crc = 4260dd0b; size =      1626; name = Puzzles\Training\Train09_a_sol
+    file[]: crc = 27ac32b2; size =      1746; name = Puzzles\Training\Train09_b
+    file[]: crc = e055d5c4; size =      1833; name = Puzzles\Training\Train09_b_sol
+    file[]: crc = 960acf44; size =      1777; name = Puzzles\Training\Train09_c
+    file[]: crc = 98e3c3a8; size =      1837; name = Puzzles\Training\Train09_c_sol
+    file[]: crc = 087f67d5; size =       278; name = Puzzles\Training\Train10_a
+    file[]: crc = 9b2defcc; size =       298; name = Puzzles\Training\Train10_a_sol
+    file[]: crc = 3f5d3b77; size =       338; name = Puzzles\Training\Train10_b
+    file[]: crc = da3e5cee; size =       358; name = Puzzles\Training\Train10_b_sol
+    file[]: crc = 73d5eb2b; size =       398; name = Puzzles\Training\Train10_c
+    file[]: crc = 5911d37b; size =       418; name = Puzzles\Training\Train10_c_sol
+    file[]: crc = 80da4b42; size =       831; name = Puzzles\Training\Train11_a
+    file[]: crc = 8e0a807f; size =      1101; name = Puzzles\Training\Train11_a_sol
+    file[]: crc = a74682a3; size =       831; name = Puzzles\Training\Train11_b
+    file[]: crc = 7c6992b5; size =      1071; name = Puzzles\Training\Train11_b_sol
+    file[]: crc = f4238f13; size =       831; name = Puzzles\Training\Train11_c
+    file[]: crc = daf18b0e; size =      1041; name = Puzzles\Training\Train11_c_sol
+    file[]: crc = 28df7bd9; size =      2535; name = Puzzles\Training\Train12_a
+    file[]: crc = 58f76c26; size =      2595; name = Puzzles\Training\Train12_a_sol
+    file[]: crc = 75856f70; size =      2535; name = Puzzles\Training\Train12_b
+    file[]: crc = cdc469ef; size =      2595; name = Puzzles\Training\Train12_b_sol
+    file[]: crc = 20da3ad6; size =      2535; name = Puzzles\Training\Train12_c
+    file[]: crc = 12b7e8fe; size =      2595; name = Puzzles\Training\Train12_c_sol
+    file[]: crc = 68d98c1e; size =      1318; name = Puzzles\Training\Train13_a
+    file[]: crc = 51029686; size =      1362; name = Puzzles\Training\Train13_a_sol
+    file[]: crc = 2dafb997; size =      1348; name = Puzzles\Training\Train13_b
+    file[]: crc = 24255afb; size =      1392; name = Puzzles\Training\Train13_b_sol
+    file[]: crc = c4efac75; size =      1255; name = Puzzles\Training\Train13_c
+    file[]: crc = b4f6cfec; size =      1299; name = Puzzles\Training\Train13_c_sol
+    file[]: crc = 823b3cfb; size =      1117; name = Puzzles\Training\Train14_a
+    file[]: crc = b22af2d7; size =      1227; name = Puzzles\Training\Train14_a_sol
+    file[]: crc = 9d408e9e; size =      1171; name = Puzzles\Training\Train14_b
+    file[]: crc = a49f28d7; size =      1251; name = Puzzles\Training\Train14_b_sol
+    file[]: crc = 8b6995d1; size =      1114; name = Puzzles\Training\Train14_c
+    file[]: crc = 3ad8cf99; size =      1224; name = Puzzles\Training\Train14_c_sol
+    file[]: crc = fde00ea9; size =       450; name = Puzzles\Training\Train15_a
+    file[]: crc = 8e94a483; size =       480; name = Puzzles\Training\Train15_a_sol
+    file[]: crc = b9a7b398; size =       477; name = Puzzles\Training\Train15_b
+    file[]: crc = c9175058; size =       507; name = Puzzles\Training\Train15_b_sol
+    file[]: crc = 3d710505; size =       480; name = Puzzles\Training\Train15_c
+    file[]: crc = 8425419e; size =       510; name = Puzzles\Training\Train15_c_sol
+    file[]: crc = f652611f; size =      2603; name = Puzzles\Training\Train16_a
+    file[]: crc = 084930bc; size =      2753; name = Puzzles\Training\Train16_a_sol
+    file[]: crc = 1c5e557b; size =      2942; name = Puzzles\Training\Train16_b
+    file[]: crc = 9cb6bb82; size =      3182; name = Puzzles\Training\Train16_b_sol
+    file[]: crc = 36b3f459; size =      2963; name = Puzzles\Training\Train16_c
+    file[]: crc = c154060b; size =      3203; name = Puzzles\Training\Train16_c_sol
+    file[]: crc = c395348d; size =      1428; name = Puzzles\Training\Train17_a
+    file[]: crc = 12067737; size =      1668; name = Puzzles\Training\Train17_a_sol
+    file[]: crc = dc79caba; size =      1429; name = Puzzles\Training\Train17_b
+    file[]: crc = 76b68c79; size =      1669; name = Puzzles\Training\Train17_b_sol
+    file[]: crc = 01b1ca8a; size =      1429; name = Puzzles\Training\Train17_c
+    file[]: crc = a382a2d7; size =      1669; name = Puzzles\Training\Train17_c_sol
+    file[]: crc = 0feb7a25; size =      1999; name = Puzzles\Training\Train18_a
+    file[]: crc = 617479bd; size =      2149; name = Puzzles\Training\Train18_a_sol
+    file[]: crc = d7eaf64d; size =      1999; name = Puzzles\Training\Train18_b
+    file[]: crc = a0cc5928; size =      2282; name = Puzzles\Training\Train18_b_sol
+    file[]: crc = 3d2bbb54; size =      1999; name = Puzzles\Training\Train18_c
+    file[]: crc = bc83939e; size =      2239; name = Puzzles\Training\Train18_c_sol
+    file[]: crc = 57b3e7cb; size =       681; name = Puzzles\Training\Train19_a
+    file[]: crc = ae317fd9; size =       801; name = Puzzles\Training\Train19_a_sol
+    file[]: crc = 2cd538e1; size =       710; name = Puzzles\Training\Train19_b
+    file[]: crc = 40ff5766; size =       897; name = Puzzles\Training\Train19_b_sol
+    file[]: crc = 2ee8096c; size =       681; name = Puzzles\Training\Train19_c
+    file[]: crc = 2f33c332; size =       801; name = Puzzles\Training\Train19_c_sol
+    file[]: crc = a53b561f; size =      1181; name = Puzzles\Training\Train20_a
+    file[]: crc = f8db0c4a; size =      1597; name = Puzzles\Training\Train20_a_sol
+    file[]: crc = fe2f6a8c; size =      1372; name = Puzzles\Training\Train20_b
+    file[]: crc = af54c5bb; size =      1836; name = Puzzles\Training\Train20_b_sol
+    file[]: crc = 3fc9ac6f; size =      1193; name = Puzzles\Training\Train20_c
+    file[]: crc = bb114cfa; size =      1687; name = Puzzles\Training\Train20_c_sol
+    file[]: crc = dafb02e7; size =      1038; name = Puzzles\Training\Training_Tutorial
+end
+
+//
+// English re-release (Scholastic)
+//
+game[pc-1.0.1-en]:
+    name = English Rerelease
+    imports = pc-1.0-en
+    file[]: crc = a522c776; size =       104; name = DATA.TAG
+    file[]: crc = 28fd0297; size =      6406; name = data1.cab
+    file[]: crc = 89e9fd0e; size =       334; name = layout.bin
+    file[]: crc = 0b488cf2; size =    761901; name = Pit Droids.exe
+end
+
+//
+// Europe release
+//
+game[pc-1.0-eu]:
+    name = English (EU)
+    imports = pc-1.0-en
+    safedisc = f69d37e1
+    file[]: crc = da09021f; size =    280311; name = Pit Droids.exe
+    file[]: crc = 6b4da0f0; size =    761946; name = PIT DROIDS.ICD
+end
+
+//
+// Pit Droids Demo
+//
+// Sources:
+//   Archive.org: PC Games Best of Star Wars, https://archive.org/details/BestOfStarWars
+//
+demo[pc-en-demo]:
+    name = English Demo
+    anchorfile = Pit Droids Demo.exe
+    EXENAME = Pit Droids Demo
+    file[]: crc = f89d03be; size =    753664; name = Pit Droids Demo.exe
+    file[]:                                   name = Readme.txt
+    file[]: crc = a217f63e; size =   9738639; name = Data\Library.dat
+    file[]: crc = 6bee6f3f; size =  11403264; name = Data\Rasters.dat
+    file[]: crc = 9238375f; size =       451; name = My Puzzles\DemoPuzzle1
+    file[]: crc = cb637892; size =       594; name = My Puzzles\DemoPuzzle2
+    file[]: crc = f33e0b90; size =      2013; name = My Puzzles\DemoPuzzle3
+    file[]: crc = 7dc2e50a; size =       626; name = My Puzzles\DemoPuzzle4
+    file[]: crc = 4ea75b6e; size =      2640; name = My Puzzles\DemoPuzzle5
+    file[]: crc = 78048136; size =      5175; name = My Puzzles\DemoPuzzleExtra1
+    file[]: crc = a5d53e00; size =      2157; name = My Puzzles\DemoPuzzleExtra2
+end
+
+//
+// Pit Droids Mega Demo
+//
+// Sources:
+//   Redump: Star Wars - Pit Droids (USA) (Demo)
+//
+demo[pc-en-megademo]:
+    name = English Mega Demo
+    anchorfile = Pit Droids Mega Demo.exe
+    EXENAME = Pit Droids Mega Demo
+    file[]: crc = 9371862d; size =    745472; name = Pit Droids Mega Demo.exe
+    file[]:                                   name = Readme.txt
+    file[]: crc = 8bf51bfb; size =  31048452; name = Data\Library.dat
+    file[]: crc = 5837df2e; size =  21225472; name = Data\Rasters.dat
+    file[]: crc = 488fa72f; size =   4185033; name = Data\Fdat\Sc07b
+    file[]: crc = 24fc0758; size =      3693; name = My Puzzles\ExtraPuzzle
+    file[]: crc = 4f8fef70; size =       381; name = Puzzles\1-Transport Ship\BasicMaze_B1
+    file[]: crc = 64fc7c53; size =       441; name = Puzzles\1-Transport Ship\BasicMaze_B2
+    file[]: crc = 3b5688b2; size =       351; name = Puzzles\1-Transport Ship\BasicMaze_B3
+    file[]: crc = daa50342; size =       465; name = Puzzles\1-Transport Ship\BasicMaze_B4
+    file[]: crc = ebfee1c4; size =       555; name = Puzzles\1-Transport Ship\BasicMaze_C1
+    file[]: crc = 005946b4; size =       585; name = Puzzles\1-Transport Ship\BasicMaze_C2
+    file[]: crc = b6e72018; size =       555; name = Puzzles\1-Transport Ship\BasicMaze_C3
+    file[]: crc = 1cd7ef8a; size =      1995; name = Puzzles\1-Transport Ship\BasicNumbersA_B1
+    file[]: crc = 8009752f; size =      1327; name = Puzzles\1-Transport Ship\BasicNumbersA_B2
+    file[]: crc = 39423e80; size =      1005; name = Puzzles\1-Transport Ship\BasicNumbersA_B3
+    file[]: crc = ff4e56e8; size =       703; name = Puzzles\1-Transport Ship\TravelingS_A1
+    file[]: crc = a9831ac7; size =       728; name = Puzzles\1-Transport Ship\TravelingS_A2
+    file[]: crc = c8cf9c46; size =       545; name = Puzzles\1-Transport Ship\TravelingS_A3
+    file[]: crc = 0eaf678f; size =      1721; name = Puzzles\1-Transport Ship\TravelingS_B1
+    file[]: crc = 2c1eaaa3; size =      1148; name = Puzzles\1-Transport Ship\TravelingS_B2
+    file[]: crc = cac24591; size =       818; name = Puzzles\1-Transport Ship\TravelingS_B3
+    file[]: crc = 887625f4; size =      2201; name = Puzzles\2-Watto's Shop\RoutingA_A2
+    file[]: crc = 76a5a2ff; size =      1156; name = Puzzles\2-Watto's Shop\SimpleSort_B3
+    file[]: crc = e6cefa00; size =      2550; name = Puzzles\2-Watto's Shop\TransMaze_A3
+    file[]: crc = 650baad9; size =        95; name = Puzzles\Training\Build_Blank
+    file[]: crc = 22d2a551; size =       292; name = Puzzles\Training\Train01_a
+    file[]: crc = 8ecddaaf; size =       322; name = Puzzles\Training\Train01_a_sol
+    file[]: crc = 0cc4433a; size =       292; name = Puzzles\Training\Train01_b
+    file[]: crc = 0e4b2da9; size =       322; name = Puzzles\Training\Train01_b_sol
+    file[]: crc = f6bdf42c; size =       292; name = Puzzles\Training\Train01_c
+    file[]: crc = 2581cacb; size =       322; name = Puzzles\Training\Train01_c_sol
+    file[]: crc = 37930ff6; size =       338; name = Puzzles\Training\Train02_a
+    file[]: crc = 8e422033; size =       360; name = Puzzles\Training\Train02_a_sol
+    file[]: crc = 2e734432; size =       338; name = Puzzles\Training\Train02_b
+    file[]: crc = cd0efca9; size =       360; name = Puzzles\Training\Train02_b_sol
+    file[]: crc = 2f4d9070; size =       338; name = Puzzles\Training\Train02_c
+    file[]: crc = 0fc98af3; size =       360; name = Puzzles\Training\Train02_c_sol
+    file[]: crc = 9165fb51; size =       410; name = Puzzles\Training\Train03_a
+    file[]: crc = 2321f21b; size =       470; name = Puzzles\Training\Train03_a_sol
+    file[]: crc = 99936800; size =       413; name = Puzzles\Training\Train03_b
+    file[]: crc = 68aef8b1; size =       500; name = Puzzles\Training\Train03_b_sol
+    file[]: crc = fd70f0ad; size =       395; name = Puzzles\Training\Train03_c
+    file[]: crc = 34be9796; size =       455; name = Puzzles\Training\Train03_c_sol
+    file[]: crc = 1af7751c; size =       222; name = Puzzles\Training\Train04_a
+    file[]: crc = 7fe1ffb3; size =       312; name = Puzzles\Training\Train04_a_sol
+    file[]: crc = 10eea26a; size =       282; name = Puzzles\Training\Train04_b
+    file[]: crc = 0fa98e3a; size =       372; name = Puzzles\Training\Train04_b_sol
+    file[]: crc = b9fdcd33; size =       282; name = Puzzles\Training\Train04_c
+    file[]: crc = e891c0ab; size =       372; name = Puzzles\Training\Train04_c_sol
+    file[]: crc = 35f225c4; size =       703; name = Puzzles\Training\Train07_a
+    file[]: crc = 81289490; size =       733; name = Puzzles\Training\Train07_a_sol
+    file[]: crc = 5e3b6103; size =       733; name = Puzzles\Training\Train07_b
+    file[]: crc = 2714cb10; size =       763; name = Puzzles\Training\Train07_b_sol
+    file[]: crc = 74063635; size =       643; name = Puzzles\Training\Train07_c
+    file[]: crc = c8efc110; size =       673; name = Puzzles\Training\Train07_c_sol
+    file[]: crc = 64d2c658; size =      2011; name = Puzzles\Training\Train08_a
+    file[]: crc = 690d5d94; size =      2227; name = Puzzles\Training\Train08_a_sol
+    file[]: crc = bd6b6657; size =      2011; name = Puzzles\Training\Train08_b
+    file[]: crc = d05c540a; size =      2221; name = Puzzles\Training\Train08_b_sol
+    file[]: crc = 021ab3d3; size =      2011; name = Puzzles\Training\Train08_c
+    file[]: crc = d21eb431; size =      2221; name = Puzzles\Training\Train08_c_sol
+    file[]: crc = 23c2aff1; size =      1566; name = Puzzles\Training\Train09_a
+    file[]: crc = e82e0ba0; size =      1626; name = Puzzles\Training\Train09_a_sol
+    file[]: crc = b57c71af; size =      1746; name = Puzzles\Training\Train09_b
+    file[]: crc = c5886147; size =      1833; name = Puzzles\Training\Train09_b_sol
+    file[]: crc = b982f70e; size =      1777; name = Puzzles\Training\Train09_c
+    file[]: crc = dacae3a4; size =      1837; name = Puzzles\Training\Train09_c_sol
+    file[]: crc = a7cfe21f; size =       278; name = Puzzles\Training\Train10_a
+    file[]: crc = b989324c; size =       298; name = Puzzles\Training\Train10_a_sol
+    file[]: crc = a0832081; size =       338; name = Puzzles\Training\Train10_b
+    file[]: crc = 0bacc339; size =       358; name = Puzzles\Training\Train10_b_sol
+    file[]: crc = 42b4fc44; size =       398; name = Puzzles\Training\Train10_c
+    file[]: crc = e53bfd73; size =       418; name = Puzzles\Training\Train10_c_sol
+    file[]: crc = ad80f974; size =       450; name = Puzzles\Training\Train15_a
+    file[]: crc = bc25cc59; size =       480; name = Puzzles\Training\Train15_a_sol
+    file[]: crc = 2fe62a5b; size =       477; name = Puzzles\Training\Train15_b
+    file[]: crc = 12549f12; size =       507; name = Puzzles\Training\Train15_b_sol
+    file[]: crc = 0fc06ddf; size =       480; name = Puzzles\Training\Train15_c
+    file[]: crc = 5a9f92f8; size =       510; name = Puzzles\Training\Train15_c_sol
+    file[]: crc = b2c261e5; size =      2603; name = Puzzles\Training\Train16_a
+    file[]: crc = 08b60eaf; size =      2753; name = Puzzles\Training\Train16_a_sol
+    file[]: crc = 784d77b3; size =      2942; name = Puzzles\Training\Train16_b
+    file[]: crc = 021afff9; size =      3182; name = Puzzles\Training\Train16_b_sol
+    file[]: crc = 5956a90f; size =      2963; name = Puzzles\Training\Train16_c
+    file[]: crc = 09d9aa27; size =      3203; name = Puzzles\Training\Train16_c_sol
+    file[]: crc = e1bccfad; size =      1428; name = Puzzles\Training\Train17_a
+    file[]: crc = 3ed1aff1; size =      1668; name = Puzzles\Training\Train17_a_sol
+    file[]: crc = e735c389; size =      1429; name = Puzzles\Training\Train17_b
+    file[]: crc = 049d3c24; size =      1669; name = Puzzles\Training\Train17_b_sol
+    file[]: crc = 3afdc3b9; size =      1429; name = Puzzles\Training\Train17_c
+    file[]: crc = d1a9128a; size =      1669; name = Puzzles\Training\Train17_c_sol
+    file[]: crc = afe6a332; size =       681; name = Puzzles\Training\Train19_a
+    file[]: crc = 4fe12d3c; size =       801; name = Puzzles\Training\Train19_a_sol
+    file[]: crc = 54f65c71; size =       710; name = Puzzles\Training\Train19_b
+    file[]: crc = db14a041; size =       897; name = Puzzles\Training\Train19_b_sol
+    file[]: crc = d6bd4d95; size =       681; name = Puzzles\Training\Train19_c
+    file[]: crc = cee391d7; size =       801; name = Puzzles\Training\Train19_c_sol
+    file[]: crc = 31179889; size =      1038; name = Puzzles\Training\Training_Tutorial
+end
+
+//
+// French Cover demo
+//
+// Sources:
+//   Archive.org: [Gallimard Jeunesse] [Credit Mutuel] - Rayman [Edition Rouge], https://archive.org/details/gj-cm-r-red
+//
+demo[pc-fr-coverdemo]:
+    name = French Cover Demo
+    anchorfile = Pit Droids Cover Demo.exe
+    EXENAME = Pit Droids Cover Demo
+    file[]: crc = 7ef00686; size =    745472; name = Pit Droids Cover Demo.exe
+    file[]:                                   name = ReadMe.txt; optional = true
+    file[]:                                   name = Troubleshooting Guide.doc; optional = true
+    file[]: crc = ce722b8f; size =      3715; name = Enigmesupp
+    file[]: crc = d9a260b4; size =  31729820; name = Data\Library.dat
+    file[]: crc = 32ca3d21; size =  21233664; name = Data\Rasters.dat
+    file[]: crc = 4f8fef70; size =       381; name = Enigmes\1-Transport Ship\BasicMaze_B1
+    file[]: crc = 64fc7c53; size =       441; name = Enigmes\1-Transport Ship\BasicMaze_B2
+    file[]: crc = 3b5688b2; size =       351; name = Enigmes\1-Transport Ship\BasicMaze_B3
+    file[]: crc = daa50342; size =       465; name = Enigmes\1-Transport Ship\BasicMaze_B4
+    file[]: crc = ebfee1c4; size =       555; name = Enigmes\1-Transport Ship\BasicMaze_C1
+    file[]: crc = 005946b4; size =       585; name = Enigmes\1-Transport Ship\BasicMaze_C2
+    file[]: crc = b6e72018; size =       555; name = Enigmes\1-Transport Ship\BasicMaze_C3
+    file[]: crc = 1cd7ef8a; size =      1995; name = Enigmes\1-Transport Ship\BasicNumbersA_B1
+    file[]: crc = 8009752f; size =      1327; name = Enigmes\1-Transport Ship\BasicNumbersA_B2
+    file[]: crc = 39423e80; size =      1005; name = Enigmes\1-Transport Ship\BasicNumbersA_B3
+    file[]: crc = ff4e56e8; size =       703; name = Enigmes\1-Transport Ship\TravelingS_A1
+    file[]: crc = a9831ac7; size =       728; name = Enigmes\1-Transport Ship\TravelingS_A2
+    file[]: crc = c8cf9c46; size =       545; name = Enigmes\1-Transport Ship\TravelingS_A3
+    file[]: crc = 0eaf678f; size =      1721; name = Enigmes\1-Transport Ship\TravelingS_B1
+    file[]: crc = 2c1eaaa3; size =      1148; name = Enigmes\1-Transport Ship\TravelingS_B2
+    file[]: crc = cac24591; size =       818; name = Enigmes\1-Transport Ship\TravelingS_B3
+    file[]: crc = 887625f4; size =      2201; name = Enigmes\2-Watto's Shop\RoutingA_A2
+    file[]: crc = 76a5a2ff; size =      1156; name = Enigmes\2-Watto's Shop\SimpleSort_B3
+    file[]: crc = e6cefa00; size =      2550; name = Enigmes\2-Watto's Shop\TransMaze_A3
+    file[]: crc = 650baad9; size =        95; name = Enigmes\Training\Build_Blank
+    file[]: crc = 22d2a551; size =       292; name = Enigmes\Training\Train01_a
+    file[]: crc = 8ecddaaf; size =       322; name = Enigmes\Training\Train01_a_sol
+    file[]: crc = 0cc4433a; size =       292; name = Enigmes\Training\Train01_b
+    file[]: crc = 0e4b2da9; size =       322; name = Enigmes\Training\Train01_b_sol
+    file[]: crc = f6bdf42c; size =       292; name = Enigmes\Training\Train01_c
+    file[]: crc = 2581cacb; size =       322; name = Enigmes\Training\Train01_c_sol
+    file[]: crc = 37930ff6; size =       338; name = Enigmes\Training\Train02_a
+    file[]: crc = 8e422033; size =       360; name = Enigmes\Training\Train02_a_sol
+    file[]: crc = 2e734432; size =       338; name = Enigmes\Training\Train02_b
+    file[]: crc = cd0efca9; size =       360; name = Enigmes\Training\Train02_b_sol
+    file[]: crc = 2f4d9070; size =       338; name = Enigmes\Training\Train02_c
+    file[]: crc = 0fc98af3; size =       360; name = Enigmes\Training\Train02_c_sol
+    file[]: crc = 9165fb51; size =       410; name = Enigmes\Training\Train03_a
+    file[]: crc = 2321f21b; size =       470; name = Enigmes\Training\Train03_a_sol
+    file[]: crc = 99936800; size =       413; name = Enigmes\Training\Train03_b
+    file[]: crc = 68aef8b1; size =       500; name = Enigmes\Training\Train03_b_sol
+    file[]: crc = fd70f0ad; size =       395; name = Enigmes\Training\Train03_c
+    file[]: crc = 34be9796; size =       455; name = Enigmes\Training\Train03_c_sol
+    file[]: crc = 1af7751c; size =       222; name = Enigmes\Training\Train04_a
+    file[]: crc = 7fe1ffb3; size =       312; name = Enigmes\Training\Train04_a_sol
+    file[]: crc = 10eea26a; size =       282; name = Enigmes\Training\Train04_b
+    file[]: crc = 0fa98e3a; size =       372; name = Enigmes\Training\Train04_b_sol
+    file[]: crc = b9fdcd33; size =       282; name = Enigmes\Training\Train04_c
+    file[]: crc = e891c0ab; size =       372; name = Enigmes\Training\Train04_c_sol
+    file[]: crc = 35f225c4; size =       703; name = Enigmes\Training\Train07_a
+    file[]: crc = 81289490; size =       733; name = Enigmes\Training\Train07_a_sol
+    file[]: crc = 5e3b6103; size =       733; name = Enigmes\Training\Train07_b
+    file[]: crc = 2714cb10; size =       763; name = Enigmes\Training\Train07_b_sol
+    file[]: crc = 74063635; size =       643; name = Enigmes\Training\Train07_c
+    file[]: crc = c8efc110; size =       673; name = Enigmes\Training\Train07_c_sol
+    file[]: crc = 64d2c658; size =      2011; name = Enigmes\Training\Train08_a
+    file[]: crc = 690d5d94; size =      2227; name = Enigmes\Training\Train08_a_sol
+    file[]: crc = bd6b6657; size =      2011; name = Enigmes\Training\Train08_b
+    file[]: crc = d05c540a; size =      2221; name = Enigmes\Training\Train08_b_sol
+    file[]: crc = 021ab3d3; size =      2011; name = Enigmes\Training\Train08_c
+    file[]: crc = d21eb431; size =      2221; name = Enigmes\Training\Train08_c_sol
+    file[]: crc = 23c2aff1; size =      1566; name = Enigmes\Training\Train09_a
+    file[]: crc = e82e0ba0; size =      1626; name = Enigmes\Training\Train09_a_sol
+    file[]: crc = b57c71af; size =      1746; name = Enigmes\Training\Train09_b
+    file[]: crc = c5886147; size =      1833; name = Enigmes\Training\Train09_b_sol
+    file[]: crc = b982f70e; size =      1777; name = Enigmes\Training\Train09_c
+    file[]: crc = dacae3a4; size =      1837; name = Enigmes\Training\Train09_c_sol
+    file[]: crc = a7cfe21f; size =       278; name = Enigmes\Training\Train10_a
+    file[]: crc = b989324c; size =       298; name = Enigmes\Training\Train10_a_sol
+    file[]: crc = a0832081; size =       338; name = Enigmes\Training\Train10_b
+    file[]: crc = 0bacc339; size =       358; name = Enigmes\Training\Train10_b_sol
+    file[]: crc = 42b4fc44; size =       398; name = Enigmes\Training\Train10_c
+    file[]: crc = e53bfd73; size =       418; name = Enigmes\Training\Train10_c_sol
+    file[]: crc = ad80f974; size =       450; name = Enigmes\Training\Train15_a
+    file[]: crc = bc25cc59; size =       480; name = Enigmes\Training\Train15_a_sol
+    file[]: crc = 2fe62a5b; size =       477; name = Enigmes\Training\Train15_b
+    file[]: crc = 12549f12; size =       507; name = Enigmes\Training\Train15_b_sol
+    file[]: crc = 0fc06ddf; size =       480; name = Enigmes\Training\Train15_c
+    file[]: crc = 5a9f92f8; size =       510; name = Enigmes\Training\Train15_c_sol
+    file[]: crc = b2c261e5; size =      2603; name = Enigmes\Training\Train16_a
+    file[]: crc = 08b60eaf; size =      2753; name = Enigmes\Training\Train16_a_sol
+    file[]: crc = 784d77b3; size =      2942; name = Enigmes\Training\Train16_b
+    file[]: crc = 021afff9; size =      3182; name = Enigmes\Training\Train16_b_sol
+    file[]: crc = 5956a90f; size =      2963; name = Enigmes\Training\Train16_c
+    file[]: crc = 09d9aa27; size =      3203; name = Enigmes\Training\Train16_c_sol
+    file[]: crc = e1bccfad; size =      1428; name = Enigmes\Training\Train17_a
+    file[]: crc = 3ed1aff1; size =      1668; name = Enigmes\Training\Train17_a_sol
+    file[]: crc = e735c389; size =      1429; name = Enigmes\Training\Train17_b
+    file[]: crc = 049d3c24; size =      1669; name = Enigmes\Training\Train17_b_sol
+    file[]: crc = 3afdc3b9; size =      1429; name = Enigmes\Training\Train17_c
+    file[]: crc = d1a9128a; size =      1669; name = Enigmes\Training\Train17_c_sol
+    file[]: crc = afe6a332; size =       681; name = Enigmes\Training\Train19_a
+    file[]: crc = 4fe12d3c; size =       801; name = Enigmes\Training\Train19_a_sol
+    file[]: crc = 54f65c71; size =       710; name = Enigmes\Training\Train19_b
+    file[]: crc = db14a041; size =       897; name = Enigmes\Training\Train19_b_sol
+    file[]: crc = d6bd4d95; size =       681; name = Enigmes\Training\Train19_c
+    file[]: crc = cee391d7; size =       801; name = Enigmes\Training\Train19_c_sol
+    file[]: crc = 31179889; size =      1038; name = Enigmes\Training\Training_Tutorial
+end
+
+//
+// German
+//
+game[pc-1.0-de]:
+    name = German
+    anchorfile = Pit Droids.exe
+    safedisc = 471708dc
+    file[]: crc = d37b42b8; size =       116; name = DATA.TAG
+    file[]: crc = a052ffc9; size =       469; name = data1.cab
+    file[]: crc = e077c4bb; size =      6788; name = data1.hdr
+    file[]: crc = 8ef0daef; size =     23541; name = lang.dat
+    file[]: crc = 1efce843; size =       590; name = layout.bin
+    file[]: crc = 2d71e76e; size =       450; name = os.dat
+    file[]: crc = 30349576; size =    280451; name = PIT DROIDS.EXE
+    file[]: crc = 37dab9ec; size =    761901; name = PIT DROIDS.ICD
+    file[]:                                   name = Readme.txt
+    file[]: crc = 044eaf3f; size =     93654; name = smallbox.bmp
+    file[]: crc = 1ff8d1c4; size = 115683577; name = Data\Library.dat
+    file[]: crc = 13a9af2d; size =  13248294; name = Data\Locale.dat
+    file[]: crc = 409a4a4f; size = 149008384; name = Data\Rasters.dat
+    file[]: crc = 08a91e3f; size =  29201173; name = Data\FDat\Ina
+    file[]: crc = 01354a5d; size =  19109263; name = Data\FDat\Inb
+    file[]: crc = 2334ee4a; size =  26044495; name = Data\FDat\Inc
+    file[]: crc = 2aee27ca; size =   2515309; name = Data\FDat\Loa
+    file[]: crc = e29dcfb0; size =   2515309; name = Data\FDat\Lob
+    file[]: crc = 7f8065e2; size =   5144309; name = Data\FDat\Loc
+    file[]: crc = 30425afa; size =   6570245; name = Data\FDat\Oua
+    file[]: crc = 11a64ab0; size =   4907777; name = Data\FDat\Oub
+    file[]: crc = 1bffd398; size =   5333477; name = Data\FDat\Ouc
+    file[]: crc = 2cc9cf2d; size =   5990426; name = Data\FDat\Sc01a
+    file[]: crc = 46650845; size =   3183677; name = Data\FDat\Sc01b
+    file[]: crc = 7c9abb95; size =   4925864; name = Data\FDat\Sc01c
+    file[]: crc = 4b6d93a8; size =   9576030; name = Data\FDat\Sc02a
+    file[]: crc = 409292ea; size =   3660525; name = Data\FDat\Sc02b
+    file[]: crc = 5964c149; size =   5869775; name = Data\FDat\Sc02c
+    file[]: crc = d597861b; size =   3800405; name = Data\FDat\Sc03a
+    file[]: crc = b29dc822; size =   2081241; name = Data\FDat\Sc03b
+    file[]: crc = 6c884713; size =   2762681; name = Data\FDat\Sc03c
+    file[]: crc = bc7f4621; size =   4811332; name = Data\FDat\Sc04a
+    file[]: crc = 343bf3f3; size =   2318325; name = Data\FDat\Sc04b
+    file[]: crc = a3318f54; size =   3524835; name = Data\FDat\Sc04c
+    file[]: crc = 33b92c8e; size =   8500963; name = Data\FDat\Sc05a
+    file[]: crc = f8d7523b; size =   3938587; name = Data\FDat\Sc05b
+    file[]: crc = 4eb13f31; size =   6176415; name = Data\FDat\Sc05c
+    file[]: crc = 9dd99990; size =  11032134; name = Data\FDat\Sc06a
+    file[]: crc = 5d53dea1; size =   5687805; name = Data\FDat\Sc06b
+    file[]: crc = 334d219a; size =   7955880; name = Data\FDat\Sc06c
+    file[]: crc = 2531604d; size =   8943858; name = Data\FDat\Sc07a
+    file[]: crc = 488fa72f; size =   4185033; name = Data\FDat\Sc07b
+    file[]: crc = 8759e4d1; size =   6365404; name = Data\FDat\Sc07c
+    file[]: crc = 39b6d621; size =   6841607; name = Data\FDat\TC
+    file[]: crc = c0665025; size =       967; name = Meine Puzzles\Droidenstau
+    file[]: crc = b9786df0; size =      2003; name = Meine Puzzles\Ed's Puzzle
+    file[]: crc = 58fb5809; size =      3707; name = Meine Puzzles\Jabba
+    file[]: crc = 677bda51; size =     10062; name = Meine Puzzles\KeinAusweg
+    file[]: crc = e47e8465; size =      4298; name = Meine Puzzles\Maul
+    file[]: crc = 5fe63fd9; size =      2475; name = Meine Puzzles\Rundherum
+    file[]: crc = 03410e4c; size =      1300; name = Meine Puzzles\Schlüsselsuche
+    file[]: crc = 049fbb23; size =      4991; name = Meine Puzzles\Spirale
+    file[]: crc = e2fecbfb; size =      3499; name = Meine Puzzles\Steve's Puzzle
+    file[]: crc = fcc59b49; size =      2118; name = Meine Puzzles\Yumi's Puzzle
+    file[]: crc = 4aa13767; size =       381; name = Puzzles\1-Transportschiff\BasisLabyrinth_B1
+    file[]: crc = 336b7a0c; size =       441; name = Puzzles\1-Transportschiff\BasisLabyrinth_B2
+    file[]: crc = 912e57d7; size =       351; name = Puzzles\1-Transportschiff\BasisLabyrinth_B3
+    file[]: crc = d8ec13f2; size =       465; name = Puzzles\1-Transportschiff\BasisLabyrinth_B4
+    file[]: crc = e467eb2a; size =       555; name = Puzzles\1-Transportschiff\BasisLabyrinth_C1
+    file[]: crc = ccc8dd19; size =       585; name = Puzzles\1-Transportschiff\BasisLabyrinth_C2
+    file[]: crc = b97e2af6; size =       555; name = Puzzles\1-Transportschiff\BasisLabyrinth_C3
+    file[]: crc = 5a3a3835; size =      2034; name = Puzzles\1-Transportschiff\BasisLabyrinth_D1
+    file[]: crc = d3733a52; size =      2094; name = Puzzles\1-Transportschiff\BasisLabyrinth_D2
+    file[]: crc = 043bc50d; size =      3375; name = Puzzles\1-Transportschiff\BasisLabyrinth_E1
+    file[]: crc = ac717f9b; size =      4008; name = Puzzles\1-Transportschiff\BasisLabyrinth_E2
+    file[]: crc = 5b24beb6; size =      1058; name = Puzzles\1-Transportschiff\BasisZahlenA_A1
+    file[]: crc = fce0bfac; size =       401; name = Puzzles\1-Transportschiff\BasisZahlenA_A2
+    file[]: crc = 2a701076; size =      1995; name = Puzzles\1-Transportschiff\BasisZahlenA_B1
+    file[]: crc = bb0fd378; size =      1327; name = Puzzles\1-Transportschiff\BasisZahlenA_B2
+    file[]: crc = 0c502723; size =      1005; name = Puzzles\1-Transportschiff\BasisZahlenA_B3
+    file[]: crc = 9a4599fa; size =      1208; name = Puzzles\1-Transportschiff\BasisZahlenA_C1
+    file[]: crc = 23125077; size =      1550; name = Puzzles\1-Transportschiff\BasisZahlenA_C2
+    file[]: crc = e8dfacf3; size =      1547; name = Puzzles\1-Transportschiff\BasisZahlenA_C3
+    file[]: crc = 27825bd8; size =      1831; name = Puzzles\1-Transportschiff\BasisZahlenA_D1
+    file[]: crc = 3f6e3bb0; size =      2003; name = Puzzles\1-Transportschiff\BasisZahlenA_D2
+    file[]: crc = f782717e; size =      2015; name = Puzzles\1-Transportschiff\BasisZahlenA_D3
+    file[]: crc = dd7c0ab2; size =      1729; name = Puzzles\1-Transportschiff\BasisZahlenA_E1
+    file[]: crc = c05c6d56; size =      2145; name = Puzzles\1-Transportschiff\BasisZahlenA_E2
+    file[]: crc = a5a71919; size =      3051; name = Puzzles\1-Transportschiff\BasisZahlenA_E3
+    file[]: crc = bd72a7bd; size =       846; name = Puzzles\1-Transportschiff\ReiseLimit_A1
+    file[]: crc = fbf55d8e; size =       912; name = Puzzles\1-Transportschiff\ReiseLimit_A2
+    file[]: crc = 82dbf799; size =      1069; name = Puzzles\1-Transportschiff\ReiseLimit_B1
+    file[]: crc = 97f3cb9d; size =      1001; name = Puzzles\1-Transportschiff\ReiseLimit_B2
+    file[]: crc = 3f60e8d1; size =      1129; name = Puzzles\1-Transportschiff\ReiseLimit_B3
+    file[]: crc = bac396c2; size =      3569; name = Puzzles\1-Transportschiff\ReiseLimit_C1
+    file[]: crc = 69dc9110; size =      2972; name = Puzzles\1-Transportschiff\ReiseLimit_C2
+    file[]: crc = 364d95a1; size =      2663; name = Puzzles\1-Transportschiff\ReiseLimit_C3
+    file[]: crc = c19b2097; size =      6383; name = Puzzles\1-Transportschiff\ReiseLimit_D1
+    file[]: crc = 72f6becc; size =      3311; name = Puzzles\1-Transportschiff\ReiseLimit_D2
+    file[]: crc = e12a1caa; size =      2777; name = Puzzles\1-Transportschiff\ReiseLimit_D3
+    file[]: crc = a8ad6438; size =      6662; name = Puzzles\1-Transportschiff\ReiseLimit_E1
+    file[]: crc = a40b8640; size =      2181; name = Puzzles\1-Transportschiff\ReiseLimit_E2
+    file[]: crc = 6eab4c90; size =      3773; name = Puzzles\1-Transportschiff\ReiseLimit_E3
+    file[]: crc = 063c5827; size =       703; name = Puzzles\1-Transportschiff\ReiseS_A1
+    file[]: crc = de84093b; size =       728; name = Puzzles\1-Transportschiff\ReiseS_A2
+    file[]: crc = b7301ff1; size =       545; name = Puzzles\1-Transportschiff\ReiseS_A3
+    file[]: crc = b840fe79; size =      1721; name = Puzzles\1-Transportschiff\ReiseS_B1
+    file[]: crc = 62b0f5ea; size =      1148; name = Puzzles\1-Transportschiff\ReiseS_B2
+    file[]: crc = ea434dc8; size =       818; name = Puzzles\1-Transportschiff\ReiseS_B3
+    file[]: crc = 8037afa0; size =      3282; name = Puzzles\1-Transportschiff\ReiseS_C1
+    file[]: crc = 0afbd5b4; size =      1562; name = Puzzles\1-Transportschiff\ReiseS_C2
+    file[]: crc = 61e382cf; size =      2731; name = Puzzles\1-Transportschiff\ReiseS_C3
+    file[]: crc = 3e8b3c47; size =      2765; name = Puzzles\1-Transportschiff\ReiseS_D1
+    file[]: crc = 3099cce6; size =      2863; name = Puzzles\1-Transportschiff\ReiseS_D2
+    file[]: crc = 3e7f66d8; size =      2708; name = Puzzles\1-Transportschiff\ReiseS_D3
+    file[]: crc = 7e001143; size =      2947; name = Puzzles\1-Transportschiff\ReiseS_E1
+    file[]: crc = 452adf8f; size =      8488; name = Puzzles\1-Transportschiff\ReiseS_E2
+    file[]: crc = 11eb5002; size =      3673; name = Puzzles\1-Transportschiff\ReiseS_E3
+    file[]: crc = e4b1c396; size =       699; name = Puzzles\2-Watto's Kramladen\BasisAusw_A1
+    file[]: crc = 1ed5f749; size =       879; name = Puzzles\2-Watto's Kramladen\BasisAusw_A2
+    file[]: crc = 0200a55f; size =       699; name = Puzzles\2-Watto's Kramladen\BasisAusw_A3
+    file[]: crc = 2a0e6be4; size =       767; name = Puzzles\2-Watto's Kramladen\BasisAusw_B1
+    file[]: crc = a8fdf1fb; size =       737; name = Puzzles\2-Watto's Kramladen\BasisAusw_B2
+    file[]: crc = 513f74d1; size =      1156; name = Puzzles\2-Watto's Kramladen\BasisAusw_B3
+    file[]: crc = ff52e229; size =       707; name = Puzzles\2-Watto's Kramladen\BasisAusw_B4
+    file[]: crc = b155120d; size =       959; name = Puzzles\2-Watto's Kramladen\BasisAusw_C1
+    file[]: crc = 1d61dfae; size =       929; name = Puzzles\2-Watto's Kramladen\BasisAusw_C2
+    file[]: crc = bf555c33; size =      1694; name = Puzzles\2-Watto's Kramladen\BasisAusw_C3
+    file[]: crc = 202562d2; size =      1291; name = Puzzles\2-Watto's Kramladen\BasisAusw_D1
+    file[]: crc = d9695e1a; size =      1501; name = Puzzles\2-Watto's Kramladen\BasisAusw_D2
+    file[]: crc = 2c5bf64e; size =      1411; name = Puzzles\2-Watto's Kramladen\BasisAusw_D3
+    file[]: crc = 43710cd5; size =      2738; name = Puzzles\2-Watto's Kramladen\BasisAusw_E1
+    file[]: crc = 8442b268; size =      3230; name = Puzzles\2-Watto's Kramladen\BasisAusw_E2
+    file[]: crc = 040d2647; size =      2489; name = Puzzles\2-Watto's Kramladen\BasisAusw_E3
+    file[]: crc = c3b9607d; size =      1783; name = Puzzles\2-Watto's Kramladen\RouteA_A1
+    file[]: crc = 930d0115; size =      2197; name = Puzzles\2-Watto's Kramladen\RouteA_A2
+    file[]: crc = 490f506a; size =      1877; name = Puzzles\2-Watto's Kramladen\RouteA_A3
+    file[]: crc = aa25ca32; size =      2615; name = Puzzles\2-Watto's Kramladen\RouteA_B1
+    file[]: crc = 985d3026; size =      2734; name = Puzzles\2-Watto's Kramladen\RouteA_B2
+    file[]: crc = c9784fcb; size =      2086; name = Puzzles\2-Watto's Kramladen\RouteA_B3
+    file[]: crc = fc50b904; size =      2713; name = Puzzles\2-Watto's Kramladen\RouteA_C1
+    file[]: crc = e1523906; size =      2593; name = Puzzles\2-Watto's Kramladen\RouteA_C2
+    file[]: crc = 337c36ff; size =      2743; name = Puzzles\2-Watto's Kramladen\RouteA_C3
+    file[]: crc = bc0902a7; size =      3473; name = Puzzles\2-Watto's Kramladen\RouteA_D1
+    file[]: crc = 0d8f35af; size =      2590; name = Puzzles\2-Watto's Kramladen\RouteA_D2
+    file[]: crc = 82c4148e; size =      2758; name = Puzzles\2-Watto's Kramladen\RouteA_D3
+    file[]: crc = 9097f6e7; size =      2906; name = Puzzles\2-Watto's Kramladen\RouteA_E1
+    file[]: crc = 64f4afd3; size =      3086; name = Puzzles\2-Watto's Kramladen\RouteA_E2
+    file[]: crc = d8b206d2; size =      3138; name = Puzzles\2-Watto's Kramladen\RouteA_E3
+    file[]: crc = 9330c0e3; size =      2251; name = Puzzles\2-Watto's Kramladen\TransLabyrinth_A1
+    file[]: crc = 5224e63e; size =      1805; name = Puzzles\2-Watto's Kramladen\TransLabyrinth_A2
+    file[]: crc = 5377b030; size =      2550; name = Puzzles\2-Watto's Kramladen\TransLabyrinth_A3
+    file[]: crc = 9ba3f7cb; size =      2100; name = Puzzles\2-Watto's Kramladen\TransLabyrinth_B1
+    file[]: crc = 55597234; size =      1946; name = Puzzles\2-Watto's Kramladen\TransLabyrinth_B2
+    file[]: crc = 328cbe0d; size =      3742; name = Puzzles\2-Watto's Kramladen\TransLabyrinth_B3
+    file[]: crc = 792696e4; size =      2475; name = Puzzles\2-Watto's Kramladen\TransLabyrinth_C1
+    file[]: crc = 5cdc055b; size =      1966; name = Puzzles\2-Watto's Kramladen\TransLabyrinth_C2
+    file[]: crc = e9cc29c3; size =      2828; name = Puzzles\2-Watto's Kramladen\TransLabyrinth_C3
+    file[]: crc = c0a62c1f; size =      3485; name = Puzzles\2-Watto's Kramladen\TransLabyrinth_D1
+    file[]: crc = 6cacd2e5; size =      3274; name = Puzzles\2-Watto's Kramladen\TransLabyrinth_D2
+    file[]: crc = 16b59666; size =      3623; name = Puzzles\2-Watto's Kramladen\TransLabyrinth_D3
+    file[]: crc = c24aa893; size =      9165; name = Puzzles\2-Watto's Kramladen\TransLabyrinth_E1
+    file[]: crc = 18a38942; size =      5629; name = Puzzles\2-Watto's Kramladen\TransLabyrinth_E2
+    file[]: crc = e6a2ca26; size =      3798; name = Puzzles\2-Watto's Kramladen\TransLabyrinth_E3
+    file[]: crc = bd882217; size =      4191; name = Puzzles\3-Mos Espa\Durchschlängeln_A1
+    file[]: crc = e2df5582; size =      3438; name = Puzzles\3-Mos Espa\Durchschlängeln_A2
+    file[]: crc = 7bf77cf5; size =      3519; name = Puzzles\3-Mos Espa\Durchschlängeln_A3
+    file[]: crc = a1e0b7c9; size =      4261; name = Puzzles\3-Mos Espa\Durchschlängeln_B1
+    file[]: crc = 8d4efca4; size =      2877; name = Puzzles\3-Mos Espa\Durchschlängeln_B2
+    file[]: crc = b29bbdd8; size =      3748; name = Puzzles\3-Mos Espa\Durchschlängeln_B3
+    file[]: crc = 1c6007d4; size =      2749; name = Puzzles\3-Mos Espa\Durchschlängeln_C1
+    file[]: crc = 43c31375; size =      2406; name = Puzzles\3-Mos Espa\Durchschlängeln_C2
+    file[]: crc = 2dbbcdfa; size =      2170; name = Puzzles\3-Mos Espa\Durchschlängeln_C3
+    file[]: crc = eb763968; size =      3829; name = Puzzles\3-Mos Espa\Durchschlängeln_D1
+    file[]: crc = f437e264; size =      4429; name = Puzzles\3-Mos Espa\Durchschlängeln_D2
+    file[]: crc = d0c3eb23; size =      4986; name = Puzzles\3-Mos Espa\Durchschlängeln_D3
+    file[]: crc = 8ebf5a1e; size =      3847; name = Puzzles\3-Mos Espa\Durchschlängeln_E1
+    file[]: crc = 38132f89; size =      4421; name = Puzzles\3-Mos Espa\Durchschlängeln_E2
+    file[]: crc = a60e2702; size =      4962; name = Puzzles\3-Mos Espa\Durchschlängeln_E3
+    file[]: crc = ef4955a3; size =      3792; name = Puzzles\3-Mos Espa\RouteB_A1
+    file[]: crc = 8d33e2de; size =      2526; name = Puzzles\3-Mos Espa\RouteB_A2
+    file[]: crc = ab57dcf5; size =      4037; name = Puzzles\3-Mos Espa\RouteB_A3
+    file[]: crc = e4a70168; size =      5604; name = Puzzles\3-Mos Espa\RouteB_B1
+    file[]: crc = 747dd21f; size =      2217; name = Puzzles\3-Mos Espa\RouteB_B2
+    file[]: crc = 97e8d298; size =      3172; name = Puzzles\3-Mos Espa\RouteB_B3
+    file[]: crc = 0b058b72; size =      4359; name = Puzzles\3-Mos Espa\RouteB_C1
+    file[]: crc = 070b7765; size =      2259; name = Puzzles\3-Mos Espa\RouteB_C2
+    file[]: crc = 783f51f3; size =      4424; name = Puzzles\3-Mos Espa\RouteB_C3
+    file[]: crc = df825c07; size =      2633; name = Puzzles\3-Mos Espa\RouteB_D1
+    file[]: crc = 2f5bd429; size =      3258; name = Puzzles\3-Mos Espa\RouteB_D2
+    file[]: crc = e848869f; size =      5006; name = Puzzles\3-Mos Espa\RouteB_D3
+    file[]: crc = 692c2e9e; size =      4744; name = Puzzles\3-Mos Espa\RouteB_E1
+    file[]: crc = e188eb51; size =      4069; name = Puzzles\3-Mos Espa\RouteB_E2
+    file[]: crc = b22de47d; size =      3225; name = Puzzles\3-Mos Espa\RouteB_E3
+    file[]: crc = 63b6fa21; size =       372; name = Puzzles\3-Mos Espa\Timing_A1
+    file[]: crc = 5f9bb032; size =      1092; name = Puzzles\3-Mos Espa\Timing_A2
+    file[]: crc = 0c0db26d; size =      1692; name = Puzzles\3-Mos Espa\Timing_A3
+    file[]: crc = 514d3700; size =      1326; name = Puzzles\3-Mos Espa\Timing_B1
+    file[]: crc = 4244ffdd; size =      1623; name = Puzzles\3-Mos Espa\Timing_B2
+    file[]: crc = eab3a4cf; size =      2487; name = Puzzles\3-Mos Espa\Timing_B3
+    file[]: crc = abfae4f4; size =      2742; name = Puzzles\3-Mos Espa\Timing_C1
+    file[]: crc = 8fd1660d; size =      3543; name = Puzzles\3-Mos Espa\Timing_C2
+    file[]: crc = df681530; size =      1983; name = Puzzles\3-Mos Espa\Timing_C3
+    file[]: crc = c59016da; size =      4377; name = Puzzles\3-Mos Espa\Timing_D1
+    file[]: crc = 907f4649; size =      3670; name = Puzzles\3-Mos Espa\Timing_D2
+    file[]: crc = 98b26842; size =      3417; name = Puzzles\3-Mos Espa\Timing_D3
+    file[]: crc = a123c0a2; size =      8919; name = Puzzles\3-Mos Espa\Timing_E1
+    file[]: crc = 3535d9ed; size =      4583; name = Puzzles\3-Mos Espa\Timing_E2
+    file[]: crc = 58869821; size =      2178; name = Puzzles\4-Haus des Hutten\Abgrund_A1
+    file[]: crc = 2796830c; size =      4068; name = Puzzles\4-Haus des Hutten\Abgrund_A2
+    file[]: crc = 639d74c6; size =      3359; name = Puzzles\4-Haus des Hutten\Abgrund_B1
+    file[]: crc = 9288cc4a; size =      2721; name = Puzzles\4-Haus des Hutten\Abgrund_B2
+    file[]: crc = 7d39f44c; size =      1914; name = Puzzles\4-Haus des Hutten\Abgrund_C1
+    file[]: crc = 3aa55c7e; size =      2553; name = Puzzles\4-Haus des Hutten\Abgrund_C2
+    file[]: crc = d7f2aa6c; size =      3307; name = Puzzles\4-Haus des Hutten\Abgrund_D1
+    file[]: crc = e5c41110; size =      3329; name = Puzzles\4-Haus des Hutten\Abgrund_D2
+    file[]: crc = 20dd5fe7; size =      8585; name = Puzzles\4-Haus des Hutten\Abgrund_E1
+    file[]: crc = 659940d6; size =      8679; name = Puzzles\4-Haus des Hutten\Abgrund_E2
+    file[]: crc = b5cfc235; size =       891; name = Puzzles\4-Haus des Hutten\BasisZahlenB_A1
+    file[]: crc = d9fcd45a; size =       675; name = Puzzles\4-Haus des Hutten\BasisZahlenB_A2
+    file[]: crc = 3ac05ed6; size =       894; name = Puzzles\4-Haus des Hutten\BasisZahlenB_B1
+    file[]: crc = b7caf6b6; size =       928; name = Puzzles\4-Haus des Hutten\BasisZahlenB_B2
+    file[]: crc = 463ba508; size =       631; name = Puzzles\4-Haus des Hutten\BasisZahlenB_C1
+    file[]: crc = 2b91867c; size =       730; name = Puzzles\4-Haus des Hutten\BasisZahlenB_C2
+    file[]: crc = f7788720; size =      1404; name = Puzzles\4-Haus des Hutten\BasisZahlenB_D1
+    file[]: crc = 1cd562d0; size =      1522; name = Puzzles\4-Haus des Hutten\BasisZahlenB_D2
+    file[]: crc = 9b844c90; size =      4518; name = Puzzles\4-Haus des Hutten\BasisZahlenB_E1
+    file[]: crc = cc3e0fb7; size =      3622; name = Puzzles\4-Haus des Hutten\BasisZahlenB_E2
+    file[]: crc = ca911f7f; size =      2494; name = Puzzles\4-Haus des Hutten\Raushier_A1
+    file[]: crc = 5c825e40; size =      1812; name = Puzzles\4-Haus des Hutten\Raushier_A2
+    file[]: crc = 4b096a36; size =      1498; name = Puzzles\4-Haus des Hutten\Raushier_B1
+    file[]: crc = 983a1845; size =      1138; name = Puzzles\4-Haus des Hutten\Raushier_B2
+    file[]: crc = 8f193d4e; size =      2031; name = Puzzles\4-Haus des Hutten\Raushier_C1
+    file[]: crc = eac5fc10; size =      4283; name = Puzzles\4-Haus des Hutten\Raushier_C2
+    file[]: crc = 52159fa7; size =      4607; name = Puzzles\4-Haus des Hutten\Raushier_D1
+    file[]: crc = 1a48a825; size =      2858; name = Puzzles\4-Haus des Hutten\Raushier_D2
+    file[]: crc = 6839bd19; size =      8656; name = Puzzles\4-Haus des Hutten\Raushier_D3
+    file[]: crc = 983ec707; size =      5354; name = Puzzles\4-Haus des Hutten\Raushier_E1
+    file[]: crc = 83547912; size =      5168; name = Puzzles\4-Haus des Hutten\Raushier_E2
+    file[]: crc = 8d917299; size =      8296; name = Puzzles\4-Haus des Hutten\Raushier_E3
+    file[]: crc = 7db3df3a; size =      2135; name = Puzzles\5-Watto's Schrottplatz\2AttLabyrinth_A1
+    file[]: crc = 4b737ed8; size =      2666; name = Puzzles\5-Watto's Schrottplatz\2AttLabyrinth_A3
+    file[]: crc = e9770898; size =      3977; name = Puzzles\5-Watto's Schrottplatz\2AttLabyrinth_B1
+    file[]: crc = eb0d7d73; size =      2618; name = Puzzles\5-Watto's Schrottplatz\2AttLabyrinth_B3
+    file[]: crc = 1efb4f75; size =      3644; name = Puzzles\5-Watto's Schrottplatz\2AttLabyrinth_C1
+    file[]: crc = d756856a; size =      4051; name = Puzzles\5-Watto's Schrottplatz\2AttLabyrinth_C3
+    file[]: crc = 641e4a1d; size =      3304; name = Puzzles\5-Watto's Schrottplatz\2AttLabyrinth_D1
+    file[]: crc = b68cec32; size =      4451; name = Puzzles\5-Watto's Schrottplatz\2AttLabyrinth_D2
+    file[]: crc = 83cb1052; size =      3247; name = Puzzles\5-Watto's Schrottplatz\2AttLabyrinth_D3
+    file[]: crc = ab8434ec; size =      3396; name = Puzzles\5-Watto's Schrottplatz\2AttLabyrinth_E1
+    file[]: crc = 4a6af2d9; size =      4116; name = Puzzles\5-Watto's Schrottplatz\2AttLabyrinth_E2
+    file[]: crc = cec0e387; size =      3258; name = Puzzles\5-Watto's Schrottplatz\2AttLabyrinth_E3
+    file[]: crc = 82cf6fe0; size =       865; name = Puzzles\5-Watto's Schrottplatz\Auswahl2_A1
+    file[]: crc = d0e520cc; size =       964; name = Puzzles\5-Watto's Schrottplatz\Auswahl2_A2
+    file[]: crc = f22287fa; size =       800; name = Puzzles\5-Watto's Schrottplatz\Auswahl2_B1
+    file[]: crc = 69b9e9f6; size =      1048; name = Puzzles\5-Watto's Schrottplatz\Auswahl2_B2
+    file[]: crc = 28deb487; size =      1098; name = Puzzles\5-Watto's Schrottplatz\Auswahl2_B3
+    file[]: crc = 704df038; size =       898; name = Puzzles\5-Watto's Schrottplatz\Auswahl2_C1
+    file[]: crc = 30e52c70; size =       781; name = Puzzles\5-Watto's Schrottplatz\Auswahl2_C2
+    file[]: crc = 1d5ffb01; size =       940; name = Puzzles\5-Watto's Schrottplatz\Auswahl2_C3
+    file[]: crc = 58b78ca4; size =      2242; name = Puzzles\5-Watto's Schrottplatz\Auswahl2_D1
+    file[]: crc = ca05b923; size =      1350; name = Puzzles\5-Watto's Schrottplatz\Auswahl2_D2
+    file[]: crc = 4578e15f; size =      2302; name = Puzzles\5-Watto's Schrottplatz\Auswahl2_D3
+    file[]: crc = aa9e308d; size =      1764; name = Puzzles\5-Watto's Schrottplatz\Auswahl2_E1
+    file[]: crc = 2c961ab5; size =      1426; name = Puzzles\5-Watto's Schrottplatz\Auswahl2_E2
+    file[]: crc = 09ec7825; size =      3374; name = Puzzles\5-Watto's Schrottplatz\Auswahl2_E3
+    file[]: crc = 803d2586; size =       926; name = Puzzles\5-Watto's Schrottplatz\TransLab2_A1
+    file[]: crc = 5a5bdf83; size =      1177; name = Puzzles\5-Watto's Schrottplatz\TransLab2_A2
+    file[]: crc = 40ebe6b6; size =      2206; name = Puzzles\5-Watto's Schrottplatz\TransLab2_B1
+    file[]: crc = 30c23c2d; size =      2371; name = Puzzles\5-Watto's Schrottplatz\TransLab2_B2
+    file[]: crc = ca03afdb; size =      3518; name = Puzzles\5-Watto's Schrottplatz\TransLab2_C1
+    file[]: crc = 7e73ad41; size =      3312; name = Puzzles\5-Watto's Schrottplatz\TransLab2_C2
+    file[]: crc = 162c534a; size =      6313; name = Puzzles\5-Watto's Schrottplatz\TransLab2_D1
+    file[]: crc = 992bb43c; size =      3406; name = Puzzles\5-Watto's Schrottplatz\TransLab2_D2
+    file[]: crc = a41e3b1a; size =      3655; name = Puzzles\5-Watto's Schrottplatz\TransLab2_E1
+    file[]: crc = fceafe98; size =      3701; name = Puzzles\5-Watto's Schrottplatz\TransLab2_E2
+    file[]: crc = fd05ed82; size =      3140; name = Puzzles\6-Mos Espa-Markt\Abgrund2_A1
+    file[]: crc = 736c1086; size =      3953; name = Puzzles\6-Mos Espa-Markt\Abgrund2_A2
+    file[]: crc = c707d293; size =      6024; name = Puzzles\6-Mos Espa-Markt\Abgrund2_B1
+    file[]: crc = 17347ada; size =      5189; name = Puzzles\6-Mos Espa-Markt\Abgrund2_B2
+    file[]: crc = d2377b9a; size =      6397; name = Puzzles\6-Mos Espa-Markt\Abgrund2_C1
+    file[]: crc = 8e5082e9; size =      6650; name = Puzzles\6-Mos Espa-Markt\Abgrund2_C2
+    file[]: crc = 4410c61e; size =      6631; name = Puzzles\6-Mos Espa-Markt\Abgrund2_D1
+    file[]: crc = 04df5e7c; size =      6660; name = Puzzles\6-Mos Espa-Markt\Abgrund2_D2
+    file[]: crc = 6b4fbeb9; size =      8693; name = Puzzles\6-Mos Espa-Markt\Abgrund2_E1
+    file[]: crc = fddde6e5; size =      6763; name = Puzzles\6-Mos Espa-Markt\Abgrund2_E2
+    file[]: crc = c7c4b79e; size =     10436; name = Puzzles\6-Mos Espa-Markt\Ratiopatern_E2
+    file[]: crc = 60042c75; size =      1280; name = Puzzles\6-Mos Espa-Markt\Reihenfolge_A1
+    file[]: crc = 94e8ed2a; size =      1360; name = Puzzles\6-Mos Espa-Markt\Reihenfolge_A2
+    file[]: crc = dc4b7442; size =      1837; name = Puzzles\6-Mos Espa-Markt\Reihenfolge_B1
+    file[]: crc = 6ad366ee; size =      1070; name = Puzzles\6-Mos Espa-Markt\Reihenfolge_B2
+    file[]: crc = 88fdf7fb; size =      1322; name = Puzzles\6-Mos Espa-Markt\Reihenfolge_C1
+    file[]: crc = df3fe044; size =      2248; name = Puzzles\6-Mos Espa-Markt\Reihenfolge_C2
+    file[]: crc = 376e4e61; size =      1297; name = Puzzles\6-Mos Espa-Markt\Reihenfolge_D1
+    file[]: crc = 0643e8a5; size =      2070; name = Puzzles\6-Mos Espa-Markt\Reihenfolge_D2
+    file[]: crc = c7d2026e; size =      2331; name = Puzzles\6-Mos Espa-Markt\Reihenfolge_E1
+    file[]: crc = 14044e1d; size =      4219; name = Puzzles\6-Mos Espa-Markt\ReiseSB_A3
+    file[]: crc = 6306144f; size =      5007; name = Puzzles\6-Mos Espa-Markt\ReiseSB_A4
+    file[]: crc = c2c91629; size =      2121; name = Puzzles\6-Mos Espa-Markt\ReiseSB_B2
+    file[]: crc = c1dcb56b; size =      2516; name = Puzzles\6-Mos Espa-Markt\ReiseSB_B4
+    file[]: crc = 69dd0798; size =      5036; name = Puzzles\6-Mos Espa-Markt\ReiseSB_C1
+    file[]: crc = 0ee6fe37; size =      3459; name = Puzzles\6-Mos Espa-Markt\ReiseSB_C2
+    file[]: crc = 35adebee; size =      2642; name = Puzzles\6-Mos Espa-Markt\ReiseSB_D1
+    file[]: crc = 5941c636; size =      5102; name = Puzzles\6-Mos Espa-Markt\ReiseSB_D2
+    file[]: crc = e2a4fa52; size =      8240; name = Puzzles\6-Mos Espa-Markt\ReiseSB_E1
+    file[]: crc = 782c6fcf; size =      4386; name = Puzzles\6-Mos Espa-Markt\ReiseSB_E2
+    file[]: crc = 526071a6; size =      2174; name = Puzzles\7-Arena Hangar\3AttLabyrinth_A1
+    file[]: crc = 31a41370; size =      2106; name = Puzzles\7-Arena Hangar\3AttLabyrinth_A2
+    file[]: crc = fcb06807; size =      2333; name = Puzzles\7-Arena Hangar\3AttLabyrinth_B1
+    file[]: crc = e54bc631; size =      2472; name = Puzzles\7-Arena Hangar\3AttLabyrinth_B3
+    file[]: crc = 2d2e1f61; size =      3026; name = Puzzles\7-Arena Hangar\3AttLabyrinth_C1
+    file[]: crc = 126fb764; size =      1990; name = Puzzles\7-Arena Hangar\3AttLabyrinth_C2
+    file[]: crc = 5ef81c90; size =      3961; name = Puzzles\7-Arena Hangar\3AttLabyrinth_C3
+    file[]: crc = 08feea85; size =      7959; name = Puzzles\7-Arena Hangar\3AttLabyrinth_D1
+    file[]: crc = af9d25a4; size =      4257; name = Puzzles\7-Arena Hangar\3AttLabyrinth_D2
+    file[]: crc = b4c0ae3a; size =      5164; name = Puzzles\7-Arena Hangar\3AttLabyrinth_E1
+    file[]: crc = 500d099f; size =      8730; name = Puzzles\7-Arena Hangar\3AttLabyrinth_E3
+    file[]: crc = 0f6d4631; size =      2327; name = Puzzles\7-Arena Hangar\DreierAuswahl_A1
+    file[]: crc = c65ce6b1; size =       866; name = Puzzles\7-Arena Hangar\DreierAuswahl_A2
+    file[]: crc = a33d300d; size =      1163; name = Puzzles\7-Arena Hangar\DreierAuswahl_B1
+    file[]: crc = d854ae97; size =      2571; name = Puzzles\7-Arena Hangar\DreierAuswahl_B2
+    file[]: crc = 7251aae3; size =      1955; name = Puzzles\7-Arena Hangar\DreierAuswahl_C1
+    file[]: crc = 2539c8b3; size =      3827; name = Puzzles\7-Arena Hangar\DreierAuswahl_C2
+    file[]: crc = cac01c41; size =      3772; name = Puzzles\7-Arena Hangar\DreierAuswahl_D1
+    file[]: crc = 82e4a2eb; size =      2817; name = Puzzles\7-Arena Hangar\DreierAuswahl_D2
+    file[]: crc = 45bac26f; size =      2705; name = Puzzles\7-Arena Hangar\DreierAuswahl_E1
+    file[]: crc = 6fd33dab; size =      4641; name = Puzzles\7-Arena Hangar\Sortbythree_E2
+    file[]: crc = d0b12cbc; size =      3655; name = Puzzles\7-Arena Hangar\TransLab3_A2
+    file[]: crc = 94ec8190; size =      3521; name = Puzzles\7-Arena Hangar\TransLab3_A3
+    file[]: crc = e7fb13b4; size =      5780; name = Puzzles\7-Arena Hangar\TransLab3_B3
+    file[]: crc = db2299ff; size =      4030; name = Puzzles\7-Arena Hangar\TransLab3_B4
+    file[]: crc = 8834425a; size =      1531; name = Puzzles\7-Arena Hangar\TransLab3_B6
+    file[]: crc = f27280e2; size =      7975; name = Puzzles\7-Arena Hangar\TransLab3_C1
+    file[]: crc = fa00ac72; size =      5769; name = Puzzles\7-Arena Hangar\TransLab3_C3
+    file[]: crc = 0b07173a; size =      3865; name = Puzzles\7-Arena Hangar\TransLab3_D1
+    file[]: crc = d5743999; size =      5270; name = Puzzles\7-Arena Hangar\TransLab3_D2
+    file[]: crc = 72b23850; size =      7066; name = Puzzles\7-Arena Hangar\TransLab3_E1
+    file[]: crc = 84bbe8ca; size =      8506; name = Puzzles\7-Arena Hangar\TransLab3_E2
+    file[]: crc = 35aa39f4; size =      1971; name = Puzzles\8-Arena Tor\ComboB_A1
+    file[]: crc = 3b0bad52; size =       758; name = Puzzles\8-Arena Tor\ComboB_A2
+    file[]: crc = afd6f9e9; size =      2799; name = Puzzles\8-Arena Tor\ComboB_B1
+    file[]: crc = 2407c70d; size =      3496; name = Puzzles\8-Arena Tor\ComboB_B2
+    file[]: crc = 52d77bff; size =      3659; name = Puzzles\8-Arena Tor\ComboB_C1
+    file[]: crc = b7aecd6d; size =      2567; name = Puzzles\8-Arena Tor\ComboB_C2
+    file[]: crc = 2ae27111; size =      1441; name = Puzzles\8-Arena Tor\ComboB_D1
+    file[]: crc = cf3fcc2d; size =      4749; name = Puzzles\8-Arena Tor\ComboB_D2
+    file[]: crc = b8422e37; size =      4387; name = Puzzles\8-Arena Tor\ComboB_E1
+    file[]: crc = 19c3d821; size =      6063; name = Puzzles\8-Arena Tor\ComboB_E2
+    file[]: crc = 82930d05; size =      4255; name = Puzzles\8-Arena Tor\ComboB_E3
+    file[]: crc = 5247d883; size =      5282; name = Puzzles\8-Arena Tor\Combo_A1
+    file[]: crc = 1742a710; size =      2738; name = Puzzles\8-Arena Tor\Combo_A2
+    file[]: crc = b4e008b2; size =      1467; name = Puzzles\8-Arena Tor\Combo_A3
+    file[]: crc = c1d4c71b; size =      5249; name = Puzzles\8-Arena Tor\Combo_B1
+    file[]: crc = 9a124b68; size =      4034; name = Puzzles\8-Arena Tor\Combo_B2
+    file[]: crc = 14327b9b; size =      3445; name = Puzzles\8-Arena Tor\Combo_B3
+    file[]: crc = 42cfd45e; size =      2194; name = Puzzles\8-Arena Tor\Combo_B4
+    file[]: crc = c1882afa; size =      3167; name = Puzzles\8-Arena Tor\Combo_C1
+    file[]: crc = b4fbc091; size =      3824; name = Puzzles\8-Arena Tor\Combo_C2
+    file[]: crc = 95f77a0e; size =      5981; name = Puzzles\8-Arena Tor\Combo_D1
+    file[]: crc = 49b9f5fc; size =      4560; name = Puzzles\8-Arena Tor\Combo_D2
+    file[]: crc = 7616e9c5; size =      3387; name = Puzzles\8-Arena Tor\Combo_E1
+    file[]: crc = bd1b916c; size =     15616; name = Puzzles\8-Arena Tor\Combo_E3
+    file[]: crc = 9911773e; size =      1820; name = Puzzles\8-Arena Tor\ReisekasseC_A1
+    file[]: crc = b4674c15; size =      2251; name = Puzzles\8-Arena Tor\ReisekasseC_A2
+    file[]: crc = 1f925c59; size =      4070; name = Puzzles\8-Arena Tor\ReisekasseC_B1
+    file[]: crc = d6ca93fd; size =      4147; name = Puzzles\8-Arena Tor\ReisekasseC_B2
+    file[]: crc = b0fe779d; size =      4587; name = Puzzles\8-Arena Tor\ReisekasseC_B3
+    file[]: crc = 34afbeec; size =      3347; name = Puzzles\8-Arena Tor\ReisekasseC_C1
+    file[]: crc = 312ab66d; size =      3877; name = Puzzles\8-Arena Tor\ReisekasseC_C2
+    file[]: crc = f1cbd8f5; size =      3354; name = Puzzles\8-Arena Tor\ReisekasseC_D1
+    file[]: crc = 373da798; size =      2948; name = Puzzles\8-Arena Tor\ReisekasseC_D2
+    file[]: crc = 73ca97a5; size =      3987; name = Puzzles\8-Arena Tor\ReisekasseC_E1
+    file[]: crc = de2d1aba; size =      3655; name = Puzzles\8-Arena Tor\ReisekasseC_E2
+    file[]: crc = ab2bbb56; size =      1489; name = Puzzles\8-Arena Tor\Verhältnis_A1
+    file[]: crc = 492effab; size =      2051; name = Puzzles\8-Arena Tor\Verhältnis_A2
+    file[]: crc = 614eb93e; size =      3545; name = Puzzles\8-Arena Tor\Verhältnis_B1
+    file[]: crc = 7a1e9bfd; size =      3819; name = Puzzles\8-Arena Tor\Verhältnis_B2
+    file[]: crc = 100ed831; size =      1795; name = Puzzles\8-Arena Tor\Verhältnis_C1
+    file[]: crc = 7fa7d641; size =      1800; name = Puzzles\8-Arena Tor\Verhältnis_C2
+    file[]: crc = e6e18430; size =      3353; name = Puzzles\8-Arena Tor\Verhältnis_D1
+    file[]: crc = 98b7c9c2; size =      4138; name = Puzzles\8-Arena Tor\Verhältnis_D2
+    file[]: crc = 4e581e77; size =      4824; name = Puzzles\8-Arena Tor\Verhältnis_E1
+    file[]: crc = 03d61218; size =      4527; name = Puzzles\8-Arena Tor\Verhältnis_E3
+    file[]: crc = 8600b009; size =        95; name = Puzzles\Training\Build_Blank
+    file[]: crc = 1f2db59b; size =      1365; name = Puzzles\Training\Train01_a
+    file[]: crc = 708b654b; size =      1395; name = Puzzles\Training\Train01_a_sol
+    file[]: crc = 4f7a1c95; size =      1365; name = Puzzles\Training\Train01_b
+    file[]: crc = e5c2f6e4; size =      1395; name = Puzzles\Training\Train01_b_sol
+    file[]: crc = f0747dd7; size =      1365; name = Puzzles\Training\Train01_c
+    file[]: crc = e108076f; size =      1395; name = Puzzles\Training\Train01_c_sol
+    file[]: crc = a84d1400; size =       338; name = Puzzles\Training\Train02_a
+    file[]: crc = 208b2cac; size =       360; name = Puzzles\Training\Train02_a_sol
+    file[]: crc = b1ad5fc4; size =       338; name = Puzzles\Training\Train02_b
+    file[]: crc = 63c7f036; size =       360; name = Puzzles\Training\Train02_b_sol
+    file[]: crc = b0938b86; size =       338; name = Puzzles\Training\Train02_c
+    file[]: crc = a100866c; size =       360; name = Puzzles\Training\Train02_c_sol
+    file[]: crc = 4b0162bf; size =       410; name = Puzzles\Training\Train03_a
+    file[]: crc = 2e82795d; size =       470; name = Puzzles\Training\Train03_a_sol
+    file[]: crc = d0b30162; size =       413; name = Puzzles\Training\Train03_b
+    file[]: crc = 3c4b1b21; size =       500; name = Puzzles\Training\Train03_b_sol
+    file[]: crc = 8dbb03ae; size =       395; name = Puzzles\Training\Train03_c
+    file[]: crc = ac069414; size =       455; name = Puzzles\Training\Train03_c_sol
+    file[]: crc = 89ffdd8e; size =       222; name = Puzzles\Training\Train04_a
+    file[]: crc = b75edb38; size =       312; name = Puzzles\Training\Train04_a_sol
+    file[]: crc = 4c4c65a2; size =       282; name = Puzzles\Training\Train04_b
+    file[]: crc = b3347d85; size =       372; name = Puzzles\Training\Train04_b_sol
+    file[]: crc = e55f0afb; size =       282; name = Puzzles\Training\Train04_c
+    file[]: crc = 540c3314; size =       372; name = Puzzles\Training\Train04_c_sol
+    file[]: crc = c20ab68d; size =       858; name = Puzzles\Training\Train05_a
+    file[]: crc = f89a06b3; size =       918; name = Puzzles\Training\Train05_a_sol
+    file[]: crc = 6bd0d1a5; size =       978; name = Puzzles\Training\Train05_b
+    file[]: crc = 60af317d; size =      1068; name = Puzzles\Training\Train05_b_sol
+    file[]: crc = 117249cf; size =       984; name = Puzzles\Training\Train05_c
+    file[]: crc = 16321623; size =      1044; name = Puzzles\Training\Train05_c_sol
+    file[]: crc = f367b53a; size =       672; name = Puzzles\Training\Train06_a
+    file[]: crc = 2d9045a6; size =       762; name = Puzzles\Training\Train06_a_sol
+    file[]: crc = 1d0dcefe; size =       942; name = Puzzles\Training\Train06_b
+    file[]: crc = 13ed3dee; size =      1032; name = Puzzles\Training\Train06_b_sol
+    file[]: crc = c9c9ab33; size =      1092; name = Puzzles\Training\Train06_c
+    file[]: crc = 64d42b7d; size =      1185; name = Puzzles\Training\Train06_c_sol
+    file[]: crc = f4b8042d; size =       762; name = Puzzles\Training\Train06_d
+    file[]: crc = 8bb0ffe6; size =       852; name = Puzzles\Training\Train06_d_sol
+    file[]: crc = cc802b0b; size =       703; name = Puzzles\Training\Train07_a
+    file[]: crc = 2b712809; size =       733; name = Puzzles\Training\Train07_a_sol
+    file[]: crc = f462dd9a; size =       733; name = Puzzles\Training\Train07_b
+    file[]: crc = 61eac8b6; size =       763; name = Puzzles\Training\Train07_b_sol
+    file[]: crc = e92d9691; size =       643; name = Puzzles\Training\Train07_c
+    file[]: crc = e676a99c; size =       673; name = Puzzles\Training\Train07_c_sol
+    file[]: crc = d07eadff; size =      2011; name = Puzzles\Training\Train08_a
+    file[]: crc = 852058b3; size =      2227; name = Puzzles\Training\Train08_a_sol
+    file[]: crc = 09c70df0; size =      2011; name = Puzzles\Training\Train08_b
+    file[]: crc = 16806549; size =      2221; name = Puzzles\Training\Train08_b_sol
+    file[]: crc = b6b6d874; size =      2011; name = Puzzles\Training\Train08_c
+    file[]: crc = 14c28572; size =      2221; name = Puzzles\Training\Train08_c_sol
+    file[]: crc = bb67858b; size =      1566; name = Puzzles\Training\Train09_a
+    file[]: crc = 4260dd0b; size =      1626; name = Puzzles\Training\Train09_a_sol
+    file[]: crc = 27ac32b2; size =      1746; name = Puzzles\Training\Train09_b
+    file[]: crc = e055d5c4; size =      1833; name = Puzzles\Training\Train09_b_sol
+    file[]: crc = 960acf44; size =      1777; name = Puzzles\Training\Train09_c
+    file[]: crc = 98e3c3a8; size =      1837; name = Puzzles\Training\Train09_c_sol
+    file[]: crc = 087f67d5; size =       278; name = Puzzles\Training\Train10_a
+    file[]: crc = 9b2defcc; size =       298; name = Puzzles\Training\Train10_a_sol
+    file[]: crc = 3f5d3b77; size =       338; name = Puzzles\Training\Train10_b
+    file[]: crc = da3e5cee; size =       358; name = Puzzles\Training\Train10_b_sol
+    file[]: crc = 73d5eb2b; size =       398; name = Puzzles\Training\Train10_c
+    file[]: crc = 5911d37b; size =       418; name = Puzzles\Training\Train10_c_sol
+    file[]: crc = 80da4b42; size =       831; name = Puzzles\Training\Train11_a
+    file[]: crc = 8e0a807f; size =      1101; name = Puzzles\Training\Train11_a_sol
+    file[]: crc = a74682a3; size =       831; name = Puzzles\Training\Train11_b
+    file[]: crc = 7c6992b5; size =      1071; name = Puzzles\Training\Train11_b_sol
+    file[]: crc = f4238f13; size =       831; name = Puzzles\Training\Train11_c
+    file[]: crc = daf18b0e; size =      1041; name = Puzzles\Training\Train11_c_sol
+    file[]: crc = 28df7bd9; size =      2535; name = Puzzles\Training\Train12_a
+    file[]: crc = 58f76c26; size =      2595; name = Puzzles\Training\Train12_a_sol
+    file[]: crc = 75856f70; size =      2535; name = Puzzles\Training\Train12_b
+    file[]: crc = cdc469ef; size =      2595; name = Puzzles\Training\Train12_b_sol
+    file[]: crc = 20da3ad6; size =      2535; name = Puzzles\Training\Train12_c
+    file[]: crc = 12b7e8fe; size =      2595; name = Puzzles\Training\Train12_c_sol
+    file[]: crc = 68d98c1e; size =      1318; name = Puzzles\Training\Train13_a
+    file[]: crc = 51029686; size =      1362; name = Puzzles\Training\Train13_a_sol
+    file[]: crc = 2dafb997; size =      1348; name = Puzzles\Training\Train13_b
+    file[]: crc = 24255afb; size =      1392; name = Puzzles\Training\Train13_b_sol
+    file[]: crc = c4efac75; size =      1255; name = Puzzles\Training\Train13_c
+    file[]: crc = b4f6cfec; size =      1299; name = Puzzles\Training\Train13_c_sol
+    file[]: crc = 823b3cfb; size =      1117; name = Puzzles\Training\Train14_a
+    file[]: crc = b22af2d7; size =      1227; name = Puzzles\Training\Train14_a_sol
+    file[]: crc = 9d408e9e; size =      1171; name = Puzzles\Training\Train14_b
+    file[]: crc = a49f28d7; size =      1251; name = Puzzles\Training\Train14_b_sol
+    file[]: crc = 8b6995d1; size =      1114; name = Puzzles\Training\Train14_c
+    file[]: crc = 3ad8cf99; size =      1224; name = Puzzles\Training\Train14_c_sol
+    file[]: crc = fde00ea9; size =       450; name = Puzzles\Training\Train15_a
+    file[]: crc = 8e94a483; size =       480; name = Puzzles\Training\Train15_a_sol
+    file[]: crc = b9a7b398; size =       477; name = Puzzles\Training\Train15_b
+    file[]: crc = c9175058; size =       507; name = Puzzles\Training\Train15_b_sol
+    file[]: crc = 3d710505; size =       480; name = Puzzles\Training\Train15_c
+    file[]: crc = 8425419e; size =       510; name = Puzzles\Training\Train15_c_sol
+    file[]: crc = f652611f; size =      2603; name = Puzzles\Training\Train16_a
+    file[]: crc = 084930bc; size =      2753; name = Puzzles\Training\Train16_a_sol
+    file[]: crc = 1c5e557b; size =      2942; name = Puzzles\Training\Train16_b
+    file[]: crc = 9cb6bb82; size =      3182; name = Puzzles\Training\Train16_b_sol
+    file[]: crc = 36b3f459; size =      2963; name = Puzzles\Training\Train16_c
+    file[]: crc = c154060b; size =      3203; name = Puzzles\Training\Train16_c_sol
+    file[]: crc = c395348d; size =      1428; name = Puzzles\Training\Train17_a
+    file[]: crc = 12067737; size =      1668; name = Puzzles\Training\Train17_a_sol
+    file[]: crc = dc79caba; size =      1429; name = Puzzles\Training\Train17_b
+    file[]: crc = 76b68c79; size =      1669; name = Puzzles\Training\Train17_b_sol
+    file[]: crc = 01b1ca8a; size =      1429; name = Puzzles\Training\Train17_c
+    file[]: crc = a382a2d7; size =      1669; name = Puzzles\Training\Train17_c_sol
+    file[]: crc = 0feb7a25; size =      1999; name = Puzzles\Training\Train18_a
+    file[]: crc = 617479bd; size =      2149; name = Puzzles\Training\Train18_a_sol
+    file[]: crc = d7eaf64d; size =      1999; name = Puzzles\Training\Train18_b
+    file[]: crc = a0cc5928; size =      2282; name = Puzzles\Training\Train18_b_sol
+    file[]: crc = 3d2bbb54; size =      1999; name = Puzzles\Training\Train18_c
+    file[]: crc = bc83939e; size =      2239; name = Puzzles\Training\Train18_c_sol
+    file[]: crc = 57b3e7cb; size =       681; name = Puzzles\Training\Train19_a
+    file[]: crc = ae317fd9; size =       801; name = Puzzles\Training\Train19_a_sol
+    file[]: crc = 2cd538e1; size =       710; name = Puzzles\Training\Train19_b
+    file[]: crc = 40ff5766; size =       897; name = Puzzles\Training\Train19_b_sol
+    file[]: crc = 2ee8096c; size =       681; name = Puzzles\Training\Train19_c
+    file[]: crc = 2f33c332; size =       801; name = Puzzles\Training\Train19_c_sol
+    file[]: crc = a53b561f; size =      1181; name = Puzzles\Training\Train20_a
+    file[]: crc = f8db0c4a; size =      1597; name = Puzzles\Training\Train20_a_sol
+    file[]: crc = fe2f6a8c; size =      1372; name = Puzzles\Training\Train20_b
+    file[]: crc = af54c5bb; size =      1836; name = Puzzles\Training\Train20_b_sol
+    file[]: crc = 3fc9ac6f; size =      1193; name = Puzzles\Training\Train20_c
+    file[]: crc = bb114cfa; size =      1687; name = Puzzles\Training\Train20_c_sol
+    file[]: crc = dafb02e7; size =      1038; name = Puzzles\Training\Training_Tutorial
+end
+
+//
+// French
+//
+game[pc-1.0-fr]:
+    name = French
+    anchorfile = Pit Droids.exe
+    REGNAME = Star Wars Droïdes Mécanos
+    safedisc = 572d6de0
+    file[]: crc = f46da69a; size =       121; name = DATA.TAG
+    file[]: crc = 0018e302; size =       469; name = data1.cab
+    file[]: crc = 12dc6abc; size =      6819; name = data1.hdr
+    file[]: crc = 8ef0daef; size =     23541; name = lang.dat
+    file[]: crc = 7bf61709; size =       590; name = layout.bin
+    file[]: crc = 2d71e76e; size =       450; name = os.dat
+    file[]: crc = da972f52; size =    280383; name = PIT DROIDS.EXE
+    file[]: crc = af9965a0; size =    761901; name = PIT DROIDS.ICD
+    file[]:                                   name = Readme.txt
+    file[]: crc = c7f48fd9; size =     32280; name = smallbox.bmp
+    file[]: crc = 1ff8d1c4; size = 115683577; name = Data\Library.dat
+    file[]: crc = 63ca7dc0; size =  13575337; name = Data\Locale.dat
+    file[]: crc = 409a4a4f; size = 149008384; name = Data\Rasters.dat
+    file[]: crc = 13d3d432; size =  29215703; name = Data\FDat\Ina
+    file[]: crc = d06df5f0; size =  19123863; name = Data\FDat\Inb
+    file[]: crc = 58b2acc1; size =  32716098; name = Data\FDat\Inc
+    file[]: crc = 2aee27ca; size =   2515309; name = Data\FDat\Loa
+    file[]: crc = e29dcfb0; size =   2515309; name = Data\FDat\Lob
+    file[]: crc = 7f8065e2; size =   5144309; name = Data\FDat\Loc
+    file[]: crc = 9420c460; size =   6584915; name = Data\FDat\Oua
+    file[]: crc = 23d0637e; size =   4922459; name = Data\FDat\Oub
+    file[]: crc = 3f494b73; size =   5348159; name = Data\FDat\Ouc
+    file[]: crc = 2cc9cf2d; size =   5990426; name = Data\FDat\Sc01a
+    file[]: crc = 46650845; size =   3183677; name = Data\FDat\Sc01b
+    file[]: crc = 7c9abb95; size =   4925864; name = Data\FDat\Sc01c
+    file[]: crc = 4b6d93a8; size =   9576030; name = Data\FDat\Sc02a
+    file[]: crc = 409292ea; size =   3660525; name = Data\FDat\Sc02b
+    file[]: crc = 5964c149; size =   5869775; name = Data\FDat\Sc02c
+    file[]: crc = d597861b; size =   3800405; name = Data\FDat\Sc03a
+    file[]: crc = b29dc822; size =   2081241; name = Data\FDat\Sc03b
+    file[]: crc = 6c884713; size =   2762681; name = Data\FDat\Sc03c
+    file[]: crc = bc7f4621; size =   4811332; name = Data\FDat\Sc04a
+    file[]: crc = 343bf3f3; size =   2318325; name = Data\FDat\Sc04b
+    file[]: crc = a3318f54; size =   3524835; name = Data\FDat\Sc04c
+    file[]: crc = 33b92c8e; size =   8500963; name = Data\FDat\Sc05a
+    file[]: crc = f8d7523b; size =   3938587; name = Data\FDat\Sc05b
+    file[]: crc = 4eb13f31; size =   6176415; name = Data\FDat\Sc05c
+    file[]: crc = 9dd99990; size =  11032134; name = Data\FDat\Sc06a
+    file[]: crc = 5d53dea1; size =   5687805; name = Data\FDat\Sc06b
+    file[]: crc = 334d219a; size =   7955880; name = Data\FDat\Sc06c
+    file[]: crc = 2531604d; size =   8943858; name = Data\FDat\Sc07a
+    file[]: crc = 488fa72f; size =   4185033; name = Data\FDat\Sc07b
+    file[]: crc = 8759e4d1; size =   6365404; name = Data\FDat\Sc07c
+    file[]: crc = 39b6d621; size =   6841607; name = Data\FDat\TC
+    file[]: crc = bd72a7bd; size =       846; name = Enigmes\1-Vaisseau de transport\ClesLimites_A1
+    file[]: crc = fbf55d8e; size =       912; name = Enigmes\1-Vaisseau de transport\ClesLimites_A2
+    file[]: crc = 82dbf799; size =      1069; name = Enigmes\1-Vaisseau de transport\ClesLimites_B1
+    file[]: crc = 97f3cb9d; size =      1001; name = Enigmes\1-Vaisseau de transport\ClesLimites_B2
+    file[]: crc = 3f60e8d1; size =      1129; name = Enigmes\1-Vaisseau de transport\ClesLimites_B3
+    file[]: crc = bac396c2; size =      3569; name = Enigmes\1-Vaisseau de transport\ClesLimites_C1
+    file[]: crc = 69dc9110; size =      2972; name = Enigmes\1-Vaisseau de transport\ClesLimites_C2
+    file[]: crc = 364d95a1; size =      2663; name = Enigmes\1-Vaisseau de transport\ClesLimites_C3
+    file[]: crc = c19b2097; size =      6383; name = Enigmes\1-Vaisseau de transport\ClesLimites_D1
+    file[]: crc = 72f6becc; size =      3311; name = Enigmes\1-Vaisseau de transport\ClesLimites_D2
+    file[]: crc = e12a1caa; size =      2777; name = Enigmes\1-Vaisseau de transport\ClesLimites_D3
+    file[]: crc = a8ad6438; size =      6662; name = Enigmes\1-Vaisseau de transport\ClesLimites_E1
+    file[]: crc = a40b8640; size =      2181; name = Enigmes\1-Vaisseau de transport\ClesLimites_E2
+    file[]: crc = 6eab4c90; size =      3773; name = Enigmes\1-Vaisseau de transport\ClesLimites_E3
+    file[]: crc = 063c5827; size =       703; name = Enigmes\1-Vaisseau de transport\Cles_A1
+    file[]: crc = de84093b; size =       728; name = Enigmes\1-Vaisseau de transport\Cles_A2
+    file[]: crc = b7301ff1; size =       545; name = Enigmes\1-Vaisseau de transport\Cles_A3
+    file[]: crc = b840fe79; size =      1721; name = Enigmes\1-Vaisseau de transport\Cles_B1
+    file[]: crc = 62b0f5ea; size =      1148; name = Enigmes\1-Vaisseau de transport\Cles_B2
+    file[]: crc = ea434dc8; size =       818; name = Enigmes\1-Vaisseau de transport\Cles_B3
+    file[]: crc = 8037afa0; size =      3282; name = Enigmes\1-Vaisseau de transport\Cles_C1
+    file[]: crc = 0afbd5b4; size =      1562; name = Enigmes\1-Vaisseau de transport\Cles_C2
+    file[]: crc = 61e382cf; size =      2731; name = Enigmes\1-Vaisseau de transport\Cles_C3
+    file[]: crc = 3e8b3c47; size =      2765; name = Enigmes\1-Vaisseau de transport\Cles_D1
+    file[]: crc = 3099cce6; size =      2863; name = Enigmes\1-Vaisseau de transport\Cles_D2
+    file[]: crc = 3e7f66d8; size =      2708; name = Enigmes\1-Vaisseau de transport\Cles_D3
+    file[]: crc = 7e001143; size =      2947; name = Enigmes\1-Vaisseau de transport\Cles_E1
+    file[]: crc = 452adf8f; size =      8488; name = Enigmes\1-Vaisseau de transport\Cles_E2
+    file[]: crc = 11eb5002; size =      3673; name = Enigmes\1-Vaisseau de transport\Cles_E3
+    file[]: crc = 4aa13767; size =       381; name = Enigmes\1-Vaisseau de transport\LabyrintheSimple_B1
+    file[]: crc = 336b7a0c; size =       441; name = Enigmes\1-Vaisseau de transport\LabyrintheSimple_B2
+    file[]: crc = 912e57d7; size =       351; name = Enigmes\1-Vaisseau de transport\LabyrintheSimple_B3
+    file[]: crc = d8ec13f2; size =       465; name = Enigmes\1-Vaisseau de transport\LabyrintheSimple_B4
+    file[]: crc = e467eb2a; size =       555; name = Enigmes\1-Vaisseau de transport\LabyrintheSimple_C1
+    file[]: crc = ccc8dd19; size =       585; name = Enigmes\1-Vaisseau de transport\LabyrintheSimple_C2
+    file[]: crc = b97e2af6; size =       555; name = Enigmes\1-Vaisseau de transport\LabyrintheSimple_C3
+    file[]: crc = 5a3a3835; size =      2034; name = Enigmes\1-Vaisseau de transport\LabyrintheSimple_D1
+    file[]: crc = d3733a52; size =      2094; name = Enigmes\1-Vaisseau de transport\LabyrintheSimple_D2
+    file[]: crc = 043bc50d; size =      3375; name = Enigmes\1-Vaisseau de transport\LabyrintheSimple_E1
+    file[]: crc = ac717f9b; size =      4008; name = Enigmes\1-Vaisseau de transport\LabyrintheSimple_E2
+    file[]: crc = 5b24beb6; size =      1058; name = Enigmes\1-Vaisseau de transport\LimitesSimplesA_A1
+    file[]: crc = fce0bfac; size =       401; name = Enigmes\1-Vaisseau de transport\LimitesSimplesA_A2
+    file[]: crc = 2a701076; size =      1995; name = Enigmes\1-Vaisseau de transport\LimitesSimplesA_B1
+    file[]: crc = bb0fd378; size =      1327; name = Enigmes\1-Vaisseau de transport\LimitesSimplesA_B2
+    file[]: crc = 0c502723; size =      1005; name = Enigmes\1-Vaisseau de transport\LimitesSimplesA_B3
+    file[]: crc = 9a4599fa; size =      1208; name = Enigmes\1-Vaisseau de transport\LimitesSimplesA_C1
+    file[]: crc = 23125077; size =      1550; name = Enigmes\1-Vaisseau de transport\LimitesSimplesA_C2
+    file[]: crc = e8dfacf3; size =      1547; name = Enigmes\1-Vaisseau de transport\LimitesSimplesA_C3
+    file[]: crc = 27825bd8; size =      1831; name = Enigmes\1-Vaisseau de transport\LimitesSimplesA_D1
+    file[]: crc = 3f6e3bb0; size =      2003; name = Enigmes\1-Vaisseau de transport\LimitesSimplesA_D2
+    file[]: crc = f782717e; size =      2015; name = Enigmes\1-Vaisseau de transport\LimitesSimplesA_D3
+    file[]: crc = dd7c0ab2; size =      1729; name = Enigmes\1-Vaisseau de transport\LimitesSimplesA_E1
+    file[]: crc = c05c6d56; size =      2145; name = Enigmes\1-Vaisseau de transport\LimitesSimplesA_E2
+    file[]: crc = a5a71919; size =      3051; name = Enigmes\1-Vaisseau de transport\LimitesSimplesA_E3
+    file[]: crc = c3b9607d; size =      1783; name = Enigmes\2-Magasin de Watto\ItinerairesA_A1
+    file[]: crc = 930d0115; size =      2197; name = Enigmes\2-Magasin de Watto\ItinerairesA_A2
+    file[]: crc = 490f506a; size =      1877; name = Enigmes\2-Magasin de Watto\ItinerairesA_A3
+    file[]: crc = aa25ca32; size =      2615; name = Enigmes\2-Magasin de Watto\ItinerairesA_B1
+    file[]: crc = 985d3026; size =      2734; name = Enigmes\2-Magasin de Watto\ItinerairesA_B2
+    file[]: crc = c9784fcb; size =      2086; name = Enigmes\2-Magasin de Watto\ItinerairesA_B3
+    file[]: crc = fc50b904; size =      2713; name = Enigmes\2-Magasin de Watto\ItinerairesA_C1
+    file[]: crc = e1523906; size =      2593; name = Enigmes\2-Magasin de Watto\ItinerairesA_C2
+    file[]: crc = 337c36ff; size =      2743; name = Enigmes\2-Magasin de Watto\ItinerairesA_C3
+    file[]: crc = bc0902a7; size =      3473; name = Enigmes\2-Magasin de Watto\ItinerairesA_D1
+    file[]: crc = 0d8f35af; size =      2590; name = Enigmes\2-Magasin de Watto\ItinerairesA_D2
+    file[]: crc = 82c4148e; size =      2758; name = Enigmes\2-Magasin de Watto\ItinerairesA_D3
+    file[]: crc = 9097f6e7; size =      2906; name = Enigmes\2-Magasin de Watto\ItinerairesA_E1
+    file[]: crc = 64f4afd3; size =      3086; name = Enigmes\2-Magasin de Watto\ItinerairesA_E2
+    file[]: crc = d8b206d2; size =      3138; name = Enigmes\2-Magasin de Watto\ItinerairesA_E3
+    file[]: crc = 9330c0e3; size =      2251; name = Enigmes\2-Magasin de Watto\LabyrTransfo_A1
+    file[]: crc = 5224e63e; size =      1805; name = Enigmes\2-Magasin de Watto\LabyrTransfo_A2
+    file[]: crc = 5377b030; size =      2550; name = Enigmes\2-Magasin de Watto\LabyrTransfo_A3
+    file[]: crc = 9ba3f7cb; size =      2100; name = Enigmes\2-Magasin de Watto\LabyrTransfo_B1
+    file[]: crc = 55597234; size =      1946; name = Enigmes\2-Magasin de Watto\LabyrTransfo_B2
+    file[]: crc = 328cbe0d; size =      3742; name = Enigmes\2-Magasin de Watto\LabyrTransfo_B3
+    file[]: crc = 792696e4; size =      2475; name = Enigmes\2-Magasin de Watto\LabyrTransfo_C1
+    file[]: crc = 5cdc055b; size =      1966; name = Enigmes\2-Magasin de Watto\LabyrTransfo_C2
+    file[]: crc = e9cc29c3; size =      2828; name = Enigmes\2-Magasin de Watto\LabyrTransfo_C3
+    file[]: crc = c0a62c1f; size =      3485; name = Enigmes\2-Magasin de Watto\LabyrTransfo_D1
+    file[]: crc = 6cacd2e5; size =      3274; name = Enigmes\2-Magasin de Watto\LabyrTransfo_D2
+    file[]: crc = 16b59666; size =      3623; name = Enigmes\2-Magasin de Watto\LabyrTransfo_D3
+    file[]: crc = c24aa893; size =      9165; name = Enigmes\2-Magasin de Watto\LabyrTransfo_E1
+    file[]: crc = 18a38942; size =      5629; name = Enigmes\2-Magasin de Watto\LabyrTransfo_E2
+    file[]: crc = e6a2ca26; size =      3798; name = Enigmes\2-Magasin de Watto\LabyrTransfo_E3
+    file[]: crc = e4b1c396; size =       699; name = Enigmes\2-Magasin de Watto\TriSimple_A1
+    file[]: crc = 1ed5f749; size =       879; name = Enigmes\2-Magasin de Watto\TriSimple_A2
+    file[]: crc = 0200a55f; size =       699; name = Enigmes\2-Magasin de Watto\TriSimple_A3
+    file[]: crc = 2a0e6be4; size =       767; name = Enigmes\2-Magasin de Watto\TriSimple_B1
+    file[]: crc = a8fdf1fb; size =       737; name = Enigmes\2-Magasin de Watto\TriSimple_B2
+    file[]: crc = 513f74d1; size =      1156; name = Enigmes\2-Magasin de Watto\TriSimple_B3
+    file[]: crc = ff52e229; size =       707; name = Enigmes\2-Magasin de Watto\TriSimple_B4
+    file[]: crc = b155120d; size =       959; name = Enigmes\2-Magasin de Watto\TriSimple_C1
+    file[]: crc = 1d61dfae; size =       929; name = Enigmes\2-Magasin de Watto\TriSimple_C2
+    file[]: crc = bf555c33; size =      1694; name = Enigmes\2-Magasin de Watto\TriSimple_C3
+    file[]: crc = 202562d2; size =      1291; name = Enigmes\2-Magasin de Watto\TriSimple_D1
+    file[]: crc = d9695e1a; size =      1501; name = Enigmes\2-Magasin de Watto\TriSimple_D2
+    file[]: crc = 2c5bf64e; size =      1411; name = Enigmes\2-Magasin de Watto\TriSimple_D3
+    file[]: crc = 43710cd5; size =      2738; name = Enigmes\2-Magasin de Watto\TriSimple_E1
+    file[]: crc = 8442b268; size =      3230; name = Enigmes\2-Magasin de Watto\TriSimple_E2
+    file[]: crc = 040d2647; size =      2489; name = Enigmes\2-Magasin de Watto\TriSimple_E3
+    file[]: crc = bd882217; size =      4191; name = Enigmes\3-Mos Espa\Files_A1
+    file[]: crc = e2df5582; size =      3438; name = Enigmes\3-Mos Espa\Files_A2
+    file[]: crc = 7bf77cf5; size =      3519; name = Enigmes\3-Mos Espa\Files_A3
+    file[]: crc = a1e0b7c9; size =      4261; name = Enigmes\3-Mos Espa\Files_B1
+    file[]: crc = 8d4efca4; size =      2877; name = Enigmes\3-Mos Espa\Files_B2
+    file[]: crc = b29bbdd8; size =      3748; name = Enigmes\3-Mos Espa\Files_B3
+    file[]: crc = 1c6007d4; size =      2749; name = Enigmes\3-Mos Espa\Files_C1
+    file[]: crc = 43c31375; size =      2406; name = Enigmes\3-Mos Espa\Files_C2
+    file[]: crc = 2dbbcdfa; size =      2170; name = Enigmes\3-Mos Espa\Files_C3
+    file[]: crc = eb763968; size =      3829; name = Enigmes\3-Mos Espa\Files_D1
+    file[]: crc = f437e264; size =      4429; name = Enigmes\3-Mos Espa\Files_D2
+    file[]: crc = d0c3eb23; size =      4986; name = Enigmes\3-Mos Espa\Files_D3
+    file[]: crc = 8ebf5a1e; size =      3847; name = Enigmes\3-Mos Espa\Files_E1
+    file[]: crc = 38132f89; size =      4421; name = Enigmes\3-Mos Espa\Files_E2
+    file[]: crc = a60e2702; size =      4962; name = Enigmes\3-Mos Espa\Files_E3
+    file[]: crc = ef4955a3; size =      3792; name = Enigmes\3-Mos Espa\ItinerairesB_A1
+    file[]: crc = 8d33e2de; size =      2526; name = Enigmes\3-Mos Espa\ItinerairesB_A2
+    file[]: crc = ab57dcf5; size =      4037; name = Enigmes\3-Mos Espa\ItinerairesB_A3
+    file[]: crc = e4a70168; size =      5604; name = Enigmes\3-Mos Espa\ItinerairesB_B1
+    file[]: crc = 747dd21f; size =      2217; name = Enigmes\3-Mos Espa\ItinerairesB_B2
+    file[]: crc = 97e8d298; size =      3172; name = Enigmes\3-Mos Espa\ItinerairesB_B3
+    file[]: crc = 0b058b72; size =      4359; name = Enigmes\3-Mos Espa\ItinerairesB_C1
+    file[]: crc = 070b7765; size =      2259; name = Enigmes\3-Mos Espa\ItinerairesB_C2
+    file[]: crc = 783f51f3; size =      4424; name = Enigmes\3-Mos Espa\ItinerairesB_C3
+    file[]: crc = df825c07; size =      2633; name = Enigmes\3-Mos Espa\ItinerairesB_D1
+    file[]: crc = 2f5bd429; size =      3258; name = Enigmes\3-Mos Espa\ItinerairesB_D2
+    file[]: crc = e848869f; size =      5006; name = Enigmes\3-Mos Espa\ItinerairesB_D3
+    file[]: crc = 692c2e9e; size =      4744; name = Enigmes\3-Mos Espa\ItinerairesB_E1
+    file[]: crc = e188eb51; size =      4069; name = Enigmes\3-Mos Espa\ItinerairesB_E2
+    file[]: crc = b22de47d; size =      3225; name = Enigmes\3-Mos Espa\ItinerairesB_E3
+    file[]: crc = 63b6fa21; size =       372; name = Enigmes\3-Mos Espa\Timing_A1
+    file[]: crc = 5f9bb032; size =      1092; name = Enigmes\3-Mos Espa\Timing_A2
+    file[]: crc = 0c0db26d; size =      1692; name = Enigmes\3-Mos Espa\Timing_A3
+    file[]: crc = 514d3700; size =      1326; name = Enigmes\3-Mos Espa\Timing_B1
+    file[]: crc = 4244ffdd; size =      1623; name = Enigmes\3-Mos Espa\Timing_B2
+    file[]: crc = eab3a4cf; size =      2487; name = Enigmes\3-Mos Espa\Timing_B3
+    file[]: crc = abfae4f4; size =      2742; name = Enigmes\3-Mos Espa\Timing_C1
+    file[]: crc = 8fd1660d; size =      3543; name = Enigmes\3-Mos Espa\Timing_C2
+    file[]: crc = df681530; size =      1983; name = Enigmes\3-Mos Espa\Timing_C3
+    file[]: crc = c59016da; size =      4377; name = Enigmes\3-Mos Espa\Timing_D1
+    file[]: crc = 907f4649; size =      3670; name = Enigmes\3-Mos Espa\Timing_D2
+    file[]: crc = 98b26842; size =      3417; name = Enigmes\3-Mos Espa\Timing_D3
+    file[]: crc = a123c0a2; size =      8919; name = Enigmes\3-Mos Espa\Timing_E1
+    file[]: crc = 3535d9ed; size =      4583; name = Enigmes\3-Mos Espa\Timing_E2
+    file[]: crc = 58869821; size =      2178; name = Enigmes\4-Plaine des Hutts\Canyon_A1
+    file[]: crc = 2796830c; size =      4068; name = Enigmes\4-Plaine des Hutts\Canyon_A2
+    file[]: crc = 639d74c6; size =      3359; name = Enigmes\4-Plaine des Hutts\Canyon_B1
+    file[]: crc = 9288cc4a; size =      2721; name = Enigmes\4-Plaine des Hutts\Canyon_B2
+    file[]: crc = 7d39f44c; size =      1914; name = Enigmes\4-Plaine des Hutts\Canyon_C1
+    file[]: crc = 3aa55c7e; size =      2553; name = Enigmes\4-Plaine des Hutts\Canyon_C2
+    file[]: crc = d7f2aa6c; size =      3307; name = Enigmes\4-Plaine des Hutts\Canyon_D1
+    file[]: crc = e5c41110; size =      3329; name = Enigmes\4-Plaine des Hutts\Canyon_D2
+    file[]: crc = 20dd5fe7; size =      8585; name = Enigmes\4-Plaine des Hutts\Canyon_E1
+    file[]: crc = 659940d6; size =      8679; name = Enigmes\4-Plaine des Hutts\Canyon_E2
+    file[]: crc = ca911f7f; size =      2494; name = Enigmes\4-Plaine des Hutts\FaisMoiSortir_A1
+    file[]: crc = 5c825e40; size =      1812; name = Enigmes\4-Plaine des Hutts\FaisMoiSortir_A2
+    file[]: crc = 4b096a36; size =      1498; name = Enigmes\4-Plaine des Hutts\FaisMoiSortir_B1
+    file[]: crc = 983a1845; size =      1138; name = Enigmes\4-Plaine des Hutts\FaisMoiSortir_B2
+    file[]: crc = 8f193d4e; size =      2031; name = Enigmes\4-Plaine des Hutts\FaisMoiSortir_C1
+    file[]: crc = eac5fc10; size =      4283; name = Enigmes\4-Plaine des Hutts\FaisMoiSortir_C2
+    file[]: crc = 52159fa7; size =      4607; name = Enigmes\4-Plaine des Hutts\FaisMoiSortir_D1
+    file[]: crc = 1a48a825; size =      2858; name = Enigmes\4-Plaine des Hutts\FaisMoiSortir_D2
+    file[]: crc = 6839bd19; size =      8656; name = Enigmes\4-Plaine des Hutts\FaisMoiSortir_D3
+    file[]: crc = 983ec707; size =      5354; name = Enigmes\4-Plaine des Hutts\FaisMoiSortir_E1
+    file[]: crc = 83547912; size =      5168; name = Enigmes\4-Plaine des Hutts\FaisMoiSortir_E2
+    file[]: crc = 8d917299; size =      8296; name = Enigmes\4-Plaine des Hutts\FaisMoiSortir_E3
+    file[]: crc = b5cfc235; size =       891; name = Enigmes\4-Plaine des Hutts\LimitesSimplesB_A1
+    file[]: crc = d9fcd45a; size =       675; name = Enigmes\4-Plaine des Hutts\LimitesSimplesB_A2
+    file[]: crc = 3ac05ed6; size =       894; name = Enigmes\4-Plaine des Hutts\LimitesSimplesB_B1
+    file[]: crc = b7caf6b6; size =       928; name = Enigmes\4-Plaine des Hutts\LimitesSimplesB_B2
+    file[]: crc = 463ba508; size =       631; name = Enigmes\4-Plaine des Hutts\LimitesSimplesB_C1
+    file[]: crc = 2b91867c; size =       730; name = Enigmes\4-Plaine des Hutts\LimitesSimplesB_C2
+    file[]: crc = f7788720; size =      1404; name = Enigmes\4-Plaine des Hutts\LimitesSimplesB_D1
+    file[]: crc = 1cd562d0; size =      1522; name = Enigmes\4-Plaine des Hutts\LimitesSimplesB_D2
+    file[]: crc = 9b844c90; size =      4518; name = Enigmes\4-Plaine des Hutts\LimitesSimplesB_E1
+    file[]: crc = cc3e0fb7; size =      3622; name = Enigmes\4-Plaine des Hutts\LimitesSimplesB_E2
+    file[]: crc = 7db3df3a; size =      2135; name = Enigmes\5-Casse de Watto\2Barrieres_A1
+    file[]: crc = 4b737ed8; size =      2666; name = Enigmes\5-Casse de Watto\2Barrieres_A3
+    file[]: crc = e9770898; size =      3977; name = Enigmes\5-Casse de Watto\2Barrieres_B1
+    file[]: crc = eb0d7d73; size =      2618; name = Enigmes\5-Casse de Watto\2Barrieres_B3
+    file[]: crc = 1efb4f75; size =      3644; name = Enigmes\5-Casse de Watto\2Barrieres_C1
+    file[]: crc = d756856a; size =      4051; name = Enigmes\5-Casse de Watto\2Barrieres_C3
+    file[]: crc = 641e4a1d; size =      3304; name = Enigmes\5-Casse de Watto\2Barrieres_D1
+    file[]: crc = b68cec32; size =      4451; name = Enigmes\5-Casse de Watto\2Barrieres_D2
+    file[]: crc = 83cb1052; size =      3247; name = Enigmes\5-Casse de Watto\2Barrieres_D3
+    file[]: crc = ab8434ec; size =      3396; name = Enigmes\5-Casse de Watto\2Barrieres_E1
+    file[]: crc = 4a6af2d9; size =      4116; name = Enigmes\5-Casse de Watto\2Barrieres_E2
+    file[]: crc = cec0e387; size =      3258; name = Enigmes\5-Casse de Watto\2Barrieres_E3
+    file[]: crc = 803d2586; size =       926; name = Enigmes\5-Casse de Watto\LabyrTransfo_A1
+    file[]: crc = 5a5bdf83; size =      1177; name = Enigmes\5-Casse de Watto\LabyrTransfo_A2
+    file[]: crc = 40ebe6b6; size =      2206; name = Enigmes\5-Casse de Watto\LabyrTransfo_B1
+    file[]: crc = 30c23c2d; size =      2371; name = Enigmes\5-Casse de Watto\LabyrTransfo_B2
+    file[]: crc = ca03afdb; size =      3518; name = Enigmes\5-Casse de Watto\LabyrTransfo_C1
+    file[]: crc = 7e73ad41; size =      3312; name = Enigmes\5-Casse de Watto\LabyrTransfo_C2
+    file[]: crc = 162c534a; size =      6313; name = Enigmes\5-Casse de Watto\LabyrTransfo_D1
+    file[]: crc = 992bb43c; size =      3406; name = Enigmes\5-Casse de Watto\LabyrTransfo_D2
+    file[]: crc = a41e3b1a; size =      3655; name = Enigmes\5-Casse de Watto\LabyrTransfo_E1
+    file[]: crc = fceafe98; size =      3701; name = Enigmes\5-Casse de Watto\LabyrTransfo_E2
+    file[]: crc = 82cf6fe0; size =       865; name = Enigmes\5-Casse de Watto\TriPar2_A1
+    file[]: crc = d0e520cc; size =       964; name = Enigmes\5-Casse de Watto\TriPar2_A2
+    file[]: crc = f22287fa; size =       800; name = Enigmes\5-Casse de Watto\TriPar2_B1
+    file[]: crc = 69b9e9f6; size =      1048; name = Enigmes\5-Casse de Watto\TriPar2_B2
+    file[]: crc = 28deb487; size =      1098; name = Enigmes\5-Casse de Watto\TriPar2_B3
+    file[]: crc = 704df038; size =       898; name = Enigmes\5-Casse de Watto\TriPar2_C1
+    file[]: crc = 30e52c70; size =       781; name = Enigmes\5-Casse de Watto\TriPar2_C2
+    file[]: crc = 1d5ffb01; size =       940; name = Enigmes\5-Casse de Watto\TriPar2_C3
+    file[]: crc = 58b78ca4; size =      2242; name = Enigmes\5-Casse de Watto\TriPar2_D1
+    file[]: crc = ca05b923; size =      1350; name = Enigmes\5-Casse de Watto\TriPar2_D2
+    file[]: crc = 4578e15f; size =      2302; name = Enigmes\5-Casse de Watto\TriPar2_D3
+    file[]: crc = aa9e308d; size =      1764; name = Enigmes\5-Casse de Watto\TriPar2_E1
+    file[]: crc = 2c961ab5; size =      1426; name = Enigmes\5-Casse de Watto\TriPar2_E2
+    file[]: crc = 09ec7825; size =      3374; name = Enigmes\5-Casse de Watto\TriPar2_E3
+    file[]: crc = fd05ed82; size =      3140; name = Enigmes\6-Marche de Mos Espa\Canyon2_A1
+    file[]: crc = 736c1086; size =      3953; name = Enigmes\6-Marche de Mos Espa\Canyon2_A2
+    file[]: crc = c707d293; size =      6024; name = Enigmes\6-Marche de Mos Espa\Canyon2_B1
+    file[]: crc = 17347ada; size =      5189; name = Enigmes\6-Marche de Mos Espa\Canyon2_B2
+    file[]: crc = d2377b9a; size =      6397; name = Enigmes\6-Marche de Mos Espa\Canyon2_C1
+    file[]: crc = 8e5082e9; size =      6650; name = Enigmes\6-Marche de Mos Espa\Canyon2_C2
+    file[]: crc = 4410c61e; size =      6631; name = Enigmes\6-Marche de Mos Espa\Canyon2_D1
+    file[]: crc = 04df5e7c; size =      6660; name = Enigmes\6-Marche de Mos Espa\Canyon2_D2
+    file[]: crc = 6b4fbeb9; size =      8693; name = Enigmes\6-Marche de Mos Espa\Canyon2_E1
+    file[]: crc = fddde6e5; size =      6763; name = Enigmes\6-Marche de Mos Espa\Canyon2_E2
+    file[]: crc = 14044e1d; size =      4219; name = Enigmes\6-Marche de Mos Espa\ClesB_A3
+    file[]: crc = 6306144f; size =      5007; name = Enigmes\6-Marche de Mos Espa\ClesB_A4
+    file[]: crc = c2c91629; size =      2121; name = Enigmes\6-Marche de Mos Espa\ClesB_B2
+    file[]: crc = c1dcb56b; size =      2516; name = Enigmes\6-Marche de Mos Espa\ClesB_B4
+    file[]: crc = 69dd0798; size =      5036; name = Enigmes\6-Marche de Mos Espa\ClesB_C1
+    file[]: crc = 0ee6fe37; size =      3459; name = Enigmes\6-Marche de Mos Espa\ClesB_C2
+    file[]: crc = 35adebee; size =      2642; name = Enigmes\6-Marche de Mos Espa\ClesB_D1
+    file[]: crc = 5941c636; size =      5102; name = Enigmes\6-Marche de Mos Espa\ClesB_D2
+    file[]: crc = e2a4fa52; size =      8240; name = Enigmes\6-Marche de Mos Espa\ClesB_E1
+    file[]: crc = 782c6fcf; size =      4386; name = Enigmes\6-Marche de Mos Espa\ClesB_E2
+    file[]: crc = 60042c75; size =      1280; name = Enigmes\6-Marche de Mos Espa\ModeleQuota_A1
+    file[]: crc = 94e8ed2a; size =      1360; name = Enigmes\6-Marche de Mos Espa\ModeleQuota_A2
+    file[]: crc = dc4b7442; size =      1837; name = Enigmes\6-Marche de Mos Espa\ModeleQuota_B1
+    file[]: crc = 6ad366ee; size =      1070; name = Enigmes\6-Marche de Mos Espa\ModeleQuota_B2
+    file[]: crc = 88fdf7fb; size =      1322; name = Enigmes\6-Marche de Mos Espa\ModeleQuota_C1
+    file[]: crc = df3fe044; size =      2248; name = Enigmes\6-Marche de Mos Espa\ModeleQuota_C2
+    file[]: crc = 376e4e61; size =      1297; name = Enigmes\6-Marche de Mos Espa\ModeleQuota_D1
+    file[]: crc = 0643e8a5; size =      2070; name = Enigmes\6-Marche de Mos Espa\ModeleQuota_D2
+    file[]: crc = c7d2026e; size =      2331; name = Enigmes\6-Marche de Mos Espa\ModeleQuota_E1
+    file[]: crc = c7c4b79e; size =     10436; name = Enigmes\6-Marche de Mos Espa\ModeleQuota_E2
+    file[]: crc = 526071a6; size =      2174; name = Enigmes\7-Hangar de l'Arene\3Barrieres_A1
+    file[]: crc = 31a41370; size =      2106; name = Enigmes\7-Hangar de l'Arene\3Barrieres_A2
+    file[]: crc = fcb06807; size =      2333; name = Enigmes\7-Hangar de l'Arene\3Barrieres_B1
+    file[]: crc = e54bc631; size =      2472; name = Enigmes\7-Hangar de l'Arene\3Barrieres_B3
+    file[]: crc = 2d2e1f61; size =      3026; name = Enigmes\7-Hangar de l'Arene\3Barrieres_C1
+    file[]: crc = 126fb764; size =      1990; name = Enigmes\7-Hangar de l'Arene\3Barrieres_C2
+    file[]: crc = 5ef81c90; size =      3961; name = Enigmes\7-Hangar de l'Arene\3Barrieres_C3
+    file[]: crc = 08feea85; size =      7959; name = Enigmes\7-Hangar de l'Arene\3Barrieres_D1
+    file[]: crc = af9d25a4; size =      4257; name = Enigmes\7-Hangar de l'Arene\3Barrieres_D2
+    file[]: crc = b4c0ae3a; size =      5164; name = Enigmes\7-Hangar de l'Arene\3Barrieres_E1
+    file[]: crc = 500d099f; size =      8730; name = Enigmes\7-Hangar de l'Arene\3Barrieres_E3
+    file[]: crc = d0b12cbc; size =      3655; name = Enigmes\7-Hangar de l'Arene\LabyrTransfo3_A2
+    file[]: crc = 94ec8190; size =      3521; name = Enigmes\7-Hangar de l'Arene\LabyrTransfo3_A3
+    file[]: crc = e7fb13b4; size =      5780; name = Enigmes\7-Hangar de l'Arene\LabyrTransfo3_B3
+    file[]: crc = db2299ff; size =      4030; name = Enigmes\7-Hangar de l'Arene\LabyrTransfo3_B4
+    file[]: crc = 8834425a; size =      1531; name = Enigmes\7-Hangar de l'Arene\LabyrTransfo3_B6
+    file[]: crc = f27280e2; size =      7975; name = Enigmes\7-Hangar de l'Arene\LabyrTransfo3_C1
+    file[]: crc = fa00ac72; size =      5769; name = Enigmes\7-Hangar de l'Arene\LabyrTransfo3_C3
+    file[]: crc = 0b07173a; size =      3865; name = Enigmes\7-Hangar de l'Arene\LabyrTransfo3_D1
+    file[]: crc = d5743999; size =      5270; name = Enigmes\7-Hangar de l'Arene\LabyrTransfo3_D2
+    file[]: crc = 72b23850; size =      7066; name = Enigmes\7-Hangar de l'Arene\LabyrTransfo3_E1
+    file[]: crc = 84bbe8ca; size =      8506; name = Enigmes\7-Hangar de l'Arene\LabyrTransfo3_E2
+    file[]: crc = 0f6d4631; size =      2327; name = Enigmes\7-Hangar de l'Arene\TriPar3_A1
+    file[]: crc = c65ce6b1; size =       866; name = Enigmes\7-Hangar de l'Arene\TriPar3_A2
+    file[]: crc = a33d300d; size =      1163; name = Enigmes\7-Hangar de l'Arene\TriPar3_B1
+    file[]: crc = d854ae97; size =      2571; name = Enigmes\7-Hangar de l'Arene\TriPar3_B2
+    file[]: crc = 7251aae3; size =      1955; name = Enigmes\7-Hangar de l'Arene\TriPar3_C1
+    file[]: crc = 2539c8b3; size =      3827; name = Enigmes\7-Hangar de l'Arene\TriPar3_C2
+    file[]: crc = cac01c41; size =      3772; name = Enigmes\7-Hangar de l'Arene\TriPar3_D1
+    file[]: crc = 82e4a2eb; size =      2817; name = Enigmes\7-Hangar de l'Arene\TriPar3_D2
+    file[]: crc = 45bac26f; size =      2705; name = Enigmes\7-Hangar de l'Arene\TriPar3_E1
+    file[]: crc = 6fd33dab; size =      4641; name = Enigmes\7-Hangar de l'Arene\TriPar3_E2
+    file[]: crc = 9911773e; size =      1820; name = Enigmes\8-Portes de l'Arene\BarrieresClesC_A1
+    file[]: crc = b4674c15; size =      2251; name = Enigmes\8-Portes de l'Arene\BarrieresClesC_A2
+    file[]: crc = 1f925c59; size =      4070; name = Enigmes\8-Portes de l'Arene\BarrieresClesC_B1
+    file[]: crc = d6ca93fd; size =      4147; name = Enigmes\8-Portes de l'Arene\BarrieresClesC_B2
+    file[]: crc = b0fe779d; size =      4587; name = Enigmes\8-Portes de l'Arene\BarrieresClesC_B3
+    file[]: crc = 34afbeec; size =      3347; name = Enigmes\8-Portes de l'Arene\BarrieresClesC_C1
+    file[]: crc = 312ab66d; size =      3877; name = Enigmes\8-Portes de l'Arene\BarrieresClesC_C2
+    file[]: crc = f1cbd8f5; size =      3354; name = Enigmes\8-Portes de l'Arene\BarrieresClesC_D1
+    file[]: crc = 373da798; size =      2948; name = Enigmes\8-Portes de l'Arene\BarrieresClesC_D2
+    file[]: crc = 73ca97a5; size =      3987; name = Enigmes\8-Portes de l'Arene\BarrieresClesC_E1
+    file[]: crc = de2d1aba; size =      3655; name = Enigmes\8-Portes de l'Arene\BarrieresClesC_E2
+    file[]: crc = 35aa39f4; size =      1971; name = Enigmes\8-Portes de l'Arene\ComboB_A1
+    file[]: crc = 3b0bad52; size =       758; name = Enigmes\8-Portes de l'Arene\ComboB_A2
+    file[]: crc = afd6f9e9; size =      2799; name = Enigmes\8-Portes de l'Arene\ComboB_B1
+    file[]: crc = 2407c70d; size =      3496; name = Enigmes\8-Portes de l'Arene\ComboB_B2
+    file[]: crc = 52d77bff; size =      3659; name = Enigmes\8-Portes de l'Arene\ComboB_C1
+    file[]: crc = b7aecd6d; size =      2567; name = Enigmes\8-Portes de l'Arene\ComboB_C2
+    file[]: crc = 2ae27111; size =      1441; name = Enigmes\8-Portes de l'Arene\ComboB_D1
+    file[]: crc = cf3fcc2d; size =      4749; name = Enigmes\8-Portes de l'Arene\ComboB_D2
+    file[]: crc = b8422e37; size =      4387; name = Enigmes\8-Portes de l'Arene\ComboB_E1
+    file[]: crc = 19c3d821; size =      6063; name = Enigmes\8-Portes de l'Arene\ComboB_E2
+    file[]: crc = 82930d05; size =      4255; name = Enigmes\8-Portes de l'Arene\ComboB_E3
+    file[]: crc = 5247d883; size =      5282; name = Enigmes\8-Portes de l'Arene\Combo_A1
+    file[]: crc = 1742a710; size =      2738; name = Enigmes\8-Portes de l'Arene\Combo_A2
+    file[]: crc = b4e008b2; size =      1467; name = Enigmes\8-Portes de l'Arene\Combo_A3
+    file[]: crc = c1d4c71b; size =      5249; name = Enigmes\8-Portes de l'Arene\Combo_B1
+    file[]: crc = 9a124b68; size =      4034; name = Enigmes\8-Portes de l'Arene\combo_B2
+    file[]: crc = 14327b9b; size =      3445; name = Enigmes\8-Portes de l'Arene\combo_B3
+    file[]: crc = 42cfd45e; size =      2194; name = Enigmes\8-Portes de l'Arene\combo_B4
+    file[]: crc = c1882afa; size =      3167; name = Enigmes\8-Portes de l'Arene\Combo_C1
+    file[]: crc = b4fbc091; size =      3824; name = Enigmes\8-Portes de l'Arene\Combo_C2
+    file[]: crc = 95f77a0e; size =      5981; name = Enigmes\8-Portes de l'Arene\Combo_D1
+    file[]: crc = 49b9f5fc; size =      4560; name = Enigmes\8-Portes de l'Arene\Combo_D2
+    file[]: crc = 7616e9c5; size =      3387; name = Enigmes\8-Portes de l'Arene\Combo_E1
+    file[]: crc = bd1b916c; size =     15616; name = Enigmes\8-Portes de l'Arene\combo_E3
+    file[]: crc = ab2bbb56; size =      1489; name = Enigmes\8-Portes de l'Arene\FilesQuota_A1
+    file[]: crc = 492effab; size =      2051; name = Enigmes\8-Portes de l'Arene\FilesQuota_A2
+    file[]: crc = 614eb93e; size =      3545; name = Enigmes\8-Portes de l'Arene\FilesQuota_B1
+    file[]: crc = 7a1e9bfd; size =      3819; name = Enigmes\8-Portes de l'Arene\FilesQuota_B2
+    file[]: crc = 100ed831; size =      1795; name = Enigmes\8-Portes de l'Arene\FilesQuota_C1
+    file[]: crc = 7fa7d641; size =      1800; name = Enigmes\8-Portes de l'Arene\FilesQuota_C2
+    file[]: crc = e6e18430; size =      3353; name = Enigmes\8-Portes de l'Arene\FilesQuota_D1
+    file[]: crc = 98b7c9c2; size =      4138; name = Enigmes\8-Portes de l'Arene\FilesQuota_D2
+    file[]: crc = 4e581e77; size =      4824; name = Enigmes\8-Portes de l'Arene\FilesQuota_E1
+    file[]: crc = 03d61218; size =      4527; name = Enigmes\8-Portes de l'Arene\FilesQuota_E3
+    file[]: crc = 8600b009; size =        95; name = Enigmes\Training\Build_Blank
+    file[]: crc = 1f2db59b; size =      1365; name = Enigmes\Training\Train01_a
+    file[]: crc = 708b654b; size =      1395; name = Enigmes\Training\Train01_a_sol
+    file[]: crc = 4f7a1c95; size =      1365; name = Enigmes\Training\Train01_b
+    file[]: crc = e5c2f6e4; size =      1395; name = Enigmes\Training\Train01_b_sol
+    file[]: crc = f0747dd7; size =      1365; name = Enigmes\Training\Train01_c
+    file[]: crc = e108076f; size =      1395; name = Enigmes\Training\Train01_c_sol
+    file[]: crc = a84d1400; size =       338; name = Enigmes\Training\Train02_a
+    file[]: crc = 208b2cac; size =       360; name = Enigmes\Training\Train02_a_sol
+    file[]: crc = b1ad5fc4; size =       338; name = Enigmes\Training\Train02_b
+    file[]: crc = 63c7f036; size =       360; name = Enigmes\Training\Train02_b_sol
+    file[]: crc = b0938b86; size =       338; name = Enigmes\Training\Train02_c
+    file[]: crc = a100866c; size =       360; name = Enigmes\Training\Train02_c_sol
+    file[]: crc = 4b0162bf; size =       410; name = Enigmes\Training\Train03_a
+    file[]: crc = 2e82795d; size =       470; name = Enigmes\Training\Train03_a_sol
+    file[]: crc = d0b30162; size =       413; name = Enigmes\Training\Train03_b
+    file[]: crc = 3c4b1b21; size =       500; name = Enigmes\Training\Train03_b_sol
+    file[]: crc = 8dbb03ae; size =       395; name = Enigmes\Training\Train03_c
+    file[]: crc = ac069414; size =       455; name = Enigmes\Training\Train03_c_sol
+    file[]: crc = 89ffdd8e; size =       222; name = Enigmes\Training\Train04_a
+    file[]: crc = b75edb38; size =       312; name = Enigmes\Training\Train04_a_sol
+    file[]: crc = 4c4c65a2; size =       282; name = Enigmes\Training\Train04_b
+    file[]: crc = b3347d85; size =       372; name = Enigmes\Training\Train04_b_sol
+    file[]: crc = e55f0afb; size =       282; name = Enigmes\Training\Train04_c
+    file[]: crc = 540c3314; size =       372; name = Enigmes\Training\Train04_c_sol
+    file[]: crc = c20ab68d; size =       858; name = Enigmes\Training\Train05_a
+    file[]: crc = f89a06b3; size =       918; name = Enigmes\Training\Train05_a_sol
+    file[]: crc = 6bd0d1a5; size =       978; name = Enigmes\Training\Train05_b
+    file[]: crc = 60af317d; size =      1068; name = Enigmes\Training\Train05_b_sol
+    file[]: crc = 117249cf; size =       984; name = Enigmes\Training\Train05_c
+    file[]: crc = 16321623; size =      1044; name = Enigmes\Training\Train05_c_sol
+    file[]: crc = f367b53a; size =       672; name = Enigmes\Training\Train06_a
+    file[]: crc = 2d9045a6; size =       762; name = Enigmes\Training\Train06_a_sol
+    file[]: crc = 1d0dcefe; size =       942; name = Enigmes\Training\Train06_b
+    file[]: crc = 13ed3dee; size =      1032; name = Enigmes\Training\Train06_b_sol
+    file[]: crc = c9c9ab33; size =      1092; name = Enigmes\Training\Train06_c
+    file[]: crc = 64d42b7d; size =      1185; name = Enigmes\Training\Train06_c_sol
+    file[]: crc = f4b8042d; size =       762; name = Enigmes\Training\Train06_d
+    file[]: crc = 8bb0ffe6; size =       852; name = Enigmes\Training\Train06_d_sol
+    file[]: crc = cc802b0b; size =       703; name = Enigmes\Training\Train07_a
+    file[]: crc = 2b712809; size =       733; name = Enigmes\Training\Train07_a_sol
+    file[]: crc = f462dd9a; size =       733; name = Enigmes\Training\Train07_b
+    file[]: crc = 61eac8b6; size =       763; name = Enigmes\Training\Train07_b_sol
+    file[]: crc = e92d9691; size =       643; name = Enigmes\Training\Train07_c
+    file[]: crc = e676a99c; size =       673; name = Enigmes\Training\Train07_c_sol
+    file[]: crc = d07eadff; size =      2011; name = Enigmes\Training\Train08_a
+    file[]: crc = 852058b3; size =      2227; name = Enigmes\Training\Train08_a_sol
+    file[]: crc = 09c70df0; size =      2011; name = Enigmes\Training\Train08_b
+    file[]: crc = 16806549; size =      2221; name = Enigmes\Training\Train08_b_sol
+    file[]: crc = b6b6d874; size =      2011; name = Enigmes\Training\Train08_c
+    file[]: crc = 14c28572; size =      2221; name = Enigmes\Training\Train08_c_sol
+    file[]: crc = bb67858b; size =      1566; name = Enigmes\Training\Train09_a
+    file[]: crc = 4260dd0b; size =      1626; name = Enigmes\Training\Train09_a_sol
+    file[]: crc = 27ac32b2; size =      1746; name = Enigmes\Training\Train09_b
+    file[]: crc = e055d5c4; size =      1833; name = Enigmes\Training\Train09_b_sol
+    file[]: crc = 960acf44; size =      1777; name = Enigmes\Training\Train09_c
+    file[]: crc = 98e3c3a8; size =      1837; name = Enigmes\Training\Train09_c_sol
+    file[]: crc = 087f67d5; size =       278; name = Enigmes\Training\Train10_a
+    file[]: crc = 9b2defcc; size =       298; name = Enigmes\Training\Train10_a_sol
+    file[]: crc = 3f5d3b77; size =       338; name = Enigmes\Training\Train10_b
+    file[]: crc = da3e5cee; size =       358; name = Enigmes\Training\Train10_b_sol
+    file[]: crc = 73d5eb2b; size =       398; name = Enigmes\Training\Train10_c
+    file[]: crc = 5911d37b; size =       418; name = Enigmes\Training\Train10_c_sol
+    file[]: crc = 80da4b42; size =       831; name = Enigmes\Training\Train11_a
+    file[]: crc = 8e0a807f; size =      1101; name = Enigmes\Training\Train11_a_sol
+    file[]: crc = a74682a3; size =       831; name = Enigmes\Training\Train11_b
+    file[]: crc = 7c6992b5; size =      1071; name = Enigmes\Training\Train11_b_sol
+    file[]: crc = f4238f13; size =       831; name = Enigmes\Training\Train11_c
+    file[]: crc = daf18b0e; size =      1041; name = Enigmes\Training\Train11_c_sol
+    file[]: crc = 28df7bd9; size =      2535; name = Enigmes\Training\Train12_a
+    file[]: crc = 58f76c26; size =      2595; name = Enigmes\Training\Train12_a_sol
+    file[]: crc = 75856f70; size =      2535; name = Enigmes\Training\Train12_b
+    file[]: crc = cdc469ef; size =      2595; name = Enigmes\Training\Train12_b_sol
+    file[]: crc = 20da3ad6; size =      2535; name = Enigmes\Training\Train12_c
+    file[]: crc = 12b7e8fe; size =      2595; name = Enigmes\Training\Train12_c_sol
+    file[]: crc = 68d98c1e; size =      1318; name = Enigmes\Training\Train13_a
+    file[]: crc = 51029686; size =      1362; name = Enigmes\Training\Train13_a_sol
+    file[]: crc = 2dafb997; size =      1348; name = Enigmes\Training\Train13_b
+    file[]: crc = 24255afb; size =      1392; name = Enigmes\Training\Train13_b_sol
+    file[]: crc = c4efac75; size =      1255; name = Enigmes\Training\Train13_c
+    file[]: crc = b4f6cfec; size =      1299; name = Enigmes\Training\Train13_c_sol
+    file[]: crc = 823b3cfb; size =      1117; name = Enigmes\Training\Train14_a
+    file[]: crc = b22af2d7; size =      1227; name = Enigmes\Training\Train14_a_sol
+    file[]: crc = 9d408e9e; size =      1171; name = Enigmes\Training\Train14_b
+    file[]: crc = a49f28d7; size =      1251; name = Enigmes\Training\Train14_b_sol
+    file[]: crc = 8b6995d1; size =      1114; name = Enigmes\Training\Train14_c
+    file[]: crc = 3ad8cf99; size =      1224; name = Enigmes\Training\Train14_c_sol
+    file[]: crc = fde00ea9; size =       450; name = Enigmes\Training\Train15_a
+    file[]: crc = 8e94a483; size =       480; name = Enigmes\Training\Train15_a_sol
+    file[]: crc = b9a7b398; size =       477; name = Enigmes\Training\Train15_b
+    file[]: crc = c9175058; size =       507; name = Enigmes\Training\Train15_b_sol
+    file[]: crc = 3d710505; size =       480; name = Enigmes\Training\Train15_c
+    file[]: crc = 8425419e; size =       510; name = Enigmes\Training\Train15_c_sol
+    file[]: crc = f652611f; size =      2603; name = Enigmes\Training\Train16_a
+    file[]: crc = 084930bc; size =      2753; name = Enigmes\Training\Train16_a_sol
+    file[]: crc = 1c5e557b; size =      2942; name = Enigmes\Training\Train16_b
+    file[]: crc = 9cb6bb82; size =      3182; name = Enigmes\Training\Train16_b_sol
+    file[]: crc = 36b3f459; size =      2963; name = Enigmes\Training\Train16_c
+    file[]: crc = c154060b; size =      3203; name = Enigmes\Training\Train16_c_sol
+    file[]: crc = c395348d; size =      1428; name = Enigmes\Training\Train17_a
+    file[]: crc = 12067737; size =      1668; name = Enigmes\Training\Train17_a_sol
+    file[]: crc = dc79caba; size =      1429; name = Enigmes\Training\Train17_b
+    file[]: crc = 76b68c79; size =      1669; name = Enigmes\Training\Train17_b_sol
+    file[]: crc = 01b1ca8a; size =      1429; name = Enigmes\Training\Train17_c
+    file[]: crc = a382a2d7; size =      1669; name = Enigmes\Training\Train17_c_sol
+    file[]: crc = 0feb7a25; size =      1999; name = Enigmes\Training\Train18_a
+    file[]: crc = 617479bd; size =      2149; name = Enigmes\Training\Train18_a_sol
+    file[]: crc = d7eaf64d; size =      1999; name = Enigmes\Training\Train18_b
+    file[]: crc = a0cc5928; size =      2282; name = Enigmes\Training\Train18_b_sol
+    file[]: crc = 3d2bbb54; size =      1999; name = Enigmes\Training\Train18_c
+    file[]: crc = bc83939e; size =      2239; name = Enigmes\Training\Train18_c_sol
+    file[]: crc = 57b3e7cb; size =       681; name = Enigmes\Training\Train19_a
+    file[]: crc = ae317fd9; size =       801; name = Enigmes\Training\Train19_a_sol
+    file[]: crc = 2cd538e1; size =       710; name = Enigmes\Training\Train19_b
+    file[]: crc = 40ff5766; size =       897; name = Enigmes\Training\Train19_b_sol
+    file[]: crc = 2ee8096c; size =       681; name = Enigmes\Training\Train19_c
+    file[]: crc = 2f33c332; size =       801; name = Enigmes\Training\Train19_c_sol
+    file[]: crc = a53b561f; size =      1181; name = Enigmes\Training\Train20_a
+    file[]: crc = f8db0c4a; size =      1597; name = Enigmes\Training\Train20_a_sol
+    file[]: crc = fe2f6a8c; size =      1372; name = Enigmes\Training\Train20_b
+    file[]: crc = af54c5bb; size =      1836; name = Enigmes\Training\Train20_b_sol
+    file[]: crc = 3fc9ac6f; size =      1193; name = Enigmes\Training\Train20_c
+    file[]: crc = bb114cfa; size =      1687; name = Enigmes\Training\Train20_c_sol
+    file[]: crc = dafb02e7; size =      1038; name = Enigmes\Training\Training_Tutorial
+    file[]: crc = 4537786a; size =       960; name = Mes Enigmes\Encombrée
+    file[]: crc = a4d88b30; size =      2003; name = Mes Enigmes\EnigmedeEd
+    file[]: crc = c3af4f13; size =      3512; name = Mes Enigmes\EnigmeDeSteve
+    file[]: crc = fc942c91; size =      2138; name = Mes Enigmes\EnigmeDeYumi
+    file[]: crc = c28c875b; size =      1721; name = Mes Enigmes\EnigmeMystère1
+    file[]: crc = 377df0e3; size =      2124; name = Mes Enigmes\EnigmeMystère2
+    file[]: crc = 7ee02857; size =      1087; name = Mes Enigmes\EnigmeMystère3
+    file[]: crc = e34fe624; size =      1273; name = Mes Enigmes\EnigmeMystère4
+    file[]: crc = d3a81930; size =      2770; name = Mes Enigmes\EnigmeMystère5
+    file[]: crc = 33134282; size =      3695; name = Mes Enigmes\Jabba
+    file[]: crc = 19c41e62; size =      4316; name = Mes Enigmes\Maul
+    file[]: crc = 60f51e24; size =     10044; name = Mes Enigmes\Pasdesortie
+    file[]: crc = 432c4834; size =      4974; name = Mes Enigmes\Spirale
+    file[]: crc = 60e992b7; size =      2411; name = Mes Enigmes\TourneEnRond
+    file[]: crc = 7d352b4d; size =      1297; name = Mes Enigmes\Trouvelesclés
+end
+
+//
+// Italian
+//
+game[pc-1.0-it]:
+    name = Italian
+    anchorfile = Pit Droids.exe
+    safedisc = e124a4f6
+    file[]: crc = d37b42b8; size =       116; name = DATA.TAG
+    file[]: crc = 9aa0ab67; size =       469; name = data1.cab
+    file[]: crc = 814fb908; size =      6450; name = data1.hdr
+    file[]: crc = 8ef0daef; size =     23541; name = lang.dat
+    file[]: crc = fc624ff9; size =       590; name = layout.bin
+    file[]: crc = 2d71e76e; size =       450; name = os.dat
+    file[]: crc = fd1b0179; size =    280308; name = PIT DROIDS.EXE
+    file[]: crc = ef122b69; size =    761901; name = PIT DROIDS.ICD
+    file[]:                                   name = Readme.txt
+    file[]: crc = 044eaf3f; size =     93654; name = smallbox.bmp
+    file[]: crc = 1ff8d1c4; size = 115683577; name = Data\Library.dat
+    file[]: crc = 59b64275; size =  14807066; name = Data\Locale.dat
+    file[]: crc = 409a4a4f; size = 149008384; name = Data\Rasters.dat
+    file[]: crc = 2729e032; size =  29201159; name = Data\FDat\Ina
+    file[]: crc = 6b941190; size =  19109263; name = Data\FDat\Inb
+    file[]: crc = e4903179; size =  26044495; name = Data\FDat\Inc
+    file[]: crc = 2aee27ca; size =   2515309; name = Data\FDat\Loa
+    file[]: crc = e29dcfb0; size =   2515309; name = Data\FDat\Lob
+    file[]: crc = 7f8065e2; size =   5144309; name = Data\FDat\Loc
+    file[]: crc = 01ad61b3; size =   6570245; name = Data\FDat\Oua
+    file[]: crc = 18322baa; size =   4907777; name = Data\FDat\Oub
+    file[]: crc = bb06b720; size =   5333477; name = Data\FDat\Ouc
+    file[]: crc = 2cc9cf2d; size =   5990426; name = Data\FDat\Sc01a
+    file[]: crc = 46650845; size =   3183677; name = Data\FDat\Sc01b
+    file[]: crc = 7c9abb95; size =   4925864; name = Data\FDat\Sc01c
+    file[]: crc = 4b6d93a8; size =   9576030; name = Data\FDat\Sc02a
+    file[]: crc = 409292ea; size =   3660525; name = Data\FDat\Sc02b
+    file[]: crc = 5964c149; size =   5869775; name = Data\FDat\Sc02c
+    file[]: crc = d597861b; size =   3800405; name = Data\FDat\Sc03a
+    file[]: crc = b29dc822; size =   2081241; name = Data\FDat\Sc03b
+    file[]: crc = 6c884713; size =   2762681; name = Data\FDat\Sc03c
+    file[]: crc = bc7f4621; size =   4811332; name = Data\FDat\Sc04a
+    file[]: crc = 343bf3f3; size =   2318325; name = Data\FDat\Sc04b
+    file[]: crc = a3318f54; size =   3524835; name = Data\FDat\Sc04c
+    file[]: crc = 33b92c8e; size =   8500963; name = Data\FDat\Sc05a
+    file[]: crc = f8d7523b; size =   3938587; name = Data\FDat\Sc05b
+    file[]: crc = 4eb13f31; size =   6176415; name = Data\FDat\Sc05c
+    file[]: crc = 9dd99990; size =  11032134; name = Data\FDat\Sc06a
+    file[]: crc = 5d53dea1; size =   5687805; name = Data\FDat\Sc06b
+    file[]: crc = 334d219a; size =   7955880; name = Data\FDat\Sc06c
+    file[]: crc = 2531604d; size =   8943858; name = Data\FDat\Sc07a
+    file[]: crc = 488fa72f; size =   4185033; name = Data\FDat\Sc07b
+    file[]: crc = 8759e4d1; size =   6365404; name = Data\FDat\Sc07c
+    file[]: crc = 39b6d621; size =   6841607; name = Data\FDat\TC
+    file[]: crc = 3bb40bbb; size =      2476; name = I Miei Schemi\GiroGiroTondo
+    file[]: crc = 08e7a4d5; size =      1029; name = I Miei Schemi\Ingorgostradale
+    file[]: crc = 1837452b; size =      3704; name = I Miei Schemi\Jabba
+    file[]: crc = a6cbb442; size =      2008; name = I Miei Schemi\LoSchemadiED
+    file[]: crc = c047465d; size =      3515; name = I Miei Schemi\LoSchemadiSteve
+    file[]: crc = f8070dcf; size =      2138; name = I Miei Schemi\LoSchemadiYumi
+    file[]: crc = 0a63aa61; size =      4325; name = I Miei Schemi\Maul
+    file[]: crc = e5cb2b25; size =      1761; name = I Miei Schemi\SchemaMisterioso1
+    file[]: crc = 608c1cb2; size =      2131; name = I Miei Schemi\SchemaMisterioso2
+    file[]: crc = 73aa1bae; size =      1082; name = I Miei Schemi\SchemaMisterioso3
+    file[]: crc = 0a0b3f83; size =      1287; name = I Miei Schemi\SchemaMisterioso4
+    file[]: crc = 91d41239; size =      2808; name = I Miei Schemi\SchemaMisterioso5
+    file[]: crc = 0ef49a97; size =     10068; name = I Miei Schemi\SenzaUscita
+    file[]: crc = 7f8feb81; size =      4996; name = I Miei Schemi\Spirale
+    file[]: crc = 8b5aa3d4; size =      1323; name = I Miei Schemi\TrovaLeChiavi
+    file[]: crc = 4aa13767; size =       381; name = schemi\1-Nave Trasporto\LabirintoBase_B1
+    file[]: crc = 336b7a0c; size =       441; name = schemi\1-Nave Trasporto\LabirintoBase_B2
+    file[]: crc = 912e57d7; size =       351; name = schemi\1-Nave Trasporto\LabirintoBase_B3
+    file[]: crc = d8ec13f2; size =       465; name = schemi\1-Nave Trasporto\LabirintoBase_B4
+    file[]: crc = e467eb2a; size =       555; name = schemi\1-Nave Trasporto\LabirintoBase_C1
+    file[]: crc = ccc8dd19; size =       585; name = schemi\1-Nave Trasporto\LabirintoBase_C2
+    file[]: crc = b97e2af6; size =       555; name = schemi\1-Nave Trasporto\LabirintoBase_C3
+    file[]: crc = 5a3a3835; size =      2034; name = schemi\1-Nave Trasporto\LabirintoBase_D1
+    file[]: crc = d3733a52; size =      2094; name = schemi\1-Nave Trasporto\LabirintoBase_D2
+    file[]: crc = 043bc50d; size =      3375; name = schemi\1-Nave Trasporto\LabirintoBase_E1
+    file[]: crc = ac717f9b; size =      4008; name = schemi\1-Nave Trasporto\LabirintoBase_E2
+    file[]: crc = bd72a7bd; size =       846; name = schemi\1-Nave Trasporto\LimiteViag_A1
+    file[]: crc = fbf55d8e; size =       912; name = schemi\1-Nave Trasporto\LimiteViag_A2
+    file[]: crc = 82dbf799; size =      1069; name = schemi\1-Nave Trasporto\LimiteViag_B1
+    file[]: crc = 97f3cb9d; size =      1001; name = schemi\1-Nave Trasporto\LimiteViag_B2
+    file[]: crc = 3f60e8d1; size =      1129; name = schemi\1-Nave Trasporto\LimiteViag_B3
+    file[]: crc = bac396c2; size =      3569; name = schemi\1-Nave Trasporto\LimiteViag_C1
+    file[]: crc = 69dc9110; size =      2972; name = schemi\1-Nave Trasporto\LimiteViag_C2
+    file[]: crc = 364d95a1; size =      2663; name = schemi\1-Nave Trasporto\LimiteViag_C3
+    file[]: crc = c19b2097; size =      6383; name = schemi\1-Nave Trasporto\LimiteViag_D1
+    file[]: crc = 72f6becc; size =      3311; name = schemi\1-Nave Trasporto\LimiteViag_D2
+    file[]: crc = e12a1caa; size =      2777; name = schemi\1-Nave Trasporto\LimiteViag_D3
+    file[]: crc = a8ad6438; size =      6662; name = schemi\1-Nave Trasporto\LimiteViag_E1
+    file[]: crc = a40b8640; size =      2181; name = schemi\1-Nave Trasporto\LimiteViag_E2
+    file[]: crc = 6eab4c90; size =      3773; name = schemi\1-Nave Trasporto\LimiteViag_E3
+    file[]: crc = 5b24beb6; size =      1058; name = schemi\1-Nave Trasporto\NumeriBaseA_A1
+    file[]: crc = fce0bfac; size =       401; name = schemi\1-Nave Trasporto\NumeriBaseA_A2
+    file[]: crc = 2a701076; size =      1995; name = schemi\1-Nave Trasporto\NumeriBaseA_B1
+    file[]: crc = bb0fd378; size =      1327; name = schemi\1-Nave Trasporto\NumeriBaseA_B2
+    file[]: crc = 0c502723; size =      1005; name = schemi\1-Nave Trasporto\NumeriBaseA_B3
+    file[]: crc = 9a4599fa; size =      1208; name = schemi\1-Nave Trasporto\NumeriBaseA_C1
+    file[]: crc = 23125077; size =      1550; name = schemi\1-Nave Trasporto\NumeriBaseA_C2
+    file[]: crc = e8dfacf3; size =      1547; name = schemi\1-Nave Trasporto\NumeriBaseA_C3
+    file[]: crc = 27825bd8; size =      1831; name = schemi\1-Nave Trasporto\NumeriBaseA_D1
+    file[]: crc = 3f6e3bb0; size =      2003; name = schemi\1-Nave Trasporto\NumeriBaseA_D2
+    file[]: crc = f782717e; size =      2015; name = schemi\1-Nave Trasporto\NumeriBaseA_D3
+    file[]: crc = dd7c0ab2; size =      1729; name = schemi\1-Nave Trasporto\NumeriBaseA_E1
+    file[]: crc = c05c6d56; size =      2145; name = schemi\1-Nave Trasporto\NumeriBaseA_E2
+    file[]: crc = a5a71919; size =      3051; name = schemi\1-Nave Trasporto\NumeriBaseA_E3
+    file[]: crc = 063c5827; size =       703; name = schemi\1-Nave Trasporto\ViaggiS_A1
+    file[]: crc = de84093b; size =       728; name = schemi\1-Nave Trasporto\ViaggiS_A2
+    file[]: crc = b7301ff1; size =       545; name = schemi\1-Nave Trasporto\ViaggiS_A3
+    file[]: crc = b840fe79; size =      1721; name = schemi\1-Nave Trasporto\ViaggiS_B1
+    file[]: crc = 62b0f5ea; size =      1148; name = schemi\1-Nave Trasporto\ViaggiS_B2
+    file[]: crc = ea434dc8; size =       818; name = schemi\1-Nave Trasporto\ViaggiS_B3
+    file[]: crc = 8037afa0; size =      3282; name = schemi\1-Nave Trasporto\ViaggiS_C1
+    file[]: crc = 0afbd5b4; size =      1562; name = schemi\1-Nave Trasporto\ViaggiS_C2
+    file[]: crc = 61e382cf; size =      2731; name = schemi\1-Nave Trasporto\ViaggiS_C3
+    file[]: crc = 3e8b3c47; size =      2765; name = schemi\1-Nave Trasporto\ViaggiS_D1
+    file[]: crc = 3099cce6; size =      2863; name = schemi\1-Nave Trasporto\ViaggiS_D2
+    file[]: crc = 3e7f66d8; size =      2708; name = schemi\1-Nave Trasporto\ViaggiS_D3
+    file[]: crc = 7e001143; size =      2947; name = schemi\1-Nave Trasporto\ViaggiS_E1
+    file[]: crc = 452adf8f; size =      8488; name = schemi\1-Nave Trasporto\ViaggiS_E2
+    file[]: crc = 11eb5002; size =      3673; name = schemi\1-Nave Trasporto\ViaggiS_E3
+    file[]: crc = 9330c0e3; size =      2251; name = schemi\2-Negozio di Watto\LabirintoTrasf_A1
+    file[]: crc = 5224e63e; size =      1805; name = schemi\2-Negozio di Watto\LabirintoTrasf_A2
+    file[]: crc = 5377b030; size =      2550; name = schemi\2-Negozio di Watto\LabirintoTrasf_A3
+    file[]: crc = 9ba3f7cb; size =      2100; name = schemi\2-Negozio di Watto\LabirintoTrasf_B1
+    file[]: crc = 55597234; size =      1946; name = schemi\2-Negozio di Watto\LabirintoTrasf_B2
+    file[]: crc = 328cbe0d; size =      3742; name = schemi\2-Negozio di Watto\LabirintoTrasf_B3
+    file[]: crc = 792696e4; size =      2475; name = schemi\2-Negozio di Watto\LabirintoTrasf_C1
+    file[]: crc = 5cdc055b; size =      1966; name = schemi\2-Negozio di Watto\LabirintoTrasf_C2
+    file[]: crc = e9cc29c3; size =      2828; name = schemi\2-Negozio di Watto\LabirintoTrasf_C3
+    file[]: crc = c0a62c1f; size =      3485; name = schemi\2-Negozio di Watto\LabirintoTrasf_D1
+    file[]: crc = 6cacd2e5; size =      3274; name = schemi\2-Negozio di Watto\LabirintoTrasf_D2
+    file[]: crc = 16b59666; size =      3623; name = schemi\2-Negozio di Watto\LabirintoTrasf_D3
+    file[]: crc = c24aa893; size =      9165; name = schemi\2-Negozio di Watto\LabirintoTrasf_E1
+    file[]: crc = 18a38942; size =      5629; name = schemi\2-Negozio di Watto\LabirintoTrasf_E2
+    file[]: crc = e6a2ca26; size =      3798; name = schemi\2-Negozio di Watto\LabirintoTrasf_E3
+    file[]: crc = c3b9607d; size =      1783; name = schemi\2-Negozio di Watto\PercorsoA_A1
+    file[]: crc = 930d0115; size =      2197; name = schemi\2-Negozio di Watto\PercorsoA_A2
+    file[]: crc = 490f506a; size =      1877; name = schemi\2-Negozio di Watto\PercorsoA_A3
+    file[]: crc = aa25ca32; size =      2615; name = schemi\2-Negozio di Watto\PercorsoA_B1
+    file[]: crc = 985d3026; size =      2734; name = schemi\2-Negozio di Watto\PercorsoA_B2
+    file[]: crc = c9784fcb; size =      2086; name = schemi\2-Negozio di Watto\PercorsoA_B3
+    file[]: crc = fc50b904; size =      2713; name = schemi\2-Negozio di Watto\PercorsoA_C1
+    file[]: crc = e1523906; size =      2593; name = schemi\2-Negozio di Watto\PercorsoA_C2
+    file[]: crc = 337c36ff; size =      2743; name = schemi\2-Negozio di Watto\PercorsoA_C3
+    file[]: crc = bc0902a7; size =      3473; name = schemi\2-Negozio di Watto\PercorsoA_D1
+    file[]: crc = 0d8f35af; size =      2590; name = schemi\2-Negozio di Watto\PercorsoA_D2
+    file[]: crc = 82c4148e; size =      2758; name = schemi\2-Negozio di Watto\PercorsoA_D3
+    file[]: crc = 9097f6e7; size =      2906; name = schemi\2-Negozio di Watto\PercorsoA_E1
+    file[]: crc = 64f4afd3; size =      3086; name = schemi\2-Negozio di Watto\PercorsoA_E2
+    file[]: crc = d8b206d2; size =      3138; name = schemi\2-Negozio di Watto\PercorsoA_E3
+    file[]: crc = e4b1c396; size =       699; name = schemi\2-Negozio di Watto\ScelFacile_A1
+    file[]: crc = 1ed5f749; size =       879; name = schemi\2-Negozio di Watto\ScelFacile_A2
+    file[]: crc = 0200a55f; size =       699; name = schemi\2-Negozio di Watto\ScelFacile_A3
+    file[]: crc = 2a0e6be4; size =       767; name = schemi\2-Negozio di Watto\ScelFacile_B1
+    file[]: crc = a8fdf1fb; size =       737; name = schemi\2-Negozio di Watto\ScelFacile_B2
+    file[]: crc = 513f74d1; size =      1156; name = schemi\2-Negozio di Watto\ScelFacile_B3
+    file[]: crc = ff52e229; size =       707; name = schemi\2-Negozio di Watto\ScelFacile_B4
+    file[]: crc = b155120d; size =       959; name = schemi\2-Negozio di Watto\ScelFacile_C1
+    file[]: crc = 1d61dfae; size =       929; name = schemi\2-Negozio di Watto\ScelFacile_C2
+    file[]: crc = bf555c33; size =      1694; name = schemi\2-Negozio di Watto\ScelFacile_C3
+    file[]: crc = 202562d2; size =      1291; name = schemi\2-Negozio di Watto\ScelFacile_D1
+    file[]: crc = d9695e1a; size =      1501; name = schemi\2-Negozio di Watto\ScelFacile_D2
+    file[]: crc = 2c5bf64e; size =      1411; name = schemi\2-Negozio di Watto\ScelFacile_D3
+    file[]: crc = 43710cd5; size =      2738; name = schemi\2-Negozio di Watto\ScelFacile_E1
+    file[]: crc = 8442b268; size =      3230; name = schemi\2-Negozio di Watto\ScelFacile_E2
+    file[]: crc = 040d2647; size =      2489; name = schemi\2-Negozio di Watto\ScelFacile_E3
+    file[]: crc = bd882217; size =      4191; name = schemi\3-Mos Espa\Intreccio_A1
+    file[]: crc = e2df5582; size =      3438; name = schemi\3-Mos Espa\Intreccio_A2
+    file[]: crc = 7bf77cf5; size =      3519; name = schemi\3-Mos Espa\Intreccio_A3
+    file[]: crc = a1e0b7c9; size =      4261; name = schemi\3-Mos Espa\Intreccio_B1
+    file[]: crc = 8d4efca4; size =      2877; name = schemi\3-Mos Espa\Intreccio_B2
+    file[]: crc = b29bbdd8; size =      3748; name = schemi\3-Mos Espa\Intreccio_B3
+    file[]: crc = 1c6007d4; size =      2749; name = schemi\3-Mos Espa\Intreccio_C1
+    file[]: crc = 43c31375; size =      2406; name = schemi\3-Mos Espa\Intreccio_C2
+    file[]: crc = 2dbbcdfa; size =      2170; name = schemi\3-Mos Espa\Intreccio_C3
+    file[]: crc = eb763968; size =      3829; name = schemi\3-Mos Espa\Intreccio_D1
+    file[]: crc = f437e264; size =      4429; name = schemi\3-Mos Espa\Intreccio_D2
+    file[]: crc = d0c3eb23; size =      4986; name = schemi\3-Mos Espa\Intreccio_D3
+    file[]: crc = 8ebf5a1e; size =      3847; name = schemi\3-Mos Espa\Intreccio_E1
+    file[]: crc = 38132f89; size =      4421; name = schemi\3-Mos Espa\Intreccio_E2
+    file[]: crc = a60e2702; size =      4962; name = schemi\3-Mos Espa\Intreccio_E3
+    file[]: crc = ef4955a3; size =      3792; name = schemi\3-Mos Espa\PercorsoB_A1
+    file[]: crc = 8d33e2de; size =      2526; name = schemi\3-Mos Espa\PercorsoB_A2
+    file[]: crc = ab57dcf5; size =      4037; name = schemi\3-Mos Espa\PercorsoB_A3
+    file[]: crc = e4a70168; size =      5604; name = schemi\3-Mos Espa\PercorsoB_B1
+    file[]: crc = 747dd21f; size =      2217; name = schemi\3-Mos Espa\PercorsoB_B2
+    file[]: crc = 97e8d298; size =      3172; name = schemi\3-Mos Espa\PercorsoB_B3
+    file[]: crc = 0b058b72; size =      4359; name = schemi\3-Mos Espa\PercorsoB_C1
+    file[]: crc = 070b7765; size =      2259; name = schemi\3-Mos Espa\PercorsoB_C2
+    file[]: crc = 783f51f3; size =      4424; name = schemi\3-Mos Espa\PercorsoB_C3
+    file[]: crc = df825c07; size =      2633; name = schemi\3-Mos Espa\PercorsoB_D1
+    file[]: crc = 2f5bd429; size =      3258; name = schemi\3-Mos Espa\PercorsoB_D2
+    file[]: crc = e848869f; size =      5006; name = schemi\3-Mos Espa\PercorsoB_D3
+    file[]: crc = 692c2e9e; size =      4744; name = schemi\3-Mos Espa\PercorsoB_E1
+    file[]: crc = e188eb51; size =      4069; name = schemi\3-Mos Espa\PercorsoB_E2
+    file[]: crc = b22de47d; size =      3225; name = schemi\3-Mos Espa\PercorsoB_E3
+    file[]: crc = 63b6fa21; size =       372; name = schemi\3-Mos Espa\Tempo_A1
+    file[]: crc = 5f9bb032; size =      1092; name = schemi\3-Mos Espa\Tempo_A2
+    file[]: crc = 0c0db26d; size =      1692; name = schemi\3-Mos Espa\Tempo_A3
+    file[]: crc = 514d3700; size =      1326; name = schemi\3-Mos Espa\Tempo_B1
+    file[]: crc = 4244ffdd; size =      1623; name = schemi\3-Mos Espa\Tempo_B2
+    file[]: crc = eab3a4cf; size =      2487; name = schemi\3-Mos Espa\Tempo_B3
+    file[]: crc = abfae4f4; size =      2742; name = schemi\3-Mos Espa\Tempo_C1
+    file[]: crc = 8fd1660d; size =      3543; name = schemi\3-Mos Espa\Tempo_C2
+    file[]: crc = df681530; size =      1983; name = schemi\3-Mos Espa\Tempo_C3
+    file[]: crc = c59016da; size =      4377; name = schemi\3-Mos Espa\Tempo_D1
+    file[]: crc = 907f4649; size =      3670; name = schemi\3-Mos Espa\Tempo_D2
+    file[]: crc = 98b26842; size =      3417; name = schemi\3-Mos Espa\Tempo_D3
+    file[]: crc = a123c0a2; size =      8919; name = schemi\3-Mos Espa\Tempo_E1
+    file[]: crc = 3535d9ed; size =      4583; name = schemi\3-Mos Espa\Tempo_E2
+    file[]: crc = 58869821; size =      2178; name = schemi\4-Piane di Hutt\Burrone_A1
+    file[]: crc = 2796830c; size =      4068; name = schemi\4-Piane di Hutt\Burrone_A2
+    file[]: crc = 639d74c6; size =      3359; name = schemi\4-Piane di Hutt\Burrone_B1
+    file[]: crc = 9288cc4a; size =      2721; name = schemi\4-Piane di Hutt\Burrone_B2
+    file[]: crc = 7d39f44c; size =      1914; name = schemi\4-Piane di Hutt\Burrone_C1
+    file[]: crc = 3aa55c7e; size =      2553; name = schemi\4-Piane di Hutt\Burrone_C2
+    file[]: crc = d7f2aa6c; size =      3307; name = schemi\4-Piane di Hutt\Burrone_D1
+    file[]: crc = e5c41110; size =      3329; name = schemi\4-Piane di Hutt\Burrone_D2
+    file[]: crc = 20dd5fe7; size =      8585; name = schemi\4-Piane di Hutt\Burrone_E1
+    file[]: crc = 659940d6; size =      8679; name = schemi\4-Piane di Hutt\Burrone_E2
+    file[]: crc = b5cfc235; size =       891; name = schemi\4-Piane di Hutt\NumeriBaseB_A1
+    file[]: crc = d9fcd45a; size =       675; name = schemi\4-Piane di Hutt\NumeriBaseB_A2
+    file[]: crc = 3ac05ed6; size =       894; name = schemi\4-Piane di Hutt\NumeriBaseB_B1
+    file[]: crc = b7caf6b6; size =       928; name = schemi\4-Piane di Hutt\NumeriBaseB_B2
+    file[]: crc = 463ba508; size =       631; name = schemi\4-Piane di Hutt\NumeriBaseB_C1
+    file[]: crc = 2b91867c; size =       730; name = schemi\4-Piane di Hutt\NumeriBaseB_C2
+    file[]: crc = f7788720; size =      1404; name = schemi\4-Piane di Hutt\NumeriBaseB_D1
+    file[]: crc = 1cd562d0; size =      1522; name = schemi\4-Piane di Hutt\NumeriBaseB_D2
+    file[]: crc = 9b844c90; size =      4518; name = schemi\4-Piane di Hutt\NumeriBaseB_E1
+    file[]: crc = cc3e0fb7; size =      3622; name = schemi\4-Piane di Hutt\NumeriBaseB_E2
+    file[]: crc = ca911f7f; size =      2494; name = schemi\4-Piane di Hutt\TiratemiFuori_A1
+    file[]: crc = 5c825e40; size =      1812; name = schemi\4-Piane di Hutt\TiratemiFuori_A2
+    file[]: crc = 4b096a36; size =      1498; name = schemi\4-Piane di Hutt\TiratemiFuori_B1
+    file[]: crc = 983a1845; size =      1138; name = schemi\4-Piane di Hutt\TiratemiFuori_B2
+    file[]: crc = 8f193d4e; size =      2031; name = schemi\4-Piane di Hutt\TiratemiFuori_C1
+    file[]: crc = eac5fc10; size =      4283; name = schemi\4-Piane di Hutt\TiratemiFuori_C2
+    file[]: crc = 52159fa7; size =      4607; name = schemi\4-Piane di Hutt\TiratemiFuori_D1
+    file[]: crc = 1a48a825; size =      2858; name = schemi\4-Piane di Hutt\TiratemiFuori_D2
+    file[]: crc = 6839bd19; size =      8656; name = schemi\4-Piane di Hutt\TiratemiFuori_D3
+    file[]: crc = 983ec707; size =      5354; name = schemi\4-Piane di Hutt\TiratemiFuori_E1
+    file[]: crc = 83547912; size =      5168; name = schemi\4-Piane di Hutt\TiratemiFuori_E2
+    file[]: crc = 8d917299; size =      8296; name = schemi\4-Piane di Hutt\TiratemiFuori_E3
+    file[]: crc = 82cf6fe0; size =       865; name = schemi\5-Discarica di Watto\DuePer2_A1
+    file[]: crc = d0e520cc; size =       964; name = schemi\5-Discarica di Watto\DuePer2_A2
+    file[]: crc = f22287fa; size =       800; name = schemi\5-Discarica di Watto\DuePer2_B1
+    file[]: crc = 69b9e9f6; size =      1048; name = schemi\5-Discarica di Watto\DuePer2_B2
+    file[]: crc = 28deb487; size =      1098; name = schemi\5-Discarica di Watto\DuePer2_B3
+    file[]: crc = 30e52c70; size =       781; name = schemi\5-Discarica di Watto\DuePer2_C2
+    file[]: crc = 1d5ffb01; size =       940; name = schemi\5-Discarica di Watto\DuePer2_C3
+    file[]: crc = 58b78ca4; size =      2242; name = schemi\5-Discarica di Watto\DuePer2_D1
+    file[]: crc = ca05b923; size =      1350; name = schemi\5-Discarica di Watto\DuePer2_D2
+    file[]: crc = 4578e15f; size =      2302; name = schemi\5-Discarica di Watto\DuePer2_D3
+    file[]: crc = aa9e308d; size =      1764; name = schemi\5-Discarica di Watto\DuePer2_E1
+    file[]: crc = 2c961ab5; size =      1426; name = schemi\5-Discarica di Watto\DuePer2_E2
+    file[]: crc = 09ec7825; size =      3374; name = schemi\5-Discarica di Watto\DuePer2_E3
+    file[]: crc = b68cec32; size =      4451; name = schemi\5-Discarica di Watto\LabirintAttento2_D2
+    file[]: crc = 83cb1052; size =      3247; name = schemi\5-Discarica di Watto\LabirintAttento2_D3
+    file[]: crc = ab8434ec; size =      3396; name = schemi\5-Discarica di Watto\LabirintAttento2_E1
+    file[]: crc = 4a6af2d9; size =      4116; name = schemi\5-Discarica di Watto\LabirintAttento2_E2
+    file[]: crc = cec0e387; size =      3258; name = schemi\5-Discarica di Watto\LabirintAttento2_E3
+    file[]: crc = 7db3df3a; size =      2135; name = schemi\5-Discarica di Watto\LabirintAttento_A1
+    file[]: crc = 4b737ed8; size =      2666; name = schemi\5-Discarica di Watto\LabirintAttento_A3
+    file[]: crc = e9770898; size =      3977; name = schemi\5-Discarica di Watto\LabirintAttento_B1
+    file[]: crc = eb0d7d73; size =      2618; name = schemi\5-Discarica di Watto\LabirintAttento_B3
+    file[]: crc = 1efb4f75; size =      3644; name = schemi\5-Discarica di Watto\LabirintAttento_C1
+    file[]: crc = d756856a; size =      4051; name = schemi\5-Discarica di Watto\LabirintAttento_C3
+    file[]: crc = 641e4a1d; size =      3304; name = schemi\5-Discarica di Watto\LabirintAttento_D1
+    file[]: crc = 803d2586; size =       926; name = schemi\5-Discarica di Watto\LabirintoTrasf2_A1
+    file[]: crc = 5a5bdf83; size =      1177; name = schemi\5-Discarica di Watto\LabirintoTrasf2_A2
+    file[]: crc = 40ebe6b6; size =      2206; name = schemi\5-Discarica di Watto\LabirintoTrasf2_B1
+    file[]: crc = 30c23c2d; size =      2371; name = schemi\5-Discarica di Watto\LabirintoTrasf2_B2
+    file[]: crc = ca03afdb; size =      3518; name = schemi\5-Discarica di Watto\LabirintoTrasf2_C1
+    file[]: crc = 7e73ad41; size =      3312; name = schemi\5-Discarica di Watto\LabirintoTrasf2_C2
+    file[]: crc = 162c534a; size =      6313; name = schemi\5-Discarica di Watto\LabirintoTrasf2_D1
+    file[]: crc = 992bb43c; size =      3406; name = schemi\5-Discarica di Watto\LabirintoTrasf2_D2
+    file[]: crc = a41e3b1a; size =      3655; name = schemi\5-Discarica di Watto\LabirintoTrasf2_E1
+    file[]: crc = fceafe98; size =      3701; name = schemi\5-Discarica di Watto\LabirintoTrasf2_E2
+    file[]: crc = 704df038; size =       898; name = schemi\5-Discarica di Watto\SortBy2_C1
+    file[]: crc = fd05ed82; size =      3140; name = schemi\6-Mercato di Mos Espa\Burrone2_A1
+    file[]: crc = 736c1086; size =      3953; name = schemi\6-Mercato di Mos Espa\Burrone2_A2
+    file[]: crc = c707d293; size =      6024; name = schemi\6-Mercato di Mos Espa\Burrone2_B1
+    file[]: crc = 17347ada; size =      5189; name = schemi\6-Mercato di Mos Espa\Burrone2_B2
+    file[]: crc = d2377b9a; size =      6397; name = schemi\6-Mercato di Mos Espa\Burrone2_C1
+    file[]: crc = 8e5082e9; size =      6650; name = schemi\6-Mercato di Mos Espa\Burrone2_C2
+    file[]: crc = 4410c61e; size =      6631; name = schemi\6-Mercato di Mos Espa\Burrone2_D1
+    file[]: crc = 04df5e7c; size =      6660; name = schemi\6-Mercato di Mos Espa\Burrone2_D2
+    file[]: crc = 6b4fbeb9; size =      8693; name = schemi\6-Mercato di Mos Espa\Burrone2_E1
+    file[]: crc = fddde6e5; size =      6763; name = schemi\6-Mercato di Mos Espa\Burrone2_E2
+    file[]: crc = 60042c75; size =      1280; name = schemi\6-Mercato di Mos Espa\razioschema_A1
+    file[]: crc = 94e8ed2a; size =      1360; name = schemi\6-Mercato di Mos Espa\razioschema_A2
+    file[]: crc = dc4b7442; size =      1837; name = schemi\6-Mercato di Mos Espa\razioschema_B1
+    file[]: crc = 6ad366ee; size =      1070; name = schemi\6-Mercato di Mos Espa\razioschema_B2
+    file[]: crc = 88fdf7fb; size =      1322; name = schemi\6-Mercato di Mos Espa\razioschema_C1
+    file[]: crc = df3fe044; size =      2248; name = schemi\6-Mercato di Mos Espa\razioschema_C2
+    file[]: crc = 376e4e61; size =      1297; name = schemi\6-Mercato di Mos Espa\razioschema_D1
+    file[]: crc = 0643e8a5; size =      2070; name = schemi\6-Mercato di Mos Espa\razioschema_D2
+    file[]: crc = c7d2026e; size =      2331; name = schemi\6-Mercato di Mos Espa\razioschema_E1
+    file[]: crc = c7c4b79e; size =     10436; name = schemi\6-Mercato di Mos Espa\razioschema_E2
+    file[]: crc = 14044e1d; size =      4219; name = schemi\6-Mercato di Mos Espa\ViaggiSB_A3
+    file[]: crc = 6306144f; size =      5007; name = schemi\6-Mercato di Mos Espa\ViaggiSB_A4
+    file[]: crc = c2c91629; size =      2121; name = schemi\6-Mercato di Mos Espa\ViaggiSB_B2
+    file[]: crc = c1dcb56b; size =      2516; name = schemi\6-Mercato di Mos Espa\ViaggiSB_B4
+    file[]: crc = 69dd0798; size =      5036; name = schemi\6-Mercato di Mos Espa\ViaggiSB_C1
+    file[]: crc = 0ee6fe37; size =      3459; name = schemi\6-Mercato di Mos Espa\ViaggiSB_C2
+    file[]: crc = 35adebee; size =      2642; name = schemi\6-Mercato di Mos Espa\ViaggiSB_D1
+    file[]: crc = 5941c636; size =      5102; name = schemi\6-Mercato di Mos Espa\ViaggiSB_D2
+    file[]: crc = e2a4fa52; size =      8240; name = schemi\6-Mercato di Mos Espa\ViaggiSB_E1
+    file[]: crc = 782c6fcf; size =      4386; name = schemi\6-Mercato di Mos Espa\ViaggiSB_E2
+    file[]: crc = 526071a6; size =      2174; name = schemi\7-Hangar dell'Arena\LabirintAttento3_A1
+    file[]: crc = 31a41370; size =      2106; name = schemi\7-Hangar dell'Arena\LabirintAttento3_A2
+    file[]: crc = fcb06807; size =      2333; name = schemi\7-Hangar dell'Arena\LabirintAttento3_B1
+    file[]: crc = e54bc631; size =      2472; name = schemi\7-Hangar dell'Arena\LabirintAttento3_B3
+    file[]: crc = 2d2e1f61; size =      3026; name = schemi\7-Hangar dell'Arena\LabirintAttento3_C1
+    file[]: crc = 126fb764; size =      1990; name = schemi\7-Hangar dell'Arena\LabirintAttento3_C2
+    file[]: crc = 5ef81c90; size =      3961; name = schemi\7-Hangar dell'Arena\LabirintAttento3_C3
+    file[]: crc = 08feea85; size =      7959; name = schemi\7-Hangar dell'Arena\LabirintAttento3_D1
+    file[]: crc = af9d25a4; size =      4257; name = schemi\7-Hangar dell'Arena\LabirintAttento3_D2
+    file[]: crc = b4c0ae3a; size =      5164; name = schemi\7-Hangar dell'Arena\LabirintAttento3_E1
+    file[]: crc = 500d099f; size =      8730; name = schemi\7-Hangar dell'Arena\LabirintAttento3_E3
+    file[]: crc = d0b12cbc; size =      3655; name = schemi\7-Hangar dell'Arena\LabirintoTrasf3_A2
+    file[]: crc = 94ec8190; size =      3521; name = schemi\7-Hangar dell'Arena\LabirintoTrasf3_A3
+    file[]: crc = e7fb13b4; size =      5780; name = schemi\7-Hangar dell'Arena\LabirintoTrasf3_B3
+    file[]: crc = db2299ff; size =      4030; name = schemi\7-Hangar dell'Arena\LabirintoTrasf3_B4
+    file[]: crc = 8834425a; size =      1531; name = schemi\7-Hangar dell'Arena\LabirintoTrasf3_B6
+    file[]: crc = f27280e2; size =      7975; name = schemi\7-Hangar dell'Arena\LabirintoTrasf3_C1
+    file[]: crc = fa00ac72; size =      5769; name = schemi\7-Hangar dell'Arena\LabirintoTrasf3_C3
+    file[]: crc = 0b07173a; size =      3865; name = schemi\7-Hangar dell'Arena\LabirintoTrasf3_D1
+    file[]: crc = d5743999; size =      5270; name = schemi\7-Hangar dell'Arena\LabirintoTrasf3_D2
+    file[]: crc = 72b23850; size =      7066; name = schemi\7-Hangar dell'Arena\LabirintoTrasf3_E1
+    file[]: crc = 84bbe8ca; size =      8506; name = schemi\7-Hangar dell'Arena\LabirintoTrasf3_E2
+    file[]: crc = 0f6d4631; size =      2327; name = schemi\7-Hangar dell'Arena\treatre_A1
+    file[]: crc = c65ce6b1; size =       866; name = schemi\7-Hangar dell'Arena\treatre_A2
+    file[]: crc = a33d300d; size =      1163; name = schemi\7-Hangar dell'Arena\treatre_B1
+    file[]: crc = d854ae97; size =      2571; name = schemi\7-Hangar dell'Arena\treatre_B2
+    file[]: crc = 7251aae3; size =      1955; name = schemi\7-Hangar dell'Arena\treatre_C1
+    file[]: crc = 2539c8b3; size =      3827; name = schemi\7-Hangar dell'Arena\treatre_C2
+    file[]: crc = cac01c41; size =      3772; name = schemi\7-Hangar dell'Arena\treatre_D1
+    file[]: crc = 82e4a2eb; size =      2817; name = schemi\7-Hangar dell'Arena\treatre_D2
+    file[]: crc = 45bac26f; size =      2705; name = schemi\7-Hangar dell'Arena\treatre_E1
+    file[]: crc = 6fd33dab; size =      4641; name = schemi\7-Hangar dell'Arena\treatre_E2
+    file[]: crc = 35aa39f4; size =      1971; name = schemi\8-Cancello dell'Arena\CombiB_A1
+    file[]: crc = 3b0bad52; size =       758; name = schemi\8-Cancello dell'Arena\CombiB_A2
+    file[]: crc = afd6f9e9; size =      2799; name = schemi\8-Cancello dell'Arena\CombiB_B1
+    file[]: crc = 2407c70d; size =      3496; name = schemi\8-Cancello dell'Arena\CombiB_B2
+    file[]: crc = 52d77bff; size =      3659; name = schemi\8-Cancello dell'Arena\CombiB_C1
+    file[]: crc = b7aecd6d; size =      2567; name = schemi\8-Cancello dell'Arena\CombiB_C2
+    file[]: crc = 2ae27111; size =      1441; name = schemi\8-Cancello dell'Arena\CombiB_D1
+    file[]: crc = cf3fcc2d; size =      4749; name = schemi\8-Cancello dell'Arena\CombiB_D2
+    file[]: crc = b8422e37; size =      4387; name = schemi\8-Cancello dell'Arena\CombiB_E1
+    file[]: crc = 19c3d821; size =      6063; name = schemi\8-Cancello dell'Arena\CombiB_E2
+    file[]: crc = 82930d05; size =      4255; name = schemi\8-Cancello dell'Arena\CombiB_E3
+    file[]: crc = 5247d883; size =      5282; name = schemi\8-Cancello dell'Arena\Combi_A1
+    file[]: crc = 1742a710; size =      2738; name = schemi\8-Cancello dell'Arena\Combi_A2
+    file[]: crc = b4e008b2; size =      1467; name = schemi\8-Cancello dell'Arena\Combi_A3
+    file[]: crc = c1d4c71b; size =      5249; name = schemi\8-Cancello dell'Arena\Combi_B1
+    file[]: crc = 9a124b68; size =      4034; name = schemi\8-Cancello dell'Arena\Combi_B2
+    file[]: crc = 14327b9b; size =      3445; name = schemi\8-Cancello dell'Arena\Combi_B3
+    file[]: crc = 42cfd45e; size =      2194; name = schemi\8-Cancello dell'Arena\Combi_B4
+    file[]: crc = c1882afa; size =      3167; name = schemi\8-Cancello dell'Arena\Combi_C1
+    file[]: crc = b4fbc091; size =      3824; name = schemi\8-Cancello dell'Arena\Combi_C2
+    file[]: crc = 95f77a0e; size =      5981; name = schemi\8-Cancello dell'Arena\Combi_D1
+    file[]: crc = 49b9f5fc; size =      4560; name = schemi\8-Cancello dell'Arena\Combi_D2
+    file[]: crc = 7616e9c5; size =      3387; name = schemi\8-Cancello dell'Arena\Combi_E1
+    file[]: crc = bd1b916c; size =     15616; name = schemi\8-Cancello dell'Arena\Combi_E3
+    file[]: crc = ab2bbb56; size =      1489; name = schemi\8-Cancello dell'Arena\Raziointreccio_A1
+    file[]: crc = 492effab; size =      2051; name = schemi\8-Cancello dell'Arena\Raziointreccio_A2
+    file[]: crc = 614eb93e; size =      3545; name = schemi\8-Cancello dell'Arena\Raziointreccio_B1
+    file[]: crc = 7a1e9bfd; size =      3819; name = schemi\8-Cancello dell'Arena\Raziointreccio_B2
+    file[]: crc = 100ed831; size =      1795; name = schemi\8-Cancello dell'Arena\Raziointreccio_C1
+    file[]: crc = 7fa7d641; size =      1800; name = schemi\8-Cancello dell'Arena\Raziointreccio_C2
+    file[]: crc = e6e18430; size =      3353; name = schemi\8-Cancello dell'Arena\Raziointreccio_D1
+    file[]: crc = 98b7c9c2; size =      4138; name = schemi\8-Cancello dell'Arena\Raziointreccio_D2
+    file[]: crc = 4e581e77; size =      4824; name = schemi\8-Cancello dell'Arena\Raziointreccio_E1
+    file[]: crc = 03d61218; size =      4527; name = schemi\8-Cancello dell'Arena\Raziointreccio_E3
+    file[]: crc = 9911773e; size =      1820; name = schemi\8-Cancello dell'Arena\VendiViagC_A1
+    file[]: crc = b4674c15; size =      2251; name = schemi\8-Cancello dell'Arena\VendiViagC_A2
+    file[]: crc = 1f925c59; size =      4070; name = schemi\8-Cancello dell'Arena\VendiViagC_B1
+    file[]: crc = d6ca93fd; size =      4147; name = schemi\8-Cancello dell'Arena\VendiViagC_B2
+    file[]: crc = b0fe779d; size =      4587; name = schemi\8-Cancello dell'Arena\VendiViagC_B3
+    file[]: crc = 34afbeec; size =      3347; name = schemi\8-Cancello dell'Arena\VendiViagC_C1
+    file[]: crc = 312ab66d; size =      3877; name = schemi\8-Cancello dell'Arena\VendiViagC_C2
+    file[]: crc = f1cbd8f5; size =      3354; name = schemi\8-Cancello dell'Arena\VendiViagC_D1
+    file[]: crc = 373da798; size =      2948; name = schemi\8-Cancello dell'Arena\VendiViagC_D2
+    file[]: crc = 73ca97a5; size =      3987; name = schemi\8-Cancello dell'Arena\VendiViagC_E1
+    file[]: crc = de2d1aba; size =      3655; name = schemi\8-Cancello dell'Arena\VendiViagC_E2
+    file[]: crc = 8600b009; size =        95; name = schemi\Training\Build_Blank
+    file[]: crc = 1f2db59b; size =      1365; name = schemi\Training\Train01_a
+    file[]: crc = 708b654b; size =      1395; name = schemi\Training\Train01_a_sol
+    file[]: crc = 4f7a1c95; size =      1365; name = schemi\Training\Train01_b
+    file[]: crc = e5c2f6e4; size =      1395; name = schemi\Training\Train01_b_sol
+    file[]: crc = f0747dd7; size =      1365; name = schemi\Training\Train01_c
+    file[]: crc = e108076f; size =      1395; name = schemi\Training\Train01_c_sol
+    file[]: crc = a84d1400; size =       338; name = schemi\Training\Train02_a
+    file[]: crc = 208b2cac; size =       360; name = schemi\Training\Train02_a_sol
+    file[]: crc = b1ad5fc4; size =       338; name = schemi\Training\Train02_b
+    file[]: crc = 63c7f036; size =       360; name = schemi\Training\Train02_b_sol
+    file[]: crc = b0938b86; size =       338; name = schemi\Training\Train02_c
+    file[]: crc = a100866c; size =       360; name = schemi\Training\Train02_c_sol
+    file[]: crc = 4b0162bf; size =       410; name = schemi\Training\Train03_a
+    file[]: crc = 2e82795d; size =       470; name = schemi\Training\Train03_a_sol
+    file[]: crc = d0b30162; size =       413; name = schemi\Training\Train03_b
+    file[]: crc = 3c4b1b21; size =       500; name = schemi\Training\Train03_b_sol
+    file[]: crc = 8dbb03ae; size =       395; name = schemi\Training\Train03_c
+    file[]: crc = ac069414; size =       455; name = schemi\Training\Train03_c_sol
+    file[]: crc = 89ffdd8e; size =       222; name = schemi\Training\Train04_a
+    file[]: crc = b75edb38; size =       312; name = schemi\Training\Train04_a_sol
+    file[]: crc = 4c4c65a2; size =       282; name = schemi\Training\Train04_b
+    file[]: crc = b3347d85; size =       372; name = schemi\Training\Train04_b_sol
+    file[]: crc = e55f0afb; size =       282; name = schemi\Training\Train04_c
+    file[]: crc = 540c3314; size =       372; name = schemi\Training\Train04_c_sol
+    file[]: crc = c20ab68d; size =       858; name = schemi\Training\Train05_a
+    file[]: crc = f89a06b3; size =       918; name = schemi\Training\Train05_a_sol
+    file[]: crc = 6bd0d1a5; size =       978; name = schemi\Training\Train05_b
+    file[]: crc = 60af317d; size =      1068; name = schemi\Training\Train05_b_sol
+    file[]: crc = 117249cf; size =       984; name = schemi\Training\Train05_c
+    file[]: crc = 16321623; size =      1044; name = schemi\Training\Train05_c_sol
+    file[]: crc = f367b53a; size =       672; name = schemi\Training\Train06_a
+    file[]: crc = 2d9045a6; size =       762; name = schemi\Training\Train06_a_sol
+    file[]: crc = 1d0dcefe; size =       942; name = schemi\Training\Train06_b
+    file[]: crc = 13ed3dee; size =      1032; name = schemi\Training\Train06_b_sol
+    file[]: crc = c9c9ab33; size =      1092; name = schemi\Training\Train06_c
+    file[]: crc = 64d42b7d; size =      1185; name = schemi\Training\Train06_c_sol
+    file[]: crc = f4b8042d; size =       762; name = schemi\Training\Train06_d
+    file[]: crc = 8bb0ffe6; size =       852; name = schemi\Training\Train06_d_sol
+    file[]: crc = cc802b0b; size =       703; name = schemi\Training\Train07_a
+    file[]: crc = 2b712809; size =       733; name = schemi\Training\Train07_a_sol
+    file[]: crc = f462dd9a; size =       733; name = schemi\Training\Train07_b
+    file[]: crc = 61eac8b6; size =       763; name = schemi\Training\Train07_b_sol
+    file[]: crc = e92d9691; size =       643; name = schemi\Training\Train07_c
+    file[]: crc = e676a99c; size =       673; name = schemi\Training\Train07_c_sol
+    file[]: crc = d07eadff; size =      2011; name = schemi\Training\Train08_a
+    file[]: crc = 852058b3; size =      2227; name = schemi\Training\Train08_a_sol
+    file[]: crc = 09c70df0; size =      2011; name = schemi\Training\Train08_b
+    file[]: crc = 16806549; size =      2221; name = schemi\Training\Train08_b_sol
+    file[]: crc = b6b6d874; size =      2011; name = schemi\Training\Train08_c
+    file[]: crc = 14c28572; size =      2221; name = schemi\Training\Train08_c_sol
+    file[]: crc = bb67858b; size =      1566; name = schemi\Training\Train09_a
+    file[]: crc = 4260dd0b; size =      1626; name = schemi\Training\Train09_a_sol
+    file[]: crc = 27ac32b2; size =      1746; name = schemi\Training\Train09_b
+    file[]: crc = e055d5c4; size =      1833; name = schemi\Training\Train09_b_sol
+    file[]: crc = 960acf44; size =      1777; name = schemi\Training\Train09_c
+    file[]: crc = 98e3c3a8; size =      1837; name = schemi\Training\Train09_c_sol
+    file[]: crc = 087f67d5; size =       278; name = schemi\Training\Train10_a
+    file[]: crc = 9b2defcc; size =       298; name = schemi\Training\Train10_a_sol
+    file[]: crc = 3f5d3b77; size =       338; name = schemi\Training\Train10_b
+    file[]: crc = da3e5cee; size =       358; name = schemi\Training\Train10_b_sol
+    file[]: crc = 73d5eb2b; size =       398; name = schemi\Training\Train10_c
+    file[]: crc = 5911d37b; size =       418; name = schemi\Training\Train10_c_sol
+    file[]: crc = 80da4b42; size =       831; name = schemi\Training\Train11_a
+    file[]: crc = 8e0a807f; size =      1101; name = schemi\Training\Train11_a_sol
+    file[]: crc = a74682a3; size =       831; name = schemi\Training\Train11_b
+    file[]: crc = 7c6992b5; size =      1071; name = schemi\Training\Train11_b_sol
+    file[]: crc = f4238f13; size =       831; name = schemi\Training\Train11_c
+    file[]: crc = daf18b0e; size =      1041; name = schemi\Training\Train11_c_sol
+    file[]: crc = 28df7bd9; size =      2535; name = schemi\Training\Train12_a
+    file[]: crc = 58f76c26; size =      2595; name = schemi\Training\Train12_a_sol
+    file[]: crc = 75856f70; size =      2535; name = schemi\Training\Train12_b
+    file[]: crc = cdc469ef; size =      2595; name = schemi\Training\Train12_b_sol
+    file[]: crc = 20da3ad6; size =      2535; name = schemi\Training\Train12_c
+    file[]: crc = 12b7e8fe; size =      2595; name = schemi\Training\Train12_c_sol
+    file[]: crc = 68d98c1e; size =      1318; name = schemi\Training\Train13_a
+    file[]: crc = 51029686; size =      1362; name = schemi\Training\Train13_a_sol
+    file[]: crc = 2dafb997; size =      1348; name = schemi\Training\Train13_b
+    file[]: crc = 24255afb; size =      1392; name = schemi\Training\Train13_b_sol
+    file[]: crc = c4efac75; size =      1255; name = schemi\Training\Train13_c
+    file[]: crc = b4f6cfec; size =      1299; name = schemi\Training\Train13_c_sol
+    file[]: crc = 823b3cfb; size =      1117; name = schemi\Training\Train14_a
+    file[]: crc = b22af2d7; size =      1227; name = schemi\Training\Train14_a_sol
+    file[]: crc = 9d408e9e; size =      1171; name = schemi\Training\Train14_b
+    file[]: crc = a49f28d7; size =      1251; name = schemi\Training\Train14_b_sol
+    file[]: crc = 8b6995d1; size =      1114; name = schemi\Training\Train14_c
+    file[]: crc = 3ad8cf99; size =      1224; name = schemi\Training\Train14_c_sol
+    file[]: crc = fde00ea9; size =       450; name = schemi\Training\Train15_a
+    file[]: crc = 8e94a483; size =       480; name = schemi\Training\Train15_a_sol
+    file[]: crc = b9a7b398; size =       477; name = schemi\Training\Train15_b
+    file[]: crc = c9175058; size =       507; name = schemi\Training\Train15_b_sol
+    file[]: crc = 3d710505; size =       480; name = schemi\Training\Train15_c
+    file[]: crc = 8425419e; size =       510; name = schemi\Training\Train15_c_sol
+    file[]: crc = f652611f; size =      2603; name = schemi\Training\Train16_a
+    file[]: crc = 084930bc; size =      2753; name = schemi\Training\Train16_a_sol
+    file[]: crc = 1c5e557b; size =      2942; name = schemi\Training\Train16_b
+    file[]: crc = 9cb6bb82; size =      3182; name = schemi\Training\Train16_b_sol
+    file[]: crc = 36b3f459; size =      2963; name = schemi\Training\Train16_c
+    file[]: crc = c154060b; size =      3203; name = schemi\Training\Train16_c_sol
+    file[]: crc = c395348d; size =      1428; name = schemi\Training\Train17_a
+    file[]: crc = 12067737; size =      1668; name = schemi\Training\Train17_a_sol
+    file[]: crc = dc79caba; size =      1429; name = schemi\Training\Train17_b
+    file[]: crc = 76b68c79; size =      1669; name = schemi\Training\Train17_b_sol
+    file[]: crc = 01b1ca8a; size =      1429; name = schemi\Training\Train17_c
+    file[]: crc = a382a2d7; size =      1669; name = schemi\Training\Train17_c_sol
+    file[]: crc = 0feb7a25; size =      1999; name = schemi\Training\Train18_a
+    file[]: crc = 617479bd; size =      2149; name = schemi\Training\Train18_a_sol
+    file[]: crc = d7eaf64d; size =      1999; name = schemi\Training\Train18_b
+    file[]: crc = a0cc5928; size =      2282; name = schemi\Training\Train18_b_sol
+    file[]: crc = 3d2bbb54; size =      1999; name = schemi\Training\Train18_c
+    file[]: crc = bc83939e; size =      2239; name = schemi\Training\Train18_c_sol
+    file[]: crc = 57b3e7cb; size =       681; name = schemi\Training\Train19_a
+    file[]: crc = ae317fd9; size =       801; name = schemi\Training\Train19_a_sol
+    file[]: crc = 2cd538e1; size =       710; name = schemi\Training\Train19_b
+    file[]: crc = 40ff5766; size =       897; name = schemi\Training\Train19_b_sol
+    file[]: crc = 2ee8096c; size =       681; name = schemi\Training\Train19_c
+    file[]: crc = 2f33c332; size =       801; name = schemi\Training\Train19_c_sol
+    file[]: crc = a53b561f; size =      1181; name = schemi\Training\Train20_a
+    file[]: crc = f8db0c4a; size =      1597; name = schemi\Training\Train20_a_sol
+    file[]: crc = fe2f6a8c; size =      1372; name = schemi\Training\Train20_b
+    file[]: crc = af54c5bb; size =      1836; name = schemi\Training\Train20_b_sol
+    file[]: crc = 3fc9ac6f; size =      1193; name = schemi\Training\Train20_c
+    file[]: crc = bb114cfa; size =      1687; name = schemi\Training\Train20_c_sol
+    file[]: crc = dafb02e7; size =      1038; name = schemi\Training\Training_Tutorial
+end
+
+end

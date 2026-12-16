@@ -1,0 +1,60 @@
+//
+// Star Wars (1987, Vector Grafix)
+//
+desc[vg-starwars]:
+
+name = Star Wars
+icon = vg-starwars.png
+machine = pc
+rootpath = A:\
+launch = $(rootpath)\STARWARS.EXE $(VIDEO)
+osenv = dos
+fixdivover = true
+mips = $(MIPS_286_10)
+ramkb = 512
+audiohw = speaker
+videohw = cga
+BRODERBUND = false
+VIDEO = $(NULL)
+
+config[video]:
+    condition = $(BRODERBUND)
+    title = Video Configuration
+    option[cga]: name = $(CGA_NAME); videohw = cga; VIDEO = CGA
+    option[herc]: name = $(HERCULES_NAME); videohw = hercules; VIDEO = HERC
+end
+
+//
+// filesystem
+//
+mount[]: vpath = A:\; srcpath = $(ifsdeltapath); writable = true
+mount[]: vpath = $(rootpath); srcpath = $(ifsinstallpath)
+
+//
+// dummy game description;
+//
+game[brod-v1.0-720k]:
+    name = Brøderbund, v1.0, 720k
+    BRODERBUND = true
+    anchorfile = STARWARS.EXE
+    file[]: crc = 6e93579f; size =    169948; name = STARWARS.EXE
+    file[]: crc = 323e2843; name = FTRACK10SIDE0.~RAW~
+    file[]: crc = a27d1b31; name = FTRACK10SIDE1.~RAW~
+end
+
+game[brod-v1.1-360k]:
+    name = Brøderbund, v1.1, 360k
+    BRODERBUND = true
+    anchorfile = STARWARS.EXE
+    file[]: crc = 87379d20; size =    100823; name = STARWARS.EXE
+    file[]: crc = 116d9e75; name = FTRACK10SIDE0.~RAW~
+    file[]: crc = 044f21c0; name = FTRACK10SIDE1.~RAW~
+end
+
+game[domark]:
+    name = Domark
+    anchorfile = STARWARS.EXE
+    file[]: crc = 2c2378ae; size =     99365; name = STARWARS.EXE
+end
+
+end

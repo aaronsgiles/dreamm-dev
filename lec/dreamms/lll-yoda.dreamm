@@ -1,0 +1,157 @@
+//
+// Star Wars: Yoda's Challenge Activity Center
+//
+desc[lll-yoda]:
+
+name = Star Wars: Yoda’s Challenge Activity Center
+icon = lll-yoda.png
+machine = pc
+osenv = windows
+rootpath = C:\Program Files\Lucas Learning\Star Wars Yoda's Challenge
+EXENAME = Yoda's Challenge
+launch = "$(rootpath)\$(EXENAME).exe"
+filter = lucaslearning, kids, starwars
+
+//
+// filesystem
+//
+mount[]: vpath = C:\;                                                 srcpath = $(ifsdeltapath); writable = true
+mount[]: vpath = $(rootpath);                                         srcpath = $(ifsinstallpath)
+mount[]: vpath = D:\Lucas Learning Folder\Star Wars Yoda's Challenge; srcpath = $(ifsinstallpath)
+
+//
+// registry
+//
+REGKEY = HKEY_LOCAL_MACHINE\Software\Lucas Learning\Star Wars Yoda's Challenge\1.0
+REGISTRY = [[[$(CRLF)
+    REGEDIT4
+    [$(REGKEY)]
+    "InstallPath"="$$(rootpath)"
+    "SourcePath"="D:\\Lucas Learning Folder\\Star Wars Yoda's Challenge\\"
+]]]
+
+//
+// initialization script
+//
+script[init]:
+    code = [[[$(CRLF)
+        // import registry
+        winregistry_import_raw("$$(REGISTRY)");
+
+        // set CD volume value
+        drive_set_label("D", "Yoda's Challenge");
+    ]]]
+end
+
+//
+// English
+//
+game[pc-1.0-en]:
+    name = English
+    anchorfile = Yoda's Challenge.exe
+    file[]: crc = dbd5911c; size =    173878; name = Bbrd1.BMP
+    file[]: crc = eea3092b; size =    173878; name = Bbrd2.BMP
+    file[]: crc = 247c7629; size =    173878; name = Bbrd3.bmp
+    file[]: crc = 5113a144; size =    207188; name = Bbrd6.BMP; optional = true
+    file[]: crc = 74805ce2; size =       111; name = DATA.TAG
+    file[]: crc = 1e9a25bc; size =      4877; name = data1.cab
+    file[]: crc = 2fd84fe6; size =    136330; name = Extra1.bmp
+    file[]: crc = b2db5fd1; size =    106382; name = Extra2.bmp; optional = true
+    file[]: crc = ba7ee667; size =      4557; name = lang.dat
+    file[]: crc = b81c479d; size =       353; name = layout.bin
+    file[]: crc = cbaf4410; size =        33; name = Options; optional = true
+    file[]: crc = f9edc7a9; size =       417; name = os.dat
+    file[]:                                   name = Readme.txt
+    file[]: crc = 046914be; size =     25488; name = smallbox.bmp
+    file[]: crc = 9145b543; size =    823341; name = Yoda's Challenge.exe
+    file[]: crc = 0ca087a9; size = 101945530; name = Data\Lang.dat
+    file[]: crc = e4381a8e; size =   8008598; name = Data\LangHD.dat
+    file[]: crc = beb74dca; size = 136651189; name = Data\Main.dat
+    file[]: crc = 2320281b; size =  20623716; name = Data\MainHD.dat
+end
+
+//
+// English (UK)
+//
+game[pc-1.0-uk]:
+    name = English (UK)
+    imports = pc-1.0-en
+    safedisc = 7a9706d9
+    file[]: crc = 6b1b0981; size =    280311; name = YODA'S CHALLENGE.EXE
+    file[]: crc = b40621d5; size =    823386; name = YODA'S CHALLENGE.ICD
+end
+
+//
+// English Demo
+//
+// Sources:
+//   Redump: Star Wars - Anakin's Speedway (USA)
+//   Redump: Star Wars - Jar Jar's Journey Adventure Book (USA)
+//   Redump: Star Wars - Yoda's Challenge Activity Center (USA) (Demo)
+//
+demo[pc-demo-en]:
+    name = English Demo
+    anchorfile = Yoda's Challenge Demo.exe
+    EXENAME = Yoda's Challenge Demo
+    file[]: crc = 74805ce2; size =       111; name = DATA.TAG
+    file[]: crc = 2ff2b4c5; size =      4084; name = data1.cab
+    file[]:                                   name = Demo Read Me; optional = true
+    file[]: crc = ba7ee667; size =      4557; name = lang.dat
+    file[]: crc = 5d95fb82; size =       353; name = layout.bin
+    file[]: crc = cbaf4410; size =        33; name = Options
+    file[]: crc = f9edc7a9; size =       417; name = os.dat
+    file[]:                                   name = Readme.txt
+    file[]: crc = 046914be; size =     25488; name = smallbox.bmp
+    file[]: crc = fcbfb6d6; size =    781824; name = Yoda's Challenge Demo.exe
+    file[]: crc = 5c06a6a4; size =  72318981; name = Data\Demo.dat
+    file[]: crc = ffab00ce; size =  36773830; name = Data\DemoLang.dat
+end
+
+//
+// German 1.0
+//
+game[pc-1.0-de]:
+    name = German
+    imports = pc-1.0-en
+    REGKEY = HKEY_LOCAL_MACHINE\Software\Lucas Learning\Star Wars Yoda's Abenteuer\1.0
+    safedisc = 74ba8955
+    file[]: crc = 912cecc3; size =       122; name = DATA.TAG
+    file[]: crc = 968cea76; size =       469; name = data1.cab
+    file[]: crc = 024d2354; size =      5562; name = data1.hdr
+    file[]: crc = e42919c1; size =    173880; name = Extra1.bmp
+    file[]: crc = f238e3b3; size =    173880; name = Extra2.BMP
+    file[]: crc = 8ef0daef; size =     23541; name = lang.dat
+    file[]: crc = bf318ea3; size =       609; name = layout.bin
+    file[]: crc = 2d71e76e; size =       450; name = os.dat
+    file[]: crc = cae536c7; size =     32278; name = smallbox.BMP
+    file[]: crc = ce41e1da; size =    280451; name = YODA'S CHALLENGE.EXE
+    file[]: crc = 9d2497e4; size =    823341; name = YODA'S CHALLENGE.ICD
+    file[]: crc = 7bc19fb9; size = 109185102; name = Data\Lang.dat
+    file[]: crc = 409c7aa1; size =   8884882; name = Data\LangHD.dat
+    file[]: crc = f776e5be; size = 136657584; name = Data\Main.dat
+    file[]: crc = 922275e8; size =  20623715; name = Data\MainHD.dat
+end
+
+//
+// Italian 1.0
+//
+game[pc-1.0-it]:
+    name = Italian
+    imports = pc-1.0-en
+    REGKEY = HKEY_LOCAL_MACHINE\Software\Lucas Learning\Star Wars - La Sfida di Yoda\1.0
+    file[]: crc = 2131cd10; size =       122; name = DATA.TAG
+    file[]: crc = 308000ec; size =       469; name = data1.cab
+    file[]: crc = 1c14d4fe; size =      5568; name = data1.hdr
+    file[]: crc = 2a116532; size =    173878; name = Extra1.BMP
+    file[]: crc = 8ef0daef; size =     23541; name = lang.dat
+    file[]: crc = 76f172f8; size =       609; name = layout.bin
+    file[]: crc = 2d71e76e; size =       450; name = os.dat
+    file[]: crc = b6fd676f; size =     32278; name = smallbox.BMP
+    file[]: crc = 8a49b68f; size =    823296; name = Yoda's Challenge.exe
+    file[]: crc = 2676cd1f; size = 119184840; name = Data\Lang.dat
+    file[]: crc = f3b8eaf1; size =  12449690; name = Data\LangHD.dat
+    file[]: crc = f776e5be; size = 136657584; name = Data\Main.dat
+    file[]: crc = 922275e8; size =  20623715; name = Data\MainHD.dat
+end
+
+end

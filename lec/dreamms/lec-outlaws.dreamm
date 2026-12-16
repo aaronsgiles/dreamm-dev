@@ -1,0 +1,831 @@
+//
+// Outlaws
+//
+desc[lec-outlaws]:
+
+name = Outlaws
+icon = lec-outlaws.png
+machine = pc
+osenv = windows
+rootpath = C:\Program Files\LucasArts\$(EXEDIR)
+launch = "$(rootpath)\$(EXENAME).EXE"
+filter = lucasarts, action, netplay
+
+//
+// default configuration
+//
+V11UPGRADE = 0
+WIDTH = 640
+HEIGHT = 480
+GFX = LECDDRAW
+EXENAME = OLWIN
+EXEDIR = Outlaws
+BILINEAR = Y
+TEXTMODE = 0
+CDDEMO = 0
+VERSION = $(NULL)
+
+//
+// filesystem
+//
+mount[]: vpath = $(rootpath);  srcpath = $(ifsupgradepath); writable = true; condition = is_upgrader()
+mount[]: vpath = C:\;          srcpath = $(ifsdeltapath); writable = true
+mount[]: vpath = $(rootpath);  srcpath = $(ifsinstallpath)
+
+// RAM-based temporary holders for dynamically-generated files
+mount[cdid]:  vpath = D:\;     srcpath = ram; condition = $(CDDEMO)
+mount[cdid1]: vpath = D:\;     srcpath = ram; condition = is_game(); disc = 1
+mount[cdid2]: vpath = D:\;     srcpath = ram; condition = is_game(); disc = 2
+
+// root of install contains common files between discs
+mount[]: vpath = D:\OUTLAWS;   srcpath = $(ifsinstallpath)
+
+// DISKn subdirs in install contain disc-specific files
+mount[]: vpath = D:\OUTLAWS;   srcpath = $(ifsinstallpath)/DISK1; disc = 1; condition = is_game(); optional = true // For the CD versions data files
+mount[]: vpath = D:\;          srcpath = $(ifsinstallpath)/DISK1; disc = 1; condition = is_game(); optional = true // For the CD versions CDDA.SOU
+mount[]: vpath = D:\OUTLAWS;   srcpath = $(ifsinstallpath)/DISK2; disc = 2; condition = is_game(); optional = true // For the CD versions data files
+mount[]: vpath = D:\;          srcpath = $(ifsinstallpath)/DISK2; disc = 2; condition = is_game(); optional = true // For the CD versions CDDA.SOU
+
+mount[]: vpath = D:\~OGGMUSIC; srcpath = $(ifsinstallpath)/MUSIC; optional = true              // For the GOG version
+
+//
+// graphics configuration
+//
+config[graphics]:
+    title = Graphics Driver
+    option[ddraw]: name = DirectDraw (Software); GFX = LECDDRAW; condition = file_exists("$$(rootpath)\\LECDDRAW.DLL"); priority = 1
+    option[d3d]:   name = Direct3D (Hardware);   GFX = LECD3D;   condition = file_exists("$$(rootpath)\\LECD3D.DLL")
+end
+
+//
+// video resolution
+//
+config[vidsize]:
+    title = Video Resolution
+    option[320]:  name =  320×240;  winres =  640x480;  WIDTH =  320; HEIGHT =  240; condition = ("$$(GFX)" == "LECDDRAW")
+    option[400]:  name =  400×300;  winres =  640x480;  WIDTH =  400; HEIGHT =  300
+    option[512]:  name =  512×384;  winres =  640x480;  WIDTH =  512; HEIGHT =  384
+    option[640]:  name =  640×480;  winres =  640x480;  WIDTH =  640; HEIGHT =  480; priority = 1
+    option[800]:  name =  800×600;  winres =  800x600;  WIDTH =  800; HEIGHT =  600
+    option[1024]: name = 1024×768;  winres = 1024x768;  WIDTH = 1024; HEIGHT =  768; condition = ("$$(GFX)" == "LECD3D")
+    option[1280]: name = 1280×960;  winres = 1280x960;  WIDTH = 1280; HEIGHT =  960; condition = ("$$(GFX)" == "LECD3D")
+    option[1600]: name = 1600x1200; winres = 1600x1200; WIDTH = 1600; HEIGHT = 1200; condition = ("$$(GFX)" == "LECD3D")
+end
+
+//
+// direct3D filtering
+//
+config[filter]:
+    title = Direct3D Filtering
+    condition = ("$$(GFX)" == "LECD3D")
+    option[on]:  name = Enabled;  BILINEAR = Y; priority = 1
+    option[off]: name = Disabled; BILINEAR = N
+end
+
+//
+// registry
+//
+REGVER = Outlaws
+REGISTRY = [[[$(CRLF)
+    REGEDIT4
+    [HKEY_LOCAL_MACHINE\Software\LucasArts Entertainment Company\$(REGVER)\v1.0]
+    "Display Driver"="$$(rootpath)\\$(GFX).DLL"
+    "Display Height"="$(HEIGHT)"
+    "Display Width"="$(WIDTH)"
+    "Executable"="$$(rootpath)\\OLWIN.DLL"
+    "Install Path"="$$(rootpath)\\"
+    "Music Driver"="$$(rootpath)\\LECMUSIC.DLL"
+    "Network Driver"="$$(rootpath)\\LECDP3.DLL"
+    "OlPath"=""
+    "Sound Driver"="$$(rootpath)\\LECDSND.DLL"
+    "Source Path"="D:"
+    "TextMode"="$(TEXTMODE)"
+    "Version"="$(VERSION)"
+    "Video Driver"="$$(rootpath)\\LECSMUSH.DLL"
+    [HKEY_LOCAL_MACHINE\Software\LucasArts Entertainment Company\$(REGVER)\v1.0\DirectSound]
+    "Flags"="0"
+    "Game Sound Quality"="2"
+    "Mixing Buffers"="16"
+    "Movie Sound Quality"="3"
+    [HKEY_LOCAL_MACHINE\Software\LucasArts Entertainment Company\$(REGVER)\v1.0\Direct3D]
+    "All Sprite Dirs"="Y"
+    "Hardware Overlays"="Y"
+    "Large Sprites"="Y"
+    "Large Textures"="Y"
+    "Single Pass Render"="N"
+    "Smooth Close"="$(BILINEAR)"
+    "Smooth Far"="$(BILINEAR)"
+    "Tinting FX"="Y"
+    "Translucency FX"="Y"
+    "Translucent Water"="Y"
+    "Use Sprite Alpha"="Y"
+    [HKEY_LOCAL_MACHINE\Software\LucasArts Entertainment Company\$(REGVER)\v1.0\MUSIC]
+    "Active"="Y"
+]]]
+
+REGISTRY_V11UPGRADE = [[[$(CRLF)
+    REGEDIT4
+    [HKEY_LOCAL_MACHINE\Software\LucasArts Entertainment Company\$(REGVER)\v1.1]
+    $(NULL)
+]]]
+
+//
+// initialization script
+//
+script[init]:
+    code = [[[$(CRLF)
+        // import registry
+        winregistry_import_raw("$$(REGISTRY)");
+
+        // extra import for V11
+        if ($(V11UPGRADE))
+            winregistry_import_raw("$$(REGISTRY_V11UPGRADE)");
+
+        // create a dummy launcher file to satisfy the upgrader
+        if (!file_exists("$$(rootpath)\\OUTLAWS.EXE"))
+            file_save("$$(rootpath)\\OUTLAWS.EXE", "`d:0");
+
+        // demo case is just a single CD
+        if ($(CDDEMO))
+        {
+            drive_set_label("D", "OL_CDDEMO1");
+            mount_set_writable("cdid", true);
+            file_save("D:\\OUTLAWS_.CD", "Outlaws CD Demo 1.0 number 32719047337259$(CRLF)");
+            mount_set_writable("cdid", false);
+        }
+
+        // real game must select discs
+        else if (is_game())
+        {
+            disc_insert("2");
+            drive_set_label("D", "OUTLAWS_2");
+            mount_set_writable("cdid2", true);
+            file_save("D:\\OUTLAWS_.CD", "Hedly LaNussbaum Bags 79121298260916 Groceries$(CRLF)");
+            mount_set_writable("cdid2", false);
+
+            disc_insert("1");
+            drive_set_label("D", "OUTLAWS_1");
+            mount_set_writable("cdid1", true);
+            file_save("D:\\OUTLAWS_.CD", "Hedly LaNussbaum Bags 79121298160916 Groceries$(CRLF)");
+            mount_set_writable("cdid1", false);
+        }
+    ]]]
+end
+
+//
+// autoinstaller script
+//
+script[autoinstaller]:
+    condition = is_upgrader()
+    code = [[[$(CRLF)
+        if (!prop("noautoinstall"))
+        {
+            input_lockout(true);
+            $(AUTOINSTALL_SCRIPT)
+            input_lockout(false);
+        }
+    ]]]
+end
+
+//
+// English v1.0
+//
+game[pc-1.0-en]:
+    name = English v1.0
+    anchorfile = OLWIN.EXE
+    file[]: crc = 28c07ad4; size =       221; name = DRYGULCH.RCM
+    file[]: crc = b8761cc0; size =       214; name = FORT.RCM
+    file[]: crc = e434d376; size =       222; name = GRANARY.RCM
+    file[]: crc = 4bec9527; size =       803; name = KEYTABLE.LST
+    file[]: crc = 1867bc9f; size =     28672; name = LECDDRAW.DLL
+    file[]: crc = 8c48f296; size =     41472; name = LECDP3.DLL
+    file[]: crc = 92f62157; size =    142848; name = LECDSND.DLL
+    file[]: crc = c6a5279c; size =     16384; name = LECGDI.DLL
+    file[]: crc = 733959b6; size =     11264; name = LECMUSIC.DLL
+    file[]: crc = cc063105; size =     47536; name = LECSMUSH.DLL
+    file[]: crc = bd82c1da; size =       226; name = MLTSIMMS.RCM
+    file[]: crc = 1d462206; size =    454528; name = OLCFG.EXE
+    file[]: crc = 5520d127; size =     54272; name = OLJSTICK.DLL
+    file[]: crc = 58b97cae; size =     34304; name = OLKBD.DLL
+    file[]: crc = 5ca511e2; size =     19968; name = OLMOUSE.DLL
+    file[]: crc = 2d6021b7; size =   6073753; name = OLOBJ.LAB
+    file[]: crc = 5cd8676a; size =   9613237; name = OLSFX.LAB
+    file[]: crc = a1f6b5ea; size =  42006366; name = OLTAUNT.LAB
+    file[]: crc = ab1baf19; size =  13571120; name = OLTEX.LAB
+    file[]: crc = 3ee97f79; size =   9088598; name = OLWEAP.LAB
+    file[]: crc = 1ca002fe; size =   1200128; name = OLWIN.EXE
+    file[]: crc = 3288f66e; size =  12917860; name = OUTLAWS.LAB
+    file[]: crc = 65209340; size =    221742; name = PKBOBGSM.NUT
+    file[]: crc = cdef2dae; size =    272654; name = PKJACKSM.NUT
+    file[]: crc = edaae2e7; size =    265996; name = PKJAMESM.NUT
+    file[]: crc = 94b7b03f; size =    330662; name = PKMARYSM.NUT
+    file[]: crc = 3eaccbb0; size =    276428; name = PKMATTSM.NUT
+    file[]: crc = b343c4bb; size =    231230; name = PKTWOFSM.NUT
+    file[]: crc = 806c2247; size =      5928; name = TAUNTS.TXT
+    file[]: crc = 18154c87; size =       146; name = TOWN_2P.RCM
+    file[]: crc = fcacb53f; size =   7168000; name = VHEAP.DAT
+    file[]: crc = b522e99b; size =       222; name = WILDERNS.RCM
+
+    file[]: crc = 7c74062f; size =  10627488; name = DISK1\CAE_SAB.SAN
+    file[]: crc = c9767727; size =  95044714; name = DISK1\IN_SHB.SAN
+    file[]: crc = 33370b55; size =  12673517; name = DISK1\OLGEO.LAB
+    file[]: crc = 783e0ad5; size =  37629752; name = DISK1\OP_CR.SAN
+    file[]: crc = 7731fff0; size =  12926924; name = DISK1\SHE_TOB.SAN
+    file[]: crc = 8b8909e4; size =  19380920; name = DISK1\TOE_TRB.SAN
+    file[]: crc = 2e9faeb1; size =  11029882; name = DISK1\TRE_CAB.SAN
+    file[]: name = DISK1\CDDA.SOU; cdda = 198/258/229/231/286/222/213; optional = true
+
+    file[]: crc = 74abaf4a; size =  32428672; name = DISK2\CLE_RAB.SAN
+    file[]: crc = bb6ac268; size =  19740346; name = DISK2\HIE_MNB.SAN
+    file[]: crc = 07ec19de; size =  31681828; name = DISK2\MNE_CLB.SAN
+    file[]: crc = db611098; size =  22894725; name = DISK2\OLGEO.LAB
+    file[]: crc = 9465cbca; size =  29321258; name = DISK2\RAE.SAN
+    file[]: crc = 6edf9b7c; size =   2165062; name = DISK2\RAM.SAN
+    file[]: crc = 826a2039; size =  14496162; name = DISK2\SAE_HIB.SAN
+    file[]: name = DISK2\CDDA.SOU; cdda = 283/335/206/434/244/312/222/143; optional = true
+end
+
+//
+// English v2.0
+//
+game[pc-2.0-en]:
+    name = English v2.0
+    imports = pc-1.0-en
+    file[]: crc = 3d5d8ba2; size =      1246; name = KEYTABLE.LST
+    file[]: crc = e92b8a60; size =     47104; name = LECaur3d.dll; optional = true
+    file[]: crc = 8806c444; size =     35328; name = LECDDRAW.DLL
+    file[]: crc = 48adaccb; size =     47616; name = LECDP3.DLL
+    file[]: crc = 0870392f; size =    169256; name = LECDSND.DLL
+    file[]: crc = c5a81ab5; size =     17920; name = lecgdi.dll
+    file[]:                                   name = LECGL23.DLL; optional = true
+    file[]: crc = 3a82d98a; size =     52224; name = lecglide.dll; optional = true
+    file[]:                                   name = LECMGL.DLL; optional = true
+    file[]: crc = 365ba49b; size =     36864; name = LECWAVE.dll; optional = true
+    file[]: crc = 513a6e0e; size =     37888; name = LECWSOCK.DLL
+    file[]: crc = 3f46a3dd; size =     64512; name = OLCFG.EXE  // replaces 1d462206/454528
+    file[]: crc = 9974447e; size =     16896; name = OLDTRANS.DLL
+    file[]: crc = 3a89064d; size =      6996; name = olhook.dll
+    file[]: crc = afa5fd68; size =     52224; name = OLJSTICK.DLL
+    file[]: crc = 2db0a1b1; size =     63456; name = OLKBD.DLL
+    file[]: crc = 04654741; size =     20480; name = OLMOUSE.DLL
+    file[]: crc = 4869f5e2; size =   6077518; name = OLOBJ.LAB
+    file[]: crc = 39d37db8; size =  12441601; name = OLPATCH2.LAB
+    file[]: crc = 85eb97bb; size =   9613237; name = OLSFX.LAB
+    file[]: crc = 2b027e20; size =  42006366; name = OLTAUNT.LAB
+    file[]: crc = fa61a4bd; size =  13570967; name = OLTEX.LAB
+    file[]: crc = 68536272; size =   9105184; name = OLWEAP.LAB
+    file[]: crc = 633fe682; size =   1294336; name = OLWIN.EXE
+    file[]: crc = 43800308; size =  13232910; name = OUTLAWS.LAB
+    file[]: crc = 21cb8e29; size =    305540; name = winsock.pcx
+
+//  file[]: crc = c6abf4e8; size =  95044714; name = DISK1\IN_SHB.SAN -- this is corrupt in a major way (tons of 0 at the end)
+    file[]: crc = f1ac7bf0; size =  15133386; name = DISK1\OLGEO.LAB
+
+    file[]: crc = 785d37f7; size =  23448960; name = DISK2\OLGEO.LAB
+end
+
+//
+// English v2.0 (GOG)
+//
+game[pc-2.0-en-gog]:
+    name = English v2.0 (GOG/Steam)
+    anchorfile = OLWIN.EXE
+    file[]: crc = 7c74062f; size =  10627488; name = CAE_SAB.SAN
+    file[]: crc = 74abaf4a; size =  32428672; name = CLE_RAB.SAN
+    file[]: crc = 12188293; size =       266; name = CLIFF.msc
+    file[]:                                   name = ddraw.dll
+    file[]: crc = 28c07ad4; size =       221; name = DRYGULCH.RCM
+    file[]: crc = 8a2cc090; size =     24576; name = dsetup.dll
+    file[]: crc = b8761cc0; size =       214; name = FORT.RCM
+    file[]: crc = e434d376; size =       222; name = GRANARY.RCM
+    file[]: crc = bb6ac268; size =  19740346; name = HIE_MNB.SAN
+    file[]: crc = c9767727; size =  95044714; name = IN_SHB.SAN
+    file[]: crc = 3d5d8ba2; size =      1246; name = keytable.lst
+    file[]: crc = e92b8a60; size =     47104; name = lecaur3d.dll
+    file[]: crc = 651221ac; size =    110592; name = LecD3d.dll
+    file[]: crc = 1867bc9f; size =     28672; name = LECDDRAW.DLL; optional = true // Steam release doesn't include this
+    file[]: crc = 48adaccb; size =     47616; name = LECDP3.DLL
+    file[]: crc = 0870392f; size =    169256; name = LECDSND.DLL
+    file[]: crc = c5a81ab5; size =     17920; name = LECGDI.DLL
+    file[]: crc = b6ecc473; size =     47616; name = lecglide.dll
+    file[]: crc = f3acc76e; size =     11264; name = LECMUSIC.DLL
+    file[]: crc = cc063105; size =     47536; name = LECSMUSH.DLL
+    file[]: crc = 365ba49b; size =     36864; name = lecwave.dll
+    file[]: crc = 513a6e0e; size =     37888; name = lecwsock.dll
+    file[]:                                   name = libogg-0.dll
+    file[]:                                   name = libvorbis-0.dll
+    file[]:                                   name = libvorbisfile-3.dll
+    file[]: crc = 8d9a0584; size =       344; name = MILL.msc
+    file[]: crc = 7ad923d0; size =       290; name = MINER.msc
+    file[]: crc = bd82c1da; size =       226; name = MLTSIMMS.RCM
+    file[]: crc = 07ec19de; size =  31681828; name = MNE_CLB.SAN
+    file[]: crc = ca4cb68d; size =       266; name = OFFICE.MSC
+    file[]: crc = 3f46a3dd; size =     64512; name = olcfg.exe
+    file[]: crc = 9974447e; size =     16896; name = oldtrans.dll
+    file[]: crc = 33370b55; size =  12673517; name = OLGEO.LAB
+    file[]: crc = 3a89064d; size =      6996; name = olhook.dll
+    file[]: crc = afa5fd68; size =     52224; name = Oljstick.dll
+    file[]: crc = 2db0a1b1; size =     63456; name = Olkbd.dll
+    file[]: crc = 04654741; size =     20480; name = Olmouse.dll
+    file[]: crc = 2d6021b7; size =   6073753; name = olobj.lab
+    file[]: crc = db611098; size =  22894725; name = olpatch1.lab
+    file[]: crc = 85ccf598; size =  10855356; name = olpatch2.lab
+    file[]: crc = 2f19d1d9; size =  12441600; name = olpatch3.lab
+    file[]: crc = 5cd8676a; size =   9613237; name = olsfx.lab
+    file[]: crc = a1f6b5ea; size =  42006366; name = oltaunt.lab
+    file[]: crc = ab1baf19; size =  13571120; name = oltex.lab
+    file[]: crc = 3ee97f79; size =   9088598; name = olweap.lab
+    file[]: crc = db7fedf5; size =   1294848; name = olwin.exe
+    file[]: crc = 783e0ad5; size =  37629752; name = OP_CR.SAN
+    file[]:                                   name = OUTLAWS.EXE
+    file[]: crc = 3288f66e; size =  12917860; name = outlaws.lab
+    file[]: crc = 65209340; size =    221742; name = PKBOBGSM.NUT
+    file[]: crc = cdef2dae; size =    272654; name = PKJACKSM.NUT
+    file[]: crc = edaae2e7; size =    265996; name = PKJAMESM.NUT
+    file[]: crc = 94b7b03f; size =    330662; name = PKMARYSM.NUT
+    file[]: crc = 3eaccbb0; size =    276428; name = PKMATTSM.NUT
+    file[]: crc = b343c4bb; size =    231230; name = PKTWOFSM.NUT
+    file[]: crc = 9465cbca; size =  29321258; name = RAE.SAN
+    file[]: crc = 6edf9b7c; size =   2165062; name = RAM.SAN
+    file[]: crc = 2e1437c7; size =       267; name = RANCH.msc
+    file[]: crc = 826a2039; size =  14496162; name = SAE_HIB.SAN
+    file[]: crc = 7731fff0; size =  12926924; name = SHE_TOB.SAN
+    file[]: crc = 790deb42; size =       280; name = SHFORT.MSC
+    file[]: crc = e454397e; size =       266; name = SHGRANRY.MSC
+    file[]: crc = 12188293; size =       266; name = SHGULCH.MSC
+    file[]: crc = f3e6057d; size =       267; name = SHSIMMS.MSC
+    file[]: crc = d83e67d4; size =       274; name = SHWILDNS.MSC
+    file[]: crc = 8ca87322; size =       267; name = SIMMS.msc
+    file[]: crc = 806c2247; size =      5928; name = TAUNTS.TXT
+    file[]: crc = 8b8909e4; size =  19380920; name = TOE_TRB.SAN
+    file[]: crc = 18154c87; size =       146; name = TOWN_2P.RCM
+    file[]: crc = 2e9faeb1; size =  11029882; name = TRE_CAB.SAN
+    file[]: crc = b522e99b; size =       222; name = WILDERNS.RCM
+    file[]: crc = 21cb8e29; size =    305540; name = winsock.pcx
+    file[]: crc = 1c3af3f3; size =       766; name = worldx7.ico
+    file[]: crc = 9e5f2d57; size =   8573402; name = MUSIC\Track02.ogg
+    file[]: crc = 0f07a53a; size =  10982055; name = MUSIC\Track03.ogg
+    file[]: crc = be26513c; size =   9188381; name = MUSIC\Track04.ogg
+    file[]: crc = 6eb4fb89; size =   8871105; name = MUSIC\Track05.ogg
+    file[]: crc = 6f77ba1e; size =  11276434; name = MUSIC\Track06.ogg
+    file[]: crc = f3fea918; size =  10319284; name = MUSIC\Track07.ogg
+    file[]: crc = 628395fe; size =  10491739; name = MUSIC\Track08.ogg
+    file[]: crc = 2b21ca45; size =  11272365; name = MUSIC\Track09.ogg
+    file[]: crc = 455214f4; size =  12502997; name = MUSIC\Track10.ogg
+    file[]: crc = e0d75832; size =   8850562; name = MUSIC\Track11.ogg
+    file[]: crc = cd75058e; size =  16108844; name = MUSIC\Track12.ogg
+    file[]: crc = 58c494d1; size =  10051419; name = MUSIC\Track13.ogg
+    file[]: crc = caad9589; size =  12175524; name = MUSIC\Track14.ogg
+    file[]: crc = 489e13c7; size =   8788998; name = MUSIC\Track15.ogg
+    file[]: crc = d7ef8b17; size =   5537861; name = MUSIC\Track16.ogg
+end
+
+//
+// Portuguese (Brazil) v2.0
+//
+game[pc-2.0-pt]:
+    name = Portuguese (Brazil) v2.0
+    imports = pc-2.0-en
+    file[]: crc = 5502c1ec; size =     27513; name = OLIPTCH1.LAB
+    file[]: crc = af5c1183; size =   5393557; name = OLIPTCH2.LAB
+    file[]: crc = 20b60d04; size =     47616; name = LECDP3.DLL
+    file[]: crc = c4f8e8b3; size =    169256; name = LECDSND.DLL
+    file[]: crc = 452f6323; size =     39360; name = LECGDI.DLL
+    file[]: crc = 3b968744; size =     67072; name = OLCFG.EXE
+    file[]: crc = 7d560d07; size =     18432; name = OLDTRANS.DLL
+    file[]: crc = 229da171; size =  44633749; name = OLTAUNT.LAB
+    file[]: crc = c15bd607; size =   1166336; name = OLWIN.EXE
+
+    file[]: crc = 6b65065e; size =  10627474; name = DISK1\CAE_SAB.SAN
+    file[]: crc = 8765b0fe; size =  95047016; name = DISK1\IN_SHB.SAN
+    file[]: crc = cd080ca5; size =  37633272; name = DISK1\OP_CR.SAN
+    file[]: crc = 24450e08; size =  12927208; name = DISK1\SHE_TOB.SAN
+    file[]: crc = 076060c0; size =  19380904; name = DISK1\TOE_TRB.SAN
+    file[]: crc = 82d3c7bc; size =  11030200; name = DISK1\TRE_CAB.SAN
+
+    file[]: crc = 46efb9df; size =  32429452; name = DISK2\CLE_RAB.SAN
+    file[]: crc = e59888b0; size =  19742688; name = DISK2\HIE_MNB.SAN
+    file[]: crc = cc13295b; size =  31681466; name = DISK2\MNE_CLB.SAN
+    file[]: crc = eeec1d14; size =  29324358; name = DISK2\RAE.SAN
+    file[]: crc = ca6ce36f; size =   2165352; name = DISK2\RAM.SAN
+    file[]: crc = d0e01c77; size =  14496400; name = DISK2\SAE_HIB.SAN
+end
+
+//
+// Italian v2.0
+//
+game[pc-2.0-it]:
+    name = Italian v2.0
+    imports = pc-2.0-en
+    file[]: crc = dc8fce24; size =   5415950; name = OLIPTCH2.LAB
+    file[]: crc = bc730bfb; size =     45056; name = LECDP3.DLL
+    file[]: crc = 452f6323; size =     39360; name = LECGDI.DLL
+    file[]: crc = 454fa838; size =     18432; name = OLDTRANS.DLL
+    file[]: crc = 5d5baca8; size =     20992; name = OLMOUSE.DLL
+    file[]: crc = ffc74bd2; size =  38870899; name = OLTAUNT.LAB
+    file[]: crc = c758d960; size =   1294336; name = OLWIN.EXE
+
+    file[]: crc = 9c367ad5; size =  10627524; name = DISK1\CAE_SAB.SAN
+    file[]: crc = 383d179d; size =  95049000; name = DISK1\IN_SHB.SAN
+    file[]: crc = fab33220; size =  37633314; name = DISK1\OP_CR.SAN
+    file[]: crc = d6b7dcfc; size =  12927068; name = DISK1\SHE_TOB.SAN
+    file[]: crc = 6c8141b5; size =  19380844; name = DISK1\TOE_TRB.SAN
+    file[]: crc = 5bb203a6; size =  11029974; name = DISK1\TRE_CAB.SAN
+
+    file[]: crc = 2f7dfad3; size =  32429424; name = DISK2\CLE_RAB.SAN
+    file[]: crc = 156b589b; size =  19742792; name = DISK2\HIE_MNB.SAN
+    file[]: crc = a139eb6e; size =  31681026; name = DISK2\MNE_CLB.SAN
+    file[]: crc = 903e420e; size =  29323806; name = DISK2\RAE.SAN
+    file[]: crc = cab4f47f; size =   2165372; name = DISK2\RAM.SAN
+    file[]: crc = dff87406; size =  14497208; name = DISK2\SAE_HIB.SAN
+end
+
+//
+// French v2.0
+//
+game[pc-2.0-fr]:
+    name = French v2.0
+    imports = pc-2.0-en
+    TEXTMODE = 1        // need subtitles, set to on by the installer
+    file[]: crc = 5fbb2146; size =   5569207; name = OLIPTCH2.LAB
+    file[]: crc = 20b60d04; size =     47616; name = LECDP3.DLL
+    file[]: crc = 452f6323; size =     39360; name = LECGDI.DLL
+    file[]: crc = 3b968744; size =     67072; name = OLCFG.EXE
+    file[]: crc = f2530940; size =     18432; name = OLDTRANS.DLL
+    file[]: crc = 4ce92b20; size =   1294336; name = OLWIN.EXE
+    file[]: crc = c9767727; size =  95044714; name = DISK1\IN_SHB.SAN
+end
+
+//
+// Spanish v1.1.1
+//
+game[pc-1.1.1-es]:
+    name = Spanish v1.1.1
+    imports = pc-2.0-en
+    file[]: crc = 337df4bc; size =     34816; name = LECDDRAW.DLL
+    file[]: crc = 502144db; size =     47104; name = LECDP3.DLL
+    file[]: crc = 452f6323; size =     39360; name = LECGDI.DLL
+    file[]: crc = ff0a13be; size =     18432; name = OLDTRANS.DLL
+    file[]: crc = dc8e94c5; size =   5458780; name = OLINTL.LAB
+    file[]:                                   name = olpatch2.lab; optional = true
+    file[]: crc = 7d91d3be; size =  40975267; name = OLTAUNT.LAB
+    file[]: crc = efdb1257; size =   1303552; name = OLWIN.EXE
+    file[]: crc = 9f302922; size =      6176; name = TAUNTS.TXT
+
+    file[]: crc = d7d73a58; size =  10627414; name = DISK1\CAE_SAB.SAN
+    file[]: crc = b5d372bf; size =  95046688; name = DISK1\IN_SHB.SAN
+    file[]: crc = 22af3940; size =  37632930; name = DISK1\OP_CR.SAN
+    file[]: crc = 037714d1; size =  12927276; name = DISK1\SHE_TOB.SAN
+    file[]: crc = f2f901f8; size =  19381346; name = DISK1\TOE_TRB.SAN
+    file[]: crc = ccff2f04; size =  11030206; name = DISK1\TRE_CAB.SAN
+
+    file[]: crc = 08b613cb; size =  32429854; name = DISK2\CLE_RAB.SAN
+    file[]: crc = c4fce33e; size =  19742614; name = DISK2\HIE_MNB.SAN
+    file[]: crc = aff87aee; size =  31683514; name = DISK2\MNE_CLB.SAN
+    file[]: crc = 313d8def; size =  29323482; name = DISK2\RAE.SAN
+    file[]: crc = 4a62ec83; size =   2165100; name = DISK2\RAM.SAN
+    file[]: crc = 22707ebd; size =  14496214; name = DISK2\SAE_HIB.SAN
+end
+
+//
+// German v1.1.1
+//
+game[pc-1.1.1-de]:
+    name = German v1.1.1
+    imports = pc-2.0-en
+    file[]: crc = 337df4bc; size =     34816; name = LECDDRAW.DLL
+    file[]: crc = 502144db; size =     47104; name = LECDP3.DLL
+    file[]: crc = 452f6323; size =     39360; name = LECGDI.DLL
+    file[]: crc = 85c28ef4; size =     17920; name = OLDTRANS.DLL
+    file[]: crc = 4ad38489; size =   5555060; name = OLINTL.LAB
+    file[]:                                   name = olpatch2.lab; optional = true
+    file[]: crc = 2706d776; size =  41655405; name = OLTAUNT.LAB
+    file[]: crc = efdb1257; size =   1303552; name = OLWIN.EXE
+
+    file[]: crc = ff44b843; size =  10627304; name = DISK1\CAE_SAB.SAN
+    file[]: crc = badea73a; size =  95045632; name = DISK1\IN_SHB.SAN
+    file[]: crc = 20fc335a; size =  37632562; name = DISK1\OP_CR.SAN
+    file[]: crc = 0d20561f; size =  12926654; name = DISK1\SHE_TOB.SAN
+    file[]: crc = 20861b52; size =  19380978; name = DISK1\TOE_TRB.SAN
+    file[]: crc = f3b77755; size =  11030040; name = DISK1\TRE_CAB.SAN
+
+    file[]: crc = ee53bd13; size =  32429430; name = DISK2\CLE_RAB.SAN
+    file[]: crc = a5abf0c1; size =  19742422; name = DISK2\HIE_MNB.SAN
+    file[]: crc = c823ae32; size =  31681790; name = DISK2\MNE_CLB.SAN
+    file[]: crc = d83c6a6c; size =  29322004; name = DISK2\RAE.SAN
+    file[]: crc = 53f81c53; size =   2165056; name = DISK2\RAM.SAN
+    file[]: crc = b0c96a48; size =  14496084; name = DISK2\SAE_HIB.SAN
+end
+
+//
+// English Single-Player Demo v1.0
+//
+// Sources needed
+//
+demo[pc-1.0-spdemo-en]:
+    name = English Demo v1.0
+    anchorfile = OLDEMO.EXE
+    EXENAME = OLDEMO
+    EXEDIR = Outlaws Demo
+    REGVER = Outlaws Demo 1.0W
+    file[]: crc = 5c1b3703; size =   6956542; name = end.san
+    file[]: crc = 4bec9527; size =       803; name = keytable.lst
+    file[]: crc = 1867bc9f; size =     28672; name = lecddraw.dll
+    file[]: crc = 92f62157; size =    142848; name = lecdsnd.dll
+    file[]: crc = cc063105; size =     47536; name = lecsmush.dll
+    file[]: crc = e3248bbf; size =    266240; name = Msvcrt.dll
+    file[]: crc = 8b07672f; size =    459560; name = olcfg.exe
+    file[]: crc = 20bc5e23; size =   1195520; name = oldemo.exe
+    file[]: crc = 5520d127; size =     54272; name = oljstick.dll
+    file[]: crc = 58b97cae; size =     34304; name = olkbd.dll
+    file[]: crc = 5ca511e2; size =     19968; name = olmouse.dll
+    file[]:                                   name = Outlaws.doc; optional = true
+    file[]: crc = 820a335a; size =  13054512; name = outlaws.lab
+    file[]:                                   name = readme.txt; optional = true
+    file[]: crc = fad49593; size =    659414; name = start.san
+end
+
+//
+// English Multi-Player Demo v1.0
+// This is applied as a separate patch on top of the single-player demo
+//
+addon[mpdemo-1.0]:
+    name = Multi-Player 1.0 Addon
+    anchorfile = Pkbobgsm.nut
+    upgradeids = pc-1.0-spdemo-en
+    file[]: crc = 8c48f296; size =     41472; name = LECDP3.dll
+    file[]: crc = 34a8c0e9; size =   1199104; name = oldemo.exe
+    file[]: crc = efef4069; size =  13295750; name = olpatch1.lab
+    file[]: crc = 65209340; size =    221742; name = Pkbobgsm.nut
+    file[]: crc = cdef2dae; size =    272654; name = Pkjacksm.nut
+    file[]: crc = edaae2e7; size =    265996; name = Pkjamesm.nut
+    file[]: crc = 94b7b03f; size =    330662; name = Pkmarysm.nut
+    file[]: crc = 3eaccbb0; size =    276428; name = Pkmattsm.nut
+    file[]: crc = b343c4bb; size =    231230; name = Pktwofsm.nut
+end
+
+//
+// English Single-Player Demo v1.1
+//
+// Sources:
+//   LucasArts Super Sampler 2 (USA)
+//   LucasArts Super Sampler, The (USA) (1997)
+//   Shamrock's Fall '97 CD-ROM (USA)
+//
+demo[pc-1.1-spdemo-en]:
+    name = English Demo v1.1
+    anchorfile = OLDEMO.EXE
+    EXENAME = OLDEMO
+    EXEDIR = Outlaws Demo
+    REGVER = Outlaws Demo 1.0W
+    file[]: crc = 5c1b3703; size =   6956542; name = END.SAN
+    file[]: crc = 3d5d8ba2; size =      1246; name = KEYTABLE.LST
+    file[]: crc = e92b8a60; size =     47104; name = LECAUR3D.DLL; optional = true
+    file[]: crc = c7930550; size =     34816; name = LECDDRAW.DLL
+    file[]: crc = ad507406; size =    169256; name = LECDSND.DLL
+    file[]: crc = a07b6d47; size =     39360; name = LECGDI.DLL; optional = true
+    file[]: crc = 5130e540; size =     84236; name = LECGL23.DLL; optional = true
+    file[]: crc = 965d71fc; size =     51712; name = LECGLIDE.DLL; optional = true
+    file[]: crc = 6d175a83; size =    100352; name = LECMGL.DLL; optional = true
+    file[]: crc = 5a613db1; size =     50304; name = LECSMUSH.DLL
+    file[]: crc = 72c0b0c1; size =     36864; name = LECWAVE.DLL; optional = true
+    file[]: crc = e3248bbf; size =    266240; name = MSVCRT.DLL
+    file[]: crc = 2975f92a; size =        20; name = OL.VER; optional = true
+    file[]: crc = 9eceeb68; size =     64512; name = OLCFG.EXE
+    file[]: crc = da31c4b5; size =   1298944; name = OLDEMO.EXE
+    file[]: crc = 95cc4a74; size =     17408; name = OLDTRANS.DLL; optional = true
+    file[]: crc = 3a89064d; size =      6996; name = OLHOOK.DLL; optional = true
+    file[]: crc = afa5fd68; size =     52224; name = OLJSTICK.DLL
+    file[]: crc = 2db0a1b1; size =     63456; name = OLKBD.DLL
+    file[]: crc = 04654741; size =     20480; name = OLMOUSE.DLL
+    file[]: crc = 8f20c186; size =  13061516; name = OUTLAWS.LAB
+    file[]: crc = c6c63ccc; size =     18890; name = PMPRO62.DLL; optional = true
+    file[]: crc = 0b8b1e04; size =     28672; name = PMPRO62F.DLL; optional = true
+    file[]: crc = 6a2243b8; size =        87; name = REGPATCH.LST; optional = true
+    file[]: crc = fad49593; size =    659414; name = START.SAN
+    file[]: crc = 0c272e08; size =     24216; name = WDIR62.DLL ; optional = true
+    file[]: crc = 8f440782; size =     36864; name = WDIR62F.DLL; optional = true
+    file[]: crc = ad287931; size =         5; name = WDIRNOP.COM; optional = true
+end
+
+//
+// English Multi-Player Demo v1.1
+// This is applied as a separate patch on top of the single-player demo
+//
+addon[mpdemo-1.1]:
+    name = Multi-Player 1.1 Addon
+    anchorfile = Pkbobgsm.nut
+    upgradeids = pc-1.1-spdemo-en
+    file[]: crc = e6ace024; size =     47104; name = lecdp3.dll
+    file[]: crc = b82fb0d2; size =        20; name = ol.ver
+    file[]: crc = 1af9add9; size =   1303040; name = oldemo.exe
+    file[]: crc = aeda79ba; size =  13265748; name = olpatch1.lab
+    file[]: crc = 2250a05b; size =     43520; name = patchreg.exe
+    file[]: crc = 65209340; size =    221742; name = Pkbobgsm.nut
+    file[]: crc = cdef2dae; size =    272654; name = Pkjacksm.nut
+    file[]: crc = edaae2e7; size =    265996; name = Pkjamesm.nut
+    file[]: crc = 94b7b03f; size =    330662; name = Pkmarysm.nut
+    file[]: crc = 3eaccbb0; size =    276428; name = Pkmattsm.nut
+    file[]: crc = b343c4bb; size =    231230; name = Pktwofsm.nut
+end
+
+//
+// CD demo
+//
+// Sources:
+//   Redump: Outlaws (USA) (Demonstration Program)
+//
+demo[pc-1.0-cddemo-en]:
+    name = English CD Demo v1.0
+    anchorfile = OLCDD.EXE
+    CDDEMO = 1
+    EXENAME = OLCDD
+    EXEDIR = Outlaws Demo
+    REGVER = Outlaws Demo 1.0CD
+    file[]: crc = 28c07ad4; size =       221; name = DRYGULCH.RCM
+    file[]: crc = 3be2b0e9; size =   6692106; name = END.SAN
+    file[]: crc = c9767727; size =  95044714; name = IN_SHB.SAN
+    file[]: crc = 4bec9527; size =       803; name = KEYTABLE.LST
+    file[]: crc = 1867bc9f; size =     28672; name = LECDDRAW.DLL
+    file[]: crc = 8c48f296; size =     41472; name = LECDP3.DLL
+    file[]: crc = 92f62157; size =    142848; name = LECDSND.DLL
+    file[]: crc = c6a5279c; size =     16384; name = LECGDI.DLL; optional = true
+    file[]: crc = 733959b6; size =     11264; name = LECMUSIC.DLL
+    file[]: crc = cc063105; size =     47536; name = LECSMUSH.DLL
+    file[]: crc = f67ee017; size =   1199104; name = OLCDD.EXE
+    file[]: crc = ff6d6cf2; size =    459560; name = OLCFG.EXE
+    file[]: crc = a3cc2a4e; size =   2522226; name = OLGEO.LAB
+    file[]: crc = 5520d127; size =     54272; name = OLJSTICK.DLL
+    file[]: crc = 58b97cae; size =     34304; name = OLKBD.DLL
+    file[]: crc = 5ca511e2; size =     19968; name = OLMOUSE.DLL
+    file[]: crc = 2d6021b7; size =   6073753; name = OLOBJ.LAB
+    file[]: crc = 5cd8676a; size =   9613237; name = OLSFX.LAB
+    file[]: crc = a1f6b5ea; size =  42006366; name = OLTAUNT.LAB
+    file[]: crc = ab1baf19; size =  13571120; name = OLTEX.LAB
+    file[]: crc = 3ee97f79; size =   9088598; name = OLWEAP.LAB
+    file[]: crc = 783e0ad5; size =  37629752; name = OP_CR.SAN
+    file[]: crc = 7f762afa; size =  12917286; name = OUTLAWS.LAB
+    file[]: crc = 65209340; size =    221742; name = PKBOBGSM.NUT
+    file[]: crc = cdef2dae; size =    272654; name = PKJACKSM.NUT
+    file[]: crc = edaae2e7; size =    265996; name = PKJAMESM.NUT
+    file[]: crc = 94b7b03f; size =    330662; name = PKMARYSM.NUT
+    file[]: crc = 3eaccbb0; size =    276428; name = PKMATTSM.NUT
+    file[]: crc = b343c4bb; size =    231230; name = PKTWOFSM.NUT
+    file[]: crc = f04d2663; size =   9254986; name = SHE.SAN
+    file[]: crc = 806c2247; size =      5928; name = TAUNTS.TXT
+    file[]: crc = 38b5e64a; size =   7168000; name = VHEAP.DAT
+    file[]: name = DISK1\CDDA.SOU; cdda = 198/258/229
+end
+
+//
+// English v1.1 upgrade
+//
+addon[1.1]:
+    name = v1.1 update
+    upgradeids = pc-1.0-en
+    anchorfile = lecwsock.dll
+    file[]: crc = 3d5d8ba2; size =      1246; name = KEYTABLE.LST
+    file[]: crc = 2252274c; size =     41472; name = LECaur3d.dll; optional = true
+    file[]: crc = 34835d4f; size =     84216; name = LECDP3.dll
+    file[]: crc = ffae2cc5; size =    143872; name = LECDSND.DLL
+    file[]: crc = c5a81ab5; size =     17920; name = lecgdi.dll
+    file[]: crc = b260d1d1; size =     47616; name = lecglide.dll; optional = true
+    file[]: crc = a4cf7cb9; size =     48864; name = LECWAVE.dll; optional = true
+    file[]: crc = e6119986; size =     35840; name = lecwsock.dll
+    file[]: crc = 30e25bf8; size =    463424; name = olcfg.exe
+    file[]: crc = 866641cf; size =     11776; name = oldtrans.dll
+    file[]: crc = 3a89064d; size =      6996; name = olhook.dll
+    file[]: crc = afa5fd68; size =     52224; name = OLJSTICK.DLL
+    file[]: crc = 2db0a1b1; size =     63456; name = OLKBD.DLL
+    file[]: crc = 04654741; size =     20480; name = OLMOUSE.DLL
+    file[]: crc = 85ccf598; size =  10855356; name = olpatch1.lab
+    file[]: crc = dc2213aa; size =   1302016; name = olwin.exe
+    file[]: crc = 21cb8e29; size =    305540; name = winsock.pcx
+end
+
+//
+// Handful of Missions upgrade
+//
+addon[handful-en]:
+    name = Handful of Missions (English)
+    upgradeids = pc-1.0-en+1.1
+    anchorfile = lecgl23.dll
+    file[]: crc = 8806c444; size =     35328; name = LECDDRAW.DLL
+    file[]: crc = 48adaccb; size =     47616; name = LECDP3.DLL
+    file[]: crc = 0870392f; size =    169256; name = LECDSND.DLL
+    file[]: crc = 403916dc; size =     84748; name = lecgl23.dll; optional = true
+    file[]: crc = 513a6e0e; size =     37888; name = lecwsock.dll
+    file[]: crc = 3f46a3dd; size =     64512; name = OLCFG.EXE
+    file[]: crc = 2f19d1d9; size =  12441600; name = olpatch2.lab
+    file[]: crc = 9974447e; size =     16896; name = oldtrans.dll
+    file[]: crc = 633fe682; size =   1294336; name = OLWIN.EXE
+end
+
+//
+// Handful of Missions upgrade (German)
+//
+addon[handful-de]:
+    name = Handful of Missions (German)
+    upgradeids = pc-1.1.1-de
+    anchorfile = LECGL23.DLL
+    file[]: crc = 6ae5439c; size =     47104; name = LECaur3d.dll; optional = true
+    file[]: crc = 8806c444; size =     35328; name = lecddraw.dll
+    file[]: crc = 20b60d04; size =     47616; name = LECDP3.dll
+    file[]: crc = 0870392f; size =    169256; name = LECDSND.dll
+    file[]: crc = 1d2b33b9; size =     87960; name = LECGL23.DLL; optional = true
+    file[]: crc = 9a15691b; size =     43520; name = Lecgl23.opt; optional = true
+    file[]: crc = 5e52faed; size =     54784; name = LECGLIDE.DLL; optional = true
+    file[]: crc = 365ba49b; size =     36864; name = lecwave.dll
+    file[]: crc = 513a6e0e; size =     37888; name = lecwsock.dll
+    file[]: crc = 3f46a3dd; size =     64512; name = olcfg.exe
+    file[]: crc = 85c28ef4; size =     17920; name = oldtrans.dll
+    file[]: crc = 04da864b; size =   5559754; name = oliptch2.lab
+    file[]: crc = 2f19d1d9; size =  12441600; name = olpatch2.lab
+    file[]: crc = c758d960; size =   1294336; name = olwin.exe
+end
+
+//
+// Handful of Missions CD upgrader
+// (upgrades either 1.0 or 1.1 to Handful of Missions)
+//
+upgrader[pc-2.0-cd-upgrader]:
+    name = Handful of Missions Updater
+    upgradeids = [[[,
+        pc-1.0-en
+        pc-1.0-en+1.1
+    ]]]
+    anchorfile = OUTCD20.EXE
+    EXENAME = OUTCD20
+    VERSION = 1.1
+    V11UPGRADE = file_exists("$$(rootpath)\\olpatch1.lab")
+    AUTOINSTALL_SCRIPT = [[[$(CRLF)
+        wait("wintitle", "InstallShield Self-extracting EXE"); sleep(250); wincontrol_click(6);
+        wait("wintitle", "Information"); sleep(250); wincontrol_click(1);
+        wait("wintitle", "Information"); sleep(250); wincontrol_click(1);
+        wait("wintitle", "Setup Complete"); sleep(250); wincontrol_click(1);
+    ]]]
+    file[]: crc = 4503c50a; size =  29077114; name = OUTCD20.EXE; exactonly = true
+end
+
+//
+// Generic 2.0.1 update
+//
+addon[2.0.1]:
+    name = v2.0.1 update
+    anchorfile = olwin.exe
+    upgradeids = [[[,
+        handful-en // any upgraded version with handful
+        handful-de // any upgraded version with handful
+        pc-2.0-en
+        pc-2.0-pt
+        pc-2.0-it
+        pc-2.0-fr
+    ]]]
+    file[]: crc = 3e77c3bc; size =   1294848; name = OLWIN.EXE; exactonly = true
+end
+
+//
+// Generic Direct3D addon
+//
+addon[d3d]:
+    name = Direct3D Update
+    upgradeids = [[[,
+        pc-2.0-en
+        handful-en // any upgraded version with handful
+        handful-de // any upgraded version with handful
+        pc-2.0-pt
+        pc-2.0-it
+        pc-2.0-fr
+        pc-1.1.1-de
+        pc-1.1.1-es
+    ]]]
+    anchorfile = LECD3D.DLL
+    file[]: crc = 1c2a1497; size =    110592; name = LECD3D.DLL
+end
+
+//
+// Generic Direct3D upgrader
+//
+upgrader[pc-d3d-upgrader]:
+    name = Direct3D Updater
+    upgradeids = [[[,
+        pc-2.0-en
+        handful-en // any upgraded version with handful
+        handful-de // any upgraded version with handful
+        pc-2.0-pt
+        pc-2.0-it
+        pc-2.0-fr
+        pc-1.1.1-de
+        pc-1.1.1-es
+    ]]]
+    anchorfile = OutlawsD3DUpdate.exe
+    EXENAME = OutlawsD3DUpdate
+    VERSION = 2.0
+    AUTOINSTALL_SCRIPT = [[[$(CRLF)
+        wait("wintitle", "LucasArts Update Installer"); sleep(250); wincontrol_click(1);
+        wait("wintitle", "LucasArts Update Installer"); sleep(250); wincontrol_click(1);
+    ]]]
+    file[]: crc = 5d6e3eef; size =    201359; name = OutlawsD3DUpdate.exe; exactonly = true
+end
+
+end

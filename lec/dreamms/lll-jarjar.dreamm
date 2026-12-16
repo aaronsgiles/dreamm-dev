@@ -1,0 +1,81 @@
+//
+// Star Wars: Jar Jar's Journey
+//
+desc[lll-jarjar]:
+
+name = Star Wars: Jar$(NBSP)Jar’s Journey
+icon = lll-jarjar.png
+machine = pc
+osenv = windows
+rootpath = C:\Program Files\Lucas Learning\Star Wars Jar Jar's Journey
+EXENAME = Install_Data\swe
+launch = "$(rootpath)\$(EXENAME).exe"
+filter = lucaslearning, kids, starwars
+
+//
+// filesystem
+//
+mount[]: vpath = C:\;         srcpath = $(ifsdeltapath); writable = true
+mount[]: vpath = $(rootpath); srcpath = $(ifsinstallpath)
+mount[]: vpath = D:\;         srcpath = $(ifsinstallpath)
+
+//
+// registry
+//
+REGISTRY = [[[$(CRLF)
+    REGEDIT4
+    [HKEY_LOCAL_MACHINE\Software\Lucas Learning Ltd\Jar Jar's Journey\v1.0]
+    "CD Path"="D:"
+    "Install Path"="$$(rootpath)"
+    "InstallPath"="$$(rootpath)"
+    "Source Dir"="D:\\"
+    "Source Path"="D:"
+    "SourcePath"="D:\\Install_Data\\"
+]]]
+
+//
+// initialization script
+//
+script[init]:
+    code = [[[$(CRLF)
+        // import registry
+        winregistry_import_raw("$$(REGISTRY)");
+
+        // set CD volume value
+        drive_set_label("D", "JAR");
+    ]]]
+end
+
+//
+// English
+//
+game[pc-1.0-en]:
+    name = English
+    anchorfile = swe.exe
+    anchordepth = 1
+    file[]: crc = 725583c2; size = 522510254; name = BUNDLE.000; exactonly = true
+    file[]: crc = 89102f8d; size =     32768; name = Install_Data\Doc.exe
+    file[]: crc = 42d06a74; size =     32280; name = Install_Data\LINSTALL.BMP
+    file[]: crc = 42d06a74; size =     32280; name = Install_Data\LINST_TM.BMP
+//    file[]: crc = 39b20893; size =     73728; name = Install_Data\POLYGLOT.DLL
+    file[]:                                   name = Install_Data\Readme.txt
+    file[]: crc = f55dbb56; size =    846336; name = Install_Data\swe.exe
+    file[]: crc = b4207e16; size =    184320; name = Install_Data\SysCheck.exe
+    file[]:                                   name = Install_Data\TSGuide.rtf
+    file[]: crc = 1a185c23; size =     28672; name = Install_Data\Url.exe
+end
+
+//
+// German
+//
+game[pc-1.0-de]:
+    name = German
+    imports = pc-1.0-en
+    file[]: crc = 806a4e53; size = 530462664; name = BUNDLE.000; exactonly = true
+    file[]: crc = 42d06a74; size =     32280; name = Install_Data\LINSTALL.BMP
+    file[]: crc = 42d06a74; size =     32280; name = Install_Data\LINST_TM.BMP
+    file[]: crc = 331c478d; size =       431; name = Install_Data\PRODUCT.TAB
+    file[]: crc = 9c749117; size =    217088; name = Install_Data\SysCheck.exe
+end
+
+end

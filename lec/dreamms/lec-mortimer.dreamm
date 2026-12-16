@@ -1,0 +1,689 @@
+//
+// Mortimer and the Riddles of the Medallion
+//
+desc[lec-mortimer]:
+
+name = Mortimer and the Riddles of the Medallion
+icon = lec-mortimer.png
+machine = pc
+osenv = windows
+ramkb = 8192
+rootpath = D:\
+launch = "D:\Mortimer.exe"
+filter = lucasarts, action, kids
+
+//
+// fileystem
+//
+mount[]: vpath = C:\;         srcpath = $(ifsdeltapath); writable = true
+mount[]: vpath = C:\MORTIMER; srcpath = $(ifsinstallpath)
+mount[]: vpath = D:\;         srcpath = $(ifsinstallpath)
+
+//
+// registry
+//
+REGISTRY = [[[$(CRLF)
+    REGEDIT4
+    [HKEY_LOCAL_MACHINE\SOFTWARE\Microsoft\Windows\CurrentVersion\Uninstall\Mortimer and the Riddles of the Medallion (CD must be in drive)]
+    "DisplayName"="Mortimer and the Riddles of the Medallion (CD must be in drive)"
+    "UninstallString"="D:\\UNINSTAL.EXE C:\\MORTIMER"
+]]]
+
+//
+// initialization script
+//
+script[init]:
+    code = [[[$(CRLF)
+        // import registry
+        winregistry_import_raw("$$(REGISTRY)");
+
+        // make a dummy DDRAW16.DLL so the game thinks it's installed
+        file_save("C:\\WINDOWS\\SYSTEM32\\DDRAW16.DLL", "foo");
+    ]]]
+end
+
+//
+// English release
+//
+game[pc-en]:
+    name = English
+    anchorfile = MORTIMER.EXE
+    file[]: crc = 3eca82af; size =     15872; name = DSETUP.DLL
+    file[]: crc = 4eceae92; size =     33376; name = DSETUP16.DLL
+    file[]:                                   name = FLTLOG.DOC
+    file[]:                                   name = FLTLOG.TXT
+    file[]: crc = a3d2d9d6; size =       180; name = HELPMORT.CNT
+    file[]: crc = 4e0631ce; size =     14001; name = HELPMORT.HLP
+    file[]: crc = 077032d7; size =    450048; name = MORTIMER.EXE
+    file[]: crc = f48d9d61; size =    261120; name = SHELL.EXE
+    file[]:                                   name = TECHINFO.DOC
+    file[]:                                   name = TECHINFO.TXT
+    file[]: crc = a171036c; size =     22016; name = UNINSTAL.EXE
+    file[]: crc = 63ab4bca; size =    836550; name = RESOURCE\BEGIN\GOLDGUY.SAN
+    file[]: crc = 241a4d79; size =  20992036; name = RESOURCE\BEGIN\INTRO1_H.SAN
+    file[]: crc = 1ed1ae92; size =  14509876; name = RESOURCE\BEGIN\INTRO2_H.SAN
+    file[]: crc = 44befac2; size =  10461988; name = RESOURCE\BEGIN\INTRO3_H.SAN
+    file[]: crc = 482fdbd9; size =   1080840; name = RESOURCE\BEGIN\INTRO4_H.SAN
+    file[]: crc = 348565f3; size =   6613504; name = RESOURCE\BEGIN\INTRO5HB.SAN
+    file[]: crc = e8f2daaf; size =   6604966; name = RESOURCE\BEGIN\INTRO5HG.SAN
+    file[]: crc = 6fa58a9d; size =   2221492; name = RESOURCE\BEGIN\TITLE.SAN
+    file[]: crc = 1ce5cfe7; size =    128264; name = RESOURCE\CASTLE\CASTLE_I.NUT
+    file[]: crc = 6f222b03; size =     45883; name = RESOURCE\CASTLE\CAS_A_HB.SAD
+    file[]: crc = 60d2addf; size =     53241; name = RESOURCE\CASTLE\CAS_A_HG.SAD
+    file[]: crc = 102b4b68; size =   4239914; name = RESOURCE\CASTLE\CGYESH.SAN
+    file[]: crc = 7c5d56cf; size =     10614; name = RESOURCE\CASTLE\CG_MOUTH.NUT
+    file[]: crc = ac9624e0; size =   7878640; name = RESOURCE\CASTLE\CS_A.SAN
+    file[]: crc = e78dbbdb; size =   9567844; name = RESOURCE\CASTLE\CS_B.SAN
+    file[]: crc = 0a04a014; size =   6315926; name = RESOURCE\CASTLE\CS_C.SAN
+    file[]: crc = 7f2ea4da; size =   4974344; name = RESOURCE\CASTLE\CS_D.SAN
+    file[]: crc = bc70845e; size =   1960416; name = RESOURCE\CASTLE\CS_DROP.SAN
+    file[]: crc = 5811d87c; size =   5000980; name = RESOURCE\CASTLE\CS_E.SAN
+    file[]: crc = ebe8d9b1; size =   3616554; name = RESOURCE\CASTLE\CS_ENTRY.SAN
+    file[]: crc = 39e0e16b; size =   1116572; name = RESOURCE\CASTLE\CS_EXIT.SAN
+    file[]: crc = 46fd7491; size =   2066970; name = RESOURCE\CASTLE\CS_GATE.SAN
+    file[]: crc = d3a128b1; size =    507846; name = RESOURCE\CASTLE\CS_LEFT.SAN
+    file[]: crc = 9e0e046f; size =     48253; name = RESOURCE\CASTLE\C_CUZ00B.SAD
+    file[]: crc = 963f86f3; size =     45789; name = RESOURCE\CASTLE\C_CUZ00G.SAD
+    file[]: crc = 5318f6d4; size =     46319; name = RESOURCE\CASTLE\C_CUZ01B.SAD
+    file[]: crc = 3b819804; size =     45639; name = RESOURCE\CASTLE\C_CUZ01G.SAD
+    file[]: crc = f7071b05; size =     63853; name = RESOURCE\CASTLE\C_CUZ02B.SAD
+    file[]: crc = 51ea1721; size =     61307; name = RESOURCE\CASTLE\C_CUZ02G.SAD
+    file[]: crc = 56618a00; size =     43987; name = RESOURCE\CASTLE\C_CUZ03B.SAD
+    file[]: crc = f5472686; size =     46287; name = RESOURCE\CASTLE\C_CUZ03G.SAD
+    file[]: crc = 51bf500a; size =     74631; name = RESOURCE\CASTLE\C_CUZ04B.SAD
+    file[]: crc = fe5acd8a; size =     73443; name = RESOURCE\CASTLE\C_CUZ04G.SAD
+    file[]: crc = df0e8ed5; size =     82661; name = RESOURCE\CASTLE\C_CUZ05B.SAD
+    file[]: crc = 0e9abdf3; size =     89907; name = RESOURCE\CASTLE\C_CUZ05G.SAD
+    file[]: crc = 3ba7ed7d; size =     58339; name = RESOURCE\CASTLE\C_CUZ06B.SAD
+    file[]: crc = 7745407f; size =     55771; name = RESOURCE\CASTLE\C_CUZ06G.SAD
+    file[]: crc = bb703f61; size =     49869; name = RESOURCE\CASTLE\C_CUZ07B.SAD
+    file[]: crc = edca8253; size =     46137; name = RESOURCE\CASTLE\C_CUZ07G.SAD
+    file[]: crc = 77d46387; size =     72627; name = RESOURCE\CASTLE\C_CUZ08B.SAD
+    file[]: crc = 3e3a198b; size =     67895; name = RESOURCE\CASTLE\C_CUZ08G.SAD
+    file[]: crc = ed8310ff; size =     52733; name = RESOURCE\CASTLE\C_CUZ09B.SAD
+    file[]: crc = 5c055a12; size =     52555; name = RESOURCE\CASTLE\C_CUZ09G.SAD
+    file[]: crc = 81fce4dc; size =     76873; name = RESOURCE\CASTLE\C_CUZ10B.SAD
+    file[]: crc = 02475397; size =     76243; name = RESOURCE\CASTLE\C_CUZ10G.SAD
+    file[]: crc = 4312f04b; size =     58835; name = RESOURCE\CASTLE\C_CUZ11B.SAD
+    file[]: crc = c4c5b4f3; size =     58221; name = RESOURCE\CASTLE\C_CUZ11G.SAD
+    file[]: crc = c4549ff5; size =     58239; name = RESOURCE\CASTLE\C_CUZ12B.SAD
+    file[]: crc = eb24be67; size =     60011; name = RESOURCE\CASTLE\C_CUZ12G.SAD
+    file[]: crc = c0b44cfb; size =     75881; name = RESOURCE\CASTLE\C_CUZ13B.SAD
+    file[]: crc = bdb9e5a1; size =     75853; name = RESOURCE\CASTLE\C_CUZ13G.SAD
+    file[]: crc = 172fe6da; size =     53743; name = RESOURCE\CASTLE\C_CUZ14B.SAD
+    file[]: crc = db5c58d8; size =     51947; name = RESOURCE\CASTLE\C_CUZ14G.SAD
+    file[]: crc = 801ef56b; size =     16476; name = RESOURCE\CASTLE\C_ICON_H.NUT
+    file[]: crc = 0cab8039; size =    720762; name = RESOURCE\CASTLE\C_RIDD_1.SAN
+    file[]: crc = cf36c7fd; size =  13534140; name = RESOURCE\CASTLE\C_SONG_1.SAN
+    file[]: crc = 3f49df0e; size =   2783538; name = RESOURCE\CASTLE\C_WRONGH.SAN
+    file[]: crc = 5b25832d; size =      2672; name = RESOURCE\CASTLE\FLAME1.NUT
+    file[]: crc = 51e97d08; size =      2682; name = RESOURCE\CASTLE\FLAME2.NUT
+    file[]: crc = 6b83e99d; size =      3248; name = RESOURCE\CASTLE\FLAME3.NUT
+    file[]: crc = 473f9f2e; size =      2578; name = RESOURCE\CASTLE\FLAME4.NUT
+    file[]: crc = 7b8cf552; size =     31636; name = RESOURCE\CASTLE\GOGGLES.NUT
+    file[]: crc = 94cf7a29; size =      6048; name = RESOURCE\CASTLE\PLAQ_BAB.NUT
+    file[]: crc = 9bedf77f; size =      6166; name = RESOURCE\CASTLE\PLAQ_BAL.NUT
+    file[]: crc = 40f86ede; size =      5832; name = RESOURCE\CASTLE\PLAQ_BEA.NUT
+    file[]: crc = dca76db0; size =      6150; name = RESOURCE\CASTLE\PLAQ_CHE.NUT
+    file[]: crc = 6eff6807; size =      6416; name = RESOURCE\CASTLE\PLAQ_COY.NUT
+    file[]: crc = e739aead; size =      5980; name = RESOURCE\CASTLE\PLAQ_ELE.NUT
+    file[]: crc = 9013ed6e; size =      5928; name = RESOURCE\CASTLE\PLAQ_ELF.NUT
+    file[]: crc = 55c1d225; size =      6170; name = RESOURCE\CASTLE\PLAQ_FLY.NUT
+    file[]: crc = ddfdb7ca; size =      6390; name = RESOURCE\CASTLE\PLAQ_GIL.NUT
+    file[]: crc = 5719533b; size =      6010; name = RESOURCE\CASTLE\PLAQ_GIR.NUT
+    file[]: crc = 44522ebc; size =      5992; name = RESOURCE\CASTLE\PLAQ_GOA.NUT
+    file[]: crc = fe37dea2; size =      5888; name = RESOURCE\CASTLE\PLAQ_GRI.NUT
+    file[]: crc = 548a1c5c; size =      6366; name = RESOURCE\CASTLE\PLAQ_HOR.NUT
+    file[]: crc = a9560e74; size =      5966; name = RESOURCE\CASTLE\PLAQ_HUM.NUT
+    file[]: crc = f9a90724; size =      5988; name = RESOURCE\CASTLE\PLAQ_KIL.NUT
+    file[]: crc = 4d4fbb2c; size =      6228; name = RESOURCE\CASTLE\PLAQ_LBA.NUT
+    file[]: crc = d9510ca3; size =      5974; name = RESOURCE\CASTLE\PLAQ_LIO.NUT
+    file[]: crc = 369b769e; size =      6202; name = RESOURCE\CASTLE\PLAQ_MOO.NUT
+    file[]: crc = a4676de4; size =      6136; name = RESOURCE\CASTLE\PLAQ_NAR.NUT
+    file[]: crc = b7ae42e8; size =      6016; name = RESOURCE\CASTLE\PLAQ_OPO.NUT
+    file[]: crc = 152996f7; size =      6066; name = RESOURCE\CASTLE\PLAQ_OXP.NUT
+    file[]: crc = 83b7626f; size =      5266; name = RESOURCE\CASTLE\PLAQ_POL.NUT
+    file[]: crc = a876fc67; size =      6284; name = RESOURCE\CASTLE\PLAQ_RAT.NUT
+    file[]: crc = 4e627366; size =      5738; name = RESOURCE\CASTLE\PLAQ_RHI.NUT
+    file[]: crc = 8d170bc5; size =      6214; name = RESOURCE\CASTLE\PLAQ_ROA.NUT
+    file[]: crc = 51b0b1b2; size =      6098; name = RESOURCE\CASTLE\PLAQ_TER.NUT
+    file[]: crc = 623fac3c; size =      5830; name = RESOURCE\CASTLE\PLAQ_WAL.NUT
+    file[]: crc = 9e59ad19; size =      6030; name = RESOURCE\CASTLE\PLAQ_WOL.NUT
+    file[]: crc = cd7b1228; size =      8342; name = RESOURCE\CASTLE\SPIN.NUT
+    file[]: crc = 7c06852e; size =      9467; name = RESOURCE\DATA\BEGIN.TRS
+    file[]: crc = 37d92c1c; size =       288; name = RESOURCE\DATA\CASTLE.DAT
+    file[]: crc = 1712e789; size =      4262; name = RESOURCE\DATA\CAS_SONG.TRS
+    file[]: crc = 54f45be2; size =     19295; name = RESOURCE\DATA\CREDITS.TRS
+    file[]: crc = f587bc6f; size =      7235; name = RESOURCE\DATA\DES_SONG.TRS
+    file[]: crc = 68b976bd; size =     19998; name = RESOURCE\DATA\DIALOG_F.DAT
+    file[]: crc = 84da88bb; size =     17930; name = RESOURCE\DATA\ENDTEXT.TRS
+    file[]: crc = e8fa98aa; size =      6529; name = RESOURCE\DATA\FOR_SONG.TRS
+    file[]: crc = 9faae8cd; size =      2239; name = RESOURCE\DATA\HELP.DAT
+    file[]: crc = 1c088768; size =      1181; name = RESOURCE\DATA\HISCORE.TRS
+    file[]: crc = 929276a2; size =      7689; name = RESOURCE\DATA\ICE_SONG.TRS
+    file[]: crc = 520d9e2d; size =      2133; name = RESOURCE\DATA\MIDTEXT.TRS
+    file[]: crc = be084e99; size =       240; name = RESOURCE\DATA\MORTIMER.HSF
+    file[]: crc = 86352fe4; size =       829; name = RESOURCE\DATA\MORTIMER.TRS
+    file[]: crc = 24d13f73; size =     11829; name = RESOURCE\DATA\RIDDLE_F.DAT
+    file[]: crc = ec18a399; size =      4346; name = RESOURCE\DATA\SAV_SONG.TRS
+    file[]: crc = be6fd2c7; size =    147702; name = RESOURCE\DESERT\ANSCOY_0.SAN
+    file[]: crc = 311f69ab; size =    149946; name = RESOURCE\DESERT\ANSCOY_1.SAN
+    file[]: crc = 0434aff5; size =    161898; name = RESOURCE\DESERT\ANSCOY_2.SAN
+    file[]: crc = cc99cb70; size =    147784; name = RESOURCE\DESERT\ANSELF_0.SAN
+    file[]: crc = 56e36a23; size =    142188; name = RESOURCE\DESERT\ANSELF_1.SAN
+    file[]: crc = 8959eae6; size =    162868; name = RESOURCE\DESERT\ANSELF_2.SAN
+    file[]: crc = b4c780be; size =    164804; name = RESOURCE\DESERT\ANSGIL_0.SAN
+    file[]: crc = 711226f9; size =    178722; name = RESOURCE\DESERT\ANSGIL_1.SAN
+    file[]: crc = e31ad119; size =    155014; name = RESOURCE\DESERT\ANSGIL_2.SAN
+    file[]: crc = 7c785672; size =    145682; name = RESOURCE\DESERT\ANSHOR_0.SAN
+    file[]: crc = b5ead615; size =    170252; name = RESOURCE\DESERT\ANSHOR_1.SAN
+    file[]: crc = bf633cd6; size =    147202; name = RESOURCE\DESERT\ANSHOR_2.SAN
+    file[]: crc = 64b12f85; size =    129610; name = RESOURCE\DESERT\ANSLBA_0.SAN
+    file[]: crc = ab43a94a; size =    155096; name = RESOURCE\DESERT\ANSLBA_1.SAN
+    file[]: crc = 6922fc88; size =    155380; name = RESOURCE\DESERT\ANSLBA_2.SAN
+    file[]: crc = bc119af5; size =    154184; name = RESOURCE\DESERT\ANSRAT_0.SAN
+    file[]: crc = 770965ca; size =    182080; name = RESOURCE\DESERT\ANSRAT_1.SAN
+    file[]: crc = a90f5c07; size =    176940; name = RESOURCE\DESERT\ANSRAT_2.SAN
+    file[]: crc = 29ee628b; size =    166498; name = RESOURCE\DESERT\ANSROA_0.SAN
+    file[]: crc = 7e7b9df3; size =    120418; name = RESOURCE\DESERT\ANSROA_1.SAN
+    file[]: crc = 017a4c48; size =    150598; name = RESOURCE\DESERT\ANSROA_2.SAN
+    file[]: crc = 507df497; size =     70094; name = RESOURCE\DESERT\ANS_COYH.SAN
+    file[]: crc = 75fdef96; size =     69358; name = RESOURCE\DESERT\ANS_ELFH.SAN
+    file[]: crc = 1f8e32ba; size =     73668; name = RESOURCE\DESERT\ANS_GILH.SAN
+    file[]: crc = e10f1c56; size =     72052; name = RESOURCE\DESERT\ANS_HORH.SAN
+    file[]: crc = ec6dbeff; size =     77046; name = RESOURCE\DESERT\ANS_LBAH.SAN
+    file[]: crc = 153d7db9; size =     79300; name = RESOURCE\DESERT\ANS_RATH.SAN
+    file[]: crc = 058eb5ca; size =     69278; name = RESOURCE\DESERT\ANS_ROAH.SAN
+    file[]: crc = fa1ef790; size =  11517278; name = RESOURCE\DESERT\DES_01.SAN
+    file[]: crc = de6ffc77; size =   8897224; name = RESOURCE\DESERT\DES_02.SAN
+    file[]: crc = c00aefdb; size =  12516996; name = RESOURCE\DESERT\DES_03.SAN
+    file[]: crc = a38efd12; size =   1971112; name = RESOURCE\DESERT\DES_04.SAN
+    file[]: crc = b36bc4bc; size =   1526052; name = RESOURCE\DESERT\DGATE.SAN
+    file[]: crc = e4afeda2; size =   4960928; name = RESOURCE\DESERT\DGYESH.SAN
+    file[]: crc = 6be40150; size =     14366; name = RESOURCE\DESERT\DG_MOUTH.NUT
+    file[]: crc = 3246b65d; size =    184932; name = RESOURCE\DESERT\D_ANIM_H.NUT
+    file[]: crc = beb88cf7; size =     56618; name = RESOURCE\DESERT\D_ANSWER.SAN
+    file[]: crc = df8816d1; size =   1338818; name = RESOURCE\DESERT\D_COY_1.SAN
+    file[]: crc = 45ee6681; size =   1050660; name = RESOURCE\DESERT\D_COY_2.SAN
+    file[]: crc = cfd2fc3b; size =    881386; name = RESOURCE\DESERT\D_COY_3.SAN
+    file[]: crc = 52d176f3; size =    783822; name = RESOURCE\DESERT\D_ELF_1.SAN
+    file[]: crc = 61205970; size =    755600; name = RESOURCE\DESERT\D_ELF_2.SAN
+    file[]: crc = d63713fa; size =   1656932; name = RESOURCE\DESERT\D_ELF_3.SAN
+    file[]: crc = fda3d54a; size =     25504; name = RESOURCE\DESERT\D_GATE_H.NUT
+    file[]: crc = bbbd964f; size =   2291398; name = RESOURCE\DESERT\D_GIL_1.SAN
+    file[]: crc = 85448c9a; size =   2285762; name = RESOURCE\DESERT\D_GIL_2.SAN
+    file[]: crc = 828f7e65; size =   2029600; name = RESOURCE\DESERT\D_GIL_3.SAN
+    file[]: crc = a5091f98; size =    338562; name = RESOURCE\DESERT\D_GLO_0.SAN
+    file[]: crc = 8bac5720; size =    341016; name = RESOURCE\DESERT\D_GLO_1.SAN
+    file[]: crc = bed8f61f; size =    338800; name = RESOURCE\DESERT\D_GLO_2.SAN
+    file[]: crc = 609ae4e0; size =    545452; name = RESOURCE\DESERT\D_HOR_1.SAN
+    file[]: crc = 0f62fd69; size =   1329706; name = RESOURCE\DESERT\D_HOR_2.SAN
+    file[]: crc = 0f7b0472; size =    681862; name = RESOURCE\DESERT\D_HOR_3.SAN
+    file[]: crc = 6a4fc75b; size =      8742; name = RESOURCE\DESERT\D_ICON_H.NUT
+    file[]: crc = f755e597; size =    899826; name = RESOURCE\DESERT\D_LBA_1.SAN
+    file[]: crc = d9a592d6; size =   1706688; name = RESOURCE\DESERT\D_LBA_2.SAN
+    file[]: crc = 4784d164; size =   1080284; name = RESOURCE\DESERT\D_LBA_3.SAN
+    file[]: crc = c35a69fe; size =    634944; name = RESOURCE\DESERT\D_POPUPH.SAN
+    file[]: crc = 908880d0; size =   1982268; name = RESOURCE\DESERT\D_RAT_1.SAN
+    file[]: crc = 400c7ecb; size =   2072502; name = RESOURCE\DESERT\D_RAT_2.SAN
+    file[]: crc = 76f5584b; size =   1914976; name = RESOURCE\DESERT\D_RAT_3.SAN
+    file[]: crc = 925481d0; size =   1260544; name = RESOURCE\DESERT\D_RIDD_1.SAN
+    file[]: crc = d207ba82; size =    976376; name = RESOURCE\DESERT\D_RIDD_2.SAN
+    file[]: crc = bd8cb2a7; size =   1226870; name = RESOURCE\DESERT\D_ROA_1.SAN
+    file[]: crc = 3dd63b0a; size =   1443200; name = RESOURCE\DESERT\D_ROA_2.SAN
+    file[]: crc = 36eb469c; size =   1319084; name = RESOURCE\DESERT\D_ROA_3.SAN
+    file[]: crc = 0be7754e; size =   4227166; name = RESOURCE\DESERT\D_SONG_1.SAN
+    file[]: crc = 752b39ad; size =   3986016; name = RESOURCE\DESERT\D_SONG_2.SAN
+    file[]: crc = cc9da925; size =   1258448; name = RESOURCE\DESERT\D_WRONGH.SAN
+    file[]: crc = 37b50b05; size =  40504156; name = RESOURCE\ENDING\CREDITS.SAN
+    file[]: crc = 03ef1967; size =       984; name = RESOURCE\ENDING\DUMMY.NUT
+    file[]: crc = 2318d2db; size =  20421464; name = RESOURCE\ENDING\END_1.SAN
+    file[]: crc = 47f07ff2; size =  14942498; name = RESOURCE\ENDING\END_2HB.SAN
+    file[]: crc = c7fcc964; size =  14732358; name = RESOURCE\ENDING\END_2HG.SAN
+    file[]: crc = 73ff5c60; size =  13196154; name = RESOURCE\ENDING\END_7.SAN
+    file[]: crc = fce24236; size =  12628764; name = RESOURCE\ENDING\END_8HB.SAN
+    file[]: crc = d16809e0; size =  12623056; name = RESOURCE\ENDING\END_8HG.SAN
+    file[]: crc = 50139900; size =  16865370; name = RESOURCE\ENDING\END_9.SAN
+    file[]: crc = 974787f7; size =     44960; name = RESOURCE\ENDING\ESTRO23G.NUT
+    file[]: crc = 38039cf9; size =     53824; name = RESOURCE\ENDING\ESTRO30G.NUT
+    file[]: crc = f36e00fd; size =     45808; name = RESOURCE\ENDING\ESTROLEC.NUT
+    file[]: crc = ed4cf7f7; size =   3415782; name = RESOURCE\ENDING\MID_1.SAN
+    file[]: crc = faceffd2; size =   2130670; name = RESOURCE\ENDING\MID_2.SAN
+    file[]: crc = a74abb37; size =   3693794; name = RESOURCE\ENDING\MID_3.SAN
+    file[]: crc = 59ec6e4d; size =    153780; name = RESOURCE\FOREST\ANSBAL_0.SAN
+    file[]: crc = 0934e4d9; size =    142474; name = RESOURCE\FOREST\ANSBAL_1.SAN
+    file[]: crc = 5000bb0d; size =    141976; name = RESOURCE\FOREST\ANSBAL_2.SAN
+    file[]: crc = f4d6559d; size =    178654; name = RESOURCE\FOREST\ANSBEA_0.SAN
+    file[]: crc = e007db47; size =    138214; name = RESOURCE\FOREST\ANSBEA_1.SAN
+    file[]: crc = 1af55e20; size =    145118; name = RESOURCE\FOREST\ANSBEA_2.SAN
+    file[]: crc = d97646af; size =    119208; name = RESOURCE\FOREST\ANSFLY_0.SAN
+    file[]: crc = b45f254d; size =    169334; name = RESOURCE\FOREST\ANSFLY_1.SAN
+    file[]: crc = ea1714a5; size =    155174; name = RESOURCE\FOREST\ANSFLY_2.SAN
+    file[]: crc = 450a5b23; size =    144446; name = RESOURCE\FOREST\ANSGOA_0.SAN
+    file[]: crc = 4a74639c; size =    137360; name = RESOURCE\FOREST\ANSGOA_1.SAN
+    file[]: crc = 2f526141; size =    169242; name = RESOURCE\FOREST\ANSGOA_2.SAN
+    file[]: crc = 07497161; size =    129116; name = RESOURCE\FOREST\ANSGRI_0.SAN
+    file[]: crc = a42ede2d; size =    118328; name = RESOURCE\FOREST\ANSGRI_1.SAN
+    file[]: crc = 6fb1af12; size =    130320; name = RESOURCE\FOREST\ANSGRI_2.SAN
+    file[]: crc = de050db3; size =    136644; name = RESOURCE\FOREST\ANSMOO_0.SAN
+    file[]: crc = a57efe71; size =    163274; name = RESOURCE\FOREST\ANSMOO_1.SAN
+    file[]: crc = 85912e4e; size =    130396; name = RESOURCE\FOREST\ANSMOO_2.SAN
+    file[]: crc = df0db3a1; size =    145918; name = RESOURCE\FOREST\ANSOPO_0.SAN
+    file[]: crc = 306f9064; size =    144378; name = RESOURCE\FOREST\ANSOPO_1.SAN
+    file[]: crc = e579318e; size =    156032; name = RESOURCE\FOREST\ANSOPO_2.SAN
+    file[]: crc = c0609e5e; size =     65046; name = RESOURCE\FOREST\ANS_BALH.SAN
+    file[]: crc = 29947436; size =     60642; name = RESOURCE\FOREST\ANS_BEAH.SAN
+    file[]: crc = d0aa7416; size =     64952; name = RESOURCE\FOREST\ANS_FLYH.SAN
+    file[]: crc = 077ac257; size =     69138; name = RESOURCE\FOREST\ANS_GOAH.SAN
+    file[]: crc = 982b661f; size =     61886; name = RESOURCE\FOREST\ANS_GRIH.SAN
+    file[]: crc = 5b4c10dd; size =     59936; name = RESOURCE\FOREST\ANS_MOOH.SAN
+    file[]: crc = 8293c649; size =     60230; name = RESOURCE\FOREST\ANS_OPOH.SAN
+    file[]: crc = d4c782a7; size =   7630238; name = RESOURCE\FOREST\BEARS.SAN
+    file[]: crc = f1cf2d63; size =   3536296; name = RESOURCE\FOREST\FGATE.SAN
+    file[]: crc = 59ce8b8e; size =   3073982; name = RESOURCE\FOREST\FGYESH.SAN
+    file[]: crc = e34c193d; size =     52776; name = RESOURCE\FOREST\FG_MOUTH.NUT
+    file[]: crc = 76c26da2; size =   6603740; name = RESOURCE\FOREST\FOREST1.SAN
+    file[]: crc = c3be4354; size =    142236; name = RESOURCE\FOREST\F_ANIM_H.NUT
+    file[]: crc = 9367ff2c; size =     55896; name = RESOURCE\FOREST\F_ANSWER.SAN
+    file[]: crc = c3fa8034; size =   1495074; name = RESOURCE\FOREST\F_BAL_1.SAN
+    file[]: crc = 3d712364; size =   1693948; name = RESOURCE\FOREST\F_BAL_2.SAN
+    file[]: crc = 3b5cb089; size =   1442204; name = RESOURCE\FOREST\F_BAL_3.SAN
+    file[]: crc = f2e3dfcc; size =    938760; name = RESOURCE\FOREST\F_BEA_1.SAN
+    file[]: crc = 2e8ebbeb; size =    855208; name = RESOURCE\FOREST\F_BEA_2.SAN
+    file[]: crc = 53226281; size =   1393768; name = RESOURCE\FOREST\F_BEA_3.SAN
+    file[]: crc = 6b65c598; size =   1734428; name = RESOURCE\FOREST\F_FLY_1.SAN
+    file[]: crc = e90558a9; size =   2102642; name = RESOURCE\FOREST\F_FLY_2.SAN
+    file[]: crc = b6bd4293; size =   1411666; name = RESOURCE\FOREST\F_FLY_3.SAN
+    file[]: crc = 82d47328; size =     22644; name = RESOURCE\FOREST\F_GATE_H.NUT
+    file[]: crc = 7a581b66; size =    688194; name = RESOURCE\FOREST\F_GLO_0.SAN
+    file[]: crc = 6d29ed7a; size =    673076; name = RESOURCE\FOREST\F_GLO_1.SAN
+    file[]: crc = ed61fdbc; size =    706466; name = RESOURCE\FOREST\F_GLO_2.SAN
+    file[]: crc = e4ccc152; size =    823640; name = RESOURCE\FOREST\F_GOA_1.SAN
+    file[]: crc = cdc754c3; size =   1379710; name = RESOURCE\FOREST\F_GOA_2.SAN
+    file[]: crc = b13844a6; size =    871300; name = RESOURCE\FOREST\F_GOA_3.SAN
+    file[]: crc = 55c5c036; size =    805486; name = RESOURCE\FOREST\F_GRI_1.SAN
+    file[]: crc = 797ca6ad; size =   1411688; name = RESOURCE\FOREST\F_GRI_2.SAN
+    file[]: crc = b9ff59ef; size =    767304; name = RESOURCE\FOREST\F_GRI_3.SAN
+    file[]: crc = cfba9e3b; size =      9230; name = RESOURCE\FOREST\F_ICON_H.NUT
+    file[]: crc = 0c65bb73; size =    555024; name = RESOURCE\FOREST\F_MOO_1.SAN
+    file[]: crc = aa187b23; size =   1353002; name = RESOURCE\FOREST\F_MOO_2.SAN
+    file[]: crc = 6ba9d9b9; size =    552152; name = RESOURCE\FOREST\F_MOO_3.SAN
+    file[]: crc = 66aa9100; size =   1730548; name = RESOURCE\FOREST\F_OPO_1.SAN
+    file[]: crc = 81101a46; size =   1016338; name = RESOURCE\FOREST\F_OPO_2.SAN
+    file[]: crc = 67952de0; size =   1031210; name = RESOURCE\FOREST\F_OPO_3.SAN
+    file[]: crc = 433e4eb9; size =    651132; name = RESOURCE\FOREST\F_POPUPH.SAN
+    file[]: crc = bd76e1ee; size =   1315512; name = RESOURCE\FOREST\F_RIDD_1.SAN
+    file[]: crc = 71374b6f; size =   1011264; name = RESOURCE\FOREST\F_RIDD_2.SAN
+    file[]: crc = 69c1157e; size =   5732190; name = RESOURCE\FOREST\F_SONG_1.SAN
+    file[]: crc = fcec3938; size =   5440704; name = RESOURCE\FOREST\F_SONG_2.SAN
+    file[]: crc = ff25e55f; size =   1658646; name = RESOURCE\FOREST\F_WRONGH.SAN
+    file[]: crc = face9e2e; size =   5517996; name = RESOURCE\FOREST\GEYSERS.SAN
+    file[]: crc = 5635e5aa; size =   8924724; name = RESOURCE\FOREST\MEADOW.SAN
+    file[]: crc = a3af477c; size =   2097738; name = RESOURCE\FOREST\TO_FGATE.SAN
+    file[]: crc = c0b9ccc2; size =     73740; name = RESOURCE\GENERAL\3GUESS.SAN
+    file[]: crc = 2ede1e80; size =     38714; name = RESOURCE\GENERAL\ANSANIM.SAN
+    file[]: crc = b823ee31; size =      3408; name = RESOURCE\GENERAL\ARROWS.NUT
+    file[]: crc = 50d44dbb; size =     22310; name = RESOURCE\GENERAL\COCKPT_H.NUT
+    file[]: crc = e2016924; size =      1172; name = RESOURCE\GENERAL\CORNER_H.NUT
+    file[]: crc = e08bc1c5; size =   1710724; name = RESOURCE\GENERAL\CRASH.SAN
+    file[]: crc = d654db63; size =     68168; name = RESOURCE\GENERAL\DASH_H.NUT
+    file[]: crc = 3a80f7ff; size =   1651926; name = RESOURCE\GENERAL\D_CRASH.SAN
+    file[]: crc = 4f40f4ab; size =     37494; name = RESOURCE\GENERAL\ESTRO20.NUT
+    file[]: crc = 6ab37f0b; size =     55602; name = RESOURCE\GENERAL\FLYAGAIN.SAN
+    file[]: crc = 465a7ecb; size =    278020; name = RESOURCE\GENERAL\HISCORES.NUT
+    file[]: crc = acfaf48b; size =    189310; name = RESOURCE\GENERAL\INTERV_H.NUT
+    file[]: crc = 58ca400c; size =       918; name = RESOURCE\GENERAL\LINE_BLU.NUT
+    file[]: crc = 0ef1acad; size =     15350; name = RESOURCE\GENERAL\MHEAD_H.NUT
+    file[]: crc = d1b1ac79; size =     26302; name = RESOURCE\GENERAL\MORTFNTH.NUT
+    file[]: crc = 88b8faf0; size =      1244; name = RESOURCE\GENERAL\NOGUESS.NUT
+    file[]: crc = 2b6b606a; size =    106254; name = RESOURCE\GENERAL\NOSCOPE.SAN
+    file[]: crc = eab0d4b0; size =      2306; name = RESOURCE\GENERAL\NUMBER_H.NUT
+    file[]: crc = 878628d0; size =   2048504; name = RESOURCE\GENERAL\REPAIR.SAN
+    file[]: crc = 03375740; size =      9136; name = RESOURCE\GENERAL\RETICLEH.NUT
+    file[]: crc = 70f8ac1c; size =     26608; name = RESOURCE\GENERAL\REVITE.NUT
+    file[]: crc = c24d324e; size =     40724; name = RESOURCE\GENERAL\SGMOR13.SAN
+    file[]: crc = 3896262f; size =     11768; name = RESOURCE\GENERAL\SLIME_H.NUT
+    file[]: crc = f37372dd; size =      2286; name = RESOURCE\GENERAL\SLMBALL.NUT
+    file[]: crc = a084e7b1; size =     50018; name = RESOURCE\GENERAL\TRIEDIT.SAN
+    file[]: crc = cc43724d; size =    157024; name = RESOURCE\ICE\ANSHUM_0.SAN
+    file[]: crc = ef89fc27; size =    152162; name = RESOURCE\ICE\ANSHUM_1.SAN
+    file[]: crc = 989bb76c; size =    198472; name = RESOURCE\ICE\ANSHUM_2.SAN
+    file[]: crc = 2a11c3a8; size =    215592; name = RESOURCE\ICE\ANSKIL_0.SAN
+    file[]: crc = 7d8a7776; size =    169670; name = RESOURCE\ICE\ANSKIL_1.SAN
+    file[]: crc = 51230094; size =    164372; name = RESOURCE\ICE\ANSKIL_2.SAN
+    file[]: crc = 12d761e5; size =    168998; name = RESOURCE\ICE\ANSNAR_0.SAN
+    file[]: crc = 2d384416; size =    164004; name = RESOURCE\ICE\ANSNAR_1.SAN
+    file[]: crc = bf8312cf; size =    165828; name = RESOURCE\ICE\ANSNAR_2.SAN
+    file[]: crc = 1dc76c0b; size =    155956; name = RESOURCE\ICE\ANSPOL_0.SAN
+    file[]: crc = 3802b237; size =    168444; name = RESOURCE\ICE\ANSPOL_1.SAN
+    file[]: crc = e575fd76; size =    150930; name = RESOURCE\ICE\ANSPOL_2.SAN
+    file[]: crc = 04d0a58a; size =    173264; name = RESOURCE\ICE\ANSTER_0.SAN
+    file[]: crc = d29494db; size =    136978; name = RESOURCE\ICE\ANSTER_1.SAN
+    file[]: crc = 78f6131c; size =    121638; name = RESOURCE\ICE\ANSTER_2.SAN
+    file[]: crc = 9aee88d6; size =    128520; name = RESOURCE\ICE\ANSWAL_0.SAN
+    file[]: crc = 5ac565b5; size =    114574; name = RESOURCE\ICE\ANSWAL_1.SAN
+    file[]: crc = d8ce638b; size =    149488; name = RESOURCE\ICE\ANSWAL_2.SAN
+    file[]: crc = 029798dd; size =    156024; name = RESOURCE\ICE\ANSWOL_0.SAN
+    file[]: crc = f873c2de; size =    155918; name = RESOURCE\ICE\ANSWOL_1.SAN
+    file[]: crc = 635c0d32; size =    171224; name = RESOURCE\ICE\ANSWOL_2.SAN
+    file[]: crc = cdb5f7ab; size =     72212; name = RESOURCE\ICE\ANS_HUMH.SAN
+    file[]: crc = 52b18aeb; size =     67244; name = RESOURCE\ICE\ANS_KILH.SAN
+    file[]: crc = ae3c6f54; size =     69490; name = RESOURCE\ICE\ANS_NARH.SAN
+    file[]: crc = ffbb913d; size =     75188; name = RESOURCE\ICE\ANS_POLH.SAN
+    file[]: crc = 39ce4795; size =     75326; name = RESOURCE\ICE\ANS_TERH.SAN
+    file[]: crc = 33385aad; size =     66006; name = RESOURCE\ICE\ANS_WALH.SAN
+    file[]: crc = 18435ddc; size =     71400; name = RESOURCE\ICE\ANS_WOLH.SAN
+    file[]: crc = 112ab2c2; size =   8657492; name = RESOURCE\ICE\ICE1.SAN
+    file[]: crc = 134ac276; size =   8067180; name = RESOURCE\ICE\ICE2.SAN
+    file[]: crc = cebd3637; size =   9937436; name = RESOURCE\ICE\ICE3.SAN
+    file[]: crc = a55d43c3; size =   5460896; name = RESOURCE\ICE\ICE4.SAN
+    file[]: crc = 6e2df583; size =   1946034; name = RESOURCE\ICE\ICE5.SAN
+    file[]: crc = c113c4bc; size =   1845692; name = RESOURCE\ICE\ICE6.SAN
+    file[]: crc = 903e7c80; size =   2698220; name = RESOURCE\ICE\IGATE.SAN
+    file[]: crc = 0eb61774; size =   4307704; name = RESOURCE\ICE\IGYESH.SAN
+    file[]: crc = e520bd33; size =     25598; name = RESOURCE\ICE\IG_MOUTH.NUT
+    file[]: crc = e51b4e12; size =    106312; name = RESOURCE\ICE\I_ANIM_H.NUT
+    file[]: crc = 85000fe3; size =     54132; name = RESOURCE\ICE\I_ANSWER.SAN
+    file[]: crc = 1758c08d; size =     22294; name = RESOURCE\ICE\I_GATE_H.NUT
+    file[]: crc = dbfb888f; size =    411290; name = RESOURCE\ICE\I_GLO_0.SAN
+    file[]: crc = 09ad4c4c; size =    412818; name = RESOURCE\ICE\I_GLO_1.SAN
+    file[]: crc = 5160b34a; size =    434422; name = RESOURCE\ICE\I_GLO_2.SAN
+    file[]: crc = 368edb8c; size =   1144782; name = RESOURCE\ICE\I_HUM_1.SAN
+    file[]: crc = bf3fe335; size =   1257176; name = RESOURCE\ICE\I_HUM_2.SAN
+    file[]: crc = a0935c68; size =   2094046; name = RESOURCE\ICE\I_HUM_3.SAN
+    file[]: crc = ae0c65f3; size =      9488; name = RESOURCE\ICE\I_ICON_H.NUT
+    file[]: crc = 55285b4a; size =    721628; name = RESOURCE\ICE\I_KIL_1.SAN
+    file[]: crc = d8044e6a; size =   1267554; name = RESOURCE\ICE\I_KIL_2.SAN
+    file[]: crc = 2ee36699; size =    546478; name = RESOURCE\ICE\I_KIL_3.SAN
+    file[]: crc = b53dc244; size =    653684; name = RESOURCE\ICE\I_NAR_1.SAN
+    file[]: crc = 174c13eb; size =   1206344; name = RESOURCE\ICE\I_NAR_2.SAN
+    file[]: crc = 05519a33; size =    577534; name = RESOURCE\ICE\I_NAR_3.SAN
+    file[]: crc = 9cd332ed; size =   2088550; name = RESOURCE\ICE\I_POL_1.SAN
+    file[]: crc = e027e9ef; size =   1981652; name = RESOURCE\ICE\I_POL_2.SAN
+    file[]: crc = 5a3d2e86; size =   1828096; name = RESOURCE\ICE\I_POL_3.SAN
+    file[]: crc = 6f3d8be7; size =    641988; name = RESOURCE\ICE\I_POPUPH.SAN
+    file[]: crc = 01b93849; size =   1313990; name = RESOURCE\ICE\I_RIDD_1.SAN
+    file[]: crc = e8973b14; size =   1000328; name = RESOURCE\ICE\I_RIDD_2.SAN
+    file[]: crc = 250d02ba; size =   4012732; name = RESOURCE\ICE\I_SONG_1.SAN
+    file[]: crc = e46fd305; size =   3756518; name = RESOURCE\ICE\I_SONG_2.SAN
+    file[]: crc = 991ff031; size =   1765912; name = RESOURCE\ICE\I_TER_1.SAN
+    file[]: crc = 108a85fa; size =    705620; name = RESOURCE\ICE\I_TER_2.SAN
+    file[]: crc = a8de85c6; size =    750590; name = RESOURCE\ICE\I_TER_3.SAN
+    file[]: crc = f4322d73; size =    938778; name = RESOURCE\ICE\I_WAL_1.SAN
+    file[]: crc = 48b237a8; size =   1313586; name = RESOURCE\ICE\I_WAL_2.SAN
+    file[]: crc = 4cf62afc; size =    829152; name = RESOURCE\ICE\I_WAL_3.SAN
+    file[]: crc = 369aacd9; size =    919112; name = RESOURCE\ICE\I_WOL_1.SAN
+    file[]: crc = 63ccc882; size =   1284508; name = RESOURCE\ICE\I_WOL_2.SAN
+    file[]: crc = cb664b37; size =    818970; name = RESOURCE\ICE\I_WOL_3.SAN
+    file[]: crc = 8e935023; size =   1510778; name = RESOURCE\ICE\I_WRONGH.SAN
+    file[]: crc = c0e00d6c; size =    138630; name = RESOURCE\SAVANNA\ANSBAB_0.SAN
+    file[]: crc = baf48264; size =    124178; name = RESOURCE\SAVANNA\ANSBAB_1.SAN
+    file[]: crc = dcdd16d7; size =    130246; name = RESOURCE\SAVANNA\ANSBAB_2.SAN
+    file[]: crc = 7bfdd91c; size =    115056; name = RESOURCE\SAVANNA\ANSCHE_0.SAN
+    file[]: crc = aa7d1cff; size =    116856; name = RESOURCE\SAVANNA\ANSCHE_1.SAN
+    file[]: crc = 70fcc029; size =    162082; name = RESOURCE\SAVANNA\ANSCHE_2.SAN
+    file[]: crc = f6a968f2; size =    145416; name = RESOURCE\SAVANNA\ANSELE_0.SAN
+    file[]: crc = ca812221; size =    149892; name = RESOURCE\SAVANNA\ANSELE_1.SAN
+    file[]: crc = 78d0ae55; size =    124806; name = RESOURCE\SAVANNA\ANSELE_2.SAN
+    file[]: crc = 030061bf; size =    144566; name = RESOURCE\SAVANNA\ANSGIR_0.SAN
+    file[]: crc = cfd87f6e; size =    129544; name = RESOURCE\SAVANNA\ANSGIR_1.SAN
+    file[]: crc = 35bc183f; size =    158998; name = RESOURCE\SAVANNA\ANSGIR_2.SAN
+    file[]: crc = 8d3f19be; size =    139608; name = RESOURCE\SAVANNA\ANSLIO_0.SAN
+    file[]: crc = 79d5c556; size =    135262; name = RESOURCE\SAVANNA\ANSLIO_1.SAN
+    file[]: crc = 79d5c556; size =    135262; name = RESOURCE\SAVANNA\ANSLIO_2.SAN
+    file[]: crc = ae004ba5; size =    131774; name = RESOURCE\SAVANNA\ANSOXP_0.SAN
+    file[]: crc = 81039ac9; size =    147214; name = RESOURCE\SAVANNA\ANSOXP_1.SAN
+    file[]: crc = 86f3081e; size =    166254; name = RESOURCE\SAVANNA\ANSOXP_2.SAN
+    file[]: crc = 39549ad9; size =    195814; name = RESOURCE\SAVANNA\ANSRHI_0.SAN
+    file[]: crc = da705db5; size =    194928; name = RESOURCE\SAVANNA\ANSRHI_1.SAN
+    file[]: crc = 107dd7a7; size =    137980; name = RESOURCE\SAVANNA\ANSRHI_2.SAN
+    file[]: crc = 1d2d8a0b; size =     74644; name = RESOURCE\SAVANNA\ANS_BABH.SAN
+    file[]: crc = dd9a6f81; size =     68056; name = RESOURCE\SAVANNA\ANS_CHEH.SAN
+    file[]: crc = 4fd03720; size =     80008; name = RESOURCE\SAVANNA\ANS_ELEH.SAN
+    file[]: crc = 7988dca8; size =     66348; name = RESOURCE\SAVANNA\ANS_GIRH.SAN
+    file[]: crc = 89763a4e; size =     74562; name = RESOURCE\SAVANNA\ANS_LIOH.SAN
+    file[]: crc = 11c086d8; size =     67374; name = RESOURCE\SAVANNA\ANS_OXPH.SAN
+    file[]: crc = 38af5787; size =     78414; name = RESOURCE\SAVANNA\ANS_RHIH.SAN
+    file[]: crc = 984613eb; size =   7611276; name = RESOURCE\SAVANNA\BIGTREE.SAN
+    file[]: crc = 7fdabaf2; size =   6323044; name = RESOURCE\SAVANNA\CAVE.SAN
+    file[]: crc = e59046b8; size =  13980154; name = RESOURCE\SAVANNA\DUST.SAN
+    file[]: crc = 16c4d46e; size =     53034; name = RESOURCE\SAVANNA\FACE.SAN
+    file[]: crc = 9a00f7c0; size =  17813226; name = RESOURCE\SAVANNA\PLAINS.SAN
+    file[]: crc = 0a5d4d71; size =  11381538; name = RESOURCE\SAVANNA\SAVANNA1.SAN
+    file[]: crc = fefce475; size =   2524026; name = RESOURCE\SAVANNA\SGATE.SAN
+    file[]: crc = f2f3c4a0; size =   3624468; name = RESOURCE\SAVANNA\SGYESH.SAN
+    file[]: crc = d10b29fc; size =     30386; name = RESOURCE\SAVANNA\SG_MOUTH.NUT
+    file[]: crc = 9847e695; size =  10670610; name = RESOURCE\SAVANNA\SKULLS.SAN
+    file[]: crc = 2cbc5918; size =    152042; name = RESOURCE\SAVANNA\S_ANIM_H.NUT
+    file[]: crc = 36093436; size =     61174; name = RESOURCE\SAVANNA\S_ANSWER.SAN
+    file[]: crc = 39332e8c; size =   1152988; name = RESOURCE\SAVANNA\S_BAB_1.SAN
+    file[]: crc = a3993b55; size =   1496230; name = RESOURCE\SAVANNA\S_BAB_2.SAN
+    file[]: crc = 459be6ab; size =    937154; name = RESOURCE\SAVANNA\S_BAB_3.SAN
+    file[]: crc = a40e0270; size =    704376; name = RESOURCE\SAVANNA\S_CHE_1.SAN
+    file[]: crc = 47203263; size =   1587844; name = RESOURCE\SAVANNA\S_CHE_2.SAN
+    file[]: crc = 46182c8c; size =    527154; name = RESOURCE\SAVANNA\S_CHE_3.SAN
+    file[]: crc = c41d1ca0; size =    527190; name = RESOURCE\SAVANNA\S_ELE_1.SAN
+    file[]: crc = 721c3e96; size =   1451520; name = RESOURCE\SAVANNA\S_ELE_2.SAN
+    file[]: crc = 53c11040; size =    411590; name = RESOURCE\SAVANNA\S_ELE_3.SAN
+    file[]: crc = 3d474064; size =     25330; name = RESOURCE\SAVANNA\S_GATE_H.NUT
+    file[]: crc = 4994d679; size =    671060; name = RESOURCE\SAVANNA\S_GIR_1.SAN
+    file[]: crc = 22c526ae; size =   1427860; name = RESOURCE\SAVANNA\S_GIR_2.SAN
+    file[]: crc = e4c73dbc; size =    768242; name = RESOURCE\SAVANNA\S_GIR_3.SAN
+    file[]: crc = 1f9fad31; size =    593080; name = RESOURCE\SAVANNA\S_GLO_0.SAN
+    file[]: crc = 898013f8; size =    595248; name = RESOURCE\SAVANNA\S_GLO_1.SAN
+    file[]: crc = a6deb8b2; size =    624980; name = RESOURCE\SAVANNA\S_GLO_2.SAN
+    file[]: crc = d9a676a8; size =      9492; name = RESOURCE\SAVANNA\S_ICON_H.NUT
+    file[]: crc = 9bba4749; size =   1497728; name = RESOURCE\SAVANNA\S_LIO_1.SAN
+    file[]: crc = 60c5ca77; size =   1701726; name = RESOURCE\SAVANNA\S_LIO_2.SAN
+    file[]: crc = 9d08f2a5; size =   1769676; name = RESOURCE\SAVANNA\S_LIO_3.SAN
+    file[]: crc = 8cb6f348; size =    709314; name = RESOURCE\SAVANNA\S_OXP_1.SAN
+    file[]: crc = 2a5524b3; size =   1459164; name = RESOURCE\SAVANNA\S_OXP_2.SAN
+    file[]: crc = 002a6e32; size =    620694; name = RESOURCE\SAVANNA\S_OXP_3.SAN
+    file[]: crc = 32cb46e8; size =    652248; name = RESOURCE\SAVANNA\S_POPUPH.SAN
+    file[]: crc = 8c349cc5; size =   1550048; name = RESOURCE\SAVANNA\S_RHI_1.SAN
+    file[]: crc = 88960ad6; size =    398272; name = RESOURCE\SAVANNA\S_RHI_2.SAN
+    file[]: crc = f1c8b03f; size =    603520; name = RESOURCE\SAVANNA\S_RHI_3.SAN
+    file[]: crc = 6b06f466; size =    721460; name = RESOURCE\SAVANNA\S_RIDD_1.SAN
+    file[]: crc = 4a506ec7; size =    539892; name = RESOURCE\SAVANNA\S_RIDD_2.SAN
+    file[]: crc = a7a639d0; size =   3768998; name = RESOURCE\SAVANNA\S_SONG_1.SAN
+    file[]: crc = 8590420c; size =   3598992; name = RESOURCE\SAVANNA\S_SONG_2.SAN
+    file[]: crc = 4b46db17; size =   1090188; name = RESOURCE\SAVANNA\S_WRONGH.SAN
+    file[]: crc = d0e82df1; size =     64453; name = DIRECTX\DRIVERS\AUDIO\MSDSOUND.INF
+    file[]: crc = f2d34bee; size =     40465; name = DIRECTX\DRIVERS\DISPLAY\MSDDRAW.INF
+    file[]: crc = 18cb4bac; size =     41522; name = RESOURCE\GENERAL\HELP\HDONEBUT.SAN
+    file[]: crc = 69a13831; size =    151884; name = RESOURCE\GENERAL\HELP\HGLOWSTN.SAN
+    file[]: crc = 5c54a795; size =     59758; name = RESOURCE\GENERAL\HELP\HIMAGWIN.SAN
+    file[]: crc = 13c6adcd; size =    134066; name = RESOURCE\GENERAL\HELP\HINTVIEW.SAN
+    file[]: crc = a9910d78; size =    204028; name = RESOURCE\GENERAL\HELP\HPICTURE.SAN
+    file[]: crc = 4794bf98; size =     36994; name = RESOURCE\GENERAL\HELP\HPLAYRID.SAN
+    file[]: crc = bc9dd2d2; size =    136600; name = RESOURCE\GENERAL\HELP\HSHELSHK.SAN
+    file[]: crc = d30b0f50; size =     86580; name = RESOURCE\GENERAL\HELP\HSLMSCOP.SAN
+    file[]: crc = 883cad0c; size =    156052; name = RESOURCE\GENERAL\HELP\HSOLVRID.SAN
+    file[]: crc = 72a388ed; size =     57786; name = RESOURCE\GENERAL\HELP\HSPEAKER.SAN
+    file[]: crc = 111b333a; size =     93234; name = RESOURCE\GENERAL\HELP\HTEXTSCR.SAN
+    file[]: crc = 7af215b0; size =      8665; name = RESOURCE\GENERAL\SFX\BAILOUT.SAD
+    file[]: crc = 4484f9f5; size =      2129; name = RESOURCE\GENERAL\SFX\BICONL.SAD
+    file[]: crc = 51859996; size =       849; name = RESOURCE\GENERAL\SFX\BICONS.SAD
+    file[]: crc = 744710fa; size =      4463; name = RESOURCE\GENERAL\SFX\BQUEST1.SAD
+    file[]: crc = a1f72f40; size =      4169; name = RESOURCE\GENERAL\SFX\BRIDDLE.SAD
+    file[]: crc = db6395af; size =      5785; name = RESOURCE\GENERAL\SFX\BSOLVE.SAD
+    file[]: crc = f0393b06; size =      9818; name = RESOURCE\GENERAL\SFX\BURST1.SAD
+    file[]: crc = fb330383; size =      4282; name = RESOURCE\GENERAL\SFX\BUTTON7.SAD
+    file[]: crc = e050ca91; size =      6817; name = RESOURCE\GENERAL\SFX\GLOWIN1.SAD
+    file[]: crc = 4484f9f5; size =      2129; name = RESOURCE\GENERAL\SFX\ICONLOOP.SAD
+    file[]: crc = d5bef243; size =      8085; name = RESOURCE\GENERAL\SFX\IFBACK.SAD
+    file[]: crc = 111e6750; size =     16045; name = RESOURCE\GENERAL\SFX\IFCAMB2.SAD
+    file[]: crc = d5bef243; size =      8085; name = RESOURCE\GENERAL\SFX\IFCAMB3.SAD
+    file[]: crc = f93ac568; size =      4537; name = RESOURCE\GENERAL\SFX\IFSTATIC.SAD
+    file[]: crc = 29e1b1e7; size =      4809; name = RESOURCE\GENERAL\SFX\JETHIT.SAD
+    file[]: crc = afee3d7a; size =      6969; name = RESOURCE\GENERAL\SFX\LETTUCE.SAD
+    file[]: crc = 82b8b4d1; size =      5277; name = RESOURCE\GENERAL\SFX\MUCKHIT1.SAD
+    file[]: crc = 01943f70; size =      8121; name = RESOURCE\GENERAL\SFX\PAYOUT.SAD
+    file[]: crc = f94b3c51; size =      3919; name = RESOURCE\GENERAL\SFX\REVITAL2.SAD
+    file[]: crc = 83c53b91; size =      6695; name = RESOURCE\GENERAL\SFX\REVITAL7.SAD
+    file[]: crc = a1f72f40; size =      4169; name = RESOURCE\GENERAL\SFX\RIDLBTN1.SAD
+    file[]: crc = 751aa9bd; size =      4297; name = RESOURCE\GENERAL\SFX\RVTLSHOT.SAD
+    file[]: crc = 83c53b91; size =      6695; name = RESOURCE\GENERAL\SFX\SCOPHIT3.SAD
+    file[]: crc = 8af4bf3c; size =      6673; name = RESOURCE\GENERAL\SFX\SHELHIT1.SAD
+    file[]: crc = 49e3d2a9; size =      3382; name = RESOURCE\GENERAL\SFX\SLMGUN2.SAD
+    file[]: crc = db6395af; size =      5785; name = RESOURCE\GENERAL\SFX\SOLVE4.SAD
+end
+
+//
+// English demo
+//
+// Sources:
+//   Redump: Chrysler Plymouth Virtual Auto Plaza (USA)
+//
+demo[pc-en-demo]:
+    name = English Demo
+    anchorfile = MORTIMER.EXE
+    file[]: crc = 1f058e80; size =    290304; name = MORTIMER.EXE
+    file[]:                                   name = README.TXT; optional = true
+    file[]: crc = 8cc20715; size =    269312; name = SHELL.EXE
+    file[]: crc = abb1c11c; size =  21976162; name = RESOURCE\BEGIN\INTRO1_H.SAN
+    file[]: crc = da50747e; size =  14710624; name = RESOURCE\BEGIN\INTRO2_H.SAN
+    file[]: crc = e272e151; size =  10533090; name = RESOURCE\BEGIN\INTRO3_H.SAN
+    file[]: crc = 9001ad2c; size =    854254; name = RESOURCE\BEGIN\INTRO4_H.SAN
+    file[]: crc = 475fc819; size =   6987504; name = RESOURCE\BEGIN\INTRO5_H.SAN
+    file[]: crc = 88f76676; size =      4749; name = RESOURCE\DATA\DIALOG_F.DAT
+    file[]: crc = fc4d7879; size =     81076; name = RESOURCE\DATA\LAUNCH.TRS
+    file[]: crc = 7d47e7c2; size =       768; name = RESOURCE\DATA\MORTIMER.TRS
+    file[]: crc = 8e3f5b28; size =      1977; name = RESOURCE\DATA\RIDDLE_F.DAT
+    file[]: crc = d67b6f4d; size =       917; name = RESOURCE\DATA\SAV_SONG.TRS
+    file[]: crc = d8dc361f; size =     20567; name = RESOURCE\DATA\TEXT.DAT
+    file[]: crc = 1f6c0eb7; size =     22706; name = RESOURCE\DATA\TEXT.TRS
+    file[]: crc = e9699fe4; size =     11417; name = RESOURCE\DATA\W95LNH.TRS
+    file[]: crc = ad66c088; size =    539922; name = RESOURCE\DEMO\B280HRD.SAN
+    file[]: crc = a722c889; size =    539930; name = RESOURCE\DEMO\B280HRDB.SAN
+    file[]: crc = 11175775; size =       870; name = RESOURCE\DEMO\BLACK.SAN
+    file[]: crc = 83bcd740; size =   3484404; name = RESOURCE\DEMO\DEMOENDH.SAN
+    file[]: crc = 92cd2f77; size =   7068718; name = RESOURCE\DEMO\DEMO_BT.SAN
+    file[]: crc = f2620fb6; size =  15995116; name = RESOURCE\DEMO\DEMO_PL.SAN
+    file[]: crc = 67cf32f4; size =   9436480; name = RESOURCE\DEMO\DEMO_S1.SAN
+    file[]: crc = a7a61b6d; size =   1534488; name = RESOURCE\DEMO\MORTFADE.SAD
+    file[]: crc = 89fef4c7; size =       818; name = RESOURCE\DEMO\TITLBLCK.NUT
+    file[]: crc = 6ede1706; size =  13287044; name = RESOURCE\DEMO\TITLE.SAN
+    file[]: crc = 1679e791; size =   2198788; name = RESOURCE\DEMO\TITLE_A1.NUT
+    file[]: crc = 1d63b63b; size =   2057482; name = RESOURCE\DEMO\TITL_A2F.NUT
+    file[]: crc = 69f46741; size =  11288254; name = RESOURCE\DEMO\UMBRELL2.SAN
+    file[]: crc = 83bcd740; size =   3484404; name = RESOURCE\ENDING\DEMOENDH.SAN
+    file[]: crc = eca96211; size =      1024; name = RESOURCE\GENERAL\CAM.NUT
+    file[]: crc = 57be000b; size =     22568; name = RESOURCE\GENERAL\COCKPT_H.NUT
+    file[]: crc = e2016924; size =      1172; name = RESOURCE\GENERAL\CORNER_H.NUT
+    file[]: crc = 54e445e6; size =   1213334; name = RESOURCE\GENERAL\CRASH.SAN
+    file[]: crc = 5a93c717; size =      3630; name = RESOURCE\GENERAL\CURS_I_H.NUT
+    file[]: crc = 2d92370e; size =     68096; name = RESOURCE\GENERAL\DASH_H.NUT
+    file[]: crc = 88307f5c; size =   1154448; name = RESOURCE\GENERAL\D_CRASH.SAN
+    file[]: crc = deb06e1f; size =    189236; name = RESOURCE\GENERAL\INTERV_H.NUT
+    file[]: crc = 26ee1dc4; size =       900; name = RESOURCE\GENERAL\LINE_BL2.NUT
+    file[]: crc = 7f680398; size =       948; name = RESOURCE\GENERAL\LINE_BLU.NUT
+    file[]: crc = 48239678; size =       900; name = RESOURCE\GENERAL\LINE_GR2.NUT
+    file[]: crc = 982fc25e; size =       948; name = RESOURCE\GENERAL\LINE_GRE.NUT
+    file[]: crc = 0ef1acad; size =     15350; name = RESOURCE\GENERAL\MHEAD_H.NUT
+    file[]: crc = 8592e60a; size =     22380; name = RESOURCE\GENERAL\MORTFNTH.NUT
+    file[]: crc = eab0d4b0; size =      2306; name = RESOURCE\GENERAL\NUMBER_H.NUT
+    file[]: crc = a257fe54; size =    298446; name = RESOURCE\GENERAL\POPUP_H.SAN
+    file[]: crc = 3294d8fd; size =    945198; name = RESOURCE\GENERAL\REPAIR.SAN
+    file[]: crc = 7eac760a; size =      6946; name = RESOURCE\GENERAL\RETICLEH.NUT
+    file[]: crc = 0d36c682; size =      7206; name = RESOURCE\GENERAL\REVITE.NUT
+    file[]: crc = 579bd0ef; size =     79302; name = RESOURCE\GENERAL\SGMOR13.SAN
+    file[]: crc = 93bc252f; size =      5694; name = RESOURCE\GENERAL\SLIME.NUT
+    file[]: crc = 3896262f; size =     11768; name = RESOURCE\GENERAL\SLIME_H.NUT
+    file[]: crc = f37372dd; size =      2286; name = RESOURCE\GENERAL\SLMBALL.NUT
+    file[]: crc = 75ff59c9; size =     16506; name = RESOURCE\GENERAL\SMALFONT.NUT
+    file[]: crc = 3aee9178; size =     24632; name = RESOURCE\GENERAL\SUBTFONT.NUT
+    file[]: crc = 66f2d2bc; size =     37312; name = RESOURCE\GENERAL\TALKFONT.NUT
+    file[]: crc = d58af00e; size =     19134; name = RESOURCE\GENERAL\TECHFONT.NUT
+    file[]: crc = 258da3f8; size =     39734; name = RESOURCE\GENERAL\TITLFONT.NUT
+    file[]: crc = 48d101c9; size =     53654; name = RESOURCE\SAVANNA\ANSBABH0.SAN
+    file[]: crc = 48ec54c0; size =    151660; name = RESOURCE\SAVANNA\ANSCHEH0.SAN
+    file[]: crc = 14957518; size =     61590; name = RESOURCE\SAVANNA\ANSELEH0.SAN
+    file[]: crc = 1de7e401; size =    167746; name = RESOURCE\SAVANNA\ANSGIRH0.SAN
+    file[]: crc = 7612b928; size =    182202; name = RESOURCE\SAVANNA\ANSLIOH0.SAN
+    file[]: crc = 07292963; size =     90132; name = RESOURCE\SAVANNA\ANSOXPH0.SAN
+    file[]: crc = 1021cd89; size =    246366; name = RESOURCE\SAVANNA\ANSRHIH0.SAN
+    file[]: crc = f89b2011; size =     46288; name = RESOURCE\SAVANNA\ANS_BABH.SAN
+    file[]: crc = abb26a10; size =     43384; name = RESOURCE\SAVANNA\ANS_CHEH.SAN
+    file[]: crc = b59f6dbd; size =     51636; name = RESOURCE\SAVANNA\ANS_ELEH.SAN
+    file[]: crc = 76fe2c0d; size =     42596; name = RESOURCE\SAVANNA\ANS_GIRH.SAN
+    file[]: crc = 44f92710; size =     48236; name = RESOURCE\SAVANNA\ANS_LIOH.SAN
+    file[]: crc = c634985c; size =     44974; name = RESOURCE\SAVANNA\ANS_OXPH.SAN
+    file[]: crc = 141a0e2d; size =     50612; name = RESOURCE\SAVANNA\ANS_RHIH.SAN
+    file[]: crc = 16c4d46e; size =     53034; name = RESOURCE\SAVANNA\FACE.SAN
+    file[]: crc = 8d6fdc4e; size =    188528; name = RESOURCE\SAVANNA\SAVGATE.SAN
+    file[]: crc = 87a36dec; size =   1682560; name = RESOURCE\SAVANNA\SBABO1_H.SAN
+    file[]: crc = 45397df1; size =   1667350; name = RESOURCE\SAVANNA\SBABO2_H.SAN
+    file[]: crc = 04c328a9; size =   1272106; name = RESOURCE\SAVANNA\SBABO3_H.SAN
+    file[]: crc = 8e3464c5; size =    125358; name = RESOURCE\SAVANNA\SBABRIH0.SAN
+    file[]: crc = 966686f2; size =   3831780; name = RESOURCE\SAVANNA\SBABSNG0.SAN
+    file[]: crc = 87c55943; size =   3829246; name = RESOURCE\SAVANNA\SBABSNG1.SAN
+    file[]: crc = 50232641; size =   1770366; name = RESOURCE\SAVANNA\SCHEE1_H.SAN
+    file[]: crc = 38706051; size =   1949994; name = RESOURCE\SAVANNA\SCHEE2_H.SAN
+    file[]: crc = 927bcba0; size =   1304008; name = RESOURCE\SAVANNA\SCHEE3_H.SAN
+    file[]: crc = a168d506; size =    603956; name = RESOURCE\SAVANNA\SCHERIH0.SAN
+    file[]: crc = 7a7885a0; size =   3905094; name = RESOURCE\SAVANNA\SCHESNG0.SAN
+    file[]: crc = bcd5f3bd; size =   1358516; name = RESOURCE\SAVANNA\SELEP1_H.SAN
+    file[]: crc = 20e5d07b; size =   1636830; name = RESOURCE\SAVANNA\SELEP2_H.SAN
+    file[]: crc = 8940c839; size =   1024046; name = RESOURCE\SAVANNA\SELEP3_H.SAN
+    file[]: crc = 4e705a79; size =    122776; name = RESOURCE\SAVANNA\SELERIH0.SAN
+    file[]: crc = cc5ba8eb; size =   3719882; name = RESOURCE\SAVANNA\SELESNG0.SAN
+    file[]: crc = dd6cf82a; size =   3757744; name = RESOURCE\SAVANNA\SELESNG1.SAN
+    file[]: crc = 8664a8ad; size =   1973524; name = RESOURCE\SAVANNA\SGATE.SAN
+    file[]: crc = 8ff19441; size =   1829458; name = RESOURCE\SAVANNA\SGATE_1.SAN
+    file[]: crc = dae2d2dc; size =   1557926; name = RESOURCE\SAVANNA\SGIRA1_H.SAN
+    file[]: crc = 0efdbdf2; size =   1814260; name = RESOURCE\SAVANNA\SGIRA2_H.SAN
+    file[]: crc = 347d7153; size =   1402856; name = RESOURCE\SAVANNA\SGIRA3_H.SAN
+    file[]: crc = 46f15927; size =    553782; name = RESOURCE\SAVANNA\SGIRRIH0.SAN
+    file[]: crc = 086ff294; size =   3878990; name = RESOURCE\SAVANNA\SGIRSNG0.SAN
+    file[]: crc = 6f54984b; size =    298554; name = RESOURCE\SAVANNA\SGYES.SAN
+    file[]: crc = ebf6c0e6; size =   3559302; name = RESOURCE\SAVANNA\SGYESH.SAN
+    file[]: crc = 2bd77b0d; size =   1855510; name = RESOURCE\SAVANNA\SLION1_H.SAN
+    file[]: crc = c4884beb; size =   1714286; name = RESOURCE\SAVANNA\SLION2_H.SAN
+    file[]: crc = 24101219; size =   1868026; name = RESOURCE\SAVANNA\SLION3_H.SAN
+    file[]: crc = eb0af95a; size =    667448; name = RESOURCE\SAVANNA\SLIORIH0.SAN
+    file[]: crc = 61217798; size =   3941800; name = RESOURCE\SAVANNA\SLIOSNG0.SAN
+    file[]: crc = 1dd08c5d; size =   1317892; name = RESOURCE\SAVANNA\SOXPE1_H.SAN
+    file[]: crc = c67cca6d; size =   1924496; name = RESOURCE\SAVANNA\SOXPE2_H.SAN
+    file[]: crc = c3ddb11d; size =   1445816; name = RESOURCE\SAVANNA\SOXPE3_H.SAN
+    file[]: crc = e1a06326; size =    125028; name = RESOURCE\SAVANNA\SOXPRIH0.SAN
+    file[]: crc = cff052cc; size =    615064; name = RESOURCE\SAVANNA\SOXPRIHX.SAN
+    file[]: crc = 8a0f1519; size =   3752702; name = RESOURCE\SAVANNA\SOXPSNG0.SAN
+    file[]: crc = d282407d; size =   2362090; name = RESOURCE\SAVANNA\SRHIN1_H.SAN
+    file[]: crc = 594975b0; size =   1080724; name = RESOURCE\SAVANNA\SRHIN2_H.SAN
+    file[]: crc = dfd4e457; size =   1574546; name = RESOURCE\SAVANNA\SRHIN3_H.SAN
+    file[]: crc = 2d260148; size =    626064; name = RESOURCE\SAVANNA\SRHIRIH0.SAN
+    file[]: crc = 4ded0459; size =   3934016; name = RESOURCE\SAVANNA\SRHISNG0.SAN
+    file[]: crc = f56cda30; size =    152046; name = RESOURCE\SAVANNA\S_ANIM_H.NUT
+    file[]: crc = 69e3401c; size =     25026; name = RESOURCE\SAVANNA\S_GATE_H.NUT
+    file[]: crc = 3b8346b4; size =      7916; name = RESOURCE\SAVANNA\S_ICON_H.NUT
+    file[]: crc = d0f6a850; size =    704984; name = RESOURCE\SAVANNA\S_NO_GLO.SAN
+    file[]: crc = 08c2ad50; size =    691358; name = RESOURCE\SAVANNA\S_POPUPH.SAN
+    file[]: crc = e994c456; size =    750126; name = RESOURCE\SAVANNA\S_SOLVEH.SAN
+    file[]: crc = 4dc9558c; size =   1124590; name = RESOURCE\SAVANNA\S_WRONGH.SAN
+    file[]: crc = 8005cb9f; size =    446502; name = RESOURCE\SAVANNA\UMB_MASK.SAN
+    file[]: crc = a48f54e6; size =    208128; name = RESOURCE\GENERAL\HELP\HBUTTON1.SAN
+    file[]: crc = 1d779446; size =     41782; name = RESOURCE\GENERAL\HELP\HDONEBUT.SAN
+    file[]: crc = c19620b1; size =    169474; name = RESOURCE\GENERAL\HELP\HGLOWSTN.SAN
+    file[]: crc = 378082b8; size =     59902; name = RESOURCE\GENERAL\HELP\HIMAGWIN.SAN
+    file[]: crc = 34e93677; size =    134228; name = RESOURCE\GENERAL\HELP\HINTVIEW.SAN
+    file[]: crc = a65ed13f; size =    204040; name = RESOURCE\GENERAL\HELP\HPICTURE.SAN
+    file[]: crc = 21f8f4e6; size =     37048; name = RESOURCE\GENERAL\HELP\HPLAYRID.SAN
+    file[]: crc = 05ea9c46; size =    146370; name = RESOURCE\GENERAL\HELP\HSHELSHK.SAN
+    file[]: crc = cf5edfd1; size =     89742; name = RESOURCE\GENERAL\HELP\HSLMSCOP.SAN
+    file[]: crc = 2b41ac75; size =    156040; name = RESOURCE\GENERAL\HELP\HSOLVRID.SAN
+    file[]: crc = 8bb632b4; size =     57878; name = RESOURCE\GENERAL\HELP\HSPEAKER.SAN
+    file[]: crc = cf2f9106; size =     93364; name = RESOURCE\GENERAL\HELP\HTEXTSCR.SAN
+    file[]: crc = f0393b06; size =      9818; name = RESOURCE\GENERAL\SFX\BURST1.SAD
+    file[]: crc = fb330383; size =      4282; name = RESOURCE\GENERAL\SFX\BUTTON7.SAD
+    file[]: crc = b8960719; size =     15162; name = RESOURCE\GENERAL\SFX\GLOWIN1.SAD
+    file[]: crc = 111e6750; size =     16045; name = RESOURCE\GENERAL\SFX\IFCAMB2.SAD
+    file[]: crc = 82b8b4d1; size =      5277; name = RESOURCE\GENERAL\SFX\MUCKHIT1.SAD
+    file[]: crc = 01943f70; size =      8121; name = RESOURCE\GENERAL\SFX\PAYOUT.SAD
+    file[]: crc = b00b7784; size =      6019; name = RESOURCE\GENERAL\SFX\REVITAL2.SAD
+    file[]: crc = d15dcda3; size =     16270; name = RESOURCE\GENERAL\SFX\SCOPHIT3.SAD
+    file[]: crc = 48b89642; size =      6673; name = RESOURCE\GENERAL\SFX\SHELHIT1.SAD
+    file[]: crc = 49e3d2a9; size =      3382; name = RESOURCE\GENERAL\SFX\SLMGUN2.SAD
+end
+
+end

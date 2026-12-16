@@ -1,0 +1,586 @@
+//
+// Monkey Island 2: LeChuck's Revenge
+//
+desc[lec-monkey2]:
+
+name = Monkey Island 2: LeChuck’s Revenge
+icon = lec-monkey2.png
+machine = pc
+osenv = dos
+mips = $(MIPS_386DX_33)
+ramkb = 1024
+rootpath = C:\MONKEY2
+launch = $(rootpath)\$(EXENAME).EXE $(CMDLINE_VIDEO) $(CMDLINE_AUDIO)
+EXENAME = MONKEY2
+UTALKIE = false
+PROTO = false
+filter = lucasarts, adventure
+
+//
+// fragment with overrides for FM Towns
+//
+fragment[fmtowns-base]:
+    machine = fmtowns
+    osenv = fmtowns
+    mips = $(MIPS_FMTOWNS_LATER)
+    nothrottle = 20
+    ramkb = 2048
+    rootpath = D:\
+    launch = D:\$(EXENAME).EXP
+end
+
+//
+// fragment with overrides for installers
+//
+fragment[install-base]:
+    rootpath = A:\
+    launch = A:\INSTALL.EXE
+    mips = $(MIPS_MAX)
+    AUTOINSTALL_SCRIPT = [[[$(CRLF)
+        wait("int21", 0x0B); keyboard_type("\r");
+        wait("int21", 0x0B); keyboard_type("\r");
+        wait("int21", 0x3B);
+        wait("int21", 0x0B); keyboard_type("\r");
+    ]]]
+end
+
+//
+// filesystem
+//
+mount[]: vpath = C:\;         srcpath = $(ifsdeltapath); writable = true; condition = !is_fmtowns()
+mount[]: vpath = A:\;         srcpath = $(ifsdeltapath); writable = true; condition = is_fmtowns()
+mount[]: vpath = D:\;         srcpath = $(ifsdeltapath); writable = true; condition = is_fmtowns() // Game saves to the D: drive for some reason?
+mount[]: vpath = $(rootpath); srcpath = ram; writable = true; condition = is_installer() && ("$$(INSTALL_BATCH)" != "")
+mount[]: vpath = $(rootpath); srcpath = $(ifsinstallpath)
+
+//
+// graphics configuration
+//
+config[graphics]:
+    title = Graphics Configuration
+    condition = is_dos()
+    option[ega]:  name = $(EGA_NAME);  videohw = ega;  CMDLINE_VIDEO = e; CPID = EGA; condition = !$(UTALKIE); mips = $(MIPS_486DX2_66)
+    option[mcga]: name = $(MCGA_NAME); videohw = mcga; CMDLINE_VIDEO = m; CPID = VGA; condition = !$(UTALKIE)
+    option[vga]:  name = $(VGA_NAME);  videohw = vga;  CMDLINE_VIDEO = v; CPID = VGA; priority = 1
+end
+
+//
+// sound configuration
+//
+config[sound]:
+    title = Sound Configuration
+    condition = is_dos() && !$(UTALKIE)
+    option[speaker]: name = $(SPEAKER_NAME); audiohw = speaker; CMDLINE_AUDIO = i; condition = file_exists("$$(rootpath)\\SPEAKER.IMS")
+    option[adlib]:   name = $(ADLIB_NAME);   audiohw = adlib;   CMDLINE_AUDIO = a; condition = file_exists("$$(rootpath)\\ADLIB.IMS")
+    option[sb16]:    name = $(SB16_NAME);    audiohw = sb16;    CMDLINE_AUDIO = s; condition = file_exists("$$(rootpath)\\SOUNBLAS.IMS"); priority = 2
+    option[mt32]:    name = $(MT32_NAME);    audiohw = mt32;    CMDLINE_AUDIO = r; condition = file_exists("$$(rootpath)\\ROLAND.IMS"); priority = 1
+end
+
+//
+// sound configuration (ultimate talkie)
+//
+config[usound]:
+    title = Sound Configuration
+    condition = is_dos() && $(UTALKIE)
+    option[speaker]: name = $(SPEAKER_NAME); audiohw = speaker+sb16; CMDLINE_AUDIO = i
+    option[adlib]:   name = $(ADLIB_NAME);   audiohw = adlib+sb16;   CMDLINE_AUDIO = a
+    option[sb16]:    name = $(SB16_NAME);    audiohw = sb16;         CMDLINE_AUDIO = s; priority = 3
+    option[mt32]:    name = $(MT32_NAME);    audiohw = mt32+sb16;    CMDLINE_AUDIO = r1; priority = 2
+// with GMIDI, the game freezes as soon as the monkeys start dancing. after testing in dosbox staging the same thing happens there
+//    option[gmidi]:   name = $(GMIDI_NAME);   audiohw = gmidi+sb16;   CMDLINE_AUDIO = r; priority = 1
+end
+
+//
+// idle skipping
+//
+idle[]: match = 8b36(2)|c1ee02|833e(2)00|7403|83c60f|3936(2)|77e9
+idle[]: match = 8b16(2)|c1ea02|3b16(2)|72f3
+idle[]: match = 6a(1)|9a(4)|83c402|833e(2)00|7507|833e(2)00|74e8        // pause
+idle[]: match = 6a(1)|90|0e|e8(2)|83c402|833e(2)00|7507|833e(2)00|74e8  // save
+idle[]: match = a1(2)|3946b0|77f8                                       // ultimate talkie
+idle[]: match = 0fb735(4)|c1ee02|833d(4)00|7404|(4)|0fb7f6|0fbf05(4)|3bc6|7fdb  // FM Towns
+idle[]: match = 6a(1)|e8(4)|83c404|66833d(4)00|750a|66833d(4)00|74e2            // FM Towns Pause
+idle[]: match = 6a(1)|e8(4)|83c404|0fb705(4)|2500ff0000|3d00ff0000|7509|(9)|66833d(4)00|750a|66833d(4)00|74c6 // FM Towns Save
+
+//
+// warnings
+//
+warning[hack]:
+    condition = $(PROTO)
+    text = This is a hacked-together early demo of "talkie" technology. To hear it, go to the crypt, unlock it, and sprinkle the Ash 2 Life on the ashes. Note that a lot of normal things don't work.
+end
+
+//
+// installer batch file
+//
+INSTALL_BATCH = $(NULL)
+script[batch]:
+    condition = ("$$(INSTALL_BATCH)" != "")
+    code = file_save("$$(rootpath)\\_INSTALL.BAT", "$$(INSTALL_BATCH)");
+end
+
+//
+// autoinstall script
+//
+script[autoinstall]:
+    condition = is_installer()
+    code = [[[$(CRLF)
+        if (!prop("noautoinstall"))
+        {
+            input_lockout(true);
+            $(AUTOINSTALL_SCRIPT)
+            input_lockout(false);
+        }
+    ]]]
+end
+
+//
+// mouse handling script
+//
+script[mouse]:
+    condition = (is_game() || is_demo()) && is_dos()
+    code = [[[$(CRLF)
+        detect_count = 5;
+        addrx = addry = 0;
+        hook("int33", "mousepoll", 0x0b);
+
+        func mousepoll()
+        {
+            if (addrx != 0 && addry != 0)
+            {
+                pos = mouse_pos_abs();
+                base = cpu_ds() * 16;
+                cpu_writemem(base + addrx, 2, pos[0] / 2);
+                cpu_writemem(base + addry, 2, pos[1]);
+            }
+            else if (detect_count > 0)
+            {
+                detect_count--;
+                csip = cpu_readmem(cpu_ss() * 16 + (cpu_esp() & 0xffff), 4);
+                code = (csip >> 16) * 16 + (csip & 0xffff);
+                if (cpu_readmem(code + 0x48, 2) == 0x13f) addrx = cpu_readmem(code + 0x46, 2);
+                if (cpu_readmem(code + 0x60, 2) == 0x0c7) addry = cpu_readmem(code + 0x5e, 2);
+                echo("addrx = ", hexstr(addrx), "  addry = ", hexstr(addry));
+                if (addrx != 0 && addry != 0)
+                    mouse_force_relative_zero(true);
+            }
+            else if (detect_count == 0)
+            {
+                detect_count--;
+                overlay_show("mouse", -1, "Unknown SPUTM version; Mouse integration disabled", 3);
+            }
+        }
+    ]]]
+end
+
+//
+// copy protection
+//
+$(include cp-monkey2.inc)
+
+//
+// English (SPUTM 5.2.02)
+//
+game[pc-sputm5.2.02-en]:
+    name = English (SPUTM$(NBSP)5.2.02)
+    anchorfile = MONKEY2.000
+    file[]: crc = e8c548b4; size =    110811; name = MONKEY2.EXE
+    file[]: crc = c516b625; size =     11135; name = MONKEY2.000
+    file[]: crc = 7d304571; size =   9080329; name = MONKEY2.001
+    file[]: crc = 5e3d83ce; size =     20624; name = ADLIB.IMS
+    file[]: crc = 8e983877; size =     18976; name = ROLAND.IMS
+    file[]: crc = a95c63ec; size =     24808; name = SOUNBLAS.IMS
+    file[]: crc = db85d8fd; size =     20062; name = SPEAKER.IMS
+end
+
+//
+// installer for above on 1.4M floppies
+//
+installer[pc-en-5x1.4m-install]:
+    name = English 5×1.4M Floppy Installer
+    imports = install-base
+    installid = pc-sputm5.2.02-en
+    anchorfile = PCV10__A.MI2
+    file[]: crc = 2c2e0340; size =     23448; name = INSTALL.EXE
+    file[]: crc = 28e784c3; size =   1426088; name = PCV10__A.MI2; exactonly = true
+    file[]: crc = b600288e; size =   1454088; name = PCV10__B.MI2; exactonly = true
+    file[]: crc = e4b858f2; size =   1454088; name = PCV10__C.MI2; exactonly = true
+    file[]: crc = b33db0b4; size =   1454088; name = PCV10__D.MI2; exactonly = true
+    file[]: crc = c1b61d84; size =   1445727; name = PCV10__E.MI2; exactonly = true
+end
+
+//
+// installer for above on 1.2M floppies
+//
+installer[pc-en-6x1.2m-install]:
+    name = English 6×1.2M Floppy Installer
+    imports = install-base
+    installid = pc-sputm5.2.02-en
+    anchorfile = PCV10__F.MI2
+    file[]: crc = 2c2e0340; size =     23448; name = INSTALL.EXE
+    file[]: crc = 886c6312; size =   1185448; name = PCV10__A.MI2; exactonly = true
+    file[]: crc = 2a8c04f2; size =   1213448; name = PCV10__B.MI2; exactonly = true
+    file[]: crc = dda34756; size =   1213448; name = PCV10__C.MI2; exactonly = true
+    file[]: crc = a9b290a5; size =   1213448; name = PCV10__D.MI2; exactonly = true
+    file[]: crc = f06096e9; size =   1213448; name = PCV10__E.MI2; exactonly = true
+    file[]: crc = dd86de70; size =   1194847; name = PCV10__F.MI2; exactonly = true
+end
+
+//
+// English (KIXX XL)
+// MONKEY2.EXE has been hand-edited to accept any copy protection answer
+//
+game[pc-sputm5.2.02-en-kixx]:
+    name = English (SPUTM$(NBSP)5.2.02) KIXX XL
+    imports = pc-sputm5.2.02-en
+    file[]: crc = 0b23aa36; size =    110811; name = MONKEY2.EXE
+end
+
+//
+// installer for above
+//
+installer[pc-en-kixx-install]:
+    name = English KIXX XL 5×1.4M Floppy Installer
+    imports = install-base
+    installid = pc-sputm5.2.02-en-kixx
+    rootpath = C:\MONKEY2
+    anchorfile = M.1
+    launch = $(rootpath)\_INSTALL.BAT
+    INSTALL_BATCH = [[[$(CRLF)
+        mkdir install
+        copy m.1+m.2+m.3+m.4+m.5 install\m2.exe
+        cd install
+        m2
+        del m2.exe
+    ]]]
+    AUTOINSTALL_SCRIPT = $(NULL)
+    file[]: crc = 052fa8a0; size =   1325128; name = M.1; exactonly = true
+    file[]: crc = fdf3be47; size =   1325128; name = M.2; exactonly = true
+    file[]: crc = 46bdb650; size =   1325128; name = M.3; exactonly = true
+    file[]: crc = a4d2c651; size =   1325128; name = M.4; exactonly = true
+    file[]: crc = 20fd5a6a; size =   1325128; name = M.5; exactonly = true
+end
+
+//
+// English (SPUTM 5.2.21)
+// found on Tien Adventures Compilation CD IBM PC (Netherlands)
+//
+game[pc-sputm5.2.21-en]:
+    name = English (SPUTM$(NBSP)5.2.21)
+    imports = pc-sputm5.2.02-en
+    file[]: crc = 19c2791c; size =     70006; name = MONKEY2.EXE
+end
+
+//
+// English Monkey 1/2 Combo
+// No copy protection or difficulty selection.
+//
+game[pc-en-combo]:
+    name = English Monkey 1/2 Combo
+    imports = pc-sputm5.2.02-en
+    file[]: crc = c568563e; size =    114195; name = MONKEY2.EXE
+    file[]: crc = de961111; size =     20736; name = ADLIB.IMS
+    file[]: crc = 3f89f7f5; size =     18976; name = ROLAND.IMS
+    file[]: crc = ab14b477; size =     24904; name = SOUNBLAS.IMS
+    file[]: crc = 4fb49af3; size =     20062; name = SPEAKER.IMS
+end
+
+//
+// English FM Towns version
+//
+game[fmtowns-en]:
+    name = English FM$(NBSP)Towns
+    imports = fmtowns-base
+    anchorfile = MONKEY2.EXP
+    anchordepth = 1
+    file[]: crc = 9155bb20; size =     71376; name = RUN386.EXE
+    file[]: crc = ac9977ca; size =    286731; name = MONKEY2.EXP
+    file[]: crc = e1d02ee1; size =     11135; name = MONKEY2.000
+    file[]: crc = e57be60f; size =   9724408; name = MONKEY2.001
+end
+
+//
+// English Ultimate Talkie Edition
+//
+game[pc-en-utalkie]:
+    name = English Ultimate Talkie Edition
+    UTALKIE = true
+    mips = $(MIPS_386DX_33)
+    ramkb = 4096
+    launch = $(rootpath)\$(EXENAME).EXE $(CMDLINE_AUDIO)
+    anchorfile = monkey2.000
+    file[]: crc = 333f7baa; size =     76525; name = monkey2.exe
+    file[]: crc = 13cc30ba; size =     10835; name = monkey2.000
+    file[]: crc = cdcaa445; size =   9236921; name = monkey2.001
+    file[]: crc = 9e74edec; size =     20736; name = ADLIB.IMS
+    file[]: crc = 5482de98; size =     19280; name = gmidi.ims
+    file[]: crc = 3f89f7f5; size =     18976; name = ROL_330.IMS
+    file[]: crc = 21d0bd5e; size =     18976; name = ROL_332.IMS
+    file[]: crc = e29b1790; size =     18976; name = ROL_334.IMS
+    file[]: crc = e8cf61a6; size =     18976; name = ROL_336.IMS
+    file[]: crc = 4fb49af3; size =     20062; name = SPEAKER.IMS
+    file[]: crc = 3fbe8d92; size = 268148253; name = monster.sou
+end
+
+//
+// German
+// Found on Zehn Adventures CD
+//
+game[pc-de]:
+    name = German
+    imports = pc-sputm5.2.02-en
+    file[]: crc = 49d92aaa; size =     11135; name = MONKEY2.000
+    file[]: crc = 7aa75f6e; size =   9108377; name = MONKEY2.001
+end
+
+//
+// installer for above on 1.4M floppies
+//
+installer[pc-de-5x1.4m-install]:
+    name = German 5×1.4M Floppy Installer
+    imports = install-base
+    installid = pc-de
+    anchorfile = PCV10__A.MI2
+    file[]: crc = e6dbf6e5; size =     23552; name = INSTALL.EXE
+    file[]: crc = 67e11039; size =   1432136; name = PCV10__A.MI2; exactonly = true
+    file[]: crc = 7c2452fa; size =   1456136; name = PCV10__B.MI2; exactonly = true
+    file[]: crc = 88385d59; size =   1456136; name = PCV10__C.MI2; exactonly = true
+    file[]: crc = 993b16c3; size =   1456136; name = PCV10__D.MI2; exactonly = true
+    file[]: crc = c5fe1c81; size =   1446647; name = PCV10__E.MI2; exactonly = true
+end
+
+//
+// installer for above on 1.2M floppies
+//
+installer[pc-de-6x1.2m-install]:
+    name = German 6×1.2M Floppy Installer
+    imports = install-base
+    installid = pc-de
+    anchorfile = PCV10__F.MI2
+    file[]: crc = e6dbf6e5; size =     23552; name = INSTALL.EXE
+    file[]: crc = 0d798382; size =   1185448; name = PCV10__A.MI2; exactonly = true
+    file[]: crc = ad5ebceb; size =   1213448; name = PCV10__B.MI2; exactonly = true
+    file[]: crc = b5488a4e; size =   1213448; name = PCV10__C.MI2; exactonly = true
+    file[]: crc = 39994a08; size =   1213448; name = PCV10__D.MI2; exactonly = true
+    file[]: crc = 7f2d23a1; size =   1213448; name = PCV10__E.MI2; exactonly = true
+    file[]: crc = 1a83bdac; size =   1207959; name = PCV10__F.MI2; exactonly = true
+end
+
+//
+// French
+//
+game[pc-fr]:
+    name = French
+    imports = pc-sputm5.2.02-en
+    file[]: crc = 876218a1; size =     11135; name = MONKEY2.000
+    file[]: crc = e93eba9f; size =   9115980; name = MONKEY2.001
+    file[]: crc = 5e3d83ce; size =     20624; name = ADLIB.IMS
+end
+
+//
+// installer for above on 1.4M floppies
+//
+installer[pc-fr-5x1.4m-install]:
+    name = French 5×1.4M Floppy Installer
+    imports = install-base
+    installid = pc-fr
+    anchorfile = PCV10__A.MI2
+    file[]: crc = ced9367c; size =     23640; name = INSTALL.EXE
+    file[]: crc = 5f1ceb3d; size =   1432136; name = PCV10__A.MI2; exactonly = true
+    file[]: crc = 42c3ad26; size =   1456136; name = PCV10__B.MI2; exactonly = true
+    file[]: crc = eb80bd57; size =   1456136; name = PCV10__C.MI2; exactonly = true
+    file[]: crc = dea17560; size =   1456136; name = PCV10__D.MI2; exactonly = true
+    file[]: crc = d4266df9; size =   1446900; name = PCV10__E.MI2; exactonly = true
+end
+
+//
+// French Monkey 1/2 Combo
+//
+game[pc-fr-combo]:
+    name = French Monkey 1/2 Combo
+    imports = pc-en-combo
+    file[]: crc = 876218a1; size =     11135; name = MONKEY2.000
+    file[]: crc = e93eba9f; size =   9115980; name = MONKEY2.001
+end
+
+//
+// Italian
+//
+game[pc-it]:
+    name = Italian
+    imports = pc-sputm5.2.02-en
+    file[]: crc = 8b35e6f5; size =     11135; name = MONKEY2.000
+    file[]: crc = efc016e9; size =   9097092; name = MONKEY2.001
+end
+
+//
+// installer for above on 1.4M floppies
+//
+installer[pc-it-5x1.4m-install]:
+    name = Italian 5×1.4M Floppy Installer
+    imports = install-base
+    installid = pc-it
+    anchorfile = PCV10__A.MI2
+    file[]: crc = b9630a21; size =     23537; name = INSTALL.EXE
+    file[]: crc = 986816a6; size =   1432136; name = PCV10__A.MI2; exactonly = true
+    file[]: crc = 90c2c7d2; size =   1456136; name = PCV10__B.MI2; exactonly = true
+    file[]: crc = e46a1036; size =   1456136; name = PCV10__C.MI2; exactonly = true
+    file[]: crc = a26efd58; size =   1456136; name = PCV10__D.MI2; exactonly = true
+    file[]: crc = 988e31be; size =   1439113; name = PCV10__E.MI2; exactonly = true
+end
+
+//
+// Italian CD
+// No copy protection or difficulty selection.
+//
+game[pc-it-cd]:
+    name = Italian CD
+    imports = pc-en-combo
+    file[]: crc = 209b46d9; size =     70770; name = MONKEY2.EXE
+    file[]: crc = 619e0eb4; size =     11135; name = MONKEY2.000
+    file[]: crc = 36103095; size =   9097053; name = MONKEY2.001
+    file[]: crc = 9e74edec; size =     20736; name = ADLIB.IMS
+    file[]: crc = d9fa717a; size =     24904; name = SOUNBLAS.IMS
+end
+
+//
+// Spanish
+//
+game[pc-es]:
+    name = Spanish
+    imports = pc-sputm5.2.02-en
+    file[]: crc = b29dc431; size =     11135; name = MONKEY2.000
+    file[]: crc = eb123ffe; size =   9093581; name = MONKEY2.001
+end
+
+//
+// installer for above on 1.4M floppies
+//
+installer[pc-es-5x1.4m-install]:
+    name = Spanish 5×1.4M Floppy Installer
+    imports = install-base
+    installid = pc-es
+    anchorfile = PCV10__A.MI2
+    file[]: crc = 8f390e81; size =     23491; name = INSTALL.EXE
+    file[]: crc = 23209ade; size =   1432136; name = PCV10__A.MI2; exactonly = true
+    file[]: crc = 9f4e1e98; size =   1456136; name = PCV10__B.MI2; exactonly = true
+    file[]: crc = d290f509; size =   1456136; name = PCV10__C.MI2; exactonly = true
+    file[]: crc = 5327ede3; size =   1456136; name = PCV10__D.MI2; exactonly = true
+    file[]: crc = 4f22da54; size =   1438350; name = PCV10__E.MI2; exactonly = true
+end
+
+//
+// installer for above on 1.2M floppies
+//
+installer[pc-es-6x1.2m-install]:
+    name = Spanish 6×1.2M Floppy Installer
+    imports = install-base
+    installid = pc-es
+    anchorfile = PCV10__F.MI2
+    file[]: crc = 8f390e81; size =     23491; name = INSTALL.EXE
+    file[]: crc = aca838d1; size =   1185448; name = PCV10__A.MI2; exactonly = true
+    file[]: crc = 53f5347a; size =   1213448; name = PCV10__B.MI2; exactonly = true
+    file[]: crc = ab95b4ca; size =   1213448; name = PCV10__C.MI2; exactonly = true
+    file[]: crc = bcc98227; size =   1213448; name = PCV10__D.MI2; exactonly = true
+    file[]: crc = e805b9eb; size =   1213448; name = PCV10__E.MI2; exactonly = true
+    file[]: crc = ef20d206; size =   1199662; name = PCV10__F.MI2; exactonly = true
+end
+
+//
+// Spanish Monkey 1/2 Combo
+// No copy protection or difficulty selection.
+//
+game[pc-es-combo]:
+    name = Spanish Monkey 1/2 Combo
+    imports = pc-en-combo
+    file[]: crc = b29dc431; size =     11135; name = MONKEY2.000
+    file[]: crc = eb123ffe; size =   9093581; name = MONKEY2.001
+end
+
+//
+// Japanese FM Towns version
+//
+game[fmtowns-jp]:
+    name = Japanese FM$(NBSP)Towns
+    imports = fmtowns-base
+    anchorfile = MONKEY2.EXP
+    anchordepth = 1
+    file[]: crc = 9155bb20; size =     71376; name = RUN386.EXE
+    file[]: crc = a1b18eaf; size =    286731; name = MONKEY2.EXP
+    file[]: crc = cef01a2f; size =     11135; name = MONKEY2.000
+    file[]: crc = 53ff26fe; size =   9689243; name = MONKEY2.001
+end
+
+//
+// English Demo
+//
+// Sources needed
+//
+demo[pc-demo-en]:
+    name = English Demo
+    EXENAME = MI2DEMO
+    CMDLINE_AUDIO = $(NULL)
+    anchorfile = mi2demo.000
+    file[]: crc = 51e3c2e6; size =    157019; name = mi2demo.exe
+    file[]: crc = 81278058; size =      9770; name = mi2demo.000
+    file[]: crc = 224e775b; size =   1348841; name = mi2demo.001
+    file[]: crc = 0b884ade; size =    846007; name = mi2demo.002
+    file[]: crc = 1b45f784; size =       896; name = null.ims
+    file[]: crc = 41de4654; size =     37940; name = demo.rec
+end
+
+//
+// English Slideshow Demo
+//
+// Sources needed
+//
+demo[pc-demo-slide]:
+    name = English Demo Slideshow
+    launch = $(rootpath)\MI2-SHOW.EXE
+    anchorfile = MI2-SHOW.EXE
+    file[]: crc = 3012ab8b; size =    447519; name = MI2-SHOW.EXE
+end
+
+//
+// English prototype talkie
+//
+script[environment]:
+    condition = $(PROTO)
+    code = [[[
+        env_set("LFLPATH", "c:\\m2talkie\\");
+        env_set("SPUTMDEBUG", "1");
+    ]]]
+end
+
+demo[pc-talkie-proto]:
+    name = English Prototype Talkie
+    anchorfile = SPUTM5C.EXE
+    rootpath = C:\m2talkie
+    launch = $(rootpath)\SPUTM5C.EXE p s 900
+    PROTO = true
+    file[]: crc = e25b95f6; size =     11135; name = 000.LFL
+    file[]: crc = ffcc116d; size =     50288; name = 001.LFL
+    file[]: crc = 6f559ef1; size =     44224; name = 002.LFL
+    file[]: crc = f88d202c; size =    168791; name = 004.LFL
+    file[]: crc = f25f1840; size =     30918; name = 006.LFL
+    file[]: crc = 2b8124b9; size =    181564; name = 009.LFL
+    file[]: crc = e534d088; size =    131206; name = 014.LFL
+    file[]: crc = b2b485e6; size =     80392; name = 016.LFL
+    file[]: crc = 02b2c621; size =     50574; name = 018.LFL
+    file[]: crc = 065a4241; size =     60102; name = 019.LFL
+    file[]: crc = d20db89d; size =    118631; name = 020.LFL
+    file[]: crc = 1700d69b; size =     94432; name = 021.LFL
+    file[]: crc = 75cec1e0; size =     70184; name = 030.LFL
+    file[]: crc = 947174f1; size =    107638; name = 050.LFL
+    file[]: crc = 72f10bc6; size =    247999; name = 070.LFL
+    file[]: crc = 2c978e27; size =     57376; name = 082.LFL
+    file[]: crc = c006bba4; size =     61526; name = 094.LFL
+    file[]: crc = 2d804689; size =     59755; name = 104.LFL
+    file[]: crc = c028999b; size =     66812; name = 105.LFL
+    file[]: crc = 3393ee2f; size =     61017; name = 106.LFL
+    file[]: crc = 588d1dc8; size =   6645118; name = MONSTER.SOU
+    file[]: crc = d9fa717a; size =     24904; name = SOUNBLAS.IMS
+    file[]: crc = 8e955086; size =    171759; name = SPUTM5C.EXE
+end
+
+end

@@ -1,0 +1,559 @@
+//
+// Star Wars: Jedi Knight: Mysteries of the Sith
+//
+desc[lec-mots]:
+
+name = Star Wars: Jedi Knight: Mysteries of the Sith
+icon = lec-mots.png
+machine = pc
+osenv = windows
+EXENAME = JKM
+EXEDIR = Mysteries of the Sith
+rootpath = C:\Program Files\LucasArts\$(EXEDIR)
+launch = "$(rootpath)\$(EXENAME).EXE"
+filter = lucasarts, action, starwars, netplay
+
+//
+// filesystem
+//
+mount[]: vpath = C:\;             srcpath = $(ifsdeltapath); writable = true
+mount[]: vpath = $(rootpath);     srcpath = $(ifsinstallpath)
+mount[]: vpath = D:\;             srcpath = $(ifsinstallpath)
+mount[]: vpath = D:\GAMEDATA;     srcpath = $(ifsinstallpath)
+mount[]: vpath = D:\GAMEDATA\EXE; srcpath = $(ifsinstallpath)
+mount[]: vpath = D:\~OGGMUSIC;    srcpath = $(ifsinstallpath)/MUSIC; optional = true // GOG music
+
+//
+// registry
+//
+DISPMODE = 11
+REGVER = v1.0
+REGISTRY = [[[$(CRLF)
+    REGEDIT4
+    [HKEY_LOCAL_MACHINE\Software\LucasArts Entertainment Company\JediKnight\v1.0]
+    "bHighResGraphicsInstall"=dword:00000001
+    "bLowRes"=dword:00000000
+    "CD Path"="D:"
+    "Executable"="C:\\Program Files\\LucasArts\\$(EXEDIR)\\JKM.EXE"
+    "Install Path"="C:\\Program Files\\LucasArts\\$(EXEDIR)"
+    "Install Type"=dword:00000009
+    "Source Dir"="D:\\"
+    "Source Path"="D:"
+    [HKEY_LOCAL_MACHINE\Software\LucasArts Entertainment Company LLC\Mysteries of the Sith\$(REGVER)]
+    "3DDeviceGUID"=hex:9c,52,ce,c4,a3,26,21,45,aa,45,af,9a,28,e9,2c,d4
+    "b3DAccel"=?hex:01,00,00,00
+    "bNoPageFlip"=hex:00,00,00,00
+    "bRGBVertex"=?hex:01,00,00,00
+    "bSysBackbuffer"=hex:00,00,00,00
+    "displayDeviceGUID"=hex:00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00
+    "displayMode"=?hex:$(DISPMODE),00,00,00
+    "gameFlags"=?hex:90,00,00,00
+    "gameName"=?hex:00,00,00,00,00,00,00,00,00,00,00,00,00,00,00,00
+    "InstallData"=hex:86,dc,ce,48
+    "viewSize"=?hex:09,00,00,00
+]]]
+
+//
+// initialization script
+//
+script[init]:
+    code = [[[$(CRLF)
+        // import the registry
+        winregistry_import_raw("$$(REGISTRY)");
+
+        // set the volume label on the CD
+        drive_set_label("D", "SITH");
+    ]]]
+end
+
+//
+// English version
+//
+game[pc-en]:
+    name = English
+    anchorfile = JKM.GOO
+    anchordepth = 1
+    file[]: crc = 38128a55; size =  1759744; name = JKM.EXE
+    file[]: crc = 3a89064d; size =     6996; name = OLHOOK.DLL
+    file[]: crc = 118bbfbc; size =     1615; name = CONTROLS\CH F-16 COMBAT STICK.CTM
+    file[]: crc = a4429120; size =     1465; name = CONTROLS\CH FLIGHTSTICK PRO OPTIMIZED W_KEYBOARD.CTM
+    file[]: crc = cd5e29eb; size =     1453; name = CONTROLS\CH FLIGHTSTICK PRO.CTM
+    file[]: crc = cc7eefb8; size =     1532; name = CONTROLS\CHIP'S PRECISION PRO CONFIGURATION.CTM
+    file[]: crc = c98bf824; size =     1496; name = CONTROLS\GRAVIS GAMEPAD PRO.CTM
+    file[]: crc = cd5b5887; size =     1537; name = CONTROLS\LOGITECH CYBERMAN 2.CTM
+    file[]: crc = 909b3cfe; size =     1524; name = CONTROLS\LOGITECH THUNDERPAD DIGITAL.CTM
+    file[]: crc = 832669e1; size =     1524; name = CONTROLS\LOGITECH WINGMAN EXTREME DIGITAL.CTM
+    file[]: crc = e4fcc69d; size =     1485; name = CONTROLS\LOGITECH WINGMAN WARRIOR.CTM
+    file[]: crc = a0a867d2; size =     1517; name = CONTROLS\MS SIDEWINDER 3D PRO.CTM
+    file[]: crc = fec39496; size =     1524; name = CONTROLS\MS SIDEWINDER GAMEPAD.CTM
+    file[]: crc = e93b044e; size =     1658; name = CONTROLS\MS SIDEWINDER PRECISION PRO OR FF.CTM
+    file[]: crc = 620e7eda; size =     1520; name = CONTROLS\SPACETEC SPACEORB 360.CTM
+    file[]: crc = d90c3641; size =     1465; name = CONTROLS\THRUSTMASTER FCS OPTIMIZED W_KEYBOARD.CTM
+    file[]: crc = f3c2a951; size =     1462; name = CONTROLS\THRUSTMASTER FCS.CTM
+    file[]: crc = 04f081ef; size = 36273376; name = EPISODE\JKM.GOO
+    file[]: crc = 7447a0fc; size =  6681212; name = EPISODE\JKM_KFY.GOO
+    file[]: crc = f16ad739; size = 14810929; name = EPISODE\JKM_MP.GOO
+    file[]: crc = 08cc0c18; size =  2482800; name = EPISODE\JKM_SABER.GOO
+    file[]: crc = 9c57b5e7; size = 86091024; name = RESOURCE\JKMRES.GOO
+    file[]: crc = ad678c68; size = 47200181; name = RESOURCE\JKMSNDLO.GOO
+    file[]: crc = c83c0ba4; size =        4; name = RESOURCE\JK_.CD
+    file[]: crc = 738df1d7; size =  1443714; name = RESOURCE\VIDEO\CUTSCENES.ZIP
+    file[]: crc = 2c0cb686; size = 10516004; name = RESOURCE\VIDEO\FINALE.SAN
+    file[]: crc = 8c14036b; size = 20470412; name = RESOURCE\VIDEO\JKMINTRO.SAN
+    file[]: crc = c4732893; size =  3017962; name = RESOURCE\VIDEO\S1L1ECS.SAN
+    file[]: crc = d513ea3c; size = 21343994; name = RESOURCE\VIDEO\S1L1OCS.SAN
+    file[]: crc = 3079d1b7; size =  5264522; name = RESOURCE\VIDEO\S1L2ECS.SAN
+    file[]: crc = 1baa67fe; size =  3765086; name = RESOURCE\VIDEO\S1L2OCS.SAN
+    file[]: crc = 2fbc8540; size =  3531672; name = RESOURCE\VIDEO\S1L3ECS.SAN
+    file[]: crc = 3d164cec; size =  4613822; name = RESOURCE\VIDEO\S1L3OCS.SAN
+    file[]: crc = c1d5044a; size = 11224472; name = RESOURCE\VIDEO\S1L4ECS.SAN
+    file[]: crc = b1affa9f; size = 18211934; name = RESOURCE\VIDEO\S2L1ECS.SAN
+    file[]: crc = 424df55a; size = 13989038; name = RESOURCE\VIDEO\S2L1OCS.SAN
+    file[]: crc = c4d8798c; size =  2015918; name = RESOURCE\VIDEO\S2L2AECS.SAN
+    file[]: crc = d3eb5f0d; size =  6539364; name = RESOURCE\VIDEO\S2L2ECS.SAN
+    file[]: crc = 3fb6cd3d; size =  2921726; name = RESOURCE\VIDEO\S2L2OCS.SAN
+    file[]: crc = 36933f0b; size =  7935820; name = RESOURCE\VIDEO\S2L4ECS.SAN
+    file[]: crc = 5d6b0fdf; size =  4463222; name = RESOURCE\VIDEO\S4L1ECS.SAN
+    file[]: crc = c90d01fd; size =  8880026; name = RESOURCE\VIDEO\S4L1OCS.SAN
+    file[]: crc = 82af15af; size =  3428618; name = RESOURCE\VIDEO\S4L2ECS.SAN
+    file[]: crc = 46799117; size =  4486190; name = RESOURCE\VIDEO\S4L2OCS.SAN
+    file[]: crc = 49d3f372; size =  2959730; name = RESOURCE\VIDEO\S4L3ECS.SAN
+    file[]: crc = 4cd2df2f; size =  2726502; name = RESOURCE\VIDEO\S4L3OCS.SAN
+    file[]: crc = fe3aac7a; size = 10009760; name = RESOURCE\VIDEO\S5L2OCS.SAN
+    file[]: crc = b96dfc95; size = 12433220; name = RESOURCE\VIDEO\S5L3ECS.SAN
+    file[]: crc = 08d2e752; size =   585086; name = RESOURCE\VIDEO\UNSUPPORTED.ZIP
+    file[]: name = CDDA.SOU; cdda = 127/212/120/121/125/146/121/149/120/125/179/131/137; optional = true
+end
+
+//
+// French version
+//
+game[pc-fr]:
+    name = French
+    imports = pc-en
+    file[]: crc = 53918aa3; size = 36276301; name = EPISODE\JKM.GOO
+    file[]: crc = 1a062882; size =  6680830; name = EPISODE\JKM_KFY.GOO
+    file[]: crc = 29da5bf3; size = 14810562; name = EPISODE\JKM_MP.GOO
+    file[]: crc = 60d8bf12; size =  2482435; name = EPISODE\JKM_SABER.GOO
+    file[]: crc = 89061009; size = 84682558; name = RESOURCE\JKMRES.GOO
+    file[]: crc = c042c441; size = 45871217; name = RESOURCE\JKMSNDLO.GOO
+    file[]: crc = ce86b04e; size = 10515118; name = RESOURCE\VIDEO\FINALE.SAN
+    file[]: crc = 31cdec68; size = 17591398; name = RESOURCE\VIDEO\JKMINTRO.SAN
+    file[]: crc = fa5a9216; size =  3017838; name = RESOURCE\VIDEO\S1L1ECS.SAN
+    file[]: crc = 80c5e7ae; size = 21344102; name = RESOURCE\VIDEO\S1L1OCS.SAN
+    file[]: crc = 39544af3; size =  5263990; name = RESOURCE\VIDEO\S1L2ECS.SAN
+    file[]: crc = 086f9b2c; size =  3531800; name = RESOURCE\VIDEO\S1L3ECS.SAN
+    file[]: crc = ab1bb1c9; size =  4613780; name = RESOURCE\VIDEO\S1L3OCS.SAN
+    file[]: crc = 461c3a5c; size = 11224716; name = RESOURCE\VIDEO\S1L4ECS.SAN
+    file[]: crc = cc8b6144; size = 18211502; name = RESOURCE\VIDEO\S2L1ECS.SAN
+    file[]: crc = a6399602; size = 13988566; name = RESOURCE\VIDEO\S2L1OCS.SAN
+    file[]: crc = 26c72dcd; size =  2015836; name = RESOURCE\VIDEO\S2L2AECS.SAN
+    file[]: crc = 43b42e20; size =  6539248; name = RESOURCE\VIDEO\S2L2ECS.SAN
+    file[]: crc = c44b18cc; size =  2921602; name = RESOURCE\VIDEO\S2L2OCS.SAN
+    file[]: crc = 50c9990b; size =  7936964; name = RESOURCE\VIDEO\S2L4ECS.SAN
+    file[]: crc = 3e84dc6a; size =  4463350; name = RESOURCE\VIDEO\S4L1ECS.SAN
+    file[]: crc = 2f774f5c; size =  8880624; name = RESOURCE\VIDEO\S4L1OCS.SAN
+    file[]: crc = 29c530bf; size =  3428098; name = RESOURCE\VIDEO\S4L2ECS.SAN
+    file[]: crc = 130e7e43; size =  4485896; name = RESOURCE\VIDEO\S4L2OCS.SAN
+    file[]: crc = 3e6f3e75; size =  2959502; name = RESOURCE\VIDEO\S4L3ECS.SAN
+    file[]: crc = 47187ae1; size =  2726302; name = RESOURCE\VIDEO\S4L3OCS.SAN
+    file[]: crc = d618aa32; size = 10009510; name = RESOURCE\VIDEO\S5L2OCS.SAN
+    file[]: crc = ca3ff482; size = 12434580; name = RESOURCE\VIDEO\S5L3ECS.SAN
+end
+
+//
+// Italian version
+//
+game[pc-it]:
+    name = Italian
+    imports = pc-en
+    file[]: crc = da0c6648; size = 36273193; name = EPISODE\JKM.GOO
+    file[]: crc = 63c6af69; size =  6680894; name = EPISODE\JKM_KFY.GOO
+    file[]: crc = dd314e81; size = 14810613; name = EPISODE\JKM_MP.GOO
+    file[]: crc = aa27d024; size =  2482486; name = EPISODE\JKM_SABER.GOO
+    file[]: crc = eaefc7ea; size = 47214329; name = RESOURCE\JKMSNDLO.GOO
+    file[]: crc = b2f95b4d; size = 84810706; name = RESOURCE\JKMRES.GOO
+    file[]: crc = a0c848a6; size = 10516186; name = RESOURCE\VIDEO\FINALE.SAN
+    file[]: crc = a488033b; size = 18116330; name = RESOURCE\VIDEO\JKMINTRO.SAN
+    file[]: crc = ebd098dd; size  = 3018090; name = RESOURCE\VIDEO\S1L1ECS.SAN
+    file[]: crc = 89cd0ff7; size = 21344372; name = RESOURCE\VIDEO\S1L1OCS.SAN
+    file[]: crc = 1869320f; size  = 5264494; name = RESOURCE\VIDEO\S1L2ECS.SAN
+    file[]: crc = 856afb3e; size  = 3531772; name = RESOURCE\VIDEO\S1L3ECS.SAN
+    file[]: crc = a1a10729; size  = 4613806; name = RESOURCE\VIDEO\S1L3OCS.SAN
+    file[]: crc = defc4fa9; size = 11226818; name = RESOURCE\VIDEO\S1L4ECS.SAN
+    file[]: crc = bd40f9f3; size = 18211890; name = RESOURCE\VIDEO\S2L1ECS.SAN
+    file[]: crc = 6ed20c0d; size = 13990302; name = RESOURCE\VIDEO\S2L1OCS.SAN
+    file[]: crc = 8372460b; size =  2016018; name = RESOURCE\VIDEO\S2L2AECS.SAN
+    file[]: crc = 10dd181d; size =  6540606; name = RESOURCE\VIDEO\S2L2ECS.SAN
+    file[]: crc = 9e217ddb; size =  2922164; name = RESOURCE\VIDEO\S2L2OCS.SAN
+    file[]: crc = 5c967860; size =  7936850; name = RESOURCE\VIDEO\S2L4ECS.SAN
+    file[]: crc = 9f8e7655; size =  4463724; name = RESOURCE\VIDEO\S4L1ECS.SAN
+    file[]: crc = cdc4743e; size =  8880630; name = RESOURCE\VIDEO\S4L1OCS.SAN
+    file[]: crc = daa18c5b; size =  3428776; name = RESOURCE\VIDEO\S4L2ECS.SAN
+    file[]: crc = 51865743; size =  4486778; name = RESOURCE\VIDEO\S4L2OCS.SAN
+    file[]: crc = 613819e7; size =  2960158; name = RESOURCE\VIDEO\S4L3ECS.SAN
+    file[]: crc = b0c42f42; size =  2726798; name = RESOURCE\VIDEO\S4L3OCS.SAN
+    file[]: crc = 79549cc5; size = 10011414; name = RESOURCE\VIDEO\S5L2OCS.SAN
+    file[]: crc = 9e50fc07; size = 12435924; name = RESOURCE\VIDEO\S5L3ECS.SAN
+end
+
+//
+// Spanish version
+//
+game[pc-es]:
+    name = Spanish
+    imports = pc-en
+    file[]: crc = 68508725; size = 36274775; name = EPISODE\JKM.GOO
+    file[]: crc = 19efa742; size =  6680917; name = EPISODE\JKM_KFY.GOO
+    file[]: crc = f86e78a8; size = 14810638; name = EPISODE\JKM_MP.GOO
+    file[]: crc = 9b64f060; size =  2482515; name = EPISODE\JKM_SABER.GOO
+    file[]: crc = 1d46b4e8; size = 84738520; name = RESOURCE\JKMRES.GOO
+    file[]: crc = 188bed3e; size = 46432249; name = RESOURCE\JKMSNDLO.GOO
+    file[]: crc = b8d6cfd6; size = 10514804; name = RESOURCE\VIDEO\FINALE.SAN
+    file[]: crc = 659d4deb; size = 17204256; name = RESOURCE\VIDEO\JKMINTRO.SAN
+    file[]: crc = dbdca2fe; size =  3018008; name = RESOURCE\VIDEO\S1L1ECS.SAN
+    file[]: crc = 2726cdb4; size = 21343908; name = RESOURCE\VIDEO\S1L1OCS.SAN
+    file[]: crc = 6736d1b2; size =  5263874; name = RESOURCE\VIDEO\S1L2ECS.SAN
+    file[]: crc = 30fc6b13; size =  3531678; name = RESOURCE\VIDEO\S1L3ECS.SAN
+    file[]: crc = d2ab11e1; size =  4613686; name = RESOURCE\VIDEO\S1L3OCS.SAN
+    file[]: crc = 2a5f724c; size = 11224250; name = RESOURCE\VIDEO\S1L4ECS.SAN
+    file[]: crc = 7e58024c; size = 18211960; name = RESOURCE\VIDEO\S2L1ECS.SAN
+    file[]: crc = 5be8c6dc; size = 13989088; name = RESOURCE\VIDEO\S2L1OCS.SAN
+    file[]: crc = a7f0c238; size =  2015874; name = RESOURCE\VIDEO\S2L2AECS.SAN
+    file[]: crc = 1481b6ad; size =  6539340; name = RESOURCE\VIDEO\S2L2ECS.SAN
+    file[]: crc = 8065c2d3; size =  2921350; name = RESOURCE\VIDEO\S2L2OCS.SAN
+    file[]: crc = 8ddf3304; size =  7936146; name = RESOURCE\VIDEO\S2L4ECS.SAN
+    file[]: crc = 4b4eae5e; size =  4463354; name = RESOURCE\VIDEO\S4L1ECS.SAN
+    file[]: crc = 9179b5c7; size =  8880010; name = RESOURCE\VIDEO\S4L1OCS.SAN
+    file[]: crc = 18f7105d; size =  3428058; name = RESOURCE\VIDEO\S4L2ECS.SAN
+    file[]: crc = bcc427c0; size =  4485756; name = RESOURCE\VIDEO\S4L2OCS.SAN
+    file[]: crc = 54843008; size =  2959522; name = RESOURCE\VIDEO\S4L3ECS.SAN
+    file[]: crc = 5020f7bf; size =  2726308; name = RESOURCE\VIDEO\S4L3OCS.SAN
+    file[]: crc = 4fe5e2d7; size = 10009170; name = RESOURCE\VIDEO\S5L2OCS.SAN
+    file[]: crc = 1943de88; size = 12434684; name = RESOURCE\VIDEO\S5L3ECS.SAN
+end
+
+//
+// Portuguese version
+//
+game[pc-pt]:
+    name = Portuguese (Brazil)
+    imports = pc-en
+    file[]: crc = 297c50e1; size =  36274423; name = EPISODE\JKM.GOO
+    file[]: crc = 30949c07; size =   6680888; name = EPISODE\JKM_KFY.GOO
+    file[]: crc = 63573141; size =  14810610; name = EPISODE\JKM_MP.GOO
+    file[]: crc = fc22f1ca; size =   2482488; name = EPISODE\JKM_SABER.GOO
+    file[]: crc = afe30aaa; size =  84743943; name = RESOURCE\JKMRES.GOO
+    file[]: crc = 2bd7b177; size =  46858596; name = RESOURCE\JKMSNDLO.GOO
+    file[]: crc = 4eab6693; size =  10514816; name = RESOURCE\VIDEO\FINALE.SAN
+    file[]: crc = 4b9b871a; size =  17974312; name = RESOURCE\VIDEO\JKMINTRO.SAN
+    file[]: crc = a27e03d5; size =   3017450; name = RESOURCE\VIDEO\S1L1ECS.SAN
+    file[]: crc = 4b0f1b4a; size =  21344256; name = RESOURCE\VIDEO\S1L1OCS.SAN
+    file[]: crc = 176c8788; size =   5264352; name = RESOURCE\VIDEO\S1L2ECS.SAN
+    file[]: crc = ed6efad8; size =   3531614; name = RESOURCE\VIDEO\S1L3ECS.SAN
+    file[]: crc = 224d56ce; size =   4613706; name = RESOURCE\VIDEO\S1L3OCS.SAN
+    file[]: crc = c63027ec; size =  11225502; name = RESOURCE\VIDEO\S1L4ECS.SAN
+    file[]: crc = e1cbfd63; size =  18211730; name = RESOURCE\VIDEO\S2L1ECS.SAN
+    file[]: crc = 79aa4943; size =  13989086; name = RESOURCE\VIDEO\S2L1OCS.SAN
+    file[]: crc = 83695abb; size =   2015652; name = RESOURCE\VIDEO\S2L2AECS.SAN
+    file[]: crc = b6d691ec; size =   6539158; name = RESOURCE\VIDEO\S2L2ECS.SAN
+    file[]: crc = d0791466; size =   2921250; name = RESOURCE\VIDEO\S2L2OCS.SAN
+    file[]: crc = 55082741; size =   7935946; name = RESOURCE\VIDEO\S2L4ECS.SAN
+    file[]: crc = f7599540; size =   4463306; name = RESOURCE\VIDEO\S4L1ECS.SAN
+    file[]: crc = 738226ba; size =   8879648; name = RESOURCE\VIDEO\S4L1OCS.SAN
+    file[]: crc = 939800be; size =   3428406; name = RESOURCE\VIDEO\S4L2ECS.SAN
+    file[]: crc = 353dfc39; size =   4485828; name = RESOURCE\VIDEO\S4L2OCS.SAN
+    file[]: crc = b426b713; size =   2959478; name = RESOURCE\VIDEO\S4L3ECS.SAN
+    file[]: crc = 0e6ed4bf; size =   2726486; name = RESOURCE\VIDEO\S4L3OCS.SAN
+    file[]: crc = feabadc3; size =  10009500; name = RESOURCE\VIDEO\S5L2OCS.SAN
+    file[]: crc = 5e99aa23; size =  12432968; name = RESOURCE\VIDEO\S5L3ECS.SAN
+end
+
+//
+// English version from GOG
+//
+game[pc-gog-en]:
+    name = English (GOG/Steam)
+    imports = pc-en
+    DISPMODE = 10 // for some reason the GOG versions enumerate modes differently
+    file[]: crc = 66cd77b0; size =  1760256; name = JKM.EXE
+    file[]: crc = 48c5abe8; size =   884320; name = JKMStart.exe; optional = true
+    file[]:                                  name = libogg-0.dll
+    file[]:                                  name = libvorbis-0.dll
+    file[]:                                  name = libvorbisfile-3.dll
+    file[]: crc = 6e9837f8; size =     1779; name = Controls\XBOX 360 Controller for Windows.ctm
+    file[]: crc = 982e847f; size =  5156890; name = MUSIC\Track02.ogg; replace = CDDA.SOU
+    file[]: crc = f48d73cf; size =  8573109; name = MUSIC\Track03.ogg
+    file[]: crc = 833558aa; size =  4851320; name = MUSIC\Track04.ogg
+    file[]: crc = 62a8a016; size =  4876228; name = MUSIC\Track05.ogg
+    file[]: crc = f9065fa0; size =  5052702; name = MUSIC\Track06.ogg
+    file[]: crc = 96c8ffd6; size =  5906060; name = MUSIC\Track07.ogg
+    file[]: crc = 1efda285; size =  4880530; name = MUSIC\Track08.ogg
+    file[]: crc = f3c5c2f2; size =  6013033; name = MUSIC\Track09.ogg
+    file[]: crc = ecf771a0; size =  4858969; name = MUSIC\Track10.ogg
+    file[]: crc = 82c1e32d; size =  5066934; name = MUSIC\Track11.ogg
+    file[]: crc = b4bddf63; size =  7247663; name = MUSIC\Track12.ogg
+    file[]: crc = 2003ca02; size =  5313353; name = MUSIC\Track13.ogg
+    file[]: crc = 81e47998; size =  5615753; name = MUSIC\Track14.ogg
+    file[]: crc = c83c0ba4; size =        4; name = JK_.CD; optional = true
+end
+
+//
+// Steam version seems to have crunched the files more
+//
+fragment[steam-music]:
+    file[]: crc = a3a85aab; size =   2773967; name = MUSIC\Track02.ogg
+    file[]: crc = d376aa7a; size =   4701318; name = MUSIC\Track03.ogg
+    file[]: crc = a318de31; size =   2543152; name = MUSIC\Track04.ogg
+    file[]: crc = 8bf9d614; size =   2722116; name = MUSIC\Track05.ogg
+    file[]: crc = 9d938f7f; size =   2682298; name = MUSIC\Track06.ogg
+    file[]: crc = 123d8ac0; size =   3176494; name = MUSIC\Track07.ogg
+    file[]: crc = df456e3a; size =   2636634; name = MUSIC\Track08.ogg
+    file[]: crc = 95d89216; size =   3231043; name = MUSIC\Track09.ogg
+    file[]: crc = 42174e94; size =   2587309; name = MUSIC\Track10.ogg
+    file[]: crc = 4684a46a; size =   2936841; name = MUSIC\Track11.ogg
+    file[]: crc = 039e144e; size =   4102435; name = MUSIC\Track12.ogg
+    file[]: crc = fe02c98f; size =   2856871; name = MUSIC\Track13.ogg
+    file[]: crc = 1d937bd5; size =   2824188; name = MUSIC\Track14.ogg
+end
+
+//
+// English version from Steam
+//
+game[pc-steam-en]:
+    name = English (Steam)
+    imports = pc-gog-en, steam-music
+end
+
+//
+// Spanish GOG version
+//
+game[pc-gog-es]:
+    name = Spanish (GOG)
+    imports = pc-gog-en
+    file[]: crc = 68508725; size = 36274775; name = Episode\JKM.GOO
+    file[]: crc = 19efa742; size =  6680917; name = Episode\JKM_KFY.GOO
+    file[]: crc = f86e78a8; size = 14810638; name = Episode\JKM_MP.GOO
+    file[]: crc = 9b64f060; size =  2482515; name = Episode\JKM_SABER.GOO
+    file[]: crc = 1d46b4e8; size = 84738520; name = Resource\JKMRES.GOO
+    file[]: crc = 188bed3e; size = 46432249; name = Resource\JKMsndLO.goo
+    file[]: crc = b8d6cfd6; size = 10514804; name = Resource\VIDEO\FINALE.SAN
+    file[]: crc = 659d4deb; size = 17204256; name = Resource\VIDEO\JKMINTRO.SAN
+    file[]: crc = dbdca2fe; size =  3018008; name = Resource\VIDEO\S1L1ECS.SAN
+    file[]: crc = 2726cdb4; size = 21343908; name = Resource\VIDEO\S1L1OCS.SAN
+    file[]: crc = 6736d1b2; size =  5263874; name = Resource\VIDEO\S1L2ECS.SAN
+    file[]: crc = 30fc6b13; size =  3531678; name = Resource\VIDEO\S1L3ECS.SAN
+    file[]: crc = d2ab11e1; size =  4613686; name = Resource\VIDEO\S1L3OCS.SAN
+    file[]: crc = 2a5f724c; size = 11224250; name = Resource\VIDEO\S1L4ECS.SAN
+    file[]: crc = 7e58024c; size = 18211960; name = Resource\VIDEO\S2L1ECS.SAN
+    file[]: crc = 5be8c6dc; size = 13989088; name = Resource\VIDEO\S2L1OCS.SAN
+    file[]: crc = a7f0c238; size =  2015874; name = Resource\VIDEO\S2L2AECS.SAN
+    file[]: crc = 1481b6ad; size =  6539340; name = Resource\VIDEO\S2L2ECS.SAN
+    file[]: crc = 8065c2d3; size =  2921350; name = Resource\VIDEO\S2L2OCS.SAN
+    file[]: crc = 8ddf3304; size =  7936146; name = Resource\VIDEO\S2L4ECS.SAN
+    file[]: crc = 4b4eae5e; size =  4463354; name = Resource\VIDEO\S4L1ECS.SAN
+    file[]: crc = 9179b5c7; size =  8880010; name = Resource\VIDEO\S4L1OCS.SAN
+    file[]: crc = 18f7105d; size =  3428058; name = Resource\VIDEO\S4L2ECS.SAN
+    file[]: crc = bcc427c0; size =  4485756; name = Resource\VIDEO\S4L2OCS.SAN
+    file[]: crc = 54843008; size =  2959522; name = Resource\VIDEO\S4L3ECS.SAN
+    file[]: crc = 5020f7bf; size =  2726308; name = Resource\VIDEO\S4L3OCS.SAN
+    file[]: crc = 4fe5e2d7; size = 10009170; name = Resource\VIDEO\S5L2OCS.SAN
+    file[]: crc = 1943de88; size = 12434684; name = Resource\VIDEO\S5L3ECS.SAN
+end
+
+//
+// Spanish Steam version
+//
+game[pc-steam-es]:
+    name = Spanish (Steam)
+    imports = pc-gog-es, steam-music
+end
+
+//
+// French GOG version
+//
+game[pc-gog-fr]:
+    name = French (GOG)
+    imports = pc-gog-en
+    file[]: crc = 53918aa3; size = 36276301; name = Episode\JKM.GOO
+    file[]: crc = 1a062882; size =  6680830; name = Episode\JKM_KFY.GOO
+    file[]: crc = 29da5bf3; size = 14810562; name = Episode\JKM_MP.GOO
+    file[]: crc = 60d8bf12; size =  2482435; name = Episode\JKM_SABER.GOO
+    file[]: crc = 89061009; size = 84682558; name = Resource\JKMRES.GOO
+    file[]: crc = c042c441; size = 45871217; name = Resource\JKMsndLO.goo
+    file[]: crc = ce86b04e; size = 10515118; name = Resource\VIDEO\FINALE.SAN
+    file[]: crc = 31cdec68; size = 17591398; name = Resource\VIDEO\JKMINTRO.SAN
+    file[]: crc = fa5a9216; size =  3017838; name = Resource\VIDEO\S1L1ECS.SAN
+    file[]: crc = 80c5e7ae; size = 21344102; name = Resource\VIDEO\S1L1OCS.SAN
+    file[]: crc = 39544af3; size =  5263990; name = Resource\VIDEO\S1L2ECS.SAN
+    file[]: crc = 086f9b2c; size =  3531800; name = Resource\VIDEO\S1L3ECS.SAN
+    file[]: crc = ab1bb1c9; size =  4613780; name = Resource\VIDEO\S1L3OCS.SAN
+    file[]: crc = 461c3a5c; size = 11224716; name = Resource\VIDEO\S1L4ECS.SAN
+    file[]: crc = cc8b6144; size = 18211502; name = Resource\VIDEO\S2L1ECS.SAN
+    file[]: crc = a6399602; size = 13988566; name = Resource\VIDEO\S2L1OCS.SAN
+    file[]: crc = 26c72dcd; size =  2015836; name = Resource\VIDEO\S2L2AECS.SAN
+    file[]: crc = 43b42e20; size =  6539248; name = Resource\VIDEO\S2L2ECS.SAN
+    file[]: crc = c44b18cc; size =  2921602; name = Resource\VIDEO\S2L2OCS.SAN
+    file[]: crc = 50c9990b; size =  7936964; name = Resource\VIDEO\S2L4ECS.SAN
+    file[]: crc = 3e84dc6a; size =  4463350; name = Resource\VIDEO\S4L1ECS.SAN
+    file[]: crc = 2f774f5c; size =  8880624; name = Resource\VIDEO\S4L1OCS.SAN
+    file[]: crc = 29c530bf; size =  3428098; name = Resource\VIDEO\S4L2ECS.SAN
+    file[]: crc = 130e7e43; size =  4485896; name = Resource\VIDEO\S4L2OCS.SAN
+    file[]: crc = 3e6f3e75; size =  2959502; name = Resource\VIDEO\S4L3ECS.SAN
+    file[]: crc = 47187ae1; size =  2726302; name = Resource\VIDEO\S4L3OCS.SAN
+    file[]: crc = d618aa32; size = 10009510; name = Resource\VIDEO\S5L2OCS.SAN
+    file[]: crc = ca3ff482; size = 12434580; name = Resource\VIDEO\S5L3ECS.SAN
+end
+
+//
+// French Steam version
+//
+game[pc-steam-fr]:
+    name = French (Steam)
+    imports = pc-gog-fr, steam-music
+end
+
+//
+// Italian GOG version
+//
+game[pc-gog-it]:
+    name = Italian (GOG)
+    imports = pc-gog-en
+    file[]: crc = da0c6648; size = 36273193; name = Episode\JKM.GOO
+    file[]: crc = 63c6af69; size =  6680894; name = Episode\JKM_KFY.GOO
+    file[]: crc = dd314e81; size = 14810613; name = Episode\JKM_MP.GOO
+    file[]: crc = aa27d024; size =  2482486; name = Episode\JKM_SABER.GOO
+    file[]: crc = b2f95b4d; size = 84810706; name = Resource\JKMRES.GOO
+    file[]: crc = eaefc7ea; size = 47214329; name = Resource\JKMsndLO.goo
+    file[]: crc = a0c848a6; size = 10516186; name = Resource\VIDEO\FINALE.SAN
+    file[]: crc = a488033b; size = 18116330; name = Resource\VIDEO\JKMINTRO.SAN
+    file[]: crc = ebd098dd; size =  3018090; name = Resource\VIDEO\S1L1ECS.SAN
+    file[]: crc = 89cd0ff7; size = 21344372; name = Resource\VIDEO\S1L1OCS.SAN
+    file[]: crc = 1869320f; size =  5264494; name = Resource\VIDEO\S1L2ECS.SAN
+    file[]: crc = 856afb3e; size =  3531772; name = Resource\VIDEO\S1L3ECS.SAN
+    file[]: crc = a1a10729; size =  4613806; name = Resource\VIDEO\S1L3OCS.SAN
+    file[]: crc = defc4fa9; size = 11226818; name = Resource\VIDEO\S1L4ECS.SAN
+    file[]: crc = bd40f9f3; size = 18211890; name = Resource\VIDEO\S2L1ECS.SAN
+    file[]: crc = 6ed20c0d; size = 13990302; name = Resource\VIDEO\S2L1OCS.SAN
+    file[]: crc = 8372460b; size =  2016018; name = Resource\VIDEO\S2L2AECS.SAN
+    file[]: crc = 10dd181d; size =  6540606; name = Resource\VIDEO\S2L2ECS.SAN
+    file[]: crc = 9e217ddb; size =  2922164; name = Resource\VIDEO\S2L2OCS.SAN
+    file[]: crc = 5c967860; size =  7936850; name = Resource\VIDEO\S2L4ECS.SAN
+    file[]: crc = 9f8e7655; size =  4463724; name = Resource\VIDEO\S4L1ECS.SAN
+    file[]: crc = cdc4743e; size =  8880630; name = Resource\VIDEO\S4L1OCS.SAN
+    file[]: crc = daa18c5b; size =  3428776; name = Resource\VIDEO\S4L2ECS.SAN
+    file[]: crc = 51865743; size =  4486778; name = Resource\VIDEO\S4L2OCS.SAN
+    file[]: crc = 613819e7; size =  2960158; name = Resource\VIDEO\S4L3ECS.SAN
+    file[]: crc = b0c42f42; size =  2726798; name = Resource\VIDEO\S4L3OCS.SAN
+    file[]: crc = 79549cc5; size = 10011414; name = Resource\VIDEO\S5L2OCS.SAN
+    file[]: crc = 9e50fc07; size = 12435924; name = Resource\VIDEO\S5L3ECS.SAN
+end
+
+//
+// Italian Steam version
+//
+game[pc-steam-it]:
+    name = Italian (Steam)
+    imports = pc-gog-it, steam-music
+end
+
+//
+// English Demo
+//
+// Sources:
+//   Redump: Star Wars - Jedi Knight - Mysteries of the Sith (USA) (Demo) (19980304) (Alt)
+//   Redump: Star Wars - Jedi Knight - Mysteries of the Sith (USA) (Demo) (19980304)
+//
+demo[pc-en-demo]:
+    name = English Demo
+    EXENAME = JKM_OEM
+    EXEDIR = Mysteries of the Sith Demo
+    anchorfile = JKM_OEM.EXE
+    anchordepth = 1
+    REGVER = OEM
+    file[]: crc = 3dd26b09; size =  1759232; name = JKM_OEM.EXE
+    file[]: crc = 3a89064d; size =     6996; name = OLHOOK.DLL
+    file[]: crc = 118bbfbc; size =     1615; name = CONTROLS\CH F-16 COMBAT STICK.CTM
+    file[]: crc = a4429120; size =     1465; name = CONTROLS\CH FLIGHTSTICK PRO OPTIMIZED W_KEYBOARD.CTM
+    file[]: crc = cd5e29eb; size =     1453; name = CONTROLS\CH FLIGHTSTICK PRO.CTM
+    file[]: crc = cc7eefb8; size =     1532; name = CONTROLS\CHIP'S PRECISION PRO CONFIGURATION.CTM
+    file[]: crc = c98bf824; size =     1496; name = CONTROLS\GRAVIS GAMEPAD PRO.CTM
+    file[]: crc = cd5b5887; size =     1537; name = CONTROLS\LOGITECH CYBERMAN 2.CTM
+    file[]: crc = 909b3cfe; size =     1524; name = CONTROLS\LOGITECH THUNDERPAD DIGITAL.CTM
+    file[]: crc = 832669e1; size =     1524; name = CONTROLS\LOGITECH WINGMAN EXTREME DIGITAL.CTM
+    file[]: crc = e4fcc69d; size =     1485; name = CONTROLS\LOGITECH WINGMAN WARRIOR.CTM
+    file[]: crc = a0a867d2; size =     1517; name = CONTROLS\MS SIDEWINDER 3D PRO.CTM
+    file[]: crc = fec39496; size =     1524; name = CONTROLS\MS SIDEWINDER GAMEPAD.CTM
+    file[]: crc = e93b044e; size =     1658; name = CONTROLS\MS SIDEWINDER PRECISION PRO OR FF.CTM
+    file[]: crc = 620e7eda; size =     1520; name = CONTROLS\SPACETEC SPACEORB 360.CTM
+    file[]: crc = d90c3641; size =     1465; name = CONTROLS\THRUSTMASTER FCS OPTIMIZED W_KEYBOARD.CTM
+    file[]: crc = f3c2a951; size =     1462; name = CONTROLS\THRUSTMASTER FCS.CTM
+    file[]: crc = 7fa1b365; size =  8004423; name = EPISODE\JKM_OEM.GOO
+    file[]: crc = 0e4ab768; size = 35072843; name = RESOURCE\JKMRES.GOO
+    file[]: crc = c0b02c40; size =        4; name = RESOURCE\JK_.CD
+    file[]: crc = f725358b; size =   140184; name = RESOURCE\VIDEO\GOAD.SAN
+    file[]: crc = 8c14036b; size = 20470412; name = RESOURCE\VIDEO\JKMINTRO.SAN
+    file[]: crc = c4732893; size =  3017962; name = RESOURCE\VIDEO\S1L1ECS.SAN
+    file[]: crc = d513ea3c; size = 21343994; name = RESOURCE\VIDEO\S1L1OCS.SAN
+    file[]: crc = 3079d1b7; size =  5264522; name = RESOURCE\VIDEO\S1L2ECS.SAN
+    file[]: crc = 1baa67fe; size =  3765086; name = RESOURCE\VIDEO\S1L2OCS.SAN
+    file[]: crc = 2fbc8540; size =  3531672; name = RESOURCE\VIDEO\S1L3ECS.SAN
+    file[]: crc = 3d164cec; size =  4613822; name = RESOURCE\VIDEO\S1L3OCS.SAN
+    file[]: name = CDDA.SOU; cdda = 127/212/120/121/125/146/121/149/120/125/179/131/137; optional = true
+end
+
+//
+// Special Edition
+//
+// Sources:
+//   Star Wars - Jedi Knight - Mysteries of the Sith (USA) (Demo) (19980806)
+//
+demo[pc-en-se]:
+    name = English Special Edition
+    imports = pc-en-demo
+    REGVER = SE
+    file[]: crc = cd928fc3; size =  1759232; name = JKM_OEM.EXE // change regkey from OEM to SE
+    file[]: crc = 83efde4b; size = 35072843; name = RESOURCE\JKMRES.GOO // change error message from OEM to SE
+    file[]: crc = 031c8c67; size =   165386; name = RESOURCE\VIDEO\GOAD.SAN
+end
+
+//
+// English Online Demo
+// InstallShield multi-file
+//
+// Sources:
+//   Redump: PC Games Sonderheft 1-99 (Germany) (Best of Star Wars)
+//   Archive.org: PC Gamer Issue 66 - Star Wars, https://archive.org/details/pc-gamer-issue-66-star-wars
+//   Archive.org: PC Games Best of Star Wars, https://archive.org/details/BestOfStarWars
+///  LucasArts FTP: Sithdemo.exe
+//
+demo[pc-en-demo-online]:
+    name = English Online Demo
+    EXEDIR = Mysteries of the Sith Demo
+    anchorfile = jkm.exe
+    REGVER = Demo
+    file[]: crc = d73c48eb; size =   1757184; name = jkm.exe
+    file[]: crc = 3a89064d; size =      6996; name = olhook.dll
+    file[]: crc = 87571a5e; size =    339968; name = Sith.exe; optional = true
+    file[]: crc = 203bf75f; size =     16896; name = Website.exe; optional = true
+    file[]: crc = 73fd805b; size =     16896; name = Zone.exe; optional = true
+    file[]: crc = 118bbfbc; size =      1615; name = CONTROLS\CH F-16 Combat Stick.ctm
+    file[]: crc = a4429120; size =      1465; name = CONTROLS\CH Flightstick Pro Optimized w_keyboard.ctm
+    file[]: crc = cd5e29eb; size =      1453; name = CONTROLS\CH Flightstick Pro.ctm
+    file[]: crc = e491f9c1; size =      1532; name = CONTROLS\Chip's SideWinder Precision Pro.ctm
+    file[]: crc = 09f0f237; size =      1494; name = CONTROLS\Gravis GamePad Pro.ctm
+    file[]: crc = cd5b5887; size =      1537; name = CONTROLS\Logitech Cyberman 2.ctm
+    file[]: crc = 909b3cfe; size =      1524; name = CONTROLS\Logitech ThunderPad Digital.ctm
+    file[]: crc = 832669e1; size =      1524; name = CONTROLS\Logitech Wingman Extreme Digital.ctm
+    file[]: crc = e4fcc69d; size =      1485; name = CONTROLS\Logitech Wingman Warrior.ctm
+    file[]: crc = a0a867d2; size =      1517; name = CONTROLS\MS SideWinder 3D Pro.ctm
+    file[]: crc = fec39496; size =      1524; name = CONTROLS\MS SideWinder GamePad.ctm
+    file[]: crc = e93b044e; size =      1658; name = CONTROLS\MS SideWinder Precision Pro or FF.ctm
+    file[]: crc = 620e7eda; size =      1520; name = CONTROLS\Spacetec Spaceorb 360.ctm
+    file[]: crc = d90c3641; size =      1465; name = CONTROLS\Thrustmaster FCS optimized w_keyboard.ctm
+    file[]: crc = f3c2a951; size =      1462; name = CONTROLS\Thrustmaster FCS.ctm
+    file[]: crc = c8c4ab9b; size =   2680098; name = EPISODE\jkmdemo.goo
+    file[]: crc = bf76c772; size =  23549635; name = RESOURCE\jkmdres.goo
+end
+
+end

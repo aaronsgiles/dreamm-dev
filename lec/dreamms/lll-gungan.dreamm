@@ -1,0 +1,235 @@
+//
+// Star Wars: Episode I The Gungan Frontier
+//
+desc[lll-gungan]:
+
+name = Star Wars: Episode I The Gungan Frontier
+icon = lll-gungan.png
+machine = pc
+osenv = windows
+rootpath = C:\Program Files\Lucas Learning\Star Wars The Gungan Frontier
+launch = "$(rootpath)\Gungan Frontier.exe"
+filter = lucaslearning, kids, starwars, strategy
+
+//
+// filesystem
+//
+mount[]: vpath = $(rootpath);                                  srcpath = $(ifsupgradepath); writable = true; condition = is_upgrader()
+mount[]: vpath = C:\;                                          srcpath = $(ifsdeltapath); writable = true
+mount[]: vpath = $(rootpath);                                  srcpath = $(ifsinstallpath)
+mount[]: vpath = D:\Lucas Learning Folder\The Gungan Frontier; srcpath = $(ifsinstallpath)
+
+//
+// registry
+//
+REGISTRY = [[[$(CRLF)
+    REGEDIT4
+    [HKEY_LOCAL_MACHINE\Software\Lucas Learning\Star Wars The Gungan Frontier\1.0]
+    "InstallPath"="$$(rootpath)"
+    "SourcePath"="D:\\Lucas Learning Folder\\The Gungan Frontier\\"
+]]]
+
+//
+// initialization script
+//
+script[init]:
+    code = [[[$(CRLF)
+        // import registry
+        winregistry_import_raw("$$(REGISTRY)");
+
+        // set CD volume label
+        drive_set_label("D", "GUNGAN_FRNTR");
+    ]]]
+end
+
+//
+// autoinstall script
+//
+script[autoinstall]:
+    condition = is_upgrader()
+    code = [[[$(CRLF)
+        if (!prop("noautoinstall"))
+        {
+            input_lockout(true);
+            $(AUTOINSTALL_SCRIPT)
+            input_lockout(false);
+        }
+    ]]]
+end
+
+//
+// English
+//
+game[pc-1.0-en]:
+    name = English
+    anchorfile = Gungan Frontier.exe
+    file[]: crc = 0a25474f; size =    207188; name = Bbrd1.BMP
+    file[]: crc = 3b3ace34; size =    207188; name = Bbrd2.BMP
+    file[]: crc = bd1db69d; size =    207188; name = Bbrd3.BMP
+    file[]: crc = 6712a7a7; size =    207188; name = Bbrd4.BMP
+    file[]: crc = 83dab7b7; size =    207188; name = Bbrd5.BMP
+    file[]: crc = 5113a144; size =    207188; name = Bbrd6.BMP
+    file[]: crc = 8cc7918b; size =       125; name = DATA.TAG
+    file[]: crc = c86fe1e4; size =      6309; name = data1.cab
+    file[]: crc = e137f162; size =   1081444; name = Gungan Frontier.exe
+    file[]: crc = ba7ee667; size =      4557; name = lang.dat
+    file[]: crc = ac3fc1b0; size =       334; name = layout.bin
+    file[]: crc = f9edc7a9; size =       417; name = os.dat
+    file[]:                                   name = Readme.txt
+    file[]: crc = caaf0470; size =     32216; name = smallbox.bmp
+    file[]:                                   name = Troubleshooting Guide.doc
+    file[]:                                   name = Troubleshooting Guide.txt
+    file[]: crc = d41cc2d1; size =  36962008; name = Data\Critters.dat
+    file[]: crc = 1f048ca2; size =  23024401; name = Data\Lang CD.dat
+    file[]: crc = 6df8adfe; size =    798023; name = Data\Lang.dat
+    file[]: crc = f95c53b7; size = 106226238; name = Data\Main CD.dat
+    file[]: crc = 7872bb21; size =  31394845; name = Data\Main.dat
+    file[]: crc = 331eac2e; size =  18809245; name = Data\Movies\an_hallo.mov
+    file[]: crc = 5aa0572e; size =   5714742; name = Data\Movies\an_landatmoonwater.mov
+    file[]: crc = 9d43d451; size =  13699676; name = Data\Movies\an_obiwan.mov
+    file[]: crc = 5503d24b; size =  13704916; name = Data\Movies\an_queen.mov
+    file[]: crc = 5d00299d; size =    559561; name = Data\Movies\an_releasepod.mov
+    file[]: crc = d38ab3bc; size =   6340239; name = Data\Movies\an_takeofftomoon.mov
+    file[]: crc = 66f7fc1f; size =  15772590; name = Data\Movies\Episode 1 - Trailer 1.mov
+    file[]: crc = 02f08703; size =  26031487; name = Data\Movies\Episode 1 - Trailer 2.mov
+    file[]: crc = 739967d9; size =   2343814; name = Data\Movies\sog_logo.mov
+end
+
+//
+// German
+//
+game[pc-1.0-de]:
+    name = German
+    imports = pc-1.0-en
+    safedisc = 68f9f145
+    file[]: crc = d1baf3f4; size =    239491; name = GUNGAN FRONTIER.EXE
+    file[]: crc = 8d646abd; size =   1097728; name = GUNGAN FRONTIER.icd
+    file[]: crc = ba7ee667; size =      4557; name = lang.dat
+    file[]: crc = c09480f4; size =     54272; name = Polyglot.dll
+    file[]: crc = b67ca75e; size =     32212; name = smallbox.bmp
+    file[]: crc = f6c9c9c7; size =  17223306; name = Data\Lang CD.dat
+    file[]: crc = 30c2e38a; size =   2115997; name = Data\Lang.dat
+    file[]: crc = 246aac39; size =  30924500; name = Data\Main.dat
+    file[]: crc = 71ad4fbc; size =  16711827; name = Data\Movies\an_hallo.mov
+    file[]: crc = 6dfeee37; size =  10316903; name = Data\Movies\an_obiwan.mov
+    file[]: crc = 48e48f4e; size =  10306623; name = Data\Movies\an_queen.mov
+end
+
+//
+// Dutch
+//
+game[pc-1.0-nl]:
+    name = Dutch
+    imports = pc-1.0-en
+    safedisc = 8d07e111
+    file[]: crc = 253c3495; size =    280311; name = GUNGAN FRONTIER.EXE
+    file[]: crc = 103b8a1f; size =   1097773; name = GUNGAN FRONTIER.ICD
+    file[]: crc = ba7ee667; size =      4557; name = lang.dat
+    file[]: crc = c09480f4; size =     54272; name = Polyglot.dll
+    file[]: crc = 9c887a76; size =     32212; name = smallbox.bmp
+    file[]: crc = 0b67dd34; size =  15849590; name = Data\Lang CD.dat
+    file[]: crc = 05653a61; size =   2008224; name = Data\Lang.dat
+    file[]: crc = 246aac39; size =  30924500; name = Data\Main.dat
+    file[]: crc = b5877087; size =  16680219; name = Data\Movies\an_hallo.mov
+    file[]: crc = 07dffc47; size =  10374235; name = Data\Movies\an_obiwan.mov
+    file[]: crc = 662b4b22; size =  10363955; name = Data\Movies\an_queen.mov
+end
+
+//
+// French
+//
+game[pc-1.0-fr]:
+    name = French
+    imports = pc-1.0-en
+    safedisc = 7df929c5
+    file[]: crc = d3a0b2ca; size =    280383; name = GUNGAN FRONTIER.EXE
+    file[]: crc = 5bbe56bd; size =   1097773; name = GUNGAN FRONTIER.ICD
+    file[]: crc = ba7ee667; size =      4557; name = lang.dat
+    file[]: crc = c09480f4; size =     54272; name = Polyglot.dll
+    file[]: crc = cb9394e0; size =     32212; name = smallbox.bmp
+    file[]: crc = 46111576; size =  15791803; name = Data\Lang CD.dat
+    file[]: crc = 860f1287; size =   1952049; name = Data\Lang.dat
+    file[]: crc = 246aac39; size =  30924500; name = Data\Main.dat
+    file[]: crc = 502b2b39; size =  16702859; name = Data\Movies\an_hallo.mov
+    file[]: crc = eb8daeac; size =  10312199; name = Data\Movies\an_obiwan.mov
+    file[]: crc = dcfbe9e9; size =  10301919; name = Data\Movies\an_queen.mov
+end
+
+//
+// Italian
+//
+game[pc-1.0-it]:
+    name = Italian
+    imports = pc-1.0-en
+    safedisc = bf3320fe
+    file[]: crc = 483929d3; size =    280308; name = GUNGAN FRONTIER.EXE
+    file[]: crc = 6453ca85; size =   1097773; name = GUNGAN FRONTIER.ICD
+    file[]: crc = ac3fc1b0; size =       334; name = layout.bin
+    file[]: crc = c09480f4; size =     54272; name = Polyglot.dll
+    file[]: crc = bbac79b7; size =     32212; name = smallbox.bmp
+    file[]: crc = e8f953d1; size =  20004211; name = Data\Lang CD.dat
+    file[]: crc = 00450b44; size =   2097878; name = Data\Lang.dat
+    file[]: crc = 246aac39; size =  30924500; name = Data\Main.dat
+    file[]: crc = 9fa04249; size =  16680219; name = Data\Movies\an_hallo.mov
+    file[]: crc = 78fe3cf4; size =  10374235; name = Data\Movies\an_obiwan.mov
+    file[]: crc = fec0b8c9; size =  10363955; name = Data\Movies\an_queen.mov
+end
+
+//
+// English Demo
+//
+// Sources:
+//   Redump: Star Wars - Episode I - The Gungan Frontier (USA) (Demo)
+//   Archive.org: PC Games Best of Star Wars, https://archive.org/details/BestOfStarWars
+//
+demo[pc-en-demo]:
+    name = English Demo
+    anchorfile = Gungan Frontier.exe
+    file[]: crc = 7af6990b; size =   1101824; name = Gungan Frontier.exe
+    file[]:                                   name = Readme.txt
+    file[]: crc = 25080163; size =   4024685; name = Data\Critters.dat
+    file[]: crc = 91928ac5; size =   3688623; name = Data\Lang.dat
+    file[]: crc = aaee6d7c; size =  22494744; name = Data\Main.dat
+end
+
+//
+// Creature Pack addon
+//
+addon[creature]:
+    name = Creature Pack
+    anchorfile = Extras.da2
+    anchordepth = 1
+    upgradeids = [[[,
+        pc-1.0-en
+        pc-1.0-de
+        pc-1.0-fr
+        pc-1.0-it
+    ]]]
+    file[]: crc = b8fa46fe; size =   1348914; name = Data\Extras.da2
+end
+
+//
+// installer for above
+//
+//upgrader[pc-en-creature-install]:
+//    name = Creature Pack Installer
+//    anchorfile = creaturepack.exe
+//    launch = "$(rootpath)\creaturepack.exe"
+//    upgradeids = [[[,
+//        pc-1.0-en
+//        pc-1.0-de
+//        pc-1.0-fr
+//        pc-1.0-it
+//    ]]]
+//    AUTOINSTALL_SCRIPT = [[[$(CRLF)
+//        wait("wintitle", "Welcome"); sleep(250); wincontrol_click(1);
+//        wait("wintitle", "Software License Agreement"); sleep(250); wincontrol_click(6);
+//        wait("wintitle", "The Gungan Frontier Creature Pack");
+//        wait("wintitle", "The Gungan Frontier Creature Pack"); sleep(250); wincontrol_click(7);
+//        wait("wintitle", "The Gungan Frontier Creature Pack"); sleep(250); wincontrol_click(7);
+//        wait("wintitle", "The Gungan Frontier Creature Pack"); sleep(250); wincontrol_click(1);
+//    ]]]
+//    file[]: crc = dac5dea4; size =   2216358; name = creaturepack.exe; exactonly = true
+//end
+
+end

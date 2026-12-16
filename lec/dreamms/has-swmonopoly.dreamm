@@ -1,0 +1,349 @@
+//
+// Monopoly Star Wars
+//
+desc[has-swmonopoly]:
+
+name = Monopoly Star Wars
+icon = has-swmonopoly.png
+machine = pc
+osenv = windows
+audiohw = gmidi
+fixdivover = true
+winres = 800x600
+rootpath = C:\Program Files\Monopoly Star Wars
+launch = "$(rootpath)\MONOPOLY.EXE"
+filter = nonlucas, netplay
+JAPANESE = 0
+
+//
+// filesystem
+//
+mount[]: vpath = C:\;         srcpath = $(ifsdeltapath); writable = true
+mount[]: vpath = $(rootpath); srcpath = $(ifsinstallpath)
+mount[]: vpath = D:\MONOPOLY; srcpath = $(ifsinstallpath)
+
+//
+// language configuration
+//
+config[language]:
+    title = Language
+    condition = is_game()
+    option[english]:  name = English;  LANGUAGE = e; condition = !$(JAPANESE) && file_exists("$$(rootpath)\\TRAN_E.A"); priority = 1
+    option[german]:   name = German;   LANGUAGE = g; condition = !$(JAPANESE) && file_exists("$$(rootpath)\\TRAN_G.A")
+    option[french]:   name = French;   LANGUAGE = f; condition = !$(JAPANESE) && file_exists("$$(rootpath)\\TRAN_F.A")
+    option[japanese]: name = Japanese; LANGUAGE = j; condition =  $(JAPANESE) && file_exists("$$(rootpath)\\TRAN_J.A"); priority = 2
+end
+
+//
+// scripts
+//
+script[init]:
+    code = [[[$(CRLF)
+        // set the CD-ROM label
+        drive_set_label("D", "MONOPOLY");
+
+        // delete any old language configuration files, and write a new one
+        file_delete("$$(rootpath)\\K_E", "$$(rootpath)\\K_G", "$$(rootpath)\\K_F", "$$(rootpath)\\K_J");
+        file_save("$$(rootpath)\\K_$(LANGUAGE)", "$(LANGUAGE)$(CRLF)");
+    ]]]
+end
+
+//
+// Windows version
+//
+game[pc-world]:
+    name = World
+    anchorfile = BOBAFETT.AI
+    file[]: crc = 7c539b09; size =     45288; name = BOBAFETT.AI
+    file[]: crc = e19890c3; size =     45288; name = CHEWBACC.AI
+    file[]: crc = 2af1b6d6; size =     45292; name = DARTH.AI
+    file[]: crc = 5ffcf3bc; size =  16354664; name = DATA_B.DAT
+    file[]: crc = d5a69171; size =  20668879; name = DATA_B08.DAT
+    file[]: crc = bf7eaaa4; size =  63920777; name = DATA_B24.DAT
+    file[]: crc = 183017cd; size =  22539709; name = DATA_C.DAT
+    file[]: crc = c49ef777; size =  19888320; name = DATA_D.DAT
+    file[]: crc = 30fdf746; size =  13171896; name = DATA_H.DAT
+    file[]: crc = d556002c; size =  14282738; name = DATA_L.DAT
+    file[]: crc = fb6139ae; size =  14199380; name = DATA_P.DAT
+    file[]: crc = 417022ff; size =  19670187; name = DATA_R.DAT
+    file[]: crc = 81237b87; size =  13685838; name = DATA_S.DAT
+    file[]: crc = da379fa9; size =   4899307; name = DATA_Z.DAT
+    file[]: crc = f2565e0d; size =      2570; name = DRONE.CFG
+    file[]: crc = 693a022c; size =     53698; name = ENGLISH.A
+    file[]: crc = 19f0eea3; size =     56475; name = ENGLISH.ATR
+    file[]: crc = dd1f2fa0; size =     66116; name = F_EN_01.TTF
+    file[]: crc = 749928c3; size =     52408; name = F_EN_02.TTF
+    file[]: crc = 664cd98f; size =     59452; name = F_EN_03.TTF
+    file[]: crc = 2672c989; size =     45291; name = HANSOLO.AI
+    file[]: crc = 6986ab5b; size =     86655; name = HELP_E.HLP
+    file[]: crc = fb10aa0a; size =     87907; name = HELP_F.HLP
+    file[]: crc = e1a9cabb; size =     89449; name = HELP_G.HLP
+    file[]: crc = 523e3400; size =     45290; name = LUKE.AI
+    file[]: crc = 812e3cb4; size =     19319; name = M1.MID
+    file[]: crc = 1c1674c9; size =      6082; name = M2.MID
+    file[]: crc = 86200da8; size =     29507; name = M3.MID
+    file[]: crc = 5ee2b7c3; size =      9861; name = M4.MID
+    file[]: crc = c150c1e7; size =      8958; name = M5.MID
+    file[]: crc = 685cbb6a; size =  28588516; name = MDATA_N.DAT
+    file[]: crc = b8ca10b1; size =   2507264; name = MONOPOLY.EXE
+    file[]: crc = 88cebd16; size =     45290; name = NORMAL.AI
+    file[]: crc = 60595ce8; size =     45288; name = PRINCESS.AI
+    file[]: crc = 78db04bb; size =   7876823; name = PSEL_N.DAT
+    file[]: crc = 97a34df1; size =     45292; name = R2D2.AI
+    file[]: crc = 4d7add5c; size =     83368; name = TRAN_E.A
+    file[]: crc = 1a66cf18; size =  11288248; name = TRAN_E_N.DAT
+    file[]: crc = 6e4f6001; size =     91388; name = TRAN_F.A
+    file[]: crc = 0adb0e65; size =  14939570; name = TRAN_F_N.DAT
+    file[]: crc = 315a81b5; size =     90542; name = TRAN_G.A
+    file[]: crc = 9f544eca; size =  13401122; name = TRAN_G_N.DAT
+    file[]: crc = 4b16a29e; size =     45291; name = TROOPER.AI
+    file[]: crc = 284ca6dd; size =   1461676; name = VIDEOS\EL_V0100.AVI
+    file[]: crc = 8023e64e; size =    771016; name = VIDEOS\EL_V0101.AVI
+    file[]: crc = 528e6cd2; size =   1402076; name = VIDEOS\EL_V0102.AVI
+    file[]: crc = 81f2a522; size =   1336252; name = VIDEOS\EL_V0103.AVI
+    file[]: crc = ffe261d2; size =   1546012; name = VIDEOS\EL_V0104.AVI
+    file[]: crc = d96c1b2c; size =   1556328; name = VIDEOS\EL_V0105.AVI
+    file[]: crc = a347cd32; size =    838840; name = VIDEOS\EL_V0106.AVI
+    file[]: crc = 48cb6539; size =   1046476; name = VIDEOS\EL_V0107.AVI
+    file[]: crc = df5f28af; size =   1996204; name = VIDEOS\EL_V0108.AVI
+    file[]: crc = dd59033b; size =   1609596; name = VIDEOS\EL_V0200.AVI
+    file[]: crc = a684bd76; size =   1675420; name = VIDEOS\EL_V0201.AVI
+    file[]: crc = 81611e28; size =    803868; name = VIDEOS\EL_V0202.AVI
+    file[]: crc = 9d612639; size =    982744; name = VIDEOS\EL_V0203.AVI
+    file[]: crc = 9ad01af3; size =   2655916; name = VIDEOS\EL_V0204.AVI
+    file[]: crc = 6eebc4ec; size =   1225292; name = VIDEOS\EL_V0205.AVI
+    file[]: crc = 1033e744; size =   1048444; name = VIDEOS\EL_V0206.AVI
+    file[]: crc = 9cccdc7d; size =   2407212; name = VIDEOS\EL_V0207.AVI
+    file[]: crc = 407a3b9f; size =   1913900; name = VIDEOS\EL_V0208.AVI
+    file[]: crc = 7529658a; size =   2491548; name = VIDEOS\EL_V0209.AVI
+    file[]: crc = e9f3c2b6; size =   1379468; name = VIDEOS\EL_V0210.AVI
+    file[]: crc = 1ed38a63; size =    810044; name = VIDEOS\EL_V0211.AVI
+    file[]: crc = c7d32220; size =   1661084; name = VIDEOS\EL_V0212.AVI
+    file[]: crc = 5fd280ca; size =   1663132; name = VIDEOS\EL_V0213.AVI
+    file[]: crc = 0568921a; size =    466808; name = VIDEOS\EL_V0214.AVI
+    file[]: crc = 54f4c444; size =   1733020; name = VIDEOS\EL_V0215.AVI
+    file[]: crc = 4729edcf; size =    768940; name = VIDEOS\EL_V0300.AVI
+    file[]: crc = 17ad0547; size =   1661112; name = VIDEOS\EL_V0301.AVI
+    file[]: crc = edccebd8; size =   1613804; name = VIDEOS\EL_V0302.AVI
+    file[]: crc = 91b67caa; size =   1015612; name = VIDEOS\EL_V0303.AVI
+    file[]: crc = ddf94619; size =   1245896; name = VIDEOS\EL_V0304.AVI
+    file[]: crc = e2279223; size =   1690460; name = VIDEOS\EL_V0305.AVI
+    file[]: crc = 9bfcdbb2; size =   1036156; name = VIDEOS\EL_V0400.AVI
+    file[]: crc = 6f20003e; size =   1955068; name = VIDEOS\EL_V0401.AVI
+    file[]: crc = 3b84f3f6; size =   1371256; name = VIDEOS\EL_V0402.AVI
+    file[]: crc = 31649705; size =   1030012; name = VIDEOS\EL_V0403.AVI
+    file[]: crc = d7d55407; size =    834668; name = VIDEOS\EL_V0404.AVI
+    file[]: crc = 72a093ed; size =   2571708; name = VIDEOS\EL_V0405.AVI
+    file[]: crc = b07eb377; size =    836812; name = VIDEOS\EL_V0500.AVI
+    file[]: crc = 74a86b54; size =   1352732; name = VIDEOS\EL_V0501.AVI
+    file[]: crc = aa5ce342; size =    840876; name = VIDEOS\EL_V0503.AVI
+    file[]: crc = 633790f9; size =   1231496; name = VIDEOS\EL_V0504.AVI
+    file[]: crc = 247698e9; size =   1334212; name = VIDEOS\EL_V0505.AVI
+    file[]: crc = 4375a12e; size =   1015612; name = VIDEOS\EL_V0600.AVI
+    file[]: crc = ddf33d05; size =   2096844; name = VIDEOS\EL_V0601.AVI
+    file[]: crc = 3f48a5e1; size =   1287020; name = VIDEOS\EL_V0602.AVI
+    file[]: crc = 98caa60f; size =   2960220; name = VIDEOS\EL_V0603.AVI
+    file[]: crc = b2cb9411; size =   1145132; name = VIDEOS\EL_V0604.AVI
+    file[]: crc = 2c7bca09; size =   1099932; name = VIDEOS\EL_V0605.AVI
+    file[]: crc = f41083ec; size =    844972; name = VIDEOS\EL_V0606.AVI
+    file[]: crc = 8552c099; size =   1300652; name = VIDEOS\EL_V0607.AVI
+    file[]: crc = c48ad34f; size =   1613804; name = VIDEOS\EL_V0700.AVI
+    file[]: crc = 0909fbff; size =   1926252; name = VIDEOS\EL_V0701.AVI
+    file[]: crc = 108e56e3; size =   2320940; name = VIDEOS\EL_V0702.AVI
+    file[]: crc = c936c384; size =   2707452; name = VIDEOS\EL_V0703.AVI
+    file[]: crc = 2c52dd46; size =   1733100; name = VIDEOS\EL_V0704.AVI
+    file[]: crc = afc295dd; size =   1952908; name = VIDEOS\EL_V0705.AVI
+    file[]: crc = 5dded763; size =   1418604; name = VIDEOS\EL_V0706.AVI
+    file[]: crc = 85374b1c; size =    859418; name = VIDEOS\EL_V0707.AVI
+    file[]: crc = 49b88aae; size =   1285004; name = VIDEOS\EL_V0708.AVI
+    file[]: crc = 3c6e3cf5; size =   1576796; name = VIDEOS\EL_V0709.AVI
+    file[]: crc = ad247537; size =    707324; name = VIDEOS\EL_V0710.AVI
+    file[]: crc = d99e4bb6; size =   1434970; name = VIDEOS\EL_V0711.AVI
+    file[]: crc = 8f3a75fc; size =   1319848; name = VIDEOS\EL_V0712.AVI
+    file[]: crc = c3ff7583; size =   1159500; name = VIDEOS\EL_V0713.AVI
+    file[]: crc = a36642f0; size =   1358892; name = VIDEOS\EL_V0714.AVI
+    file[]: crc = 472b7359; size =   1334268; name = VIDEOS\EL_V0715.AVI
+    file[]: crc = 2d00aab9; size =   1356828; name = VIDEOS\EL_V0800.AVI
+    file[]: crc = b4ad1bda; size =   1085452; name = VIDEOS\EL_V0801.AVI
+    file[]: crc = 4ca6add5; size =   1903704; name = VIDEOS\EL_V0802.AVI
+    file[]: crc = 67b6d472; size =   1459564; name = VIDEOS\EL_V0803.AVI
+    file[]: crc = 10101c1d; size =   4223908; name = VIDEOS\EL_V0804.AVI
+    file[]: crc = fa9ea7f8; size =   2015312; name = VIDEOS\EL_V0805.AVI
+    file[]: crc = 32dedb6d; size =   1108124; name = VIDEOS\EL_V0806.AVI
+    file[]: crc = 9ede5de1; size =   1397932; name = VIDEOS\EL_V0900.AVI
+    file[]: crc = a9e052bc; size =    861388; name = VIDEOS\EL_V0901.AVI
+    file[]: crc = 9313b80c; size =    725756; name = VIDEOS\EL_V0902.AVI
+    file[]: crc = 192b5854; size =   3807258; name = VIDEOS\EL_V0903.AVI
+    file[]: crc = 36a659fa; size =   3005498; name = VIDEOS\EL_V0904.AVI
+    file[]: crc = 48f119ae; size =   1239690; name = VIDEOS\EL_V0905.AVI
+    file[]: crc = c5b5d7df; size =   1071130; name = VIDEOS\EL_V1100.AVI
+    file[]: crc = b73fdc52; size =   2355930; name = VIDEOS\EL_V1101.AVI
+    file[]: crc = e5881085; size =   1475008; name = VIDEOS\EL_V1102.AVI
+    file[]: crc = 8f474806; size =   1753588; name = VIDEOS\EL_V1103.AVI
+    file[]: crc = 0ac10854; size =    475002; name = VIDEOS\EL_V1105.AVI
+    file[]: crc = 488126ec; size =    748394; name = VIDEOS\EL_V1106.AVI
+    file[]: crc = 2fd83940; size =   1675546; name = VIDEOS\EL_V1107.AVI
+    file[]: crc = 14bed616; size =   1478140; name = VIDEOS\EL_V1200.AVI
+    file[]: crc = f1f74250; size =   1221132; name = VIDEOS\EL_V1201.AVI
+    file[]: crc = eb10ef71; size =   1642620; name = VIDEOS\EL_V1202.AVI
+    file[]: crc = f1417f90; size =   1130684; name = VIDEOS\EL_V1203.AVI
+    file[]: crc = dc1da825; size =   1075212; name = VIDEOS\EL_V1204.AVI
+    file[]: crc = bff7821f; size =   1591164; name = VIDEOS\EL_V1301.AVI
+    file[]: crc = b78ac61c; size =   1317780; name = VIDEOS\EL_V1302.AVI
+    file[]: crc = 27f0ea97; size =   2491548; name = VIDEOS\EL_V1303.AVI
+    file[]: crc = eb513aaf; size =    477020; name = VIDEOS\EL_V1306.AVI
+    file[]: crc = 5d79233e; size =   2582074; name = VIDEOS\EL_V1307.AVI
+    file[]: crc = f70caa30; size =   1227354; name = VIDEOS\EL_V1308.AVI
+    file[]: crc = b226ea3d; size =   1317772; name = VIDEOS\EL_V1309.AVI
+    file[]: crc = d865b585; size =   2080428; name = VIDEOS\EL_V1400.AVI
+    file[]: crc = f97685de; size =   1757740; name = VIDEOS\EL_V1401.AVI
+    file[]: crc = 24c72d14; size =   2016684; name = VIDEOS\EL_V1403.AVI
+    file[]: crc = 9c1b993a; size =   1846124; name = VIDEOS\EL_V1404.AVI
+    file[]: crc = 34f8089a; size =   1482236; name = VIDEOS\EL_V1500.AVI
+    file[]: crc = b23ca542; size =   3659210; name = VIDEOS\EL_V1501.AVI
+    file[]: crc = 1b49744f; size =   1560412; name = VIDEOS\EL_V1502.AVI
+    file[]: crc = 3725d87e; size =   1019772; name = VIDEOS\EL_V1503.AVI
+    file[]: crc = 918fd815; size =   1225354; name = VIDEOS\EL_V1504.AVI
+    file[]: crc = 0e1b7199; size =    516104; name = VIDEOS\EL_V1601.AVI
+    file[]: crc = 5ded1609; size =    799784; name = VIDEOS\EL_V1604.AVI
+    file[]: crc = 9b0dadef; size =   1079368; name = VIDEOS\EL_V1605.AVI
+    file[]: crc = bc947441; size =   1679564; name = VIDEOS\EL_V1800.AVI
+    file[]: crc = fd6da8d4; size =   2086604; name = VIDEOS\EL_V1801.AVI
+    file[]: crc = 45f12a10; size =   1858442; name = VIDEOS\EL_V1802.AVI
+    file[]: crc = 83d8e083; size =   1167722; name = VIDEOS\EL_V1803.AVI
+    file[]: crc = 36a803a6; size =   1689804; name = VIDEOS\EL_V1804.AVI
+    file[]: crc = cd1b28cf; size =   2579964; name = VIDEOS\EL_V1900.AVI
+    file[]: crc = ee9c7098; size =   3221276; name = VIDEOS\EL_V1901.AVI
+    file[]: crc = 77eb1104; size =   2098892; name = VIDEOS\EL_V1902.AVI
+    file[]: crc = be79a494; size =   1776172; name = VIDEOS\EL_V1903.AVI
+    file[]: crc = 729c357d; size =   1644524; name = VIDEOS\EL_V1909.AVI
+    file[]: crc = 493012bb; size =   1562396; name = VIDEOS\EL_V2100.AVI
+    file[]: crc = bc2a53f5; size =   1085514; name = VIDEOS\EL_V2105.AVI
+    file[]: crc = 2b8368fe; size =   1200586; name = VIDEOS\EL_V2106.AVI
+    file[]: crc = cf564b80; size =   1714568; name = VIDEOS\EL_V2107.AVI
+    file[]: crc = 4cd8e1ac; size =   1406216; name = VIDEOS\EL_V2109.AVI
+    file[]: crc = 9f6aeb60; size =   1025898; name = VIDEOS\EL_V2111.AVI
+    file[]: crc = bc449f89; size =   1404922; name = VIDEOS\EL_V2112.AVI
+    file[]: crc = 476fda12; size =   2290170; name = VIDEOS\EL_V2113.AVI
+    file[]: crc = 5f4493f6; size =   2411388; name = VIDEOS\EL_V2114.AVI
+    file[]: crc = c061b495; size =   1689880; name = VIDEOS\EL_V2301.AVI
+    file[]: crc = b98fb060; size =   1393864; name = VIDEOS\EL_V2302.AVI
+    file[]: crc = 0a75b974; size =   1811192; name = VIDEOS\EL_V2303.AVI
+    file[]: crc = 6c3af03c; size =   1776172; name = VIDEOS\EL_V2304.AVI
+    file[]: crc = d2232b7e; size =    851148; name = VIDEOS\EL_V2305.AVI
+    file[]: crc = 3f436e1e; size =   1134828; name = VIDEOS\EL_V2306.AVI
+    file[]: crc = a29237a1; size =   1199180; name = VIDEOS\EL_V2307.AVI
+    file[]: crc = 4f740b02; size =    602760; name = VIDEOS\EL_V2400.AVI
+    file[]: crc = 799b92dc; size =    839536; name = VIDEOS\EL_V2401.AVI
+    file[]: crc = e2b5374b; size =   1934476; name = VIDEOS\EL_V2402.AVI
+    file[]: crc = 7a39dec1; size =   1687820; name = VIDEOS\EL_V2403.AVI
+    file[]: crc = a823576a; size =    949852; name = VIDEOS\EL_V2404.AVI
+    file[]: crc = 9bd83480; size =   1642556; name = VIDEOS\EL_V2405.AVI
+    file[]: crc = 2d1032dc; size =   1594190; name = VIDEOS\EL_V2406.AVI
+    file[]: crc = a27db2d0; size =   1340412; name = VIDEOS\EL_V2500.AVI
+    file[]: crc = b9cb873a; size =   1034684; name = VIDEOS\EL_V2501.AVI
+    file[]: crc = 070a2dee; size =    952076; name = VIDEOS\EL_V2502.AVI
+    file[]: crc = 221c2bb3; size =   1383564; name = VIDEOS\EL_V2503.AVI
+    file[]: crc = 62653fc6; size =   1414364; name = VIDEOS\EL_V2504.AVI
+    file[]: crc = 4238407f; size =    894348; name = VIDEOS\EL_V2505.AVI
+    file[]: crc = e80b8944; size =   2228460; name = VIDEOS\EL_V2600.AVI
+    file[]: crc = 49149f55; size =   1474860; name = VIDEOS\EL_V2602.AVI
+    file[]: crc = b02b198c; size =   1854346; name = VIDEOS\EL_V2604.AVI
+    file[]: crc = ae6f52a7; size =   1210938; name = VIDEOS\EL_V2605.AVI
+    file[]: crc = 74261830; size =   1414442; name = VIDEOS\EL_V2701.AVI
+    file[]: crc = e44aea7e; size =   1167784; name = VIDEOS\EL_V2703.AVI
+    file[]: crc = 8980879a; size =   1056848; name = VIDEOS\EL_V2704.AVI
+    file[]: crc = b9ceb966; size =   1570664; name = VIDEOS\EL_V2705.AVI
+    file[]: crc = 0450b4aa; size =    777132; name = VIDEOS\EL_V2706.AVI
+    file[]: crc = e213be30; size =   2000282; name = VIDEOS\EL_V2707.AVI
+    file[]: crc = fef46d22; size =    810026; name = VIDEOS\EL_V2800.AVI
+    file[]: crc = 3b4010a2; size =   2010520; name = VIDEOS\EL_V2802.AVI
+    file[]: crc = 18b36f85; size =   1478140; name = VIDEOS\EL_V2804.AVI
+    file[]: crc = 443acfb4; size =    741612; name = VIDEOS\EL_V2900.AVI
+    file[]: crc = 0ec71918; size =   1247946; name = VIDEOS\EL_V2901.AVI
+    file[]: crc = 070f2acc; size =   1365114; name = VIDEOS\EL_V2902.AVI
+    file[]: crc = 80246e86; size =   1556234; name = VIDEOS\EL_V2903.AVI
+    file[]: crc = 4a1ddd0e; size =   1632218; name = VIDEOS\EL_V2904.AVI
+    file[]: crc = 9d4f1da9; size =   1667228; name = VIDEOS\EL_V2905.AVI
+    file[]: crc = b4c6e656; size =   1058764; name = VIDEOS\EL_V3100.AVI
+    file[]: crc = 6c78618d; size =   1028044; name = VIDEOS\EL_V3101.AVI
+    file[]: crc = 7ef95d1b; size =    843724; name = VIDEOS\EL_V3102.AVI
+    file[]: crc = e6bbefe4; size =   1291098; name = VIDEOS\EL_V3103.AVI
+    file[]: crc = 5749d8d9; size =    931338; name = VIDEOS\EL_V3104.AVI
+    file[]: crc = d506bfec; size =   1336316; name = VIDEOS\EL_V3105.AVI
+    file[]: crc = 06043961; size =    530476; name = VIDEOS\EL_V3106.AVI
+    file[]: crc = 80534684; size =   1038204; name = VIDEOS\EL_V3108.AVI
+    file[]: crc = d30255ca; size =   1243784; name = VIDEOS\EL_V3200.AVI
+    file[]: crc = bf5a4ade; size =   1776184; name = VIDEOS\EL_V3201.AVI
+    file[]: crc = dae533e0; size =   1720712; name = VIDEOS\EL_V3202.AVI
+    file[]: crc = 474fded5; size =   1402056; name = VIDEOS\EL_V3203.AVI
+    file[]: crc = 6cb02d1d; size =   1397912; name = VIDEOS\EL_V3204.AVI
+    file[]: crc = ef15334b; size =   1200632; name = VIDEOS\EL_V3205.AVI
+    file[]: crc = 6645f728; size =   1241736; name = VIDEOS\EL_V3400.AVI
+    file[]: crc = aec4cb9b; size =   1064984; name = VIDEOS\EL_V3401.AVI
+    file[]: crc = 2812eb58; size =   1158120; name = VIDEOS\EL_V3402.AVI
+    file[]: crc = 60907ffd; size =   1060888; name = VIDEOS\EL_V3403.AVI
+    file[]: crc = d159b7a0; size =    950056; name = VIDEOS\EL_V3404.AVI
+    file[]: crc = 77bfe2b7; size =   1194488; name = VIDEOS\EL_V3500.AVI
+    file[]: crc = da361972; size =   1252040; name = VIDEOS\EL_V3501.AVI
+    file[]: crc = a86fe74e; size =    721768; name = VIDEOS\EL_V3503.AVI
+    file[]: crc = 5b68c158; size =   3455660; name = VIDEOS\EL_V3701.AVI
+    file[]: crc = ae422437; size =   1145132; name = VIDEOS\EL_V3800.AVI
+    file[]: crc = adc615bf; size =   1132780; name = VIDEOS\EL_V3802.AVI
+    file[]: crc = bd5dc89a; size =   1449324; name = VIDEOS\EL_V3803.AVI
+    file[]: crc = d0308105; size =   1340392; name = VIDEOS\EL_V3805.AVI
+    file[]: crc = f0a163f4; size =   1015656; name = VIDEOS\EL_V3806.AVI
+    file[]: crc = 5ed87820; size =   1317772; name = VIDEOS\EL_V3809.AVI
+    file[]: crc = 57a58153; size =   1767980; name = VIDEOS\EL_V3901.AVI
+    file[]: crc = 2584e976; size =   5885016; name = VIDEOS\NEWGUY2.AVI
+    file[]: crc = f30c550b; size =    781584; name = VIDEOS\NEWGUY3.AVI
+    file[]: crc = 7e21efb6; size =  10368636; name = VIDEOS\SIZZLER.AVI
+end
+
+//
+// Windows version (Japan)
+//
+game[pc-jp]:
+    name = Japanese
+    locale = ja-jp
+    imports = pc-world
+    JAPANESE = 1
+    file[]: crc = dc4be7d3; size =  20670026; name = DATA_B08.DAT
+    file[]: crc = 8dfc55b6; size =  63913404; name = DATA_B24.DAT
+    file[]:                                   remove = HELP_E.HLP
+    file[]:                                   remove = HELP_F.HLP
+    file[]:                                   remove = HELP_G.HLP
+    file[]: crc = 43a3e785; size =     77307; name = HELP_J.HLP
+    file[]: crc = f4a9bed1; size =   2509824; name = MONOPOLY.EXE
+    file[]: crc = fa4200ce; size =      8439; name = README_J.TXT
+    file[]:                                   remove = TRAN_E.A
+    file[]:                                   remove = TRAN_E_N.DAT
+    file[]:                                   remove = TRAN_F.A
+    file[]:                                   remove = TRAN_F_N.DAT
+    file[]:                                   remove = TRAN_G.A
+    file[]:                                   remove = TRAN_G_N.DAT
+    file[]: crc = 75305bb7; size =     56100; name = TRAN_J.A
+    file[]: crc = 0b9dc518; size =  14622508; name = TRAN_J_N.DAT
+    file[]: crc = 4b16a29e; size =     45291; name = TROOPER.AI
+    file[]:                                   remove = VIDEOS\NEWGUY2.AVI
+    file[]:                                   remove = VIDEOS\NEWGUY3.AVI
+    file[]: crc = 7e21efb6; size =  10368636; name = VIDEOS\SIZZLER.AVI
+end
+
+//
+// 1.03b Upgrader
+//
+addon[1.03b]:
+    name = 1.03b Update
+    upgradeids = pc-world, pc-jp
+    anchorfile = ENGLISH.A
+    file[]: crc = 6d3b1db0; size =     54154; name = ENGLISH.A
+    file[]: crc = b5e95cd2; size =   2536448; name = MONOPOLY.EXE
+    file[]: crc = 4ee9338e; size =     83418; name = TRAN_E.A
+    file[]: crc = 1ecac74f; size =     91428; name = TRAN_F.A
+    file[]: crc = 4a2ea98d; size =     90566; name = TRAN_G.A
+    file[]: crc = 75305bb7; size =     56100; name = TRAN_J.A
+    file[]: crc = feef21ce; size =     94390; name = TRAN_S.A
+end
+
+end

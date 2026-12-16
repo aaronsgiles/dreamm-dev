@@ -1,0 +1,95 @@
+//
+// PHM Pegasus
+//
+desc[lec-phmpegasus]:
+
+name = PHM Pegasus
+icon = lec-phmpegasus.png
+machine = pc
+osenv = dos
+mips = $(MIPS_286_10)
+ramkb = 1024
+rootpath = C:\PEGASUS
+launch = $(rootpath)\HF.EXE $(VIDEOMODE)
+gameport = swapped
+VIDEOMODE = $(NULL)
+filter = lucasfilm, strategy
+
+//
+// filesystem
+//
+mount[]: vpath = C:\;         srcpath = $(ifsdeltapath); writable = true
+mount[]: vpath = $(rootpath); srcpath = $(ifsinstallpath)
+
+//
+// graphics configuration
+//
+config[graphics]:
+    title = Graphics Configuration
+    option[hercules]: name = $(HERCULES_NAME); videohw = hercules; CPID = HERC; VIDEOMODE = H
+    option[cga]:      name = $(CGA_NAME);      videohw = cga;      CPID = 4COL; VIDEOMODE = C
+    option[tandy]:    name = $(TVIDEO_NAME);   videohw = cga;      CPID = 4COL; VIDEOMODE = T; machine = tandy; priority = 1
+    option[ega]:      name = $(EGA_NAME);      videohw = ega;      CPID = 4COL; VIDEOMODE = E
+    option[vga]:      name = $(VGA_NAME);      videohw = vga;      CPID = 4COL; VIDEOMODE = E
+end
+
+//
+// copy protection
+//
+$(include cp-phmpegasus.inc)
+
+//
+// English
+//
+game[pc-en]:
+    name = English
+    anchorfile = HFMAPC.SCN
+    file[]: crc = 1e60eabf; size =      1175; name = CDATA.SCN
+    file[]: crc = eb8b88d5; size =     69296; name = HF.EXE
+    file[]: crc = 502660ad; size =      4750; name = HFMAPC.SCN
+    file[]: crc = 9cfeb13d; size =      5200; name = HFMAPG.SCN
+    file[]: crc = c390f8d0; size =      2698; name = HFMAPI.SCN
+    file[]: crc = 5eb5c808; size =      7160; name = HFMAPM.SCN
+    file[]: crc = ce0b0c54; size =      5270; name = HFMAPP.SCN
+    file[]: crc = ca0f9b5b; size =       598; name = LIST.SCN
+    file[]: crc = dc1d031c; size =      4712; name = PANEL.LBM
+    file[]: crc = 738e3e3c; size =     10576; name = PANELC.LBM
+    file[]: crc = 35f5159d; size =      9224; name = PANELE.LBM
+    file[]: crc = ba8a59cb; size =     10134; name = PANELH.LBM
+    file[]: crc = 8ea5f94b; size =      9180; name = PANELT.LBM
+    file[]: crc = 9a267ace; size =       636; name = SC0.SCN
+    file[]: crc = 52411fef; size =       530; name = SC1.SCN
+    file[]: crc = 9c7e2a94; size =       853; name = SC10.SCN
+    file[]: crc = be328460; size =       445; name = SC11.SCN
+    file[]: crc = 1c09ccf7; size =       350; name = SC12.SCN
+    file[]: crc = eb568355; size =       348; name = SC13.SCN
+    file[]: crc = b5407d49; size =       549; name = SC14.SCN
+    file[]: crc = 66af853c; size =       539; name = SC15.SCN
+    file[]: crc = cd092531; size =       557; name = SC16.SCN
+    file[]: crc = 919c7b05; size =       868; name = SC17.SCN
+    file[]: crc = 1cbe9cc7; size =       695; name = SC18.SCN
+    file[]: crc = 0d404a75; size =       399; name = SC19.SCN
+    file[]: crc = 92198b61; size =       609; name = SC2.SCN
+    file[]: crc = a9cff6b4; size =       557; name = SC3.SCN
+    file[]: crc = dc6e202c; size =       528; name = SC4.SCN
+    file[]: crc = c192ffa5; size =       541; name = SC5.SCN
+    file[]: crc = 99a08ae9; size =       720; name = SC6.SCN
+    file[]: crc = 4dcb8032; size =       584; name = SC7.SCN
+    file[]: crc = cb850d54; size =       852; name = SC8.SCN
+    file[]: crc = dfb210a0; size =       413; name = SC9.SCN
+    file[]: crc = 2670db8a; size =       399; name = SC99.SCN
+    file[]: crc = 770a0401; size =      9828; name = TITLE.LBM
+    file[]: crc = e3a60026; size =     21342; name = TITLEE.LBM
+end
+
+//
+// Alternate version shipped on 1989 Vendex HeadStart LX-CD, the first PC (an 8088) to have a CD Drive
+// seems to be a proper recompile
+//
+game[pc-en-vendex]:
+    name = English (Vendex HeadStart)
+    imports = pc-en
+    file[]: crc = 8219e2b9; size =     69410; name = HF.EXE
+end
+
+end

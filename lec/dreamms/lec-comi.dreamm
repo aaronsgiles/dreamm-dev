@@ -1,0 +1,218 @@
+//
+// The Curse of Monkey Island
+//
+desc[lec-comi]:
+
+name = Curse of Monkey Island
+icon = lec-comi.png
+machine = pc
+osenv = windows
+rootpath = C:\Program Files\LucasArts\Curse of Monkey Island
+launch = "$(rootpath)\COMI.exe"
+filter = lucasarts, adventure
+
+//
+// filesystem
+//
+mount[]: vpath = C:\;         srcpath = $(ifsdeltapath); writable = true
+mount[]: vpath = $(rootpath); srcpath = $(ifsinstallpath)
+
+//
+// English
+//
+game[pc-en]:
+    name = English
+    anchorfile = COMI.LA0
+    file[]: crc = c1260dec; size =    484352; name = COMI.EXE
+    file[]: crc = bea04514; size =     76791; name = COMI.LA0
+    file[]: crc = 782771f4; size =  69340645; name = COMI.LA1
+    file[]: crc = 39a4d892; size =  83452557; name = COMI.LA2
+    file[]: crc = f42b1561; size =  14973880; name = RESOURCE\BBSAN.SAN
+    file[]: crc = 10e8ad07; size =  20817514; name = RESOURCE\CURSERNG.SAN
+    file[]: crc = 50f602ff; size =    435640; name = RESOURCE\FG010GP.SAN
+    file[]: crc = a3f9ddc6; size =     94240; name = RESOURCE\FONT0.NUT
+    file[]: crc = b7a05044; size =    104848; name = RESOURCE\FONT1.NUT
+    file[]: crc = b7a05044; size =    104848; name = RESOURCE\FONT2.NUT
+    file[]: crc = 35419354; size =     60968; name = RESOURCE\FONT3.NUT
+    file[]: crc = ff6bdf76; size =    126954; name = RESOURCE\FONT4.NUT
+    file[]: crc = 0949a023; size =    439080; name = RESOURCE\LANGUAGE.TAB
+    file[]: crc = 1a55ef35; size = 176849464; name = RESOURCE\MUSDISK1.BUN
+    file[]: crc = dcb0bcba; size =  11075238; name = RESOURCE\NEWBOOTS.SAN
+    file[]: crc = 42cf7d66; size =  82864970; name = RESOURCE\OPENING.SAN
+    file[]: crc = fec7e246; size =    773474; name = RESOURCE\SB010.SAN
+    file[]: crc = 93ab83fb; size =    768550; name = RESOURCE\SB020.SAN
+    file[]: crc = fb5aed60; size =  10347350; name = RESOURCE\SINKSHP.SAN
+    file[]: crc = 206a1130; size = 150287970; name = RESOURCE\VOXDISK1.BUN
+    file[]: crc = 8e3192c1; size =  10945770; name = RESOURCE\FINALE.SAN
+    file[]: crc = 16494fd6; size =   1079072; name = RESOURCE\KIS030.SAN
+    file[]: crc = fc9d69bc; size =  14072824; name = RESOURCE\LAVARIDE.SAN
+    file[]: crc = bf96b487; size =   7029446; name = RESOURCE\LIFTCRSE.SAN
+    file[]: crc = d8682b89; size =   9848862; name = RESOURCE\MORESLAW.SAN
+    file[]: crc = 38ef911c; size = 190295532; name = RESOURCE\MUSDISK2.BUN
+    file[]: crc = b1e45968; size = 189733340; name = RESOURCE\VOXDISK2.BUN
+    file[]: crc = 7c62b439; size =  15003404; name = RESOURCE\WRECKSAN.SAN
+    file[]: crc = 6ae197fd; size =    768114; name = RESOURCE\ZAP010.SAN
+end
+
+//
+// French
+//
+game[pc-fr]:
+    name = French
+    imports = pc-en
+    file[]: crc = 698ca791; size =    485376; name = COMI.EXE
+    file[]: crc = 050056e3; size =  14973666; name = RESOURCE\BBSAN.SAN
+    file[]: crc = df24365e; size =  20818174; name = RESOURCE\CURSERNG.SAN
+    file[]: crc = b4b873be; size =  10901912; name = RESOURCE\FINALE.SAN
+    file[]: crc = b17c7c41; size =    461746; name = RESOURCE\LANGUAGE.TAB
+    file[]: crc = 02fa3ea3; size =  14072910; name = RESOURCE\LAVARIDE.SAN
+    file[]: crc = 84ef39ad; size =   7029444; name = RESOURCE\LIFTCRSE.SAN
+    file[]: crc = d44b0f27; size =   9848568; name = RESOURCE\MORESLAW.SAN
+    file[]: crc = ceea0dae; size =  11075152; name = RESOURCE\NEWBOOTS.SAN
+    file[]: crc = 1fc7a2fe; size =  82864298; name = RESOURCE\OPENING.SAN
+    file[]: crc = 2661f903; size =  10347152; name = RESOURCE\SINKSHP.SAN
+    file[]: crc = 97a3364c; size = 155260626; name = RESOURCE\VOXDISK1.BUN
+    file[]: crc = 15fae0e0; size = 195381373; name = RESOURCE\VOXDISK2.BUN
+    file[]: crc = 28fd71d1; size =  15003488; name = RESOURCE\WRECKSAN.SAN
+end
+
+//
+// German
+//
+game[pc-de]:
+    name = German
+    imports = pc-en
+    file[]: crc = 698ca791; size =    485376; name = COMI.EXE
+    file[]: crc = 8d02e3ae; size =  14973826; name = RESOURCE\BBSAN.SAN
+    file[]: crc = 5aab753c; size =  20817434; name = RESOURCE\CURSERNG.SAN
+    file[]: crc = a529dc7f; size =  10902674; name = RESOURCE\FINALE.SAN
+    file[]: crc = 482a2b2a; size =    104856; name = RESOURCE\FONT1.NUT
+    file[]: crc = 482a2b2a; size =    104856; name = RESOURCE\FONT2.NUT
+    file[]: crc = 1684e968; size =    493252; name = RESOURCE\LANGUAGE.TAB
+    file[]: crc = 83079a6d; size =  14072906; name = RESOURCE\LAVARIDE.SAN
+    file[]: crc = fcb48280; size =   7029492; name = RESOURCE\LIFTCRSE.SAN
+    file[]: crc = 9894463c; size =   9848654; name = RESOURCE\MORESLAW.SAN
+    file[]: crc = b5ee4f1c; size =  11075278; name = RESOURCE\NEWBOOTS.SAN
+    file[]: crc = 69b91db6; size =  82866094; name = RESOURCE\OPENING.SAN
+    file[]: crc = 0ec7bfb0; size =  10347302; name = RESOURCE\SINKSHP.SAN
+    file[]: crc = ce1ee849; size = 171017667; name = RESOURCE\VOXDISK1.BUN
+    file[]: crc = 7aa54c7d; size = 218406620; name = RESOURCE\VOXDISK2.BUN
+    file[]: crc = e0341982; size =  15003534; name = RESOURCE\WRECKSAN.SAN
+end
+
+//
+// Italian
+//
+game[pc-it]:
+    name = Italian
+    imports = pc-en
+    file[]: crc = 492c848d; size =    484864; name = COMI.EXE
+    file[]: crc = 76cbbece; size =  14973516; name = RESOURCE\BBSAN.SAN
+    file[]: crc = 0db03565; size =  20818168; name = RESOURCE\CURSERNG.SAN
+    file[]: crc = ddde78c4; size =  10902634; name = RESOURCE\FINALE.SAN
+    file[]: crc = 0f326a57; size =    443439; name = RESOURCE\LANGUAGE.TAB
+    file[]: crc = d33eee16; size =  14072868; name = RESOURCE\LAVARIDE.SAN
+    file[]: crc = 1113c52e; size =   7028906; name = RESOURCE\LIFTCRSE.SAN
+    file[]: crc = a528c327; size =   9848488; name = RESOURCE\MORESLAW.SAN
+    file[]: crc = 657d269a; size =  11074848; name = RESOURCE\NEWBOOTS.SAN
+    file[]: crc = 8ed86542; size =  82865662; name = RESOURCE\OPENING.SAN
+    file[]: crc = 76ad90eb; size =  10346968; name = RESOURCE\SINKSHP.SAN
+    file[]: crc = 9ef9f331; size = 161902795; name = RESOURCE\VOXDISK1.BUN
+    file[]: crc = 9c2064d3; size = 204994679; name = RESOURCE\VOXDISK2.BUN
+    file[]: crc = 8d600640; size =  15003248; name = RESOURCE\WRECKSAN.SAN
+end
+
+//
+// Spanish
+//
+game[pc-es]:
+    name = Spanish
+    imports = pc-en
+    file[]: crc = bfca60d7; size =    485376; name = COMI.EXE
+    file[]: crc = 44ef9541; size =  14973678; name = RESOURCE\BBSAN.SAN
+    file[]: crc = 68e9c8cc; size =  20818330; name = RESOURCE\CURSERNG.SAN
+    file[]: crc = e59b0c93; size =  10901966; name = RESOURCE\FINALE.SAN
+    file[]: crc = bbed0ab4; size =    449787; name = RESOURCE\LANGUAGE.TAB
+    file[]: crc = 9042cdbf; size =  14072936; name = RESOURCE\LAVARIDE.SAN
+    file[]: crc = e1b9be3a; size =   7029512; name = RESOURCE\LIFTCRSE.SAN
+    file[]: crc = 0609ea8d; size =   9848640; name = RESOURCE\MORESLAW.SAN
+    file[]: crc = 67751973; size =  11075030; name = RESOURCE\NEWBOOTS.SAN
+    file[]: crc = 2e017ea2; size =  82865560; name = RESOURCE\OPENING.SAN
+    file[]: crc = debf14e6; size =  10347388; name = RESOURCE\SINKSHP.SAN
+    file[]: crc = 939c4ec4; size = 146611429; name = RESOURCE\VOXDISK1.BUN
+    file[]: crc = 03b5c561; size = 187371793; name = RESOURCE\VOXDISK2.BUN
+    file[]: crc = e5903b0e; size =  15003458; name = RESOURCE\WRECKSAN.SAN
+end
+
+//
+// Portuguese (Brazil)
+//
+game[pc-br]:
+    name = Portuguese (Brazil)
+    imports = pc-en
+    file[]: crc = 698ca791; size = 485376; name = COMI.EXE
+    file[]: crc = dc2210f5; size = 132896; name = RESOURCE\FONT4.NUT
+    file[]: crc = c1786ba6; size = 440586; name = RESOURCE\LANGUAGE.TAB
+end
+
+//
+// Korean
+//
+game[pc-kr]:
+    name = Korean
+    imports = pc-en
+    file[]: crc = 9749aad3; size = 486400; name = COMI.EXE
+    file[]: crc = 835c53c1; size =  88904; name = RESOURCE\FONT0.NUT
+    file[]: crc = 72e7a16a; size = 105692; name = RESOURCE\FONT1.NUT
+    file[]: crc = 72e7a16a; size = 105692; name = RESOURCE\FONT2.NUT
+    file[]: crc = fb29f0a6; size =  80536; name = RESOURCE\FONT3.NUT
+    file[]: crc = 58cf1bf3; size =  70504; name = RESOURCE\KOREAN.FNT
+    file[]: crc = d20521e0; size = 398613; name = RESOURCE\LANGUAGE.TAB
+end
+
+//
+// Chinese
+//
+game[pc-zh]:
+    name = Chinese
+    imports = pc-en
+    file[]: crc = 9749aad3; size = 486400; name = COMI.EXE
+    file[]: crc = 44473cd0; size = 408900; name = RESOURCE\CHINESE.FNT
+    file[]: crc = 835c53c1; size =  88904; name = RESOURCE\FONT0.NUT
+    file[]: crc = 72e7a16a; size = 105692; name = RESOURCE\FONT1.NUT
+    file[]: crc = 72e7a16a; size = 105692; name = RESOURCE\FONT2.NUT
+    file[]: crc = fb29f0a6; size =  80536; name = RESOURCE\FONT3.NUT
+    file[]: crc = 5757b926; size = 322602; name = RESOURCE\LANGUAGE.TAB
+end
+
+//
+// English Demo
+// some versions of the demo drop MUSIC.BIN and/or the videos to reduce size
+//
+// Sources:
+//   Redump: Curse of Monkey Island, The (USA) (Demonstration Program)
+//   Redump: LucasArts Super Sampler, The (USA) (1997)
+//   Redump: Monkey Island Madness (USA) (Alt)
+//   Redump: Monkey Island Madness (USA)
+//   Redump: Monkey Island Special (Germany)
+//   Redump: Shamrock's Fall '97 CD-ROM (USA)
+//   Archive.org: Monkey_Island_Madness_esp_1997_pc.zip, https://archive.org/details/MonkeyIslandMadness1997Pc_Spanish
+//   LucasArts FTP: cursedemo.exe
+//
+demo[pc-demo]:
+    name = English Demo
+    anchorfile = COMI.LA0
+    file[]: crc = 45577c44; size =   476672; name = COMI.EXE
+    file[]: crc = 2f43bb49; size =    18041; name = COMI.LA0
+    file[]: crc = 1ea49b19; size = 10579949; name = COMI.LA1
+    file[]: crc = 41b78602; size = 29289672; name = RESOURCE\DEMOVID1.SAN; optional = true
+    file[]: crc = ad3590af; size = 12212792; name = RESOURCE\DEMOVID2.SAN; optional = true
+    file[]: crc = 1ba915e5; size =    74740; name = RESOURCE\FONT0.NUT
+    file[]: crc = 1ba915e5; size =    74740; name = RESOURCE\FONT1.NUT
+    file[]: crc = 1ba915e5; size =    74740; name = RESOURCE\FONT2.NUT
+    file[]: crc = 1ba915e5; size =    74740; name = RESOURCE\FONT3.NUT
+    file[]: crc = a8f8ed1b; size = 23020404; name = RESOURCE\MUSIC.BUN; optional = true
+    file[]: crc = 185461e0; size = 14412203; name = RESOURCE\VOICE.BUN
+end
+
+end

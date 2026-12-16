@@ -1,0 +1,102 @@
+//
+// Passport to Adventure
+//
+desc[lec-passport]:
+
+name = Passport to Adventure
+icon = lec-passport.png
+machine = pc
+osenv = dos
+mips = $(MIPS_286_10)
+ramkb = 1024
+fixdivover = true
+rootpath = C:\SAMPLER
+launch = $(rootpath)\SAMPLER.EXE $(CMDLINE_VIDEO) $(CMDLINE_AUDIO)
+filter = lucasfilm, adventure
+
+//
+// filesystem
+//
+mount[]: vpath = C:\;         srcpath = $(ifsdeltapath); writable = true
+mount[]: vpath = $(rootpath); srcpath = $(ifsinstallpath)
+
+//
+// graphics configuration
+//
+config[graphics]:
+    title = Graphics Configuration
+    option[hercules]: name = $(HERCULES_NAME); videohw = hercules; CMDLINE_VIDEO = h
+    option[cga]:      name = $(CGA_NAME);      videohw = cga;      CMDLINE_VIDEO = c
+    option[tandy]:    name = $(TVIDEO_NAME);   videohw = cga;      CMDLINE_VIDEO = t; machine = tandy
+    option[ega]:      name = $(EGA_NAME);      videohw = ega;      CMDLINE_VIDEO = e; priority = 1
+    option[mcga]:     name = $(MCGA_NAME);     videohw = mcga;     CMDLINE_VIDEO = m
+    option[vga]:      name = $(VGA_NAME);      videohw = vga;      CMDLINE_VIDEO = v
+end
+
+config[sound]:
+    title = Sound Configuration
+    option[speaker]: name = $(SPEAKER_NAME); audiohw = speaker; CMDLINE_AUDIO = i
+    option[tandy]:   name = $(TAUDIO_NAME);  audiohw = speaker; CMDLINE_AUDIO = ts; machine = tandy
+    option[cms]:     name = $(CMS_NAME);     audiohw = cms;     CMDLINE_AUDIO = g
+    option[adlib]:   name = $(ADLIB_NAME);   audiohw = adlib;   CMDLINE_AUDIO = a; priority = 1
+end
+
+//
+// idle skipping
+//
+idle[]: match = 8b3e(2)|d1ef|d1ef|803e(2)00|7403|83c70f|393e(2)|77e8
+
+//
+// mouse handling script
+//
+script[mouse]:
+    condition = is_game() || is_demo()
+    code = [[[$(CRLF)
+        detect_count = 5;
+        addrx = addry = 0;
+        hook("int33", "mousepoll", 0x0b);
+
+        func mousepoll()
+        {
+            if (addrx != 0 && addry != 0)
+            {
+                pos = mouse_pos_abs();
+                base = cpu_ds() * 16;
+                cpu_writemem(base + addrx, 2, pos[0] / 2);
+                cpu_writemem(base + addry, 2, pos[1]);
+            }
+            else if (detect_count > 0)
+            {
+                detect_count--;
+                csip = cpu_readmem(cpu_ss() * 16 + (cpu_esp() & 0xffff) + 0x18, 4);
+                code = (csip >> 16) * 16 + (csip & 0xffff);
+                if (cpu_readmem(code + 0x51, 2) == 0x13f) addrx = cpu_readmem(code + 0x4f, 2);
+                if (cpu_readmem(code + 0x69, 2) == 0x0c7) addry = cpu_readmem(code + 0x67, 2);
+                echo("addrx = ", hexstr(addrx), "  addry = ", hexstr(addry));
+                if (addrx != 0 && addry != 0)
+                    mouse_force_relative_zero(true);
+            }
+            else if (detect_count == 0)
+            {
+                detect_count--;
+                overlay_show("mouse", -1, "Unknown SPUTM version; Mouse integration disabled", 3);
+            }
+        }
+    ]]]
+end
+
+//
+// English
+//
+game[pc-en]:
+    name = English
+    anchorfile = SAMPLER.EXE
+    file[]: crc = 9d9d5275; size =    7857; name = 000.LFL
+    file[]: crc = bdce7f85; size =    2297; name = 901.LFL
+    file[]: crc = ede1d4dc; size =    3520; name = 902.LFL
+    file[]: crc = 72067acf; size =    4151; name = 904.LFL
+    file[]: crc = c6755da5; size = 1021072; name = DISK01.LEC
+    file[]: crc = 3e57b42d; size =   71657; name = SAMPLER.EXE
+end
+
+end

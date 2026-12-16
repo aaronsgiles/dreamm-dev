@@ -1,0 +1,2361 @@
+//
+// Star Wars: Rebel Assault II
+//
+desc[lec-rebel2]:
+
+name = Star Wars: Rebel Assault II
+icon = lec-rebel2.png
+machine = pc
+osenv = dos
+ramkb = 8192
+gameport = timed
+rootpath = C:\REBEL2
+launch = $(rootpath)\$(EXENAME).EXE
+audiohw = sb16
+filter = lucasarts, action, starwars
+
+//
+// fragment with overrides for Windows versions
+//
+fragment[win32-base]:
+    osenv = windows
+    rootpath = D:\
+    launch = "D:\LAUNCH\RA2WIN95.EXE" /obiwan
+    mips = $(MIPS_MAX)
+    audiohw = $(NULL)
+end
+
+//
+// configuration
+//
+EXENAME = REBEL2
+WDRV = SB16
+WDINFO = 0x220,-1,-1,-1,0,0,0,0
+MDRV = FM4
+SOUNDCARD = 4
+SNDIRQ = 7
+SNDBASE = 0x220
+SNDDMA = 5
+FRAMERATE = 15
+SAMPLERATE = 22050
+MULTIRATE = 300
+
+//
+// filesystem
+//
+mount[]: vpath = C:\;         srcpath = $(ifsdeltapath); writable = true
+mount[]: vpath = $(rootpath); srcpath = $(ifsinstallpath)
+mount[]: vpath = D:\;         srcpath = $(ifsinstallpath)
+
+//
+// video configuration
+//
+config[video]:
+    title = Video
+    condition = !is_windows()
+    option[low]:  name = Low Resolution;       videohw = vga;  VIDEO = 0
+    option[lace]: name = Interlaced VESA;      videohw = svga; VIDEO = 1
+    option[high]: name = High Resolution VESA; videohw = svga; VIDEO = 2; priority = 1
+end
+
+//
+// detail level
+//
+config[detail]:
+    title = Detail Level
+    condition = !is_windows()
+    option[low]:    name = Low (0);    DETAIL = 0
+    option[medium]: name = Medium (1); DETAIL = 1
+    option[high]:   name = High (2);   DETAIL = 2; priority = 1
+end
+
+//
+// controller
+//
+config[controller]:
+    title = Controller
+    condition = !is_windows()
+    option[keyboard]: name = Keyboard; CONTROLLER = 2
+    option[mouse]:    name = Mouse;    CONTROLLER = 1
+    option[joystick]: name = Joystick; CONTROLLER = 0; priority = 1
+end
+
+//
+// idle skipping
+//
+idle[]: match = 8b9424(1)000000|52|e8(2)ffff|83c404|663d1b00|7407|837c24(1)00|74e3  // launcher
+idle[]: match = 8b45(1)|50|e8(4)|83c404|833d(4)00|74eb                              // launcher-manual
+idle[]: match = 6800400000|e8(4)|83c404|837c24(1)00|7404|ff5424(1)|f6c301|7405      // ingame
+
+//
+// initialization script
+//
+script[init]:
+    code = [[[$(CRLF)
+
+        // create IMUSE.INI file
+        file_save("$$(rootpath)\\IMUSE.INI",
+            "`s:$(MDRV).MDR`p:14",              // MIDI driver name, padded to 14 bytes
+            "`s:$(WDRV).WDR`p:14",              // wave driver name, padded to 14 bytes
+            "`d:1",                             // 1 entry
+            "`s:$(WDRV).WDR`p:14`d:$(WDINFO)"); // wave driver name, padded to 14 bytes, plus config
+
+        // write the config file
+        file_save("$$(rootpath)\\REBEL2.CFG", "`s:CNFG`D:30,11`w:$(SOUNDCARD),$(SNDIRQ),$(SNDBASE),$(SNDDMA),$(CONTROLLER),$(FRAMERATE),$(MULTIRATE),$(DETAIL),$(SAMPLERATE),0,0,0,$(VIDEO)");
+    ]]]
+end
+
+//
+// common fragment
+//
+fragment[common]:
+    // credits files are all optional; some demos exclude them altogether
+    file[]: crc = df0de8f2; size =       180; name = CREDITS\CRED_AG.CHK; optional = true
+    file[]: crc = fc132621; size =     87510; name = CREDITS\CRED_AG.SAN; optional = true
+    file[]: crc = f9b9ffca; size =       164; name = CREDITS\CRED_AM.CHK; optional = true
+    file[]: crc = 879d1a65; size =     78746; name = CREDITS\CRED_AM.SAN; optional = true
+    file[]: crc = db5f0574; size =       180; name = CREDITS\CRED_BK.CHK; optional = true
+    file[]: crc = 5d37d117; size =     87428; name = CREDITS\CRED_BK.SAN; optional = true
+    file[]: crc = 0eb7b7a9; size =       200; name = CREDITS\CRED_BS.CHK; optional = true
+    file[]: crc = 9df86817; size =     97428; name = CREDITS\CRED_BS.SAN; optional = true
+    file[]: crc = caa6d297; size =       148; name = CREDITS\CRED_CH.CHK; optional = true
+    file[]: crc = 1f10297f; size =     70634; name = CREDITS\CRED_CH.SAN; optional = true
+    file[]: crc = d1e808bc; size =       164; name = CREDITS\CRED_CR.CHK; optional = true
+    file[]: crc = 9118a6e8; size =     79290; name = CREDITS\CRED_CR.SAN; optional = true
+    file[]: crc = 50bfb414; size =       164; name = CREDITS\CRED_CW.CHK; optional = true
+    file[]: crc = d111d426; size =     77994; name = CREDITS\CRED_CW.SAN; optional = true
+    file[]: crc = e010b483; size =       152; name = CREDITS\CRED_CX.CHK; optional = true
+    file[]: crc = 47582a8f; size =     72094; name = CREDITS\CRED_CX.SAN; optional = true
+    file[]: crc = b512a3f2; size =       148; name = CREDITS\CRED_CY.CHK; optional = true
+    file[]: crc = b5a26e3b; size =     71296; name = CREDITS\CRED_CY.SAN; optional = true
+    file[]: crc = a9a0633b; size =       160; name = CREDITS\CRED_D2.CHK; optional = true
+    file[]: crc = c064f437; size =     76466; name = CREDITS\CRED_D2.SAN; optional = true
+    file[]: crc = 24748bf9; size =       136; name = CREDITS\CRED_DC.CHK; optional = true
+    file[]: crc = fe41a827; size =     63706; name = CREDITS\CRED_DC.SAN; optional = true
+    file[]: crc = d869205d; size =       140; name = CREDITS\CRED_DS.CHK; optional = true
+    file[]: crc = 440756c8; size =     66720; name = CREDITS\CRED_DS.SAN; optional = true
+    file[]: crc = cb258d54; size =       176; name = CREDITS\CRED_EI.CHK; optional = true
+    file[]: crc = a2207ca1; size =     84060; name = CREDITS\CRED_EI.SAN; optional = true
+    file[]: crc = 1ce70f9c; size =       160; name = CREDITS\CRED_FS.CHK; optional = true
+    file[]: crc = c44225ea; size =     75906; name = CREDITS\CRED_FS.SAN; optional = true
+    file[]: crc = 2d74f21a; size =       140; name = CREDITS\CRED_GG.CHK; optional = true
+    file[]: crc = 110c8db0; size =     67456; name = CREDITS\CRED_GG.SAN; optional = true
+    file[]: crc = 3211f45a; size =     10328; name = CREDITS\CRED_GM.CHK; optional = true
+    file[]: crc = 54435730; size =   5283122; name = CREDITS\CRED_GM.SAN; optional = true
+    file[]: crc = 57fff9a5; size =       172; name = CREDITS\CRED_HB.CHK; optional = true
+    file[]: crc = 204243e7; size =     83886; name = CREDITS\CRED_HB.SAN; optional = true
+    file[]: crc = b4860680; size =      8012; name = CREDITS\CRED_JE.CHK; optional = true
+    file[]: crc = 3d7f1312; size =   4096690; name = CREDITS\CRED_JE.SAN; optional = true
+    file[]: crc = 5e601d76; size =      6904; name = CREDITS\CRED_JJ.CHK; optional = true
+    file[]: crc = b86e7c74; size =   3530478; name = CREDITS\CRED_JJ.SAN; optional = true
+    file[]: crc = fe2f2343; size =       124; name = CREDITS\CRED_JK.CHK; optional = true
+    file[]: crc = cc139f79; size =     59250; name = CREDITS\CRED_JK.SAN; optional = true
+    file[]: crc = 0d4354e4; size =       152; name = CREDITS\CRED_LA.CHK; optional = true
+    file[]: crc = b15fb06f; size =     73508; name = CREDITS\CRED_LA.SAN; optional = true
+    file[]: crc = c19420dc; size =       192; name = CREDITS\CRED_LO.CHK; optional = true
+    file[]: crc = 4f6a5475; size =     93160; name = CREDITS\CRED_LO.SAN; optional = true
+    file[]: crc = b2843bba; size =       176; name = CREDITS\CRED_M2.CHK; optional = true
+    file[]: crc = 7816e1bf; size =     85982; name = CREDITS\CRED_M2.SAN; optional = true
+    file[]: crc = ccbd2adc; size =       168; name = CREDITS\CRED_MC.CHK; optional = true
+    file[]: crc = 6a02fae5; size =     81752; name = CREDITS\CRED_MC.SAN; optional = true
+    file[]: crc = 87402a7b; size =       176; name = CREDITS\CRED_MR.CHK; optional = true
+    file[]: crc = 5864e380; size =     84938; name = CREDITS\CRED_MR.SAN; optional = true
+    file[]: crc = 1eb0eb2f; size =       156; name = CREDITS\CRED_NT.CHK; optional = true
+    file[]: crc = a31b62fd; size =     75234; name = CREDITS\CRED_NT.SAN; optional = true
+    file[]: crc = 8b2711b2; size =       160; name = CREDITS\CRED_PM.CHK; optional = true
+    file[]: crc = 77ac98a3; size =     77420; name = CREDITS\CRED_PM.SAN; optional = true
+    file[]: crc = 7d318153; size =       192; name = CREDITS\CRED_R2.CHK; optional = true
+    file[]: crc = f1f6e599; size =     92628; name = CREDITS\CRED_R2.SAN; optional = true
+    file[]: crc = 5d969378; size =       156; name = CREDITS\CRED_RB.CHK; optional = true
+    file[]: crc = a993d8eb; size =     75020; name = CREDITS\CRED_RB.SAN; optional = true
+    file[]: crc = b4bc9e56; size =       180; name = CREDITS\CRED_RG.CHK; optional = true
+    file[]: crc = c7bc82e3; size =     86676; name = CREDITS\CRED_RG.SAN; optional = true
+    file[]: crc = c2f5656b; size =       176; name = CREDITS\CRED_SD.CHK; optional = true
+    file[]: crc = 5ffb846c; size =     85226; name = CREDITS\CRED_SD.SAN; optional = true
+    file[]: crc = dc85207e; size =       204; name = CREDITS\CRED_SP.CHK; optional = true
+    file[]: crc = a9f27490; size =     98800; name = CREDITS\CRED_SP.SAN; optional = true
+    file[]: crc = 69ca5876; size =       192; name = CREDITS\CRED_TB.CHK; optional = true
+    file[]: crc = c7732cda; size =     93584; name = CREDITS\CRED_TB.SAN; optional = true
+    file[]: crc = df393aa5; size =        92; name = CREDITS\CRED_TV.CHK; optional = true
+    file[]: crc = 464b67c0; size =     42550; name = CREDITS\CRED_TV.SAN; optional = true
+    file[]: crc = 90832660; size =       188; name = CREDITS\CRED_V2.CHK; optional = true
+    file[]: crc = cee5d8fc; size =     91444; name = CREDITS\CRED_V2.SAN; optional = true
+    file[]: crc = f387b000; size =       140; name = CREDITS\CRED_VL.CHK; optional = true
+    file[]: crc = a75ac5e2; size =     65698; name = CREDITS\CRED_VL.SAN; optional = true
+    file[]: crc = 94dba546; size =     48928; name = CREDITS\O_OPEN_C.CHK; optional = true
+    file[]: crc = da9224b2; size =  25046254; name = CREDITS\O_OPEN_C.SAN; optional = true
+    file[]: crc = aa39d8e4; size =     22552; name = CREDITS\O_OPEN_D.CHK; optional = true
+    file[]: crc = dd7c8d02; size =  11542260; name = CREDITS\O_OPEN_D.SAN; optional = true
+    file[]: crc = 32376422; size =    231179; name = DRIVERS\4GW180.EXE; optional = true
+    file[]: crc = c8e3cf7d; size =    244716; name = DRIVERS\4GW192.EXE; optional = true // 1.92
+    file[]: crc = 95d35b4d; size =    254556; name = DRIVERS\4GW195.EXE; optional = true // 1.95
+    file[]: crc = cb214447; size =    265420; name = DRIVERS\4GW197.EXE; optional = true // 1.97.2
+    file[]: crc = cb214447; size =    265420; name = DRIVERS\DOS4GW.EXE; optional = true // 1.97.2
+    file[]: crc = 3731ecd2; size =    260250; name = DRIVERS\UVCONFIG.EXE; optional = true
+    file[]:                                   name = LAUNCH\BOOTDISK.EXE; optional = true
+    file[]:                                   name = LAUNCH\DO_BOOT.BAT; optional = true
+    file[]:                                   name = LAUNCH\DO_COPY.BAT; optional = true
+    file[]:                                   name = LAUNCH\DO_DEL.BAT; optional = true
+    file[]: crc = 082d5a47; size =       766; name = LAUNCH\LUCAS.ICO; optional = true
+    file[]: crc = 955c6b75; size =    262144; name = LAUNCH\KANJI.FNT; optional = true
+    file[]:                                   name = LAUNCH\R2TEMP.BAT; optional = true
+    file[]:                                   name = LAUNCH\README.TXT; optional = true
+    file[]: crc = a1e8277f; size =      4923; name = LAUNCH\SDTCT.EXE; optional = true
+    file[]:                                   name = LAUNCH\STATE.RST; optional = true
+    file[]: crc = 3731ecd2; size =    260250; name = LAUNCH\UVCONFIG.EXE; optional = true
+    file[]: crc = b4bfe4df; size =        12; name = OPEN\O_CALIB.CHK
+    file[]: crc = 777778ed; size =      1090; name = OPEN\O_CALIB.SAN
+    file[]: crc = 9b82e493; size =      3768; name = OPEN\O_CREDIT.CHK
+    file[]: crc = 26b4416c; size =   1924336; name = OPEN\O_CREDIT.SAN
+    file[]: crc = e2bf9ff0; size =      2752; name = OPEN\O_LEVEL.CHK
+    file[]: crc = c7f860f0; size =   1404274; name = OPEN\O_LEVEL.SAN
+    file[]: crc = 9d7273d0; size =       144; name = OPEN\O_MENU.CHK
+    file[]: crc = 585e34ce; size =     67686; name = OPEN\O_MENU.SAN
+    file[]: crc = f0fa0085; size =       140; name = OPEN\O_MENU_A.CHK
+    file[]: crc = 37de9c29; size =     66588; name = OPEN\O_MENU_A.SAN
+    file[]: crc = 129b506b; size =       160; name = OPEN\O_MENU_B.CHK
+    file[]: crc = 2cf60011; size =     77154; name = OPEN\O_MENU_B.SAN
+    file[]: crc = a1fb3f48; size =       176; name = OPEN\O_MENU_C.CHK
+    file[]: crc = 97f5be33; size =     84196; name = OPEN\O_MENU_C.SAN
+    file[]: crc = 6e962934; size =       176; name = OPEN\O_MENU_D.CHK
+    file[]: crc = 617ba108; size =     85720; name = OPEN\O_MENU_D.SAN
+    file[]: crc = 64b4c9d6; size =       152; name = OPEN\O_MENU_E.CHK
+    file[]: crc = a4fdc147; size =     72064; name = OPEN\O_MENU_E.SAN
+    file[]: crc = 85831e4c; size =       172; name = OPEN\O_MENU_F.CHK
+    file[]: crc = 7f565853; size =     82684; name = OPEN\O_MENU_F.SAN
+    file[]: crc = 0368a9d0; size =       152; name = OPEN\O_MENU_G.CHK
+    file[]: crc = f73863a3; size =     72154; name = OPEN\O_MENU_G.SAN
+    file[]: crc = 2fd64a4b; size =       164; name = OPEN\O_MENU_H.CHK
+    file[]: crc = 32b519fb; size =     78092; name = OPEN\O_MENU_H.SAN
+    file[]: crc = 348a6e10; size =       172; name = OPEN\O_MENU_I.CHK
+    file[]: crc = 87ce2c94; size =     83032; name = OPEN\O_MENU_I.SAN
+    file[]: crc = 06e98962; size =       176; name = OPEN\O_MENU_J.CHK
+    file[]: crc = 8eae6697; size =     84124; name = OPEN\O_MENU_J.SAN
+    file[]: crc = 473e57b0; size =       148; name = OPEN\O_MENU_K.CHK
+    file[]: crc = 6c4c9763; size =     71550; name = OPEN\O_MENU_K.SAN
+    file[]: crc = 1ea574fa; size =       160; name = OPEN\O_MENU_L.CHK
+    file[]: crc = fc064135; size =     75790; name = OPEN\O_MENU_L.SAN
+    file[]: crc = 9519a0cc; size =       132; name = OPEN\O_MENU_M.CHK
+    file[]: crc = a341d93f; size =     63118; name = OPEN\O_MENU_M.SAN
+    file[]: crc = 5399c8c8; size =       152; name = OPEN\O_MENU_N.CHK
+    file[]: crc = 669a38a0; size =     73334; name = OPEN\O_MENU_N.SAN
+    file[]: crc = 9e291e4f; size =       172; name = OPEN\O_MENU_O.CHK
+    file[]: crc = ca4deea5; size =     83488; name = OPEN\O_MENU_O.SAN
+    file[]: crc = ce336693; size =     48544; name = OPEN\O_OPEN_A.CHK
+    file[]: crc = da445308; size =  24849350; name = OPEN\O_OPEN_A.SAN
+    file[]: crc = 314fd81d; size =     44484; name = OPEN\O_OPEN_B.CHK
+    file[]: crc = 18e56982; size =  22770476; name = OPEN\O_OPEN_B.SAN
+    file[]: crc = 8e99ccc0; size =       104; name = OPEN\O_PLAYDE.CHK; optional = true
+    file[]: crc = 255281ab; size =     47324; name = OPEN\O_PLAYDE.SAN; optional = true
+    file[]:                                   name = SUPPORT\BOOTDISK.EXE; optional = true
+    file[]:                                   name = SUPPORT\COPY180.BAT; optional = true
+    file[]:                                   name = SUPPORT\COPY192.BAT; optional = true
+    file[]:                                   name = SUPPORT\COPY195.BAT; optional = true
+    file[]:                                   name = SUPPORT\COPY197.BAT; optional = true
+    file[]:                                   name = SUPPORT\INST180.BAT; optional = true
+    file[]:                                   name = SUPPORT\INST192.BAT; optional = true
+    file[]:                                   name = SUPPORT\INST195.BAT; optional = true
+    file[]:                                   name = SUPPORT\INST197.BAT; optional = true
+    file[]:                                   name = SUPPORT\STATE.RST; optional = true
+    file[]: crc = 52716ff7; size =      7485; name = SYSTM\ALERT.SAD
+    file[]: crc = aa2013ec; size =     11188; name = SYSTM\BONUS.SAD
+    file[]: crc = 100291e9; size =     54852; name = SYSTM\CPITIMAG.NUT
+    file[]: crc = 17307b12; size =    164308; name = SYSTM\CPITIMHI.NUT
+    file[]: crc = 30865bd2; size =     12158; name = SYSTM\CRASH.SAD
+    file[]: crc = 258cbcf3; size =     20583; name = SYSTM\EXPLODE.SAD
+    file[]: crc = 2aeeaf00; size =      8093; name = SYSTM\HBLAST.SAD
+    file[]: crc = bf6ad69e; size =      6101; name = SYSTM\LOCKON.SAD
+    file[]: crc = e4227a34; size =      1842; name = SYSTM\MSTOVER.NUT
+    file[]: crc = a53344a8; size =      7704; name = SYSTM\TBLAST.SAD
+end
+
+//
+// English vFA1.06
+//
+game[pc-fa1.06-en]:
+    name = English vFA1.06
+    EXENAME = REBEL2
+    anchorfile = REBEL2.EXE
+    imports = common
+    file[]: crc = aae273c5; size =      9430; name = REBEL2.EXE
+    file[]: crc = 9b82e493; size =      3768; name = FINAL\F_CREDIT.CHK
+    file[]: crc = 26b4416c; size =   1924336; name = FINAL\F_CREDIT.SAN
+    file[]: crc = 70878129; size =     23332; name = FINAL\F_EPILOG.CHK
+    file[]: crc = c8c4ef69; size =  11941018; name = FINAL\F_EPILOG.SAN
+    file[]: crc = eb28ea17; size =     32564; name = FINAL\F_FIN_A.CHK
+    file[]: crc = 239ec509; size =  16667416; name = FINAL\F_FIN_A.SAN
+    file[]: crc = 216acc3e; size =     34080; name = FINAL\F_FIN_B.CHK
+    file[]: crc = afbfc771; size =  17443420; name = FINAL\F_FIN_B.SAN
+    file[]: crc = c7af7f3f; size =     33920; name = FINAL\F_FIN_C.CHK
+    file[]: crc = da8421af; size =  17362040; name = FINAL\F_FIN_C.SAN
+    file[]: crc = 55f1700e; size =     89447; name = LAUNCH\LAUNCH.TRS
+    file[]: crc = 6d76157e; size =     44168; name = LAUNCH\PICTFONT.NUT
+    file[]: crc = e91171f9; size =    646373; name = LAUNCH\RA2.EXE
+    file[]: crc = 15cce268; size =     32608; name = LEV01\01BEG.CHK
+    file[]: crc = 95138513; size =  16690696; name = LEV01\01BEG.SAN
+    file[]: crc = 74a8c046; size =      2228; name = LEV01\01DIE_A.CHK
+    file[]: crc = 4fe9bc39; size =   1135960; name = LEV01\01DIE_A.SAN
+    file[]: crc = a41dbf8f; size =      1944; name = LEV01\01DIE_B.CHK
+    file[]: crc = 62d1e907; size =    990272; name = LEV01\01DIE_B.SAN
+    file[]: crc = 957863f3; size =      5948; name = LEV01\01END.CHK
+    file[]: crc = a58b3e70; size =   3039354; name = LEV01\01END.SAN
+    file[]: crc = 54263723; size =      3616; name = LEV01\01OVER.CHK
+    file[]: crc = a7e737cf; size =   1846306; name = LEV01\01OVER.SAN
+    file[]: crc = b39bb51a; size =     47260; name = LEV01\01P01.CHK
+    file[]: crc = acc41712; size =  24191030; name = LEV01\01P01.SAN
+    file[]: crc = 57227b24; size =      1724; name = LEV01\01RETRY.CHK
+    file[]: crc = 8b1c4662; size =    878186; name = LEV01\01RETRY.SAN
+    file[]: crc = d005e410; size =     17136; name = LEV02\02BEG.CHK
+    file[]: crc = a62b03b4; size =   8768794; name = LEV02\02BEG.SAN
+    file[]: crc = b5857fa1; size =     35892; name = LEV02\02CUT.CHK
+    file[]: crc = ab9c35c1; size =  18372224; name = LEV02\02CUT.SAN
+    file[]: crc = 5c3d82a3; size =      2656; name = LEV02\02DIE.CHK
+    file[]: crc = fbdfde21; size =   1355522; name = LEV02\02DIE.SAN
+    file[]: crc = 57b6ad9e; size =     24696; name = LEV02\02END.CHK
+    file[]: crc = e9e71b3f; size =  12638328; name = LEV02\02END.SAN
+    file[]: crc = d5d82b83; size =      6968; name = LEV02\02OVER.CHK
+    file[]: crc = 30b5c201; size =   3562230; name = LEV02\02OVER.SAN
+    file[]: crc = d97d9c13; size =      1384; name = LEV02\02PST1.CHK
+    file[]: crc = e0717f27; size =    702558; name = LEV02\02PST1.SAN
+    file[]: crc = 0ecfb11e; size =      1736; name = LEV02\02PST2.CHK
+    file[]: crc = c2bc992e; size =    883158; name = LEV02\02PST2.SAN
+    file[]: crc = a8629485; size =      1160; name = LEV02\02RETRY.CHK
+    file[]: crc = d2af8645; size =    589502; name = LEV02\02RETRY.SAN
+    file[]: crc = 70f9398d; size =      1956; name = LEV02\P1\02P01_A.CHK
+    file[]: crc = 42031f9e; size =    996300; name = LEV02\P1\02P01_A.SAN
+    file[]: crc = 4934feb8; size =      1248; name = LEV02\P1\02P01_B.CHK
+    file[]: crc = 291d3618; size =    633692; name = LEV02\P1\02P01_B.SAN
+    file[]: crc = e08e2f09; size =      1452; name = LEV02\P1\02P01_C.CHK
+    file[]: crc = 22b8a066; size =    739052; name = LEV02\P1\02P01_C.SAN
+    file[]: crc = f5a83253; size =      1464; name = LEV02\P1\02P01_D.CHK
+    file[]: crc = 914530bb; size =    743882; name = LEV02\P1\02P01_D.SAN
+    file[]: crc = 77103bf5; size =      3092; name = LEV02\P2\02P02_A.CHK
+    file[]: crc = eeb16bed; size =   1578598; name = LEV02\P2\02P02_A.SAN
+    file[]: crc = 17ad5296; size =      2072; name = LEV02\P2\02P02_B.CHK
+    file[]: crc = cbcd945e; size =   1056096; name = LEV02\P2\02P02_B.SAN
+    file[]: crc = a024ee3f; size =      2332; name = LEV02\P2\02P02_C.CHK
+    file[]: crc = 0dcfde4a; size =   1187880; name = LEV02\P2\02P02_C.SAN
+    file[]: crc = 75ac795d; size =      2680; name = LEV02\P2\02P02_D.CHK
+    file[]: crc = 2bcbba84; size =   1366830; name = LEV02\P2\02P02_D.SAN
+    file[]: crc = d1d5ad70; size =      1608; name = LEV02\P2\02P02_E.CHK
+    file[]: crc = f118b005; size =    818650; name = LEV02\P2\02P02_E.SAN
+    file[]: crc = 4a66249b; size =      2340; name = LEV02\P2\02P02_F.CHK
+    file[]: crc = 3e9525a7; size =   1192456; name = LEV02\P2\02P02_F.SAN
+    file[]: crc = 790d7476; size =      3932; name = LEV02\P3\02P03_A.CHK
+    file[]: crc = 7191d292; size =   2008896; name = LEV02\P3\02P03_A.SAN
+    file[]: crc = 927bd5b2; size =      3160; name = LEV02\P3\02P03_B.CHK
+    file[]: crc = e2f913ba; size =   1613100; name = LEV02\P3\02P03_B.SAN
+    file[]: crc = 38cb8aa2; size =      2908; name = LEV02\P3\02P03_C.CHK
+    file[]: crc = 248d62d5; size =   1484142; name = LEV02\P3\02P03_C.SAN
+    file[]: crc = 58c9ae11; size =      1940; name = LEV02\P3\02P03_D.CHK
+    file[]: crc = 50a08d32; size =    987214; name = LEV02\P3\02P03_D.SAN
+    file[]: crc = 621fa4a4; size =      2976; name = LEV02\P3\02P03_E.CHK
+    file[]: crc = ba772fd0; size =   1519068; name = LEV02\P3\02P03_E.SAN
+    file[]: crc = 78c19de3; size =      2364; name = LEV02\P3\02P03_F.CHK
+    file[]: crc = 279aee6a; size =   1204398; name = LEV02\P3\02P03_F.SAN
+    file[]: crc = 1e956b1f; size =      2028; name = LEV02\P3\02P03_G.CHK
+    file[]: crc = 522250b3; size =   1033270; name = LEV02\P3\02P03_G.SAN
+    file[]: crc = 8f2f3119; size =      1576; name = LEV02\P3\02P03_H.CHK
+    file[]: crc = ab1348ca; size =    801716; name = LEV02\P3\02P03_H.SAN
+    file[]: crc = 01af41fb; size =      1436; name = LEV02\P3\02P03_I.CHK
+    file[]: crc = 548064a3; size =    729110; name = LEV02\P3\02P03_I.SAN
+    file[]: crc = 91136e00; size =      4608; name = LEV03\03BEG.CHK
+    file[]: crc = ff9ad97e; size =   2354298; name = LEV03\03BEG.SAN
+    file[]: crc = 9013913a; size =      2328; name = LEV03\03DIE_A.CHK
+    file[]: crc = 81e38012; size =   1187264; name = LEV03\03DIE_A.SAN
+    file[]: crc = 53a8e4d1; size =      2348; name = LEV03\03DIE_B.CHK
+    file[]: crc = 087ad77a; size =   1197732; name = LEV03\03DIE_B.SAN
+    file[]: crc = 465a09cf; size =      2704; name = LEV03\03DIE_C.CHK
+    file[]: crc = ec649123; size =   1380230; name = LEV03\03DIE_C.SAN
+    file[]: crc = 064cb072; size =      4384; name = LEV03\03END.CHK
+    file[]: crc = 81cffecc; size =   2239204; name = LEV03\03END.SAN
+    file[]: crc = 266e26ec; size =      4676; name = LEV03\03OVER.CHK
+    file[]: crc = afcce455; size =   2388550; name = LEV03\03OVER.SAN
+    file[]: crc = fb6cbf82; size =     23816; name = LEV03\03PLAY1.CHK
+    file[]: crc = 6fe171a6; size =  12187856; name = LEV03\03PLAY1.SAN
+    file[]: crc = 3b6fc3ff; size =     39440; name = LEV03\03PLAY2.CHK
+    file[]: crc = 86c0f666; size =  20187946; name = LEV03\03PLAY2.SAN
+    file[]: crc = 06f87ec1; size =      2752; name = LEV03\03POST1.CHK
+    file[]: crc = 2768fc43; size =   1403534; name = LEV03\03POST1.SAN
+    file[]: crc = 85e2a6f6; size =      3936; name = LEV03\03RETRY.CHK
+    file[]: crc = dc538316; size =   2009498; name = LEV03\03RETRY.SAN
+    file[]: crc = 691bbfaa; size =      1756; name = LEV03\03RETRYB.CHK
+    file[]: crc = c49d0ecd; size =    893918; name = LEV03\03RETRYB.SAN
+    file[]: crc = 879775b1; size =     18448; name = LEV04\04BEG.CHK
+    file[]: crc = 82b29f49; size =   9440518; name = LEV04\04BEG.SAN
+    file[]: crc = c0b9c3a6; size =     62016; name = LEV04\04CUT.CHK
+    file[]: crc = b0d26fed; size =  31747870; name = LEV04\04CUT.SAN
+    file[]: crc = 7b90c90c; size =      3516; name = LEV04\04DIE_A.CHK
+    file[]: crc = f485cfbe; size =   1795288; name = LEV04\04DIE_A.SAN
+    file[]: crc = d394ce6d; size =      3680; name = LEV04\04END.CHK
+    file[]: crc = e70a58b1; size =   1878616; name = LEV04\04END.SAN
+    file[]: crc = c896d28c; size =      6180; name = LEV04\04OVER.CHK
+    file[]: crc = dc7c11d1; size =   3159874; name = LEV04\04OVER.SAN
+    file[]: crc = f86fe643; size =     54152; name = LEV04\04PLAY.CHK
+    file[]: crc = 64a89237; size =  27721688; name = LEV04\04PLAY.SAN
+    file[]: crc = c566642d; size =      5112; name = LEV04\04RETRY.CHK
+    file[]: crc = 09d41b69; size =   2611264; name = LEV04\04RETRY.SAN
+    file[]: crc = 53b4abcb; size =      8708; name = LEV05\05BEG.CHK
+    file[]: crc = 29e922e5; size =   4452988; name = LEV05\05BEG.SAN
+    file[]: crc = f9a4fbf7; size =      1328; name = LEV05\05DIE_A.CHK
+    file[]: crc = 61911b02; size =    675770; name = LEV05\05DIE_A.SAN
+    file[]: crc = 86ddd5a9; size =      1348; name = LEV05\05DIE_B.CHK
+    file[]: crc = b8c276da; size =    685736; name = LEV05\05DIE_B.SAN
+    file[]: crc = 4f7daa2a; size =     14868; name = LEV05\05END.CHK
+    file[]: crc = 75cd0e88; size =   7606974; name = LEV05\05END.SAN
+    file[]: crc = e26d3f49; size =      1296; name = LEV05\05OVER.CHK
+    file[]: crc = a861d87d; size =    657478; name = LEV05\05OVER.SAN
+    file[]: crc = 3baa6a2d; size =     27824; name = LEV05\05PLAY.CHK
+    file[]: crc = 85fe53f3; size =  14240188; name = LEV05\05PLAY.SAN
+    file[]: crc = 1ed70d8d; size =      1848; name = LEV05\05RETRY.CHK
+    file[]: crc = 9143d16e; size =    941140; name = LEV05\05RETRY.SAN
+    file[]: crc = b8f18877; size =     13604; name = LEV06\06BEG.CHK
+    file[]: crc = 6960a323; size =   6959772; name = LEV06\06BEG.SAN
+    file[]: crc = 3784cce1; size =      2440; name = LEV06\06DIE_A.CHK
+    file[]: crc = 813d311f; size =   1243300; name = LEV06\06DIE_A.SAN
+    file[]: crc = 31ffce8c; size =      2012; name = LEV06\06DIE_B.CHK
+    file[]: crc = 5371e040; size =   1025308; name = LEV06\06DIE_B.SAN
+    file[]: crc = 6d331bee; size =      2404; name = LEV06\06DIE_C.CHK
+    file[]: crc = 46784416; size =   1225710; name = LEV06\06DIE_C.SAN
+    file[]: crc = a9be768c; size =      2408; name = LEV06\06DIE_D.CHK
+    file[]: crc = 44035863; size =   1228450; name = LEV06\06DIE_D.SAN
+    file[]: crc = 4484065f; size =      1972; name = LEV06\06DIE_E.CHK
+    file[]: crc = d7d0dcde; size =   1004896; name = LEV06\06DIE_E.SAN
+    file[]: crc = 8afff22f; size =      2088; name = LEV06\06DIE_F.CHK
+    file[]: crc = eba7029f; size =   1064406; name = LEV06\06DIE_F.SAN
+    file[]: crc = 33e8f5f4; size =      3008; name = LEV06\06DIE_G.CHK
+    file[]: crc = 530ef5f1; size =   1534754; name = LEV06\06DIE_G.SAN
+    file[]: crc = 30a238cd; size =     21676; name = LEV06\06END.CHK
+    file[]: crc = 0bdac061; size =  11093742; name = LEV06\06END.SAN
+    file[]: crc = afde8f11; size =     10832; name = LEV06\06END_B.CHK
+    file[]: crc = ac952d87; size =   5540916; name = LEV06\06END_B.SAN
+    file[]: crc = 40a48e0a; size =      2704; name = LEV06\06OVER.CHK
+    file[]: crc = 5df11674; size =   1378450; name = LEV06\06OVER.SAN
+    file[]: crc = fca21517; size =     23172; name = LEV06\06PLAY1.CHK
+    file[]: crc = a9cf87bc; size =  11858444; name = LEV06\06PLAY1.SAN
+    file[]: crc = 37c00aa2; size =     20988; name = LEV06\06PLAY1B.CHK
+    file[]: crc = 50d5b60c; size =  10740166; name = LEV06\06PLAY1B.SAN
+    file[]: crc = c0c86b02; size =     27268; name = LEV06\06PLAY2.CHK
+    file[]: crc = acbe7009; size =  13956338; name = LEV06\06PLAY2.SAN
+    file[]: crc = 1dac121a; size =      3520; name = LEV06\06POST1.CHK
+    file[]: crc = 382bb23d; size =   1796438; name = LEV06\06POST1.SAN
+    file[]: crc = 5c218cb7; size =      4296; name = LEV06\06RETRY.CHK
+    file[]: crc = f7751d89; size =   2194448; name = LEV06\06RETRY.SAN
+    file[]: crc = 098953c2; size =      3020; name = LEV06\06RETRYB.CHK
+    file[]: crc = 77580288; size =   1541980; name = LEV06\06RETRYB.SAN
+    file[]: crc = 83818d07; size =     22644; name = LEV07\07BEG.CHK
+    file[]: crc = 04c8de45; size =  11588790; name = LEV07\07BEG.SAN
+    file[]: crc = 1a569b94; size =     40936; name = LEV07\07CUT.CHK
+    file[]: crc = 5ad4a03d; size =  20953350; name = LEV07\07CUT.SAN
+    file[]: crc = ceef07f7; size =      2612; name = LEV07\07DIE_A.CHK
+    file[]: crc = 1721d127; size =   1332274; name = LEV07\07DIE_A.SAN
+    file[]: crc = ebe391a3; size =      2612; name = LEV07\07DIE_B.CHK
+    file[]: crc = 176eac47; size =   1332340; name = LEV07\07DIE_B.SAN
+    file[]: crc = 1dc33ef2; size =      8324; name = LEV07\07END.CHK
+    file[]: crc = 10d1a9c6; size =   4256960; name = LEV07\07END.SAN
+    file[]: crc = 3f53589c; size =      4660; name = LEV07\07OVER.CHK
+    file[]: crc = 20965546; size =   2379966; name = LEV07\07OVER.SAN
+    file[]: crc = eed7eeec; size =     56040; name = LEV07\07PLAY.CHK
+    file[]: crc = f052660b; size =  28688360; name = LEV07\07PLAY.SAN
+    file[]: crc = 0f8c1cc2; size =      8048; name = LEV07\07PLAYB.CHK
+    file[]: crc = 7d38f3e4; size =   4114724; name = LEV07\07PLAYB.SAN
+    file[]: crc = c91e0cfe; size =      4508; name = LEV07\07RETRY.CHK
+    file[]: crc = 47f070e1; size =   2302190; name = LEV07\07RETRY.SAN
+    file[]: crc = 7e573371; size =     17140; name = LEV08\08BEG.CHK
+    file[]: crc = ffc16b12; size =   8770194; name = LEV08\08BEG.SAN
+    file[]: crc = 354671aa; size =      1328; name = LEV08\08DIE_A.CHK
+    file[]: crc = a8dc6b0c; size =    674022; name = LEV08\08DIE_A.SAN
+    file[]: crc = 96da42a4; size =      1296; name = LEV08\08DIE_B.CHK
+    file[]: crc = 8961cc12; size =    659444; name = LEV08\08DIE_B.SAN
+    file[]: crc = 43d8abf3; size =      9816; name = LEV08\08END.CHK
+    file[]: crc = 1574fcd1; size =   5019738; name = LEV08\08END.SAN
+    file[]: crc = 6692ca16; size =      1676; name = LEV08\08OVER.CHK
+    file[]: crc = c6ee2550; size =    853662; name = LEV08\08OVER.SAN
+    file[]: crc = e2179473; size =     36436; name = LEV08\08PLAY.CHK
+    file[]: crc = 8ac8f115; size =  18649090; name = LEV08\08PLAY.SAN
+    file[]: crc = db825b72; size =      3628; name = LEV08\08RETRY.CHK
+    file[]: crc = e894d2bd; size =   1852500; name = LEV08\08RETRY.SAN
+    file[]: crc = ed387ff8; size =      8560; name = LEV09\09BEG.CHK
+    file[]: crc = 404a417a; size =   4378550; name = LEV09\09BEG.SAN
+    file[]: crc = 8ccdafe6; size =      1988; name = LEV09\09DIE_A.CHK
+    file[]: crc = 01f8a16e; size =   1012348; name = LEV09\09DIE_A.SAN
+    file[]: crc = 7c3f21ae; size =      1940; name = LEV09\09DIE_B.CHK
+    file[]: crc = 5a659c59; size =    988020; name = LEV09\09DIE_B.SAN
+    file[]: crc = eb83a76a; size =      2100; name = LEV09\09DIE_C.CHK
+    file[]: crc = a28fcd2e; size =   1069250; name = LEV09\09DIE_C.SAN
+    file[]: crc = 488a9e81; size =      4380; name = LEV09\09END.CHK
+    file[]: crc = 0a890ff9; size =   2236862; name = LEV09\09END.SAN
+    file[]: crc = e5891b1b; size =      2860; name = LEV09\09OVER.CHK
+    file[]: crc = 98263eb6; size =   1458584; name = LEV09\09OVER.SAN
+    file[]: crc = 73efc4b3; size =     44048; name = LEV09\09PLAY.CHK
+    file[]: crc = 8ece1f0b; size =  22547260; name = LEV09\09PLAY.SAN
+    file[]: crc = 332881e9; size =      3828; name = LEV09\09RETRY.CHK
+    file[]: crc = 8395e659; size =   1953836; name = LEV09\09RETRY.SAN
+    file[]: crc = 272797c8; size =     23500; name = LEV10\10BEG.CHK
+    file[]: crc = 71add5c8; size =  12027748; name = LEV10\10BEG.SAN
+    file[]: crc = 9bc54093; size =     13920; name = LEV10\10CUT.CHK
+    file[]: crc = b6c8c844; size =   7121888; name = LEV10\10CUT.SAN
+    file[]: crc = 09e334cd; size =      2632; name = LEV10\10DIE.CHK
+    file[]: crc = 2d189965; size =   1343368; name = LEV10\10DIE.SAN
+    file[]: crc = 98fadde2; size =     11080; name = LEV10\10END.CHK
+    file[]: crc = 76ed9ec1; size =   5667988; name = LEV10\10END.SAN
+    file[]: crc = ed3fb489; size =      4492; name = LEV10\10OVER.CHK
+    file[]: crc = 9f095083; size =   2294392; name = LEV10\10OVER.SAN
+    file[]: crc = a84d195d; size =     52776; name = LEV10\10PLAY.CHK
+    file[]: crc = ac209c5e; size =  27016892; name = LEV10\10PLAY.SAN
+    file[]: crc = 5a831ec8; size =      3592; name = LEV10\10RETRY.CHK
+    file[]: crc = 0c47c3a0; size =   1833130; name = LEV10\10RETRY.SAN
+    file[]: crc = 4fba6cc1; size =     17652; name = LEV11\11BEG.CHK
+    file[]: crc = e4b842ce; size =   9033640; name = LEV11\11BEG.SAN
+    file[]: crc = 22cdadf1; size =     41928; name = LEV11\11CUT.CHK
+    file[]: crc = 965d03e6; size =  21462498; name = LEV11\11CUT.SAN
+    file[]: crc = a4adf3af; size =       904; name = LEV11\11DIE_A.CHK
+    file[]: crc = 3da9a5d7; size =    458260; name = LEV11\11DIE_A.SAN
+    file[]: crc = 47a08a9b; size =       900; name = LEV11\11DIE_B.CHK
+    file[]: crc = 49fb3396; size =    456402; name = LEV11\11DIE_B.SAN
+    file[]: crc = 7150c75e; size =      1072; name = LEV11\11DIE_C.CHK
+    file[]: crc = 55391448; size =    542858; name = LEV11\11DIE_C.SAN
+    file[]: crc = f22e2aaa; size =     14376; name = LEV11\11END.CHK
+    file[]: crc = 80ff2a15; size =   7355050; name = LEV11\11END.SAN
+    file[]: crc = 1f46df50; size =      2384; name = LEV11\11OVER.CHK
+    file[]: crc = 7472d08f; size =   1216050; name = LEV11\11OVER.SAN
+    file[]: crc = 1eac1484; size =      2108; name = LEV11\11POST1.CHK
+    file[]: crc = e4222611; size =   1074162; name = LEV11\11POST1.SAN
+    file[]: crc = 20e44467; size =      9028; name = LEV11\11POST2.CHK
+    file[]: crc = d30c4d49; size =   4616194; name = LEV11\11POST2.SAN
+    file[]: crc = 60f83c1b; size =      2504; name = LEV11\11POST3.CHK
+    file[]: crc = 2f5d3661; size =   1276230; name = LEV11\11POST3.SAN
+    file[]: crc = 548bb97b; size =      2244; name = LEV11\11POST3B.CHK
+    file[]: crc = fdce8593; size =   1143370; name = LEV11\11POST3B.SAN
+    file[]: crc = 35f40a29; size =      5520; name = LEV11\11POST3C.CHK
+    file[]: crc = ed0cbf54; size =   2821056; name = LEV11\11POST3C.SAN
+    file[]: crc = e84daac3; size =      1964; name = LEV11\11RETRY.CHK
+    file[]: crc = 0457f680; size =    999426; name = LEV11\11RETRY.SAN
+    file[]: crc = f01ca62e; size =      1824; name = LEV11\P1\11P01_A.CHK
+    file[]: crc = 5fea1209; size =    927752; name = LEV11\P1\11P01_A.SAN
+    file[]: crc = 5137c39e; size =       836; name = LEV11\P1\11P01_B.CHK
+    file[]: crc = ad8c07ff; size =    423306; name = LEV11\P1\11P01_B.SAN
+    file[]: crc = 577d4a42; size =       752; name = LEV11\P1\11P01_C.CHK
+    file[]: crc = 2292184b; size =    380806; name = LEV11\P1\11P01_C.SAN
+    file[]: crc = aa6106c4; size =       756; name = LEV11\P1\11P01_D.CHK
+    file[]: crc = 75c01428; size =    381400; name = LEV11\P1\11P01_D.SAN
+    file[]: crc = 6ec25881; size =      1372; name = LEV11\P2\11P02_A.CHK
+    file[]: crc = fd390e1c; size =    697598; name = LEV11\P2\11P02_A.SAN
+    file[]: crc = 49f69a1e; size =       968; name = LEV11\P2\11P02_B.CHK
+    file[]: crc = 043333e1; size =    490298; name = LEV11\P2\11P02_B.SAN
+    file[]: crc = 4cdd99d4; size =      1040; name = LEV11\P2\11P02_C.CHK
+    file[]: crc = a6a3f816; size =    527472; name = LEV11\P2\11P02_C.SAN
+    file[]: crc = 863fc30f; size =       696; name = LEV11\P2\11P02_D.CHK
+    file[]: crc = ebf7af1a; size =    351588; name = LEV11\P2\11P02_D.SAN
+    file[]: crc = 8dcb3d24; size =      2320; name = LEV11\P3\11P03_A.CHK
+    file[]: crc = b71b741d; size =   1183572; name = LEV11\P3\11P03_A.SAN
+    file[]: crc = 84a5fe3a; size =      1520; name = LEV11\P3\11P03_B.CHK
+    file[]: crc = f47e3e37; size =    772372; name = LEV11\P3\11P03_B.SAN
+    file[]: crc = c764a7b5; size =      1384; name = LEV11\P3\11P03_C.CHK
+    file[]: crc = 0de01236; size =    704044; name = LEV11\P3\11P03_C.SAN
+    file[]: crc = 78806435; size =      1040; name = LEV11\P3\11P03_D.CHK
+    file[]: crc = 9f9a22da; size =    527394; name = LEV11\P3\11P03_D.SAN
+    file[]: crc = de7ee580; size =       636; name = LEV11\P3\11P03_E.CHK
+    file[]: crc = 250b3b67; size =    320032; name = LEV11\P3\11P03_E.SAN
+    file[]: crc = f74cde4d; size =       732; name = LEV11\P3\11P03_F.CHK
+    file[]: crc = 62181432; size =    370596; name = LEV11\P3\11P03_F.SAN
+    file[]: crc = 69e15144; size =      1608; name = LEV11\P3\11P03_G.CHK
+    file[]: crc = db89d98b; size =    818868; name = LEV11\P3\11P03_G.SAN
+    file[]: crc = 272d08ed; size =       980; name = LEV11\P3\11P03_H.CHK
+    file[]: crc = d925a9c7; size =    496456; name = LEV11\P3\11P03_H.SAN
+    file[]: crc = 7c092c19; size =       872; name = LEV11\P3\11P03_I.CHK
+    file[]: crc = 3267201a; size =    441358; name = LEV11\P3\11P03_I.SAN
+    file[]: crc = 887def39; size =       472; name = LEV11\P3\11P03_J.CHK
+    file[]: crc = efbf1d78; size =    237158; name = LEV11\P3\11P03_J.SAN
+    file[]: crc = e0533e0c; size =       412; name = LEV11\P3\11P03_K.CHK
+    file[]: crc = 437948db; size =    205300; name = LEV11\P3\11P03_K.SAN
+    file[]: crc = 3d203f70; size =       828; name = LEV11\P3\11P03_L.CHK
+    file[]: crc = f68200d6; size =    418492; name = LEV11\P3\11P03_L.SAN
+    file[]: crc = f39bc10c; size =      8672; name = LEV12\12BEG.CHK
+    file[]: crc = 283a2ae0; size =   4435564; name = LEV12\12BEG.SAN
+    file[]: crc = fa2ffd7e; size =     11964; name = LEV12\12CUT.CHK
+    file[]: crc = 7ca9c13f; size =   6120794; name = LEV12\12CUT.SAN
+    file[]: crc = c75ed6b6; size =      2648; name = LEV12\12DIE.CHK
+    file[]: crc = 690734bb; size =   1350622; name = LEV12\12DIE.SAN
+    file[]: crc = 802463ad; size =     28400; name = LEV12\12END.CHK
+    file[]: crc = 5c09614e; size =  14535878; name = LEV12\12END.SAN
+    file[]: crc = d32a6f6f; size =      6404; name = LEV12\12ENDZ.CHK
+    file[]: crc = 8d7404aa; size =   3274328; name = LEV12\12ENDZ.SAN
+    file[]: crc = 9eff2265; size =      6356; name = LEV12\12END_Z.CHK
+    file[]: crc = 45442985; size =   3249150; name = LEV12\12END_Z.SAN
+    file[]: crc = 1d743e63; size =      3300; name = LEV12\12OVER.CHK
+    file[]: crc = 46fb0d38; size =   1684624; name = LEV12\12OVER.SAN
+    file[]: crc = 11422ed4; size =      2172; name = LEV12\12P05.CHK
+    file[]: crc = 6393b502; size =   1107152; name = LEV12\12P05.SAN
+    file[]: crc = ee61fc15; size =      4032; name = LEV12\12P06.CHK
+    file[]: crc = 5bb4c160; size =   2059770; name = LEV12\12P06.SAN
+    file[]: crc = 166b885c; size =      5584; name = LEV12\12P07.CHK
+    file[]: crc = c920c977; size =   2854212; name = LEV12\12P07.SAN
+    file[]: crc = 2582de66; size =      5360; name = LEV12\12P08.CHK
+    file[]: crc = 499a52fe; size =   2739840; name = LEV12\12P08.SAN
+    file[]: crc = 29e9a1d8; size =      1672; name = LEV12\12P09.CHK
+    file[]: crc = 53ba9a82; size =    850132; name = LEV12\12P09.SAN
+    file[]: crc = 0ce4cfcf; size =      1176; name = LEV12\12RETRY.CHK
+    file[]: crc = ee664e0f; size =    597514; name = LEV12\12RETRY.SAN
+    file[]: crc = e4aae35e; size =      1872; name = LEV12\P1\12P01_A.CHK
+    file[]: crc = 5fd716aa; size =    954046; name = LEV12\P1\12P01_A.SAN
+    file[]: crc = c832960e; size =      1044; name = LEV12\P1\12P01_B.CHK
+    file[]: crc = fb91f326; size =    530132; name = LEV12\P1\12P01_B.SAN
+    file[]: crc = 86bc30c4; size =      1260; name = LEV12\P1\12P01_C.CHK
+    file[]: crc = 58602ddf; size =    640486; name = LEV12\P1\12P01_C.SAN
+    file[]: crc = 9506d8cc; size =      1132; name = LEV12\P1\12P01_D.CHK
+    file[]: crc = 086e3beb; size =    573672; name = LEV12\P1\12P01_D.SAN
+    file[]: crc = c7b72911; size =      2560; name = LEV12\P2\12P02_A.CHK
+    file[]: crc = 4901e725; size =   1305850; name = LEV12\P2\12P02_A.SAN
+    file[]: crc = 6316d58e; size =      1708; name = LEV12\P2\12P02_B.CHK
+    file[]: crc = 163ea63a; size =    870190; name = LEV12\P2\12P02_B.SAN
+    file[]: crc = 1954a4f3; size =      2060; name = LEV12\P2\12P02_C.CHK
+    file[]: crc = 83c937e5; size =   1050352; name = LEV12\P2\12P02_C.SAN
+    file[]: crc = d2ac257e; size =      2016; name = LEV12\P2\12P02_D.CHK
+    file[]: crc = 9b8e8c3e; size =   1026524; name = LEV12\P2\12P02_D.SAN
+    file[]: crc = 4876ca23; size =      1604; name = LEV12\P2\12P02_E.CHK
+    file[]: crc = 304eca3c; size =    815254; name = LEV12\P2\12P02_E.SAN
+    file[]: crc = 225484ca; size =      1868; name = LEV12\P2\12P02_F.CHK
+    file[]: crc = 4d271a38; size =    951048; name = LEV12\P2\12P02_F.SAN
+    file[]: crc = bd376c7d; size =       504; name = LEV12\P3\12P03A1.CHK
+    file[]: crc = 226b68dd; size =    252424; name = LEV12\P3\12P03A1.SAN
+    file[]: crc = ec3c2124; size =       476; name = LEV12\P3\12P03B1.CHK
+    file[]: crc = 296bbed3; size =    237930; name = LEV12\P3\12P03B1.SAN
+    file[]: crc = fad9ce62; size =      1600; name = LEV12\P3\12P03_A.CHK
+    file[]: crc = efbb664b; size =    813442; name = LEV12\P3\12P03_A.SAN
+    file[]: crc = b0ed5ecd; size =      1016; name = LEV12\P3\12P03_B.CHK
+    file[]: crc = 1eb2700a; size =    514900; name = LEV12\P3\12P03_B.SAN
+    file[]: crc = 883ff040; size =       924; name = LEV12\P3\12P03_C.CHK
+    file[]: crc = 8d46a1df; size =    467316; name = LEV12\P3\12P03_C.SAN
+    file[]: crc = 959ef277; size =       944; name = LEV12\P3\12P03_D.CHK
+    file[]: crc = 30fc4b7b; size =    478390; name = LEV12\P3\12P03_D.SAN
+    file[]: crc = b9e1c1cb; size =       492; name = LEV12\P3\12P03_E.CHK
+    file[]: crc = 09143beb; size =    245860; name = LEV12\P3\12P03_E.SAN
+    file[]: crc = f16e8a31; size =       352; name = LEV12\P3\12P03_F.CHK
+    file[]: crc = b182f221; size =    174242; name = LEV12\P3\12P03_F.SAN
+    file[]: crc = 83afdf79; size =      1820; name = LEV12\P4\12P04_A.CHK
+    file[]: crc = 9cfb513c; size =    926758; name = LEV12\P4\12P04_A.SAN
+    file[]: crc = 78d66e32; size =      1364; name = LEV12\P4\12P04_B.CHK
+    file[]: crc = ab92c9e0; size =    692462; name = LEV12\P4\12P04_B.SAN
+    file[]: crc = 51f7f5b6; size =      1024; name = LEV12\P4\12P04_C.CHK
+    file[]: crc = 075ae455; size =    518954; name = LEV12\P4\12P04_C.SAN
+    file[]: crc = bbd95ace; size =      1392; name = LEV12\P4\12P04_D.CHK
+    file[]: crc = c0ed6ccd; size =    706942; name = LEV12\P4\12P04_D.SAN
+    file[]: crc = b5ca1547; size =       372; name = LEV12\P4\12P04_E.CHK
+    file[]: crc = 7a0f5c72; size =    186088; name = LEV12\P4\12P04_E.SAN
+    file[]: crc = 8d37296c; size =       404; name = LEV12\P4\12P04_F.CHK
+    file[]: crc = 33e04ae5; size =    201804; name = LEV12\P4\12P04_F.SAN
+    file[]: crc = 55d20b1b; size =      2260; name = LEV13\13BEG.CHK
+    file[]: crc = e9317b68; size =   1152102; name = LEV13\13BEG.SAN
+    file[]: crc = fd36f75d; size =      1828; name = LEV13\13DIE_A.CHK
+    file[]: crc = 48735db6; size =    930106; name = LEV13\13DIE_A.SAN
+    file[]: crc = 53ec8160; size =      1644; name = LEV13\13DIE_B.CHK
+    file[]: crc = 8bd44b3d; size =    836370; name = LEV13\13DIE_B.SAN
+    file[]: crc = bee9bcfa; size =      2524; name = LEV13\13DIE_C.CHK
+    file[]: crc = 1e0e49ab; size =   1286812; name = LEV13\13DIE_C.SAN
+    file[]: crc = 953d74f0; size =      1812; name = LEV13\13DIE_D.CHK
+    file[]: crc = 7f1c090e; size =    922166; name = LEV13\13DIE_D.SAN
+    file[]: crc = 9a4f7a6e; size =      5272; name = LEV13\13END.CHK
+    file[]: crc = 4e8d12b8; size =   2693808; name = LEV13\13END.SAN
+    file[]: crc = 1ee0fd85; size =      2576; name = LEV13\13OVER.CHK
+    file[]: crc = fd8100d9; size =   1314306; name = LEV13\13OVER.SAN
+    file[]: crc = 5510b11b; size =     63272; name = LEV13\13PLAY_A.CHK
+    file[]: crc = 4a254ebf; size =  32391160; name = LEV13\13PLAY_A.SAN
+    file[]: crc = 216b4d3e; size =      6872; name = LEV13\13PLAY_B.CHK
+    file[]: crc = 08bef06b; size =   3513010; name = LEV13\13PLAY_B.SAN
+    file[]: crc = 93bad7d6; size =      2352; name = LEV13\13RETRY.CHK
+    file[]: crc = d70ffa84; size =   1199960; name = LEV13\13RETRY.SAN
+    file[]: crc = d2f4ecf5; size =     18240; name = LEV14\14BEG.CHK
+    file[]: crc = cafaf06a; size =   9333058; name = LEV14\14BEG.SAN
+    file[]: crc = 553e9e9f; size =      2840; name = LEV14\14DIE.CHK
+    file[]: crc = 31d1fb8e; size =   1449556; name = LEV14\14DIE.SAN
+    file[]: crc = 3826fe5c; size =      8632; name = LEV14\14END.CHK
+    file[]: crc = 17cced6a; size =   4414088; name = LEV14\14END.SAN
+    file[]: crc = c1997b66; size =      2772; name = LEV14\14OVER.CHK
+    file[]: crc = 93e27e46; size =   1413224; name = LEV14\14OVER.SAN
+    file[]: crc = 55051343; size =     53408; name = LEV14\14PLAY.CHK
+    file[]: crc = 39251c7a; size =  27339080; name = LEV14\14PLAY.SAN
+    file[]: crc = 24c3fc8d; size =      2764; name = LEV14\14RETRY.CHK
+    file[]: crc = 9465dbc9; size =   1409252; name = LEV14\14RETRY.SAN
+    file[]: crc = 787d434f; size =     23292; name = LEV15\15BEG.CHK
+    file[]: crc = e8a24172; size =  11919824; name = LEV15\15BEG.SAN
+    file[]: crc = 4bf2cf06; size =     12840; name = LEV15\15CUT.CHK
+    file[]: crc = 708502e0; size =   6568746; name = LEV15\15CUT.SAN
+    file[]: crc = 72a4ece2; size =      3096; name = LEV15\15DIE_A.CHK
+    file[]: crc = f07aa650; size =   1580754; name = LEV15\15DIE_A.SAN
+    file[]: crc = 2d98affe; size =      2076; name = LEV15\15DIE_B.CHK
+    file[]: crc = d5f0a105; size =   1058706; name = LEV15\15DIE_B.SAN
+    file[]: crc = ac229761; size =      2208; name = LEV15\15DIE_C.CHK
+    file[]: crc = 683e84a3; size =   1125980; name = LEV15\15DIE_C.SAN
+    file[]: crc = ad32ab75; size =      2412; name = LEV15\15DIE_D.CHK
+    file[]: crc = b4f4926a; size =   1229570; name = LEV15\15DIE_D.SAN
+    file[]: crc = 2f8e1197; size =     11072; name = LEV15\15END.CHK
+    file[]: crc = dcb9a993; size =   5664618; name = LEV15\15END.SAN
+    file[]: crc = c7f543c6; size =      3132; name = LEV15\15OVER.CHK
+    file[]: crc = a3821e3f; size =   1598340; name = LEV15\15OVER.SAN
+    file[]: crc = 3f4a6319; size =     49364; name = LEV15\15PLAY.CHK
+    file[]: crc = 341c7d71; size =  25268734; name = LEV15\15PLAY.SAN
+    file[]: crc = e9b74136; size =      4196; name = LEV15\15RETRY.CHK
+    file[]: crc = 241c3f32; size =   2142458; name = LEV15\15RETRY.SAN
+    file[]: crc = 39a74df5; size =      3497; name = SYSTM\BLAST.SAD
+    file[]: crc = 38d584f6; size =     20106; name = SYSTM\DIHIFONT.NUT
+    file[]: crc = 7556e00d; size =     10348; name = SYSTM\DISPFONT.NUT
+    file[]: crc = 65185d8b; size =     46774; name = SYSTM\GAME.TRS
+    file[]: crc = dbb5d5f5; size =     46330; name = SYSTM\GAME_Z.TRS
+    file[]: crc = 5af06b48; size =     30738; name = SYSTM\POHIFONT.NUT
+    file[]: crc = 3619a558; size =     17188; name = SYSTM\POVFONT.NUT
+    file[]: crc = 2577eab0; size =     20450; name = SYSTM\SMALFONT.NUT
+    file[]: crc = 7059b07c; size =     35780; name = SYSTM\SMHIFONT.NUT
+    file[]: crc = b4589ff5; size =     42746; name = SYSTM\TALKFONT.NUT
+    file[]: crc = 001aba9b; size =     78008; name = SYSTM\TIHIFONT.NUT
+    file[]: crc = 7678cbc7; size =     38432; name = SYSTM\TITLFONT.NUT
+    file[]: crc = 3dc7c0dd; size =     63916; name = SYSTM\TKHIFONT.NUT
+end
+
+//
+// English vFA1.08
+//
+game[pc-fa1.08-en]:
+    name = English vFA1.08
+    imports = pc-fa1.06-en
+    file[]: crc = bb774d74; size =     89448; name = LAUNCH\LAUNCH.TRS
+    file[]: crc = 9b37488f; size =    657721; name = LAUNCH\RA2.EXE
+    file[]: crc = f8e6a3e5; size =     46746; name = SYSTM\GAME.TRS
+    file[]: crc = d6340fcf; size =     20496; name = SYSTM\SMALFONT.NUT
+    file[]: crc = 996280da; size =     35832; name = SYSTM\SMHIFONT.NUT
+    file[]: crc = caa4f1c9; size =     42256; name = SYSTM\TALKFONT.NUT
+    file[]: crc = fc3c5245; size =     77364; name = SYSTM\TIHIFONT.NUT
+    file[]: crc = c873a623; size =     38302; name = SYSTM\TITLFONT.NUT
+    file[]: crc = acd02e23; size =     62846; name = SYSTM\TKHIFONT.NUT
+end
+
+//
+// Windows version of above
+//
+game[pc-fa1.08-en-win]:
+    name = English vFA1.08 (Windows)
+    imports = pc-fa1.08-en, win32-base
+    anchorfile = RA2WIN95.EXE
+    anchordepth = 1
+    file[]: crc = 0618f137; size =    142848; name = RA2START.EXE; replace = REBEL2.EXE; optional = true
+    file[]: crc = a3e7b872; size =    314368; name = LAUNCH\RA2WIN95.EXE; replace = LAUNCH\RA2.EXE
+    file[]: crc = 1a0817b7; size =     10962; name = LAUNCH\W95LNH.TRS
+    file[]: crc = 16a6e148; size =      5522; name = LAUNCH\W95LNH_D.TRS
+    file[]: crc = 8ea589c3; size =      5522; name = LAUNCH\W95LNH_E.TRS
+    file[]: crc = 091c2b3e; size =     48824; name = LAUNCH\W95MANL.TRS
+    file[]: crc = 2a4c508b; size =     32032; name = LAUNCH\WNBGFNT.NUT
+    file[]: crc = 88ec34b0; size =     13738; name = LAUNCH\WNHIFNT.NUT
+    file[]: crc = 7f100948; size =    266752; name = LAUNCH\WNLAUNCH.DLL
+    file[]: crc = c00dd6d2; size =     26380; name = LAUNCH\WNMIDFNT.NUT
+    file[]: crc = 2e81e6c2; size =     44166; name = LAUNCH\WNPCTFNT.NUT
+end
+
+//
+// English vFA1.09
+//
+game[pc-fa1.09-en]:
+    name = English vFA1.09
+    imports = pc-fa1.08-en
+    file[]: crc = fb631ed9; size =     92068; name = LAUNCH\LAUNCH.TRS
+end
+
+//
+// Windows version of above
+//
+game[pc-fa1.09-en-win]:
+    name = English vFA1.09 (Windows)
+    imports = pc-fa1.08-en-win
+    file[]: crc = fb631ed9; size =     92068; name = LAUNCH\LAUNCH.TRS
+end
+
+//
+// German vFA1.06
+//
+game[pc-fa1.06-de]:
+    name = German vFA1.06
+    imports = pc-fa1.08-en
+    file[]: crc = 0f9f67cf; size =     48900; name = CREDITS\O_OPEN_C.CHK
+    file[]: crc = edf01acd; size =  25031948; name = CREDITS\O_OPEN_C.SAN
+    file[]: crc = 048a7364; size =      3792; name = FINAL\F_CREDIT.CHK
+    file[]: crc = 36a9a7d5; size =   1935698; name = FINAL\F_CREDIT.SAN
+    file[]: crc = fb673c0b; size =     23348; name = FINAL\F_EPILOG.CHK
+    file[]: crc = ac024dbe; size =  11948944; name = FINAL\F_EPILOG.SAN
+    file[]: crc = 77232f65; size =     32584; name = FINAL\F_FIN_A.CHK
+    file[]: crc = d8ec90b7; size =  16677068; name = FINAL\F_FIN_A.SAN
+    file[]: crc = 23b20924; size =     34100; name = FINAL\F_FIN_B.CHK
+    file[]: crc = 56131d3d; size =  17454978; name = FINAL\F_FIN_B.SAN
+    file[]: crc = 2a9c5aaa; size =     33908; name = FINAL\F_FIN_C.CHK
+    file[]: crc = 7282303c; size =  17355004; name = FINAL\F_FIN_C.SAN
+    file[]: crc = ff609073; size =     84857; name = LAUNCH\LAUNCH.TRS
+    file[]: crc = c1013d36; size =     43066; name = LAUNCH\PICTFONT.NUT
+    file[]: crc = 02bafce1; size =    663513; name = LAUNCH\RA2.EXE
+    file[]: crc = dcfc4c56; size =     32704; name = LEV01\01BEG.CHK
+    file[]: crc = a1998dbe; size =  16739464; name = LEV01\01BEG.SAN
+    file[]: crc = 4071a203; size =      5840; name = LEV01\01END.CHK
+    file[]: crc = 15372279; size =   2984776; name = LEV01\01END.SAN
+    file[]: crc = c4bdff4c; size =      3604; name = LEV01\01OVER.CHK
+    file[]: crc = b2b6d5a3; size =   1839914; name = LEV01\01OVER.SAN
+    file[]: crc = ec019f7b; size =     47236; name = LEV01\01P01.CHK
+    file[]: crc = 24eb43d6; size =  24180288; name = LEV01\01P01.SAN
+    file[]: crc = 46d1e7d3; size =     17156; name = LEV02\02BEG.CHK
+    file[]: crc = 59f0db30; size =   8778116; name = LEV02\02BEG.SAN
+    file[]: crc = 67357d1d; size =     35860; name = LEV02\02CUT.CHK
+    file[]: crc = f1f4dba6; size =  18355786; name = LEV02\02CUT.SAN
+    file[]: crc = 024baf9a; size =     24696; name = LEV02\02END.CHK
+    file[]: crc = 65da947c; size =  12638416; name = LEV02\02END.SAN
+    file[]: crc = 8792cd14; size =      6980; name = LEV02\02OVER.CHK
+    file[]: crc = cf2458cc; size =   3567928; name = LEV02\02OVER.SAN
+    file[]: crc = 6f9ac27b; size =      1380; name = LEV02\02PST1.CHK
+    file[]: crc = 049bd53d; size =    700420; name = LEV02\02PST1.SAN
+    file[]: crc = 78012cf7; size =      4576; name = LEV03\03OVER.CHK
+    file[]: crc = c5d3421b; size =   2337022; name = LEV03\03OVER.SAN
+    file[]: crc = 59205930; size =     18460; name = LEV04\04BEG.CHK
+    file[]: crc = eabd7489; size =   9446338; name = LEV04\04BEG.SAN
+    file[]: crc = f927936e; size =     62064; name = LEV04\04CUT.CHK
+    file[]: crc = d4648b83; size =  31771916; name = LEV04\04CUT.SAN
+    file[]: crc = f886fbdb; size =      3692; name = LEV04\04END.CHK
+    file[]: crc = 4661015a; size =   1884636; name = LEV04\04END.SAN
+    file[]: crc = 87b8156c; size =      6204; name = LEV04\04OVER.CHK
+    file[]: crc = df72be98; size =   3170844; name = LEV04\04OVER.SAN
+    file[]: crc = 068bb9b5; size =     54180; name = LEV04\04PLAY.CHK
+    file[]: crc = 3836100c; size =  27734036; name = LEV04\04PLAY.SAN
+    file[]: crc = cd56818c; size =      5100; name = LEV04\04RETRY.CHK
+    file[]: crc = e30413c2; size =   2606306; name = LEV04\04RETRY.SAN
+    file[]: crc = 69450eae; size =      8716; name = LEV05\05BEG.CHK
+    file[]: crc = 0fc42499; size =   4456842; name = LEV05\05BEG.SAN
+    file[]: crc = 744604d4; size =     14876; name = LEV05\05END.CHK
+    file[]: crc = b53ca1b8; size =   7611636; name = LEV05\05END.SAN
+    file[]: crc = 8bae5455; size =     27880; name = LEV05\05PLAY.CHK
+    file[]: crc = 5a721792; size =  14268984; name = LEV05\05PLAY.SAN
+    file[]: crc = 594bc0f2; size =      1852; name = LEV05\05RETRY.CHK
+    file[]: crc = 4444a071; size =    942356; name = LEV05\05RETRY.SAN
+    file[]: crc = 035ace60; size =     13240; name = LEV06\06BEG.CHK
+    file[]: crc = 732c3810; size =   6774156; name = LEV06\06BEG.SAN
+    file[]: crc = 815e72cd; size =     21364; name = LEV06\06END.CHK
+    file[]: crc = 6ecee0cf; size =  10934050; name = LEV06\06END.SAN
+    file[]: crc = 77ea15e8; size =      2620; name = LEV06\06OVER.CHK
+    file[]: crc = 1820bf42; size =   1337124; name = LEV06\06OVER.SAN
+    file[]: crc = a7eac384; size =     22984; name = LEV06\06PLAY1.CHK
+    file[]: crc = 46b31c9a; size =  11762044; name = LEV06\06PLAY1.SAN
+    file[]: crc = 7a0c7b3f; size =     27040; name = LEV06\06PLAY2.CHK
+    file[]: crc = c18a8340; size =  13839428; name = LEV06\06PLAY2.SAN
+    file[]: crc = de47ece2; size =     22664; name = LEV07\07BEG.CHK
+    file[]: crc = 94382039; size =  11599042; name = LEV07\07BEG.SAN
+    file[]: crc = 213314f2; size =     40948; name = LEV07\07CUT.CHK
+    file[]: crc = a5729cf3; size =  20959720; name = LEV07\07CUT.SAN
+    file[]: crc = e8c9644e; size =      8340; name = LEV07\07END.CHK
+    file[]: crc = 4a717710; size =   4264494; name = LEV07\07END.SAN
+    file[]: crc = 74d24f76; size =      4648; name = LEV07\07OVER.CHK
+    file[]: crc = 3a559e15; size =   2375298; name = LEV07\07OVER.SAN
+    file[]: crc = 6a76fba2; size =     56036; name = LEV07\07PLAY.CHK
+    file[]: crc = 16b9e5d5; size =  28685726; name = LEV07\07PLAY.SAN
+    file[]: crc = 6936abc6; size =      8036; name = LEV07\07PLAYB.CHK
+    file[]: crc = 169c766d; size =   4108898; name = LEV07\07PLAYB.SAN
+    file[]: crc = ed7f90dd; size =      4436; name = LEV07\07RETRY.CHK
+    file[]: crc = 89c53ef5; size =   2265800; name = LEV07\07RETRY.SAN
+    file[]: crc = bb6a3f7a; size =     17120; name = LEV08\08BEG.CHK
+    file[]: crc = ce89ee2e; size =   8761034; name = LEV08\08BEG.SAN
+    file[]: crc = 5bacb9ff; size =      9856; name = LEV08\08END.CHK
+    file[]: crc = 6e3adcbc; size =   5042138; name = LEV08\08END.SAN
+    file[]: crc = 67a9a31f; size =      1688; name = LEV08\08OVER.CHK
+    file[]: crc = 5ab0aee7; size =    858228; name = LEV08\08OVER.SAN
+    file[]: crc = c9022e64; size =     36444; name = LEV08\08PLAY.CHK
+    file[]: crc = a505e927; size =  18654294; name = LEV08\08PLAY.SAN
+    file[]: crc = 0912e6f3; size =      3588; name = LEV08\08RETRY.CHK
+    file[]: crc = 2493f2a4; size =   1831904; name = LEV08\08RETRY.SAN
+    file[]: crc = 9c4047b2; size =     23520; name = LEV10\10BEG.CHK
+    file[]: crc = d006bbf4; size =  12036620; name = LEV10\10BEG.SAN
+    file[]: crc = d9622be8; size =     13928; name = LEV10\10CUT.CHK
+    file[]: crc = 53513109; size =   7126774; name = LEV10\10CUT.SAN
+    file[]: crc = 6ba4f28c; size =     11072; name = LEV10\10END.CHK
+    file[]: crc = 949ff579; size =   5663502; name = LEV10\10END.SAN
+    file[]: crc = 5fefffb5; size =     52748; name = LEV10\10PLAY.CHK
+    file[]: crc = 49034078; size =  27002750; name = LEV10\10PLAY.SAN
+    file[]: crc = 53adb319; size =     17644; name = LEV11\11BEG.CHK
+    file[]: crc = f16c0ef6; size =   9027936; name = LEV11\11BEG.SAN
+    file[]: crc = b7b2c166; size =     41968; name = LEV11\11CUT.CHK
+    file[]: crc = c9ea4128; size =  21481782; name = LEV11\11CUT.SAN
+    file[]: crc = 3637ec4d; size =     14368; name = LEV11\11END.CHK
+    file[]: crc = 096769a8; size =   7351078; name = LEV11\11END.SAN
+    file[]: crc = 65720091; size =      2392; name = LEV11\11OVER.CHK
+    file[]: crc = 452c756b; size =   1220328; name = LEV11\11OVER.SAN
+    file[]: crc = 9cedde6d; size =      2092; name = LEV11\11POST1.CHK
+    file[]: crc = 84f4a02f; size =   1066900; name = LEV11\11POST1.SAN
+    file[]: crc = 649aa5c3; size =      9020; name = LEV11\11POST2.CHK
+    file[]: crc = 8f28c86c; size =   4613898; name = LEV11\11POST2.SAN
+    file[]: crc = d4259509; size =      2500; name = LEV11\11POST3.CHK
+    file[]: crc = 7b5795b0; size =   1273946; name = LEV11\11POST3.SAN
+    file[]: crc = a34ba003; size =      1812; name = LEV11\P1\11P01_A.CHK
+    file[]: crc = 6e1e05e6; size =    923300; name = LEV11\P1\11P01_A.SAN
+    file[]: crc = 1f9d8264; size =      2352; name = LEV11\P3\11P03_A.CHK
+    file[]: crc = cfb1469f; size =   1198792; name = LEV11\P3\11P03_A.SAN
+    file[]: crc = d8f46b11; size =      8688; name = LEV12\12BEG.CHK
+    file[]: crc = bba5e81c; size =   4442904; name = LEV12\12BEG.SAN
+    file[]: crc = 8916de06; size =     11952; name = LEV12\12CUT.CHK
+    file[]: crc = a1134fe1; size =   6115304; name = LEV12\12CUT.SAN
+    file[]: crc = 1303e485; size =     28424; name = LEV12\12END.CHK
+    file[]: crc = 6cc32225; size =  14547568; name = LEV12\12END.SAN
+    file[]: crc = 2e7dc2fd; size =      3304; name = LEV12\12OVER.CHK
+    file[]: crc = 6116c4a5; size =   1685832; name = LEV12\12OVER.SAN
+    file[]: crc = f666e556; size =      2180; name = LEV12\12P05.CHK
+    file[]: crc = b4cc62c1; size =   1110600; name = LEV12\12P05.SAN
+    file[]: crc = 30ccdfe7; size =      3992; name = LEV12\12P06.CHK
+    file[]: crc = 24b13fd9; size =   2039086; name = LEV12\12P06.SAN
+    file[]: crc = 98f9f5b3; size =      5592; name = LEV12\12P07.CHK
+    file[]: crc = 016a0045; size =   2857394; name = LEV12\12P07.SAN
+    file[]: crc = f1103457; size =      5356; name = LEV12\12P08.CHK
+    file[]: crc = 4a595acc; size =   2736970; name = LEV12\12P08.SAN
+    file[]: crc = 1711c73b; size =      1684; name = LEV12\12P09.CHK
+    file[]: crc = 5cb8ce0d; size =    856122; name = LEV12\12P09.SAN
+    file[]: crc = 9928d768; size =      1184; name = LEV12\12RETRY.CHK
+    file[]: crc = 1178d96c; size =    601902; name = LEV12\12RETRY.SAN
+    file[]: crc = dc9843b8; size =      1888; name = LEV12\P1\12P01_A.CHK
+    file[]: crc = adc5ce87; size =    961906; name = LEV12\P1\12P01_A.SAN
+    file[]: crc = 6b73320f; size =      2528; name = LEV13\13OVER.CHK
+    file[]: crc = ae1564b9; size =   1289458; name = LEV13\13OVER.SAN
+    file[]: crc = 8ca5f3ad; size =     63316; name = LEV13\13PLAY_A.CHK
+    file[]: crc = e5878666; size =  32413602; name = LEV13\13PLAY_A.SAN
+    file[]: crc = 54fe2dfd; size =     18228; name = LEV14\14BEG.CHK
+    file[]: crc = cf857cf5; size =   9327654; name = LEV14\14BEG.SAN
+    file[]: crc = c0fa9fa2; size =      2860; name = LEV14\14DIE.CHK
+    file[]: crc = 9adff3cc; size =   1458440; name = LEV14\14DIE.SAN
+    file[]: crc = fa9dc143; size =      8656; name = LEV14\14END.CHK
+    file[]: crc = 126ce59c; size =   4427100; name = LEV14\14END.SAN
+    file[]: crc = 5d688d9d; size =     53436; name = LEV14\14PLAY.CHK
+    file[]: crc = 06839798; size =  27354788; name = LEV14\14PLAY.SAN
+    file[]: crc = 771ad672; size =      2780; name = LEV14\14RETRY.CHK
+    file[]: crc = 1da8afa7; size =   1417718; name = LEV14\14RETRY.SAN
+    file[]: crc = f046bfae; size =     23292; name = LEV15\15BEG.CHK
+    file[]: crc = 51b64157; size =  11919436; name = LEV15\15BEG.SAN
+    file[]: crc = 7e9c9989; size =     12828; name = LEV15\15CUT.CHK
+    file[]: crc = 58a3957d; size =   6562764; name = LEV15\15CUT.SAN
+    file[]: crc = 20488316; size =      3144; name = LEV15\15OVER.CHK
+    file[]: crc = 999bcd1f; size =   1604224; name = LEV15\15OVER.SAN
+    file[]: crc = e092b4f6; size =     49364; name = LEV15\15PLAY.CHK
+    file[]: crc = 9b2c9a88; size =  25268734; name = LEV15\15PLAY.SAN
+    file[]: crc = 048a7364; size =      3792; name = OPEN\O_CREDIT.CHK
+    file[]: crc = 36a9a7d5; size =   1935698; name = OPEN\O_CREDIT.SAN
+    file[]: crc = a136b1de; size =     48532; name = OPEN\O_OPEN_A.CHK
+    file[]: crc = 5cb54751; size =  24843936; name = OPEN\O_OPEN_A.SAN
+    file[]: crc = 11bf2b5d; size =     44532; name = OPEN\O_OPEN_B.CHK
+    file[]: crc = 9fc294c6; size =  22794450; name = OPEN\O_OPEN_B.SAN
+    file[]: crc = b6a0fed1; size =     52460; name = SYSTM\DIHIFONT.NUT
+    file[]: crc = c5cb7d02; size =     18108; name = SYSTM\DISPFONT.NUT
+    file[]: crc = 4658f689; size =     50094; name = SYSTM\GAME.TRS
+end
+
+//
+// Windows version of above
+// Marked as test as it's missing the Win95 launcher (RA2START.EXE) and all the text is in Spanish
+//
+game[pc-wf1.08-de-win]:
+    test = true
+    name = German vFA1.06 (Windows)
+    imports = pc-fa1.06-de, win32-base
+    anchorfile = RA2WIN95.EXE
+    anchordepth = 1
+    file[]: crc = ea22ecb3; size =    158208; name = RA2START.EXE; replace = REBEL2.EXE; optional = true
+    file[]: crc = e2e8d6b2; size =    326144; name = LAUNCH\RA2WIN95.EXE; replace = LAUNCH\RA2.EXE
+    file[]: crc = 8badf9e7; size =     11735; name = LAUNCH\W95LNH.TRS
+    file[]: crc = 010c4c80; size =     51619; name = LAUNCH\W95MANL.TRS
+    file[]: crc = 2a4c508b; size =     32032; name = LAUNCH\WNBGFNT.NUT
+    file[]: crc = 88ec34b0; size =     13738; name = LAUNCH\WNHIFNT.NUT
+    file[]: crc = 7f100948; size =    266752; name = LAUNCH\WNLAUNCH.DLL
+    file[]: crc = c00dd6d2; size =     26380; name = LAUNCH\WNMIDFNT.NUT
+    file[]: crc = 2e81e6c2; size =     44166; name = LAUNCH\WNPCTFNT.NUT
+end
+
+//
+// French vFL1.14
+//
+game[pc-fl1.14-fr]:
+    name = French vFL1.14
+    imports = pc-fa1.08-en
+    file[]: crc = 01f87e3e; size =     48900; name = CREDITS\O_OPEN_C.CHK
+    file[]: crc = b4f42dc3; size =  25031758; name = CREDITS\O_OPEN_C.SAN
+    file[]: crc = 048a7364; size =      3792; name = FINAL\F_CREDIT.CHK
+    file[]: crc = 36a9a7d5; size =   1935698; name = FINAL\F_CREDIT.SAN
+    file[]: crc = bfb7fd35; size =     23292; name = FINAL\F_EPILOG.CHK
+    file[]: crc = 3050bbf2; size =  11920576; name = FINAL\F_EPILOG.SAN
+    file[]: crc = c447a513; size =     32556; name = FINAL\F_FIN_A.CHK
+    file[]: crc = 60dba473; size =  16662982; name = FINAL\F_FIN_A.SAN
+    file[]: crc = de22782e; size =     34072; name = FINAL\F_FIN_B.CHK
+    file[]: crc = 8bbd9180; size =  17440234; name = FINAL\F_FIN_B.SAN
+    file[]: crc = 0d23fdaf; size =     33908; name = FINAL\F_FIN_C.CHK
+    file[]: crc = 42120bc6; size =  17356232; name = FINAL\F_FIN_C.SAN
+    file[]: crc = e2e8a208; size =    117677; name = LAUNCH\LAUNCH.TRS
+    file[]: crc = dd11ef26; size =     41866; name = LAUNCH\PICTFONT.NUT
+    file[]: crc = 02bafce1; size =    663513; name = LAUNCH\RA2.EXE
+    file[]: crc = 4cfe2605; size =     32628; name = LEV01\01BEG.CHK
+    file[]: crc = 55e09406; size =  16700084; name = LEV01\01BEG.SAN
+    file[]: crc = 9d9560ef; size =      5840; name = LEV01\01END.CHK
+    file[]: crc = d407b04b; size =   2984212; name = LEV01\01END.SAN
+    file[]: crc = 14c5c0fe; size =      3600; name = LEV01\01OVER.CHK
+    file[]: crc = c3c08d88; size =   1837730; name = LEV01\01OVER.SAN
+    file[]: crc = caa82977; size =     47216; name = LEV01\01P01.CHK
+    file[]: crc = 74ab5091; size =  24168822; name = LEV01\01P01.SAN
+    file[]: crc = 6dc7cd6c; size =     17116; name = LEV02\02BEG.CHK
+    file[]: crc = 39c584b4; size =   8759236; name = LEV02\02BEG.SAN
+    file[]: crc = 91475354; size =     35816; name = LEV02\02CUT.CHK
+    file[]: crc = 418079ce; size =  18333654; name = LEV02\02CUT.SAN
+    file[]: crc = cf3d9534; size =     24752; name = LEV02\02END.CHK
+    file[]: crc = b2a659a4; size =  12668768; name = LEV02\02END.SAN
+    file[]: crc = 03f69ab7; size =      6956; name = LEV02\02OVER.CHK
+    file[]: crc = 543049e6; size =   3556194; name = LEV02\02OVER.SAN
+    file[]: crc = 7fbcbb30; size =      1380; name = LEV02\02PST1.CHK
+    file[]: crc = 03d9aaae; size =    701624; name = LEV02\02PST1.SAN
+    file[]: crc = 438702d8; size =      4576; name = LEV03\03OVER.CHK
+    file[]: crc = 1de28a47; size =   2338748; name = LEV03\03OVER.SAN
+    file[]: crc = e0ffdfec; size =     18424; name = LEV04\04BEG.CHK
+    file[]: crc = 11d6d75b; size =   9428950; name = LEV04\04BEG.SAN
+    file[]: crc = 818e2753; size =     61908; name = LEV04\04CUT.CHK
+    file[]: crc = bef48117; size =  31692522; name = LEV04\04CUT.SAN
+    file[]: crc = 01258f8d; size =      3672; name = LEV04\04END.CHK
+    file[]: crc = 8c95cb62; size =   1875588; name = LEV04\04END.SAN
+    file[]: crc = 40a76e2f; size =      6184; name = LEV04\04OVER.CHK
+    file[]: crc = 14a4807d; size =   3161066; name = LEV04\04OVER.SAN
+    file[]: crc = dccba851; size =     54116; name = LEV04\04PLAY.CHK
+    file[]: crc = 13120189; size =  27703056; name = LEV04\04PLAY.SAN
+    file[]: crc = c025e108; size =      5104; name = LEV04\04RETRY.CHK
+    file[]: crc = 1644caf6; size =   2608480; name = LEV04\04RETRY.SAN
+    file[]: crc = ceb1f413; size =      8696; name = LEV05\05BEG.CHK
+    file[]: crc = df673177; size =   4447014; name = LEV05\05BEG.SAN
+    file[]: crc = 31915183; size =     14860; name = LEV05\05END.CHK
+    file[]: crc = cfc1ec7b; size =   7603258; name = LEV05\05END.SAN
+    file[]: crc = d28fd9ae; size =     27736; name = LEV05\05PLAY.CHK
+    file[]: crc = 8e5c0456; size =  14196110; name = LEV05\05PLAY.SAN
+    file[]: crc = 1684d6c1; size =      1848; name = LEV05\05RETRY.CHK
+    file[]: crc = 34130973; size =    940764; name = LEV05\05RETRY.SAN
+    file[]: crc = abf7fbba; size =     13236; name = LEV06\06BEG.CHK
+    file[]: crc = 558649d8; size =   6771184; name = LEV06\06BEG.SAN
+    file[]: crc = 9e02ae85; size =     21368; name = LEV06\06END.CHK
+    file[]: crc = 39d06d0c; size =  10935450; name = LEV06\06END.SAN
+    file[]: crc = c9080f42; size =      2616; name = LEV06\06OVER.CHK
+    file[]: crc = a214b762; size =   1335290; name = LEV06\06OVER.SAN
+    file[]: crc = e3d66266; size =     22964; name = LEV06\06PLAY1.CHK
+    file[]: crc = a8bf2a7c; size =  11753026; name = LEV06\06PLAY1.SAN
+    file[]: crc = 7fc17cd6; size =     27020; name = LEV06\06PLAY2.CHK
+    file[]: crc = 8d927c28; size =  13829096; name = LEV06\06PLAY2.SAN
+    file[]: crc = 9a02319e; size =     22624; name = LEV07\07BEG.CHK
+    file[]: crc = 78ec26bf; size =  11578760; name = LEV07\07BEG.SAN
+    file[]: crc = 2ab78a53; size =     40788; name = LEV07\07CUT.CHK
+    file[]: crc = ee5d3a29; size =  20878752; name = LEV07\07CUT.SAN
+    file[]: crc = b4eaf86b; size =      8332; name = LEV07\07END.CHK
+    file[]: crc = 74dfb901; size =   4260498; name = LEV07\07END.SAN
+    file[]: crc = 999c8f6f; size =      4656; name = LEV07\07OVER.CHK
+    file[]: crc = 17e52bfe; size =   2378294; name = LEV07\07OVER.SAN
+    file[]: crc = 458ed2fd; size =     56012; name = LEV07\07PLAY.CHK
+    file[]: crc = 6f6533c9; size =  28673852; name = LEV07\07PLAY.SAN
+    file[]: crc = 39665086; size =      8044; name = LEV07\07PLAYB.CHK
+    file[]: crc = 676b2b6f; size =   4114052; name = LEV07\07PLAYB.SAN
+    file[]: crc = b7270b25; size =      4500; name = LEV07\07RETRY.CHK
+    file[]: crc = d7e0c55a; size =   2297946; name = LEV07\07RETRY.SAN
+    file[]: crc = d4f3cd3a; size =     17076; name = LEV08\08BEG.CHK
+    file[]: crc = dfe0124b; size =   8738566; name = LEV08\08BEG.SAN
+    file[]: crc = 5d066e26; size =      9784; name = LEV08\08END.CHK
+    file[]: crc = 351ad50e; size =   5004800; name = LEV08\08END.SAN
+    file[]: crc = 9b2ad805; size =      1680; name = LEV08\08OVER.CHK
+    file[]: crc = f759b7d3; size =    855172; name = LEV08\08OVER.SAN
+    file[]: crc = 7cfcc741; size =     36368; name = LEV08\08PLAY.CHK
+    file[]: crc = 6f1cc47e; size =  18616046; name = LEV08\08PLAY.SAN
+    file[]: crc = bf835484; size =      3592; name = LEV08\08RETRY.CHK
+    file[]: crc = f33e16a8; size =   1834456; name = LEV08\08RETRY.SAN
+    file[]: crc = a9c69414; size =     23476; name = LEV10\10BEG.CHK
+    file[]: crc = 7bb75c03; size =  12014552; name = LEV10\10BEG.SAN
+    file[]: crc = b1dede71; size =     13920; name = LEV10\10CUT.CHK
+    file[]: crc = 27f83c5a; size =   7121782; name = LEV10\10CUT.SAN
+    file[]: crc = c7f29217; size =     11076; name = LEV10\10END.CHK
+    file[]: crc = 2499858a; size =   5665098; name = LEV10\10END.SAN
+    file[]: crc = ebbe886d; size =     52712; name = LEV10\10PLAY.CHK
+    file[]: crc = 6d8d2c39; size =  26984024; name = LEV10\10PLAY.SAN
+    file[]: crc = 6d20b371; size =     17700; name = LEV11\11BEG.CHK
+    file[]: crc = 0ff1585d; size =   9057584; name = LEV11\11BEG.SAN
+    file[]: crc = c0f776ca; size =     41936; name = LEV11\11CUT.CHK
+    file[]: crc = 873292b6; size =  21467032; name = LEV11\11CUT.SAN
+    file[]: crc = 14645ca8; size =     14344; name = LEV11\11END.CHK
+    file[]: crc = 69d3f0c2; size =   7339796; name = LEV11\11END.SAN
+    file[]: crc = 3aace079; size =      2384; name = LEV11\11OVER.CHK
+    file[]: crc = 3ff7baa7; size =   1215858; name = LEV11\11OVER.SAN
+    file[]: crc = 6fe6039d; size =       818; name = LEV11\11P01.SAN
+    file[]: crc = 76fa7ddf; size =      1812; name = LEV11\11P01_A.CHK
+    file[]: crc = e57b8d46; size =    923428; name = LEV11\11P01_A.SAN
+    file[]: crc = 95f1b305; size =      2092; name = LEV11\11POST1.CHK
+    file[]: crc = bdb3da2e; size =   1065292; name = LEV11\11POST1.SAN
+    file[]: crc = 569395f6; size =      9012; name = LEV11\11POST2.CHK
+    file[]: crc = b9ee7eea; size =   4609054; name = LEV11\11POST2.SAN
+    file[]: crc = 9d6970bd; size =      2504; name = LEV11\11POST3.CHK
+    file[]: crc = 42b972cc; size =   1277216; name = LEV11\11POST3.SAN
+    file[]: crc = 940745a9; size =      1820; name = LEV11\P1\11P01_A.CHK
+    file[]: crc = e686ad6c; size =    926788; name = LEV11\P1\11P01_A.SAN
+    file[]: crc = 050a04a9; size =      2324; name = LEV11\P3\11P03_A.CHK
+    file[]: crc = b2e752fa; size =   1184172; name = LEV11\P3\11P03_A.SAN
+    file[]: crc = 1be6d8ca; size =      8672; name = LEV12\12BEG.CHK
+    file[]: crc = 6b8fb838; size =   4434558; name = LEV12\12BEG.SAN
+    file[]: crc = aa211a5c; size =     11960; name = LEV12\12CUT.CHK
+    file[]: crc = b6c1444b; size =   6118574; name = LEV12\12CUT.SAN
+    file[]: crc = 346328d6; size =     28344; name = LEV12\12END.CHK
+    file[]: crc = d537b6ce; size =  14507974; name = LEV12\12END.SAN
+    file[]: crc = 0886e63b; size =      3300; name = LEV12\12OVER.CHK
+    file[]: crc = 936cd740; size =   1685072; name = LEV12\12OVER.SAN
+    file[]: crc = e09cf043; size =      2172; name = LEV12\12P05.CHK
+    file[]: crc = ea44bafd; size =   1106438; name = LEV12\12P05.SAN
+    file[]: crc = 74f51ec0; size =      4020; name = LEV12\12P06.CHK
+    file[]: crc = 55a705bf; size =   2052836; name = LEV12\12P06.SAN
+    file[]: crc = 98290291; size =      5580; name = LEV12\12P07.CHK
+    file[]: crc = 3f87e569; size =   2851672; name = LEV12\12P07.SAN
+    file[]: crc = 280c0a0f; size =      5344; name = LEV12\12P08.CHK
+    file[]: crc = 1d25b1a3; size =   2730258; name = LEV12\12P08.SAN
+    file[]: crc = 7229b6bc; size =      1668; name = LEV12\12P09.CHK
+    file[]: crc = 7f09c2a8; size =    849044; name = LEV12\12P09.SAN
+    file[]: crc = 08134f63; size =      1180; name = LEV12\12RETRY.CHK
+    file[]: crc = 217d0cc7; size =    598406; name = LEV12\12RETRY.SAN
+    file[]: crc = 75c5213f; size =      1872; name = LEV12\P1\12P01_A.CHK
+    file[]: crc = 97726b06; size =    953210; name = LEV12\P1\12P01_A.SAN
+    file[]: crc = 0cde147f; size =      2532; name = LEV13\13OVER.CHK
+    file[]: crc = ea86ef82; size =   1290492; name = LEV13\13OVER.SAN
+    file[]: crc = cab3c5a7; size =     63264; name = LEV13\13PLAY_A.CHK
+    file[]: crc = 9ada477d; size =  32386282; name = LEV13\13PLAY_A.SAN
+    file[]: crc = 6ead2d5c; size =     18208; name = LEV14\14BEG.CHK
+    file[]: crc = 2192522f; size =   9318222; name = LEV14\14BEG.SAN
+    file[]: crc = 87efe24c; size =      2840; name = LEV14\14DIE.CHK
+    file[]: crc = 8225b112; size =   1448752; name = LEV14\14DIE.SAN
+    file[]: crc = bbd5f65b; size =      8636; name = LEV14\14END.CHK
+    file[]: crc = a4528a43; size =   4416752; name = LEV14\14END.SAN
+    file[]: crc = 6a51ec79; size =     53380; name = LEV14\14PLAY.CHK
+    file[]: crc = bd46c628; size =  27325394; name = LEV14\14PLAY.SAN
+    file[]: crc = d6ec3247; size =     38868; name = LEV14\14PLAY2.CHK
+    file[]: crc = 6d4e15f0; size =  19895538; name = LEV14\14PLAY2.SAN
+    file[]: crc = 1b56c681; size =      2760; name = LEV14\14RETRY.CHK
+    file[]: crc = deb3d416; size =   1408388; name = LEV14\14RETRY.SAN
+    file[]: crc = 677ba5c7; size =     23268; name = LEV15\15BEG.CHK
+    file[]: crc = 33d294e7; size =  11908484; name = LEV15\15BEG.SAN
+    file[]: crc = 0ee91a29; size =     12824; name = LEV15\15CUT.CHK
+    file[]: crc = f8dbff5e; size =   6561026; name = LEV15\15CUT.SAN
+    file[]: crc = c588507b; size =      3128; name = LEV15\15OVER.CHK
+    file[]: crc = adf1f789; size =   1595476; name = LEV15\15OVER.SAN
+    file[]: crc = e092b4f6; size =     49364; name = LEV15\15PLAY.CHK
+    file[]: crc = 9b2c9a88; size =  25268734; name = LEV15\15PLAY.SAN
+    file[]: crc = 048a7364; size =      3792; name = OPEN\O_CREDIT.CHK
+    file[]: crc = 36a9a7d5; size =   1935698; name = OPEN\O_CREDIT.SAN
+    file[]: crc = 567d09ea; size =     48532; name = OPEN\O_OPEN_A.CHK
+    file[]: crc = ad43abc2; size =  24843746; name = OPEN\O_OPEN_A.SAN
+    file[]: crc = 7cd3e3af; size =     44432; name = OPEN\O_OPEN_B.CHK
+    file[]: crc = aa68c9f6; size =  22744338; name = OPEN\O_OPEN_B.SAN
+    file[]: crc = 6370308d; size =     52268; name = SYSTM\DIHIFONT.NUT
+    file[]: crc = 109f2ffa; size =     18100; name = SYSTM\DISPFONT.NUT
+    file[]: crc = ffc6e26e; size =     60976; name = SYSTM\GAME.TRS
+end
+
+//
+// Windows version of above
+// Marked as test as it's missing the Win95 launcher (RA2START.EXE) and all the text is in Spanish
+//
+game[pc-wf1.08-fr-win]:
+    test = true
+    name = French vFL1.14 (Windows)
+    imports = pc-fl1.14-fr, win32-base
+    anchorfile = RA2WIN95.EXE
+    anchordepth = 1
+    file[]: crc = ea22ecb3; size =    158208; name = RA2START.EXE; replace = REBEL2.EXE; optional = true
+    file[]: crc = e2e8d6b2; size =    326144; name = LAUNCH\RA2WIN95.EXE; replace = LAUNCH\RA2.EXE
+    file[]: crc = 8badf9e7; size =     11735; name = LAUNCH\W95LNH.TRS
+    file[]: crc = 010c4c80; size =     51619; name = LAUNCH\W95MANL.TRS
+    file[]: crc = 2a4c508b; size =     32032; name = LAUNCH\WNBGFNT.NUT
+    file[]: crc = 88ec34b0; size =     13738; name = LAUNCH\WNHIFNT.NUT
+    file[]: crc = 7f100948; size =    266752; name = LAUNCH\WNLAUNCH.DLL
+    file[]: crc = c00dd6d2; size =     26380; name = LAUNCH\WNMIDFNT.NUT
+    file[]: crc = 2e81e6c2; size =     44166; name = LAUNCH\WNPCTFNT.NUT
+end
+
+//
+// Italian vFQ1.14
+//
+game[pc-fq1.14-it]:
+    name = Italian vFQ1.14
+    imports = pc-fa1.08-en
+    file[]: crc = 95aaef3e; size =     48904; name = CREDITS\O_OPEN_C.CHK
+    file[]: crc = 12912a49; size =  25034418; name = CREDITS\O_OPEN_C.SAN
+    file[]: crc = 048a7364; size =      3792; name = FINAL\F_CREDIT.CHK
+    file[]: crc = 36a9a7d5; size =   1935698; name = FINAL\F_CREDIT.SAN
+    file[]: crc = 9f6d8bde; size =     23308; name = FINAL\F_EPILOG.CHK
+    file[]: crc = ee4fe830; size =  11928256; name = FINAL\F_EPILOG.SAN
+    file[]: crc = 52037335; size =     32556; name = FINAL\F_FIN_A.CHK
+    file[]: crc = cb5bb88f; size =  16662596; name = FINAL\F_FIN_A.SAN
+    file[]: crc = a10d96a2; size =     34064; name = FINAL\F_FIN_B.CHK
+    file[]: crc = cb7237bb; size =  17436080; name = FINAL\F_FIN_B.SAN
+    file[]: crc = d7da8551; size =     33908; name = FINAL\F_FIN_C.CHK
+    file[]: crc = 4185fd4e; size =  17354966; name = FINAL\F_FIN_C.SAN
+    file[]: crc = 30aae9cc; size =    110633; name = LAUNCH\LAUNCH.TRS
+    file[]: crc = 1c22c1fd; size =     42758; name = LAUNCH\PICTFONT.NUT
+    file[]: crc = 02bafce1; size =    663513; name = LAUNCH\RA2.EXE
+    file[]: crc = ef8a2684; size =     32580; name = LEV01\01BEG.CHK
+    file[]: crc = 2fff67f6; size =  16675816; name = LEV01\01BEG.SAN
+    file[]: crc = fac464e6; size =      5840; name = LEV01\01END.CHK
+    file[]: crc = fbafbdf9; size =   2984976; name = LEV01\01END.SAN
+    file[]: crc = 75739301; size =      3600; name = LEV01\01OVER.CHK
+    file[]: crc = 0c7bf481; size =   1838542; name = LEV01\01OVER.SAN
+    file[]: crc = a828f07c; size =     47204; name = LEV01\01P01.CHK
+    file[]: crc = 7c4037de; size =  24163736; name = LEV01\01P01.SAN
+    file[]: crc = 997c4a71; size =     17108; name = LEV02\02BEG.CHK
+    file[]: crc = 0e8cb81f; size =   8754990; name = LEV02\02BEG.SAN
+    file[]: crc = 4aecc053; size =     35860; name = LEV02\02CUT.CHK
+    file[]: crc = 3784122f; size =  18354856; name = LEV02\02CUT.SAN
+    file[]: crc = e908cc59; size =     24704; name = LEV02\02END.CHK
+    file[]: crc = b5a7c36d; size =  12642376; name = LEV02\02END.SAN
+    file[]: crc = 556857a9; size =      6956; name = LEV02\02OVER.CHK
+    file[]: crc = c1b4b807; size =   3556946; name = LEV02\02OVER.SAN
+    file[]: crc = f3301c0e; size =      1380; name = LEV02\02PST1.CHK
+    file[]: crc = 4670da86; size =    701710; name = LEV02\02PST1.SAN
+    file[]: crc = 0bff7258; size =      4572; name = LEV03\03OVER.CHK
+    file[]: crc = b20b4a66; size =   2335972; name = LEV03\03OVER.SAN
+    file[]: crc = dfdc7bf0; size =     18432; name = LEV04\04BEG.CHK
+    file[]: crc = 9a1394c4; size =   9432888; name = LEV04\04BEG.SAN
+    file[]: crc = 61e389b1; size =     61964; name = LEV04\04CUT.CHK
+    file[]: crc = ca54c59b; size =  31720966; name = LEV04\04CUT.SAN
+    file[]: crc = b3c5a37e; size =      3660; name = LEV04\04END.CHK
+    file[]: crc = 7aa40824; size =   1867994; name = LEV04\04END.SAN
+    file[]: crc = 9976ba7b; size =      6184; name = LEV04\04OVER.CHK
+    file[]: crc = 80bb93d0; size =   3160966; name = LEV04\04OVER.SAN
+    file[]: crc = eff23dca; size =     54116; name = LEV04\04PLAY.CHK
+    file[]: crc = 4a275a36; size =  27702326; name = LEV04\04PLAY.SAN
+    file[]: crc = 649ea458; size =      5108; name = LEV04\04RETRY.CHK
+    file[]: crc = b3cafae8; size =   2610466; name = LEV04\04RETRY.SAN
+    file[]: crc = e5a4fc7e; size =      8688; name = LEV05\05BEG.CHK
+    file[]: crc = 950e710a; size =   4443374; name = LEV05\05BEG.SAN
+    file[]: crc = 61d0206a; size =     14848; name = LEV05\05END.CHK
+    file[]: crc = dd2c9122; size =   7597590; name = LEV05\05END.SAN
+    file[]: crc = ebfbcaf8; size =     27772; name = LEV05\05PLAY.CHK
+    file[]: crc = b5cda570; size =  14214656; name = LEV05\05PLAY.SAN
+    file[]: crc = e431c4c3; size =      1844; name = LEV05\05RETRY.CHK
+    file[]: crc = ce7f04cd; size =    939220; name = LEV05\05RETRY.SAN
+    file[]: crc = 89391283; size =     13240; name = LEV06\06BEG.CHK
+    file[]: crc = 64a25136; size =   6773746; name = LEV06\06BEG.SAN
+    file[]: crc = df9dfa60; size =     21340; name = LEV06\06END.CHK
+    file[]: crc = 433926cd; size =  10921074; name = LEV06\06END.SAN
+    file[]: crc = fc8e4cf8; size =      2624; name = LEV06\06OVER.CHK
+    file[]: crc = 10d4025e; size =   1337854; name = LEV06\06OVER.SAN
+    file[]: crc = 8c66af2a; size =     22988; name = LEV06\06PLAY1.CHK
+    file[]: crc = be5e379b; size =  11764056; name = LEV06\06PLAY1.SAN
+    file[]: crc = 93f4feea; size =     27024; name = LEV06\06PLAY2.CHK
+    file[]: crc = 90bfc0cc; size =  13830426; name = LEV06\06PLAY2.SAN
+    file[]: crc = bde6e828; size =     22620; name = LEV07\07BEG.CHK
+    file[]: crc = f6afc61b; size =  11577258; name = LEV07\07BEG.SAN
+    file[]: crc = 9f4d0486; size =     40860; name = LEV07\07CUT.CHK
+    file[]: crc = 40f8fadc; size =  20914442; name = LEV07\07CUT.SAN
+    file[]: crc = 2578471f; size =      8316; name = LEV07\07END.CHK
+    file[]: crc = 3f3e334a; size =   4253376; name = LEV07\07END.SAN
+    file[]: crc = e8def105; size =      4652; name = LEV07\07OVER.CHK
+    file[]: crc = 0d19f1c5; size =   2376926; name = LEV07\07OVER.SAN
+    file[]: crc = 4e3e9736; size =     56036; name = LEV07\07PLAY.CHK
+    file[]: crc = 23ade401; size =  28684422; name = LEV07\07PLAY.SAN
+    file[]: crc = ef33f6fd; size =      8044; name = LEV07\07PLAYB.CHK
+    file[]: crc = 6fabf4ed; size =   4114058; name = LEV07\07PLAYB.SAN
+    file[]: crc = e5654813; size =      4500; name = LEV07\07RETRY.CHK
+    file[]: crc = d918e336; size =   2298246; name = LEV07\07RETRY.SAN
+    file[]: crc = 788aba78; size =     17080; name = LEV08\08BEG.CHK
+    file[]: crc = 761a57d3; size =   8739808; name = LEV08\08BEG.SAN
+    file[]: crc = 27ddbe23; size =      9788; name = LEV08\08END.CHK
+    file[]: crc = a485d30b; size =   5006872; name = LEV08\08END.SAN
+    file[]: crc = 3b11173c; size =      1672; name = LEV08\08OVER.CHK
+    file[]: crc = 2e03b502; size =    851606; name = LEV08\08OVER.SAN
+    file[]: crc = d89ac08d; size =     36376; name = LEV08\08PLAY.CHK
+    file[]: crc = 0588ce74; size =  18619680; name = LEV08\08PLAY.SAN
+    file[]: crc = f9a07009; size =      3588; name = LEV08\08RETRY.CHK
+    file[]: crc = 2939dafe; size =   1831280; name = LEV08\08RETRY.SAN
+    file[]: crc = 172086a3; size =     23476; name = LEV10\10BEG.CHK
+    file[]: crc = d18adc67; size =  12014998; name = LEV10\10BEG.SAN
+    file[]: crc = 8efd27d9; size =     13920; name = LEV10\10CUT.CHK
+    file[]: crc = f7e12ab3; size =   7121818; name = LEV10\10CUT.SAN
+    file[]: crc = cdb4b7e7; size =     11072; name = LEV10\10END.CHK
+    file[]: crc = b715c32b; size =   5663760; name = LEV10\10END.SAN
+    file[]: crc = 312cb752; size =     52752; name = LEV10\10PLAY.CHK
+    file[]: crc = 59f2d3aa; size =  27004388; name = LEV10\10PLAY.SAN
+    file[]: crc = 274117fb; size =     17616; name = LEV11\11BEG.CHK
+    file[]: crc = 32f03c60; size =   9013650; name = LEV11\11BEG.SAN
+    file[]: crc = 757cab32; size =     41912; name = LEV11\11CUT.CHK
+    file[]: crc = f87e38a5; size =  21453724; name = LEV11\11CUT.SAN
+    file[]: crc = d99efa77; size =     14328; name = LEV11\11END.CHK
+    file[]: crc = 6a7a4cd4; size =   7330216; name = LEV11\11END.SAN
+    file[]: crc = b1ae5947; size =      2392; name = LEV11\11OVER.CHK
+    file[]: crc = 43421b85; size =   1219316; name = LEV11\11OVER.SAN
+    file[]: crc = 6fe6039d; size =       818; name = LEV11\11P01.SAN
+    file[]: crc = 76fa7ddf; size =      1812; name = LEV11\11P01_A.CHK
+    file[]: crc = e57b8d46; size =    923428; name = LEV11\11P01_A.SAN
+    file[]: crc = 25b800ff; size =      2092; name = LEV11\11POST1.CHK
+    file[]: crc = 90680022; size =   1066378; name = LEV11\11POST1.SAN
+    file[]: crc = 7d994ac0; size =      9012; name = LEV11\11POST2.CHK
+    file[]: crc = 6aed198a; size =   4609464; name = LEV11\11POST2.SAN
+    file[]: crc = fef329a5; size =      2504; name = LEV11\11POST3.CHK
+    file[]: crc = 48f21918; size =   1275952; name = LEV11\11POST3.SAN
+    file[]: crc = 06b433a5; size =      1816; name = LEV11\P1\11P01_A.CHK
+    file[]: crc = 0ca738d8; size =    924700; name = LEV11\P1\11P01_A.SAN
+    file[]: crc = 3b8a61ef; size =      2320; name = LEV11\P3\11P03_A.CHK
+    file[]: crc = 60dd92c9; size =   1183582; name = LEV11\P3\11P03_A.SAN
+    file[]: crc = 28a28589; size =      8660; name = LEV12\12BEG.CHK
+    file[]: crc = 0790a0ef; size =   4429516; name = LEV12\12BEG.SAN
+    file[]: crc = e1f07693; size =     11960; name = LEV12\12CUT.CHK
+    file[]: crc = 32a43f76; size =   6117400; name = LEV12\12CUT.SAN
+    file[]: crc = b8e1f42b; size =     28380; name = LEV12\12END.CHK
+    file[]: crc = c70c24b5; size =  14526302; name = LEV12\12END.SAN
+    file[]: crc = 9f638899; size =      3308; name = LEV12\12OVER.CHK
+    file[]: crc = 7152ebe1; size =   1687702; name = LEV12\12OVER.SAN
+    file[]: crc = e6987fc5; size =      2164; name = LEV12\12P05.CHK
+    file[]: crc = a9e0cbaf; size =   1102876; name = LEV12\12P05.SAN
+    file[]: crc = 1ecf3818; size =      4016; name = LEV12\12P06.CHK
+    file[]: crc = 58863598; size =   2051914; name = LEV12\12P06.SAN
+    file[]: crc = 92076d46; size =      5568; name = LEV12\12P07.CHK
+    file[]: crc = 96866433; size =   2845468; name = LEV12\12P07.SAN
+    file[]: crc = 64c9e38d; size =      5352; name = LEV12\12P08.CHK
+    file[]: crc = 59c71cef; size =   2734672; name = LEV12\12P08.SAN
+    file[]: crc = 464798f3; size =      1672; name = LEV12\12P09.CHK
+    file[]: crc = ba18fbb2; size =    850334; name = LEV12\12P09.SAN
+    file[]: crc = af782d40; size =      1176; name = LEV12\12RETRY.CHK
+    file[]: crc = 51b6e461; size =    597136; name = LEV12\12RETRY.SAN
+    file[]: crc = 642a0bac; size =      1868; name = LEV12\P1\12P01_A.CHK
+    file[]: crc = 1006f8d2; size =    951788; name = LEV12\P1\12P01_A.SAN
+    file[]: crc = 3548b871; size =      2528; name = LEV13\13OVER.CHK
+    file[]: crc = 64936df0; size =   1289824; name = LEV13\13OVER.SAN
+    file[]: crc = 51a0ed52; size =     63248; name = LEV13\13PLAY_A.CHK
+    file[]: crc = 5158bc15; size =  32378340; name = LEV13\13PLAY_A.SAN
+    file[]: crc = 389b0869; size =     18216; name = LEV14\14BEG.CHK
+    file[]: crc = 19b3fe72; size =   9322380; name = LEV14\14BEG.SAN
+    file[]: crc = fa35ad35; size =      2844; name = LEV14\14DIE.CHK
+    file[]: crc = 082534d3; size =   1450286; name = LEV14\14DIE.SAN
+    file[]: crc = 6ddb1ecd; size =      8636; name = LEV14\14END.CHK
+    file[]: crc = dade90af; size =   4417286; name = LEV14\14END.SAN
+    file[]: crc = 8b3dc0ff; size =     53376; name = LEV14\14PLAY.CHK
+    file[]: crc = 4ed954a5; size =  27324078; name = LEV14\14PLAY.SAN
+    file[]: crc = d6ec3247; size =     38868; name = LEV14\14PLAY2.CHK
+    file[]: crc = 6d4e15f0; size =  19895538; name = LEV14\14PLAY2.SAN
+    file[]: crc = 3c5ef537; size =      2760; name = LEV14\14RETRY.CHK
+    file[]: crc = 37bbbcde; size =   1407958; name = LEV14\14RETRY.SAN
+    file[]: crc = 1e3ad6a8; size =     23272; name = LEV15\15BEG.CHK
+    file[]: crc = bbab818a; size =  11910142; name = LEV15\15BEG.SAN
+    file[]: crc = 1a0bbc38; size =     12820; name = LEV15\15CUT.CHK
+    file[]: crc = ba82d6c3; size =   6558218; name = LEV15\15CUT.SAN
+    file[]: crc = 2e76d9e2; size =      3132; name = LEV15\15OVER.CHK
+    file[]: crc = a2cc553d; size =   1597970; name = LEV15\15OVER.SAN
+    file[]: crc = e092b4f6; size =     49364; name = LEV15\15PLAY.CHK
+    file[]: crc = 9b2c9a88; size =  25268734; name = LEV15\15PLAY.SAN
+    file[]: crc = 048a7364; size =      3792; name = OPEN\O_CREDIT.CHK
+    file[]: crc = 36a9a7d5; size =   1935698; name = OPEN\O_CREDIT.SAN
+    file[]: crc = c8d1c4a6; size =     48540; name = OPEN\O_OPEN_A.CHK
+    file[]: crc = 39c97614; size =  24846406; name = OPEN\O_OPEN_A.SAN
+    file[]: crc = 9aabfcc3; size =     44424; name = OPEN\O_OPEN_B.CHK
+    file[]: crc = b9dbc31d; size =  22740834; name = OPEN\O_OPEN_B.SAN
+    file[]: crc = 29f2ff19; size =     52436; name = SYSTM\DIHIFONT.NUT
+    file[]: crc = ea63652e; size =     18170; name = SYSTM\DISPFONT.NUT
+    file[]: crc = fbfffcb4; size =     48097; name = SYSTM\GAME.TRS
+end
+
+//
+// Windows version of above
+//
+game[pc-wf1.08-it-win]:
+    name = Italian vWF1.08 (Windows)
+    imports = pc-fq1.14-it, win32-base
+    anchorfile = RA2WIN95.EXE
+    anchordepth = 1
+    file[]: crc = ea22ecb3; size =    158208; name = RA2START.EXE; replace = REBEL2.EXE; optional = true
+    file[]: crc = 3fa0ea8a; size =    286720; name = LAUNCH\RA2WIN95.EXE; replace = LAUNCH\RA2.EXE
+    file[]: crc = 3f40b80f; size =     11147; name = LAUNCH\W95LNH.TRS
+    file[]: crc = 447d4490; size =     52513; name = LAUNCH\W95MANL.TRS
+    file[]: crc = f16b3c95; size =     38606; name = LAUNCH\WNBGFNT.NUT
+    file[]: crc = d6ca4713; size =     23618; name = LAUNCH\WNHIFNT.NUT
+    file[]: crc = 7f100948; size =    266752; name = LAUNCH\WNLAUNCH.DLL
+    file[]: crc = 9868bf6e; size =     32996; name = LAUNCH\WNMIDFNT.NUT
+    file[]: crc = 2e81e6c2; size =     44166; name = LAUNCH\WNPCTFNT.NUT
+end
+
+//
+// Spanish vFI1.14
+//
+game[pc-fi1.14-es]:
+    name = Spanish vFI1.14
+    imports = pc-fa1.08-en
+    file[]: crc = e225c0a4; size =     48912; name = CREDITS\O_OPEN_C.CHK
+    file[]: crc = 2215503d; size =  25036818; name = CREDITS\O_OPEN_C.SAN
+    file[]: crc = 048a7364; size =      3792; name = FINAL\F_CREDIT.CHK
+    file[]: crc = 36a9a7d5; size =   1935698; name = FINAL\F_CREDIT.SAN
+    file[]: crc = 2d199731; size =     23344; name = FINAL\F_EPILOG.CHK
+    file[]: crc = b4e7722b; size =  11946374; name = FINAL\F_EPILOG.SAN
+    file[]: crc = c2d921a1; size =     32580; name = FINAL\F_FIN_A.CHK
+    file[]: crc = f5ef2e11; size =  16676778; name = FINAL\F_FIN_A.SAN
+    file[]: crc = b5ea2d2f; size =     34116; name = FINAL\F_FIN_B.CHK
+    file[]: crc = 71dea8f4; size =  17462552; name = FINAL\F_FIN_B.SAN
+    file[]: crc = 9bd0c3b2; size =     33952; name = FINAL\F_FIN_C.CHK
+    file[]: crc = fe226ce8; size =  17377370; name = FINAL\F_FIN_C.SAN
+    file[]: crc = 147e377b; size =     93234; name = LAUNCH\LAUNCH.TRS
+    file[]: crc = f4d740e9; size =     45044; name = LAUNCH\PICTFONT.NUT
+    file[]: crc = 02bafce1; size =    663513; name = LAUNCH\RA2.EXE
+    file[]: crc = d997af1a; size =     32568; name = LEV01\01BEG.CHK
+    file[]: crc = 0c90d805; size =  16669042; name = LEV01\01BEG.SAN
+    file[]: crc = 023eea07; size =      5848; name = LEV01\01END.CHK
+    file[]: crc = e4482d7e; size =   2988072; name = LEV01\01END.SAN
+    file[]: crc = 2b9f0c37; size =      3600; name = LEV01\01OVER.CHK
+    file[]: crc = 3725803f; size =   1838978; name = LEV01\01OVER.SAN
+    file[]: crc = c2f428e9; size =     47208; name = LEV01\01P01.CHK
+    file[]: crc = 31744519; size =  24164828; name = LEV01\01P01.SAN
+    file[]: crc = 1d91d4d8; size =     17168; name = LEV02\02BEG.CHK
+    file[]: crc = 3362a5bf; size =   8784512; name = LEV02\02BEG.SAN
+    file[]: crc = 5bc022d1; size =     35868; name = LEV02\02CUT.CHK
+    file[]: crc = 0016092d; size =  18359176; name = LEV02\02CUT.SAN
+    file[]: crc = b69ca855; size =     24712; name = LEV02\02END.CHK
+    file[]: crc = 70703bc4; size =  12646514; name = LEV02\02END.SAN
+    file[]: crc = 3e03b063; size =      6952; name = LEV02\02OVER.CHK
+    file[]: crc = 91345f60; size =   3555018; name = LEV02\02OVER.SAN
+    file[]: crc = ffbcdddd; size =      1380; name = LEV02\02PST1.CHK
+    file[]: crc = c14315f9; size =    701858; name = LEV02\02PST1.SAN
+    file[]: crc = 34fd976e; size =      4572; name = LEV03\03OVER.CHK
+    file[]: crc = 9cefae51; size =   2336606; name = LEV03\03OVER.SAN
+    file[]: crc = 2ee7ce3f; size =     18424; name = LEV04\04BEG.CHK
+    file[]: crc = 5a9df369; size =   9428798; name = LEV04\04BEG.SAN
+    file[]: crc = 4e151f4f; size =     62048; name = LEV04\04CUT.CHK
+    file[]: crc = 04e9f249; size =  31764002; name = LEV04\04CUT.SAN
+    file[]: crc = a621492f; size =      3668; name = LEV04\04END.CHK
+    file[]: crc = e18255f5; size =   1872154; name = LEV04\04END.SAN
+    file[]: crc = 0b9a9448; size =      6204; name = LEV04\04OVER.CHK
+    file[]: crc = 56f9b1d2; size =   3170814; name = LEV04\04OVER.SAN
+    file[]: crc = 574c5f1f; size =     54148; name = LEV04\04PLAY.CHK
+    file[]: crc = acfd227f; size =  27718504; name = LEV04\04PLAY.SAN
+    file[]: crc = a71f7323; size =      5084; name = LEV04\04RETRY.CHK
+    file[]: crc = 40a1345e; size =   2598138; name = LEV04\04RETRY.SAN
+    file[]: crc = 46c54858; size =      8712; name = LEV05\05BEG.CHK
+    file[]: crc = 168562f0; size =   4454914; name = LEV05\05BEG.SAN
+    file[]: crc = a5e62230; size =     14856; name = LEV05\05END.CHK
+    file[]: crc = e679509a; size =   7602156; name = LEV05\05END.SAN
+    file[]: crc = 34efee83; size =     27752; name = LEV05\05PLAY.CHK
+    file[]: crc = ce482ce1; size =  14204296; name = LEV05\05PLAY.SAN
+    file[]: crc = 1c5566b0; size =      1860; name = LEV05\05RETRY.CHK
+    file[]: crc = 42bec1d4; size =    946768; name = LEV05\05RETRY.SAN
+    file[]: crc = f4f13de5; size =     13240; name = LEV06\06BEG.CHK
+    file[]: crc = 05671658; size =   6774536; name = LEV06\06BEG.SAN
+    file[]: crc = d982a83c; size =     21372; name = LEV06\06END.CHK
+    file[]: crc = 7e4e0661; size =  10937884; name = LEV06\06END.SAN
+    file[]: crc = 0123489d; size =      2628; name = LEV06\06OVER.CHK
+    file[]: crc = d34dac64; size =   1341436; name = LEV06\06OVER.SAN
+    file[]: crc = 4fc8bd05; size =     22996; name = LEV06\06PLAY1.CHK
+    file[]: crc = cf5a760a; size =  11769810; name = LEV06\06PLAY1.SAN
+    file[]: crc = 90668a8c; size =     27072; name = LEV06\06PLAY2.CHK
+    file[]: crc = 88bade8d; size =  13856186; name = LEV06\06PLAY2.SAN
+    file[]: crc = e5371efa; size =     22644; name = LEV07\07BEG.CHK
+    file[]: crc = dbc6c392; size =  11588928; name = LEV07\07BEG.SAN
+    file[]: crc = 4b785b94; size =     40912; name = LEV07\07CUT.CHK
+    file[]: crc = e2c1fc16; size =  20942342; name = LEV07\07CUT.SAN
+    file[]: crc = 262492b1; size =      8340; name = LEV07\07END.CHK
+    file[]: crc = c1714d25; size =   4264730; name = LEV07\07END.SAN
+    file[]: crc = 23acfc37; size =      4668; name = LEV07\07OVER.CHK
+    file[]: crc = eaa542c1; size =   2384166; name = LEV07\07OVER.SAN
+    file[]: crc = cec51f64; size =     56032; name = LEV07\07PLAY.CHK
+    file[]: crc = c8f29c6b; size =  28683334; name = LEV07\07PLAY.SAN
+    file[]: crc = 2c88afbc; size =      8044; name = LEV07\07PLAYB.CHK
+    file[]: crc = 93d49ef5; size =   4113030; name = LEV07\07PLAYB.SAN
+    file[]: crc = 11167e20; size =      4512; name = LEV07\07RETRY.CHK
+    file[]: crc = fbce687d; size =   2304086; name = LEV07\07RETRY.SAN
+    file[]: crc = 866f6382; size =     17092; name = LEV08\08BEG.CHK
+    file[]: crc = 99478605; size =   8746804; name = LEV08\08BEG.SAN
+    file[]: crc = 2ddf29c2; size =      9816; name = LEV08\08END.CHK
+    file[]: crc = 95760af0; size =   5021536; name = LEV08\08END.SAN
+    file[]: crc = c9bf8837; size =      1676; name = LEV08\08OVER.CHK
+    file[]: crc = dd9b0124; size =    853678; name = LEV08\08OVER.SAN
+    file[]: crc = e6830de4; size =     36456; name = LEV08\08PLAY.CHK
+    file[]: crc = e9d929c9; size =  18661326; name = LEV08\08PLAY.SAN
+    file[]: crc = 9e129f6f; size =      3596; name = LEV08\08RETRY.CHK
+    file[]: crc = 0f456df9; size =   1835142; name = LEV08\08RETRY.SAN
+    file[]: crc = 37838b60; size =     23492; name = LEV10\10BEG.CHK
+    file[]: crc = a331e24e; size =  12022554; name = LEV10\10BEG.SAN
+    file[]: crc = e0aa53f7; size =     13916; name = LEV10\10CUT.CHK
+    file[]: crc = 437ed417; size =   7120676; name = LEV10\10CUT.SAN
+    file[]: crc = ded6a8d2; size =     11072; name = LEV10\10END.CHK
+    file[]: crc = 3033e68a; size =   5663966; name = LEV10\10END.SAN
+    file[]: crc = 933df775; size =      4480; name = LEV10\10OVER.CHK
+    file[]: crc = caac76b2; size =   2289632; name = LEV10\10OVER.SAN
+    file[]: crc = 77e846ae; size =     52696; name = LEV10\10PLAY.CHK
+    file[]: crc = 47e87778; size =  26974594; name = LEV10\10PLAY.SAN
+    file[]: crc = 268b6034; size =     17644; name = LEV11\11BEG.CHK
+    file[]: crc = db99d1fa; size =   9029466; name = LEV11\11BEG.SAN
+    file[]: crc = 7a35c86a; size =     41968; name = LEV11\11CUT.CHK
+    file[]: crc = a09dd9a5; size =  21482018; name = LEV11\11CUT.SAN
+    file[]: crc = f7362c3a; size =     14372; name = LEV11\11END.CHK
+    file[]: crc = c42d9af2; size =   7353620; name = LEV11\11END.SAN
+    file[]: crc = 055d3629; size =      2384; name = LEV11\11OVER.CHK
+    file[]: crc = 90a3d4b4; size =   1215156; name = LEV11\11OVER.SAN
+    file[]: crc = 6fe6039d; size =       818; name = LEV11\11P01.SAN
+    file[]: crc = 76fa7ddf; size =      1812; name = LEV11\11P01_A.CHK
+    file[]: crc = e57b8d46; size =    923428; name = LEV11\11P01_A.SAN
+    file[]: crc = 4b34ca9f; size =      2088; name = LEV11\11POST1.CHK
+    file[]: crc = c148de40; size =   1064472; name = LEV11\11POST1.SAN
+    file[]: crc = af794ea0; size =      9004; name = LEV11\11POST2.CHK
+    file[]: crc = cc51af31; size =   4605242; name = LEV11\11POST2.SAN
+    file[]: crc = d5de994b; size =      2500; name = LEV11\11POST3.CHK
+    file[]: crc = 37c17327; size =   1274864; name = LEV11\11POST3.SAN
+    file[]: crc = 3daf6e7a; size =      1812; name = LEV11\P1\11P01_A.CHK
+    file[]: crc = c69015d0; size =    923428; name = LEV11\P1\11P01_A.SAN
+    file[]: crc = 3e665a6e; size =      2324; name = LEV11\P3\11P03_A.CHK
+    file[]: crc = 7138391b; size =   1185358; name = LEV11\P3\11P03_A.SAN
+    file[]: crc = 8439918b; size =      8684; name = LEV12\12BEG.CHK
+    file[]: crc = c4435bee; size =   4440192; name = LEV12\12BEG.SAN
+    file[]: crc = 06e1244b; size =     11992; name = LEV12\12CUT.CHK
+    file[]: crc = 5ea3bd9d; size =   6134646; name = LEV12\12CUT.SAN
+    file[]: crc = 9eaefbb8; size =     28336; name = LEV12\12END.CHK
+    file[]: crc = 498fd689; size =  14503900; name = LEV12\12END.SAN
+    file[]: crc = 77039916; size =      3300; name = LEV12\12OVER.CHK
+    file[]: crc = 104e5a1c; size =   1684040; name = LEV12\12OVER.SAN
+    file[]: crc = 1b72e191; size =      2172; name = LEV12\12P05.CHK
+    file[]: crc = a77f84d8; size =   1106244; name = LEV12\12P05.SAN
+    file[]: crc = c7bfdf3b; size =      4000; name = LEV12\12P06.CHK
+    file[]: crc = 13328791; size =   2042104; name = LEV12\12P06.SAN
+    file[]: crc = 005e6c4c; size =      5576; name = LEV12\12P07.CHK
+    file[]: crc = 7169800b; size =   2850678; name = LEV12\12P07.SAN
+    file[]: crc = df9cbd8d; size =      5356; name = LEV12\12P08.CHK
+    file[]: crc = 642e7dc9; size =   2736154; name = LEV12\12P08.SAN
+    file[]: crc = ff442adc; size =      1676; name = LEV12\12P09.CHK
+    file[]: crc = aa85e617; size =    852504; name = LEV12\12P09.SAN
+    file[]: crc = 38e87b08; size =      1184; name = LEV12\12RETRY.CHK
+    file[]: crc = b86d0364; size =    601598; name = LEV12\12RETRY.SAN
+    file[]: crc = 27f4c84c; size =      1876; name = LEV12\P1\12P01_A.CHK
+    file[]: crc = 8878633a; size =    955886; name = LEV12\P1\12P01_A.SAN
+    file[]: crc = da237e04; size =      2544; name = LEV13\13OVER.CHK
+    file[]: crc = 8435ffe6; size =   1297412; name = LEV13\13OVER.SAN
+    file[]: crc = 54b7a0b9; size =     63268; name = LEV13\13PLAY_A.CHK
+    file[]: crc = 799e168d; size =  32388100; name = LEV13\13PLAY_A.SAN
+    file[]: crc = 32451085; size =     18200; name = LEV14\14BEG.CHK
+    file[]: crc = 3140e574; size =   9314112; name = LEV14\14BEG.SAN
+    file[]: crc = d78b33a8; size =      2840; name = LEV14\14DIE.CHK
+    file[]: crc = b61b3b56; size =   1448472; name = LEV14\14DIE.SAN
+    file[]: crc = 68f6461e; size =      8632; name = LEV14\14END.CHK
+    file[]: crc = ef72f3ee; size =   4415316; name = LEV14\14END.SAN
+    file[]: crc = 3a2bc4b8; size =     53424; name = LEV14\14PLAY.CHK
+    file[]: crc = 507e3fef; size =  27348754; name = LEV14\14PLAY.SAN
+    file[]: crc = d6ec3247; size =     38868; name = LEV14\14PLAY2.CHK
+    file[]: crc = 6d4e15f0; size =  19895538; name = LEV14\14PLAY2.SAN
+    file[]: crc = 85dfd680; size =      2764; name = LEV14\14RETRY.CHK
+    file[]: crc = ea54d7ad; size =   1409786; name = LEV14\14RETRY.SAN
+    file[]: crc = 4bdc9678; size =     23280; name = LEV15\15BEG.CHK
+    file[]: crc = dcbd948f; size =  11913818; name = LEV15\15BEG.SAN
+    file[]: crc = 55b5cb0f; size =     12856; name = LEV15\15CUT.CHK
+    file[]: crc = 2f98484a; size =   6577828; name = LEV15\15CUT.SAN
+    file[]: crc = 06202ed4; size =      3136; name = LEV15\15OVER.CHK
+    file[]: crc = 366be286; size =   1601332; name = LEV15\15OVER.SAN
+    file[]: crc = e092b4f6; size =     49364; name = LEV15\15PLAY.CHK
+    file[]: crc = 9b2c9a88; size =  25268734; name = LEV15\15PLAY.SAN
+    file[]: crc = 048a7364; size =      3792; name = OPEN\O_CREDIT.CHK
+    file[]: crc = 36a9a7d5; size =   1935698; name = OPEN\O_CREDIT.SAN
+    file[]: crc = 7787f610; size =     48544; name = OPEN\O_OPEN_A.CHK
+    file[]: crc = 3d0e8f50; size =  24848806; name = OPEN\O_OPEN_A.SAN
+    file[]: crc = 83f617c1; size =     44564; name = OPEN\O_OPEN_B.CHK
+    file[]: crc = 115bf1fa; size =  22812532; name = OPEN\O_OPEN_B.SAN
+    file[]: crc = 5f5a6b97; size =     52268; name = SYSTM\DIHIFONT.NUT
+    file[]: crc = 934457f6; size =     18100; name = SYSTM\DISPFONT.NUT
+    file[]: crc = b2ac479e; size =     49750; name = SYSTM\GAME.TRS
+end
+
+//
+// Windows version of above
+//
+game[pc-wf1.08-es-win]:
+    name = Spanish vWF1.08 (Windows)
+    imports = pc-fi1.14-es, win32-base
+    anchorfile = RA2WIN95.EXE
+    anchordepth = 1
+    file[]: crc = ea22ecb3; size =    158208; name = RA2START.EXE; replace = REBEL2.EXE; optional = true
+    file[]: crc = 8fad9396; size =    326144; name = LAUNCH\RA2WIN95.EXE; replace = LAUNCH\RA2.EXE
+    file[]: crc = a4d5f9b8; size =     11981; name = LAUNCH\W95LNH.TRS
+    file[]: crc = 4384aecf; size =     51407; name = LAUNCH\W95MANL.TRS
+    file[]: crc = 1cab45fa; size =     38712; name = LAUNCH\WNBGFNT.NUT
+    file[]: crc = d6ca4713; size =     23618; name = LAUNCH\WNHIFNT.NUT
+    file[]: crc = 7f100948; size =    266752; name = LAUNCH\WNLAUNCH.DLL
+    file[]: crc = 9868bf6e; size =     32996; name = LAUNCH\WNMIDFNT.NUT
+    file[]: crc = 9ebcf97d; size =     45044; name = LAUNCH\WNPCTFNT.NUT
+end
+
+//
+// Portuguese (Brazil) vFA1.12
+//
+game[pc-fa1.12-pt]:
+    name = Portuguese (Brazil) vFA1.12
+    imports = pc-fa1.08-en
+    file[]: crc = 048a7364; size =      3792; name = FINAL\F_CREDIT.CHK
+    file[]: crc = 36a9a7d5; size =   1935698; name = FINAL\F_CREDIT.SAN
+    file[]: crc = 6c5711e1; size =    114731; name = LAUNCH\LAUNCH.TRS
+    file[]: crc = 91ef266f; size =     68688; name = LAUNCH\PICTFONT.NUT
+    file[]: crc = dada882d; size =    662425; name = LAUNCH\RA2.EXE
+    file[]: crc = 048a7364; size =      3792; name = OPEN\O_CREDIT.CHK
+    file[]: crc = 36a9a7d5; size =   1935698; name = OPEN\O_CREDIT.SAN
+    file[]: crc = 2946e8eb; size =     48560; name = OPEN\O_OPEN_A.CHK
+    file[]: crc = f167f187; size =  24858242; name = OPEN\O_OPEN_A.SAN
+    file[]: crc = 4bc2a499; size =     58883; name = SYSTM\GAME.TRS
+end
+
+//
+// Japanese vFR1.14
+//
+game[pc-fr1.14-jp]:
+    name = Japanese vFR1.14
+    imports = pc-fa1.08-en
+    file[]: crc = 955c6b75; size =    262144; name = LAUNCH\KANJI.FNT
+    file[]: crc = a1efc799; size =     69552; name = LAUNCH\LAUNCH.TRS
+    file[]: crc = 5c74c123; size =    663561; name = LAUNCH\RA2.EXE
+//    file[]: crc = 8ce84e48; size =     36864; name = LAUNCH\STB2.EXE  // new file
+    file[]: crc = df393aa5; size =        92; name = CREDITS\CRED_TV.CHK
+    file[]: crc = 464b67c0; size =     42550; name = CREDITS\CRED_TV.SAN
+    file[]: crc = 048a7364; size =      3792; name = FINAL\F_CREDIT.CHK
+    file[]: crc = 36a9a7d5; size =   1935698; name = FINAL\F_CREDIT.SAN
+    file[]: crc = 3488f14c; size =      5848; name = LEV01\01END.CHK
+    file[]: crc = 4aa59737; size =   2988482; name = LEV01\01END.SAN
+    file[]: crc = eba11e02; size =      3600; name = LEV01\01OVER.CHK
+    file[]: crc = 9a5324e6; size =   1838982; name = LEV01\01OVER.SAN
+    file[]: crc = 51df58bb; size =     47260; name = LEV01\01P01.CHK
+    file[]: crc = 7afb24d7; size =  24191030; name = LEV01\01P01.SAN
+    file[]: crc = 54076b51; size =     35856; name = LEV02\02CUT.CHK
+    file[]: crc = 2732bd46; size =  18353344; name = LEV02\02CUT.SAN
+    file[]: crc = d86c77b4; size =     54152; name = LEV04\04PLAY.CHK
+    file[]: crc = 82c9d8fc; size =  27721688; name = LEV04\04PLAY.SAN
+    file[]: crc = adb14d0f; size =     27824; name = LEV05\05PLAY.CHK
+    file[]: crc = cd30b982; size =  14240188; name = LEV05\05PLAY.SAN
+    file[]: crc = cdbb4e27; size =     40936; name = LEV07\07CUT.CHK
+    file[]: crc = 4714325f; size =  20953356; name = LEV07\07CUT.SAN
+    file[]: crc = 3c483efc; size =     56040; name = LEV07\07PLAY.CHK
+    file[]: crc = 041050f6; size =  28688360; name = LEV07\07PLAY.SAN
+    file[]: crc = 454d1862; size =      8048; name = LEV07\07PLAYB.CHK
+    file[]: crc = d892c50a; size =   4114724; name = LEV07\07PLAYB.SAN
+    file[]: crc = 1205e4bc; size =      4508; name = LEV07\07RETRY.CHK
+    file[]: crc = 8053c4fb; size =   2302190; name = LEV07\07RETRY.SAN
+    file[]: crc = d091612b; size =     36436; name = LEV08\08PLAY.CHK
+    file[]: crc = 62b163fa; size =  18649090; name = LEV08\08PLAY.SAN
+    file[]: crc = 80a2bd6a; size =      3596; name = LEV08\08RETRY.CHK
+    file[]: crc = 0f06224f; size =   1835768; name = LEV08\08RETRY.SAN
+    file[]: crc = 6437032b; size =     52776; name = LEV10\10PLAY.CHK
+    file[]: crc = 5be89d69; size =  27016892; name = LEV10\10PLAY.SAN
+    file[]: crc = b4bfe4df; size =        12; name = LEV11\11P01.CHK  // new file
+    file[]: crc = 6fe6039d; size =       818; name = LEV11\11P01.SAN  // new file
+    file[]: crc = 76fa7ddf; size =      1812; name = LEV11\11P01_A.CHK  // new file
+    file[]: crc = e57b8d46; size =    923428; name = LEV11\11P01_A.SAN  // new file
+    file[]: crc = cb0cd28e; size =      1824; name = LEV11\P1\11P01_A.CHK
+    file[]: crc = 2b601119; size =    927752; name = LEV11\P1\11P01_A.SAN
+    file[]: crc = f6bc2be6; size =      2320; name = LEV11\P3\11P03_A.CHK
+    file[]: crc = bd2a318a; size =   1183572; name = LEV11\P3\11P03_A.SAN
+    file[]: crc = 16e00316; size =      1872; name = LEV12\P1\12P01_A.CHK
+    file[]: crc = 587773cc; size =    954046; name = LEV12\P1\12P01_A.SAN
+    file[]: crc = 0561b8bf; size =     63272; name = LEV13\13PLAY_A.CHK
+    file[]: crc = 471e3158; size =  32391160; name = LEV13\13PLAY_A.SAN
+    file[]: crc = 1f510206; size =     53408; name = LEV14\14PLAY.CHK
+    file[]: crc = 60a83c31; size =  27339080; name = LEV14\14PLAY.SAN
+    file[]: crc = d6ec3247; size =     38868; name = LEV14\14PLAY2.CHK  // new file
+    file[]: crc = 6d4e15f0; size =  19895538; name = LEV14\14PLAY2.SAN  // new file
+    file[]: crc = e092b4f6; size =     49364; name = LEV15\15PLAY.CHK
+    file[]: crc = 9b2c9a88; size =  25268734; name = LEV15\15PLAY.SAN
+    file[]: crc = 048a7364; size =      3792; name = OPEN\O_CREDIT.CHK
+    file[]: crc = 36a9a7d5; size =   1935698; name = OPEN\O_CREDIT.SAN
+    file[]: crc = 2946e8eb; size =     48560; name = OPEN\O_OPEN_A.CHK
+    file[]: crc = f167f187; size =  24858242; name = OPEN\O_OPEN_A.SAN
+    file[]: crc = 8e99ccc0; size =       104; name = OPEN\O_PLAYDE.CHK
+    file[]: crc = 255281ab; size =     47324; name = OPEN\O_PLAYDE.SAN
+    file[]: crc = d578bb43; size =     46294; name = SYSTM\GAME.TRS
+end
+
+//
+// Windows version of above
+//
+game[pc-wf1.10-jp-win]:
+    name = Japanese vWF1.10 (Windows)
+    locale = ja-jp
+    imports = pc-fr1.14-jp, win32-base
+    anchorfile = RA2WIN95.EXE
+    anchordepth = 1
+    file[]: crc = 36d0b36f; size =    140800; name = RA2START.EXE; replace = REBEL2.EXE; optional = true
+    file[]: crc = a5230a28; size =     10459; name = LAUNCH\JW95LNH.TRS
+    file[]: crc = 4893ef2a; size =     35117; name = LAUNCH\JW95MANL.TRS
+    file[]: crc = 6994d549; size =    281088; name = LAUNCH\RA2WIN95.EXE; replace = LAUNCH\RA2.EXE
+    file[]: crc = fd42ed64; size =     10891; name = LAUNCH\W95LNH.TRS
+    file[]: crc = ec09862e; size =     37700; name = LAUNCH\W95MANL.TRS
+    file[]: crc = 2a4c508b; size =     32032; name = LAUNCH\WNBGFNT.NUT
+    file[]: crc = 88ec34b0; size =     13738; name = LAUNCH\WNHIFNT.NUT
+    file[]: crc = fb7d76d8; size =    369152; name = LAUNCH\WNLAUNCH.DLL
+    file[]: crc = c00dd6d2; size =     26380; name = LAUNCH\WNMIDFNT.NUT
+    file[]: crc = 2e81e6c2; size =     44166; name = LAUNCH\WNPCTFNT.NUT
+end
+
+//
+// English Non-Interactive Demo
+// with DOS4GW 1.92 on (Czech) Level 8 (1995-09) CD
+//
+// Sources:
+//   Redump: Full Throttle (France) (Covermount)
+//   Redump: Full Throttle (Italy) (Rerelease)
+//   Redump: Full Throttle (USA, Europe)
+//   Redump: Full Throttle (USA) (Alt)
+//   Redump: Full Throttle (USA) (Rerelease)
+//   Redump: LucasArts Super Sampler, The (USA)
+//   Archive.org: (Czech) Level 8 (1995-09) CD, https://archive.org/details/czlevel8cd
+//   Archive.org: Full Throttle (PT-BR) (Win95) (1995), https://archive.org/details/fullthrottle_br
+//
+demo[pc-nidemo-en]:
+    name = English Non-Interactive Demo
+    EXENAME = RBL2DEMO
+    anchorfile = RBL2DEMO.EXE
+    anchordepth = 1 // on the Full Throttle CDs need to scan a level up to find DOS4GW
+    file[]: crc = 97ffad20; size =    138937; name = RBL2DEMO.EXE
+    file[]:                                   name = DOS4GW.EXE // seen with both 1.92 and 1.95
+    file[]: crc = 1a9b1627; size =    833012; name = IMUSE.EXE
+    file[]: crc = 9438ffb3; size =  12137318; name = O_DEMO.SAN
+end
+
+//
+// English Non-Interactive Demo with Launcher
+//
+// Sources needed
+//
+demo[pc-nidemolaunch-en]:
+    name = English Non-Interactive Demo with Launcher
+    EXENAME = REBEL2
+    anchorfile = REBEL2.EXE
+    file[]: crc = 3b750e06; size =    254196; name = DOS4GW.EXE // 1.95.2
+    file[]: crc = a8b90117; size =    313689; name = REBEL2.EXE
+    file[]: crc = f5618f50; size =  12200702; name = OPEN\O_DEMO.SAN
+    file[]:                                   name = SYSTM\BOOTDISK.EXE; optional = true
+    file[]: crc = 502df9f4; size =        66; name = SYSTM\DEFAULT.TRS
+    file[]: crc = fb061ee5; size =     11572; name = SYSTM\DISPFONT.NUT
+    file[]: crc = 788127e6; size =     23177; name = SYSTM\LAUNCH.TRS
+    file[]: crc = 75ff59c9; size =     16506; name = SYSTM\SMALFONT.NUT
+    file[]: crc = dd431ae1; size =     37312; name = SYSTM\TALKFONT.NUT
+end
+
+//
+// English Single-Level Demo (Level 6) vDB1.03
+//
+// Sources:
+//   Redump: Dig, The - Super Sampler (USA)
+//   Archive.org: Chrysler-Plymouth LucasArts Demo CD, https://archive.org/details/chrysler-plymouth-lucasarts-demodisc-1
+//
+demo[pc-demo-db1.03-en-l6]:
+    name = English Single-Level Demo (Level$(NBSP)6) vDB1.03
+    imports = common
+    EXENAME = RBL2DEMO
+    anchorfile = RBL2DEMO.EXE
+    file[]: crc = 30f5fe54; size =      9736; name = RBL2DEMO.EXE
+    file[]: crc = 2beae9bc; size =     87156; name = LAUNCH\LAUNCH.TRS
+    file[]: crc = 1b7e9a44; size =     87321; name = LAUNCH\LAUNCH_D.TRS
+    file[]: crc = 55c54a22; size =     87321; name = LAUNCH\LAUNCH_E.TRS
+    file[]: crc = 6d76157e; size =     44168; name = LAUNCH\PICTFONT.NUT
+    file[]: crc = 0e5bccad; size =    641717; name = LAUNCH\RA2.EXE
+    file[]: crc = b8f18877; size =     13604; name = LEV06\06BEG.CHK
+    file[]: crc = 6960a323; size =   6959772; name = LEV06\06BEG.SAN
+    file[]: crc = 3784cce1; size =      2440; name = LEV06\06DIE_A.CHK
+    file[]: crc = 813d311f; size =   1243300; name = LEV06\06DIE_A.SAN
+    file[]: crc = 31ffce8c; size =      2012; name = LEV06\06DIE_B.CHK
+    file[]: crc = 5371e040; size =   1025308; name = LEV06\06DIE_B.SAN
+    file[]: crc = 6d331bee; size =      2404; name = LEV06\06DIE_C.CHK
+    file[]: crc = 46784416; size =   1225710; name = LEV06\06DIE_C.SAN
+    file[]: crc = a9be768c; size =      2408; name = LEV06\06DIE_D.CHK
+    file[]: crc = 44035863; size =   1228450; name = LEV06\06DIE_D.SAN
+    file[]: crc = 4484065f; size =      1972; name = LEV06\06DIE_E.CHK
+    file[]: crc = d7d0dcde; size =   1004896; name = LEV06\06DIE_E.SAN
+    file[]: crc = 8afff22f; size =      2088; name = LEV06\06DIE_F.CHK
+    file[]: crc = eba7029f; size =   1064406; name = LEV06\06DIE_F.SAN
+    file[]: crc = 33e8f5f4; size =      3008; name = LEV06\06DIE_G.CHK
+    file[]: crc = 530ef5f1; size =   1534754; name = LEV06\06DIE_G.SAN
+    file[]: crc = afde8f11; size =     10832; name = LEV06\06END_B.CHK
+    file[]: crc = ac952d87; size =   5540916; name = LEV06\06END_B.SAN
+    file[]: crc = 40a48e0a; size =      2704; name = LEV06\06OVER.CHK
+    file[]: crc = 5df11674; size =   1378450; name = LEV06\06OVER.SAN
+    file[]: crc = c0c86b02; size =     27268; name = LEV06\06PLAY2.CHK
+    file[]: crc = acbe7009; size =  13956338; name = LEV06\06PLAY2.SAN
+    file[]: crc = 1dac121a; size =      3520; name = LEV06\06POST1.CHK
+    file[]: crc = 382bb23d; size =   1796438; name = LEV06\06POST1.SAN
+    file[]: crc = 5c218cb7; size =      4296; name = LEV06\06RETRY.CHK
+    file[]: crc = f7751d89; size =   2194448; name = LEV06\06RETRY.SAN
+    file[]: crc = 670c182a; size =      3768; name = OPEN\O_CREDIT.CHK
+    file[]: crc = f8a3267d; size =   1924206; name = OPEN\O_CREDIT.SAN
+    file[]: crc = 39a74df5; size =      3497; name = SYSTM\BLAST.SAD
+    file[]: crc = 38d584f6; size =     20106; name = SYSTM\DIHIFONT.NUT
+    file[]: crc = 7556e00d; size =     10348; name = SYSTM\DISPFONT.NUT
+    file[]: crc = 016f3910; size =     46763; name = SYSTM\GAME.TRS
+    file[]: crc = 5fca378a; size =     46904; name = SYSTM\GAME_D.TRS
+    file[]: crc = f1018cba; size =     46916; name = SYSTM\GAME_E.TRS
+    file[]: crc = 0f58f4b4; size =     46711; name = SYSTM\GAME_Z.TRS
+    file[]: crc = cae84ba7; size =     30852; name = SYSTM\POHIFONT.NUT
+    file[]: crc = 63d16c6c; size =     17260; name = SYSTM\POVFONT.NUT
+    file[]: crc = 10c4f8dd; size =     16960; name = SYSTM\SMALFONT.NUT
+    file[]: crc = 8d7b7b03; size =     29838; name = SYSTM\SMHIFONT.NUT
+    file[]: crc = b4589ff5; size =     42746; name = SYSTM\TALKFONT.NUT
+    file[]: crc = 8e4e0c25; size =     68104; name = SYSTM\TIHIFONT.NUT
+    file[]: crc = 1e2ebfae; size =     32834; name = SYSTM\TITLFONT.NUT
+    file[]: crc = 3dc7c0dd; size =     63916; name = SYSTM\TKHIFONT.NUT
+end
+
+//
+// English 2-Level Demo
+//
+// Sources:
+//   Archive.org: Rebel Assault II Demo CD, https://archive.org/details/star-wars-rebel-assault-ii-demo-cd
+//
+demo[pc-demo-db1.03-en-l6-8]:
+    name = English 2-Level Demo (Levels$(NBSP)6+8) vDB1.03
+    EXENAME = REB2DEMO
+    anchorfile = REB2DEMO.EXE
+    imports = pc-demo-db1.03-en-l6, common
+    file[]: crc = 6f8ca4eb; size =      9736; name = REB2DEMO.EXE; replace = RBL2DEMO.EXE
+    file[]: crc = 3aea11ab; size =       164; name = CREDITS\CRED_AM.CHK
+    file[]: crc = 2818a9a2; size =     78890; name = CREDITS\CRED_AM.SAN
+    file[]: crc = 51e5501a; size =     10420; name = CREDITS\CRED_GM.CHK
+    file[]: crc = 9efbb344; size =   5329634; name = CREDITS\CRED_GM.SAN
+    file[]: crc = 00aca68e; size =      6936; name = CREDITS\CRED_JJ.CHK
+    file[]: crc = aae0bbba; size =   3546004; name = CREDITS\CRED_JJ.SAN
+    file[]: crc = 40727e5b; size =       152; name = CREDITS\CRED_RB.CHK
+    file[]: crc = 5c462b6f; size =     73410; name = CREDITS\CRED_RB.SAN
+    file[]: crc = 7e573371; size =     17140; name = LEV08\08BEG.CHK
+    file[]: crc = ffc16b12; size =   8770194; name = LEV08\08BEG.SAN
+    file[]: crc = 354671aa; size =      1328; name = LEV08\08DIE_A.CHK
+    file[]: crc = a8dc6b0c; size =    674022; name = LEV08\08DIE_A.SAN
+    file[]: crc = 96da42a4; size =      1296; name = LEV08\08DIE_B.CHK
+    file[]: crc = 8961cc12; size =    659444; name = LEV08\08DIE_B.SAN
+    file[]: crc = 43d8abf3; size =      9816; name = LEV08\08END.CHK
+    file[]: crc = 1574fcd1; size =   5019738; name = LEV08\08END.SAN
+    file[]: crc = 6692ca16; size =      1676; name = LEV08\08OVER.CHK
+    file[]: crc = c6ee2550; size =    853662; name = LEV08\08OVER.SAN
+    file[]: crc = e2179473; size =     36436; name = LEV08\08PLAY.CHK
+    file[]: crc = 8ac8f115; size =  18649090; name = LEV08\08PLAY.SAN
+    file[]: crc = db825b72; size =      3628; name = LEV08\08RETRY.CHK
+    file[]: crc = e894d2bd; size =   1852500; name = LEV08\08RETRY.SAN
+    file[]: crc = 670c182a; size =      3768; name = OPEN\O_CREDIT.CHK
+    file[]: crc = f8a3267d; size =   1924206; name = OPEN\O_CREDIT.SAN
+end
+
+//
+// English Single-Level Demo (Level 6) vDA1.06
+//
+// Sources:
+//   Redump: LucasArts Bonus CD (Belgium, Netherlands)
+//   Redump: Star Wars - Rebel Assault (Germany) (Rerelease)
+//
+demo[pc-demo-da1.06-en-l6]:
+    name = English Single-Level Demo (Level$(NBSP)6) vDA1.06
+    EXENAME = RBL2DEMO
+    imports = pc-demo-db1.03-en-l6, common
+    file[]: crc = 55f1700e; size =     89447; name = LAUNCH\LAUNCH.TRS
+    file[]: crc = e809b354; size =     89518; name = LAUNCH\LAUNCH_D.TRS
+    file[]: crc = 32934578; size =     89518; name = LAUNCH\LAUNCH_E.TRS
+    file[]: crc = 2312cf20; size =    646373; name = LAUNCH\RA2.EXE
+    file[]: crc = 30a238cd; size =     21676; name = LEV06\06END.CHK
+    file[]: crc = 0bdac061; size =  11093742; name = LEV06\06END.SAN
+    file[]: crc = fca21517; size =     23172; name = LEV06\06PLAY1.CHK
+    file[]: crc = a9cf87bc; size =  11858444; name = LEV06\06PLAY1.SAN
+    file[]: crc = 37c00aa2; size =     20988; name = LEV06\06PLAY1B.CHK
+    file[]: crc = 50d5b60c; size =  10740166; name = LEV06\06PLAY1B.SAN
+    file[]: crc = 098953c2; size =      3020; name = LEV06\06RETRYB.CHK
+    file[]: crc = 77580288; size =   1541980; name = LEV06\06RETRYB.SAN
+    file[]: crc = 65185d8b; size =     46774; name = SYSTM\GAME.TRS
+    file[]: crc = e6baeef0; size =     46780; name = SYSTM\GAME_D.TRS
+    file[]: crc = b148f07b; size =     46780; name = SYSTM\GAME_E.TRS
+    file[]: crc = dbb5d5f5; size =     46330; name = SYSTM\GAME_Z.TRS
+    file[]: crc = 5af06b48; size =     30738; name = SYSTM\POHIFONT.NUT
+    file[]: crc = 3619a558; size =     17188; name = SYSTM\POVFONT.NUT
+    file[]: crc = 2577eab0; size =     20450; name = SYSTM\SMALFONT.NUT
+    file[]: crc = 7059b07c; size =     35780; name = SYSTM\SMHIFONT.NUT
+    file[]: crc = 001aba9b; size =     78008; name = SYSTM\TIHIFONT.NUT
+    file[]: crc = 7678cbc7; size =     38432; name = SYSTM\TITLFONT.NUT
+end
+
+//
+// English Single-Level Demo (Level 4) vDH1.15
+//
+// Sources:
+//   Archive.org: PC Gamer Issue 66 - Star Wars, https://archive.org/details/pc-gamer-issue-66-star-wars
+//
+demo[pc-demo-dh1.15-en-l4]:
+    name = English Single-Level Demo (Level$(NBSP)4) vDH1.15
+    EXENAME = REB2DEMO
+    anchorfile = REB2DEMO.EXE
+    imports = common
+    file[]: crc = fd4c0efc; size =      9732; name = REB2DEMO.EXE
+    file[]: crc = 8505da95; size =     92171; name = LAUNCH\LAUNCH.TRS
+    file[]: crc = 6d76157e; size =     44168; name = LAUNCH\PICTFONT.NUT
+    file[]: crc = 5c74c123; size =    663561; name = LAUNCH\RA2.EXE
+    file[]: crc = a1e8277f; size =      4923; name = LAUNCH\SDTCT.EXE
+    file[]: crc = 3731ecd2; size =    260250; name = LAUNCH\UVCONFIG.EXE
+    file[]: crc = 879775b1; size =     18448; name = LEV04\04BEG.CHK
+    file[]: crc = 82b29f49; size =   9440518; name = LEV04\04BEG.SAN
+    file[]: crc = 774e8357; size =       818; name = LEV04\04CUT.SAN
+    file[]: crc = 7b90c90c; size =      3516; name = LEV04\04DIE_A.CHK
+    file[]: crc = f485cfbe; size =   1795288; name = LEV04\04DIE_A.SAN
+    file[]: crc = d394ce6d; size =      3680; name = LEV04\04END.CHK
+    file[]: crc = e70a58b1; size =   1878616; name = LEV04\04END.SAN
+    file[]: crc = c896d28c; size =      6180; name = LEV04\04OVER.CHK
+    file[]: crc = dc7c11d1; size =   3159874; name = LEV04\04OVER.SAN
+    file[]: crc = f86fe643; size =     54152; name = LEV04\04PLAY.CHK
+    file[]: crc = 64a89237; size =  27721688; name = LEV04\04PLAY.SAN
+    file[]: crc = c566642d; size =      5112; name = LEV04\04RETRY.CHK
+    file[]: crc = 09d41b69; size =   2611264; name = LEV04\04RETRY.SAN
+    file[]: crc = 39a74df5; size =      3497; name = SYSTM\BLAST.SAD
+    file[]: crc = 38d584f6; size =     20106; name = SYSTM\DIHIFONT.NUT
+    file[]: crc = 7556e00d; size =     10348; name = SYSTM\DISPFONT.NUT
+    file[]: crc = 41a55670; size =     47321; name = SYSTM\GAME.TRS
+    file[]: crc = dbb5d5f5; size =     46330; name = SYSTM\GAME_Z.TRS
+    file[]: crc = 5af06b48; size =     30738; name = SYSTM\POHIFONT.NUT
+    file[]: crc = 3619a558; size =     17188; name = SYSTM\POVFONT.NUT
+    file[]: crc = 2577eab0; size =     20450; name = SYSTM\SMALFONT.NUT
+    file[]: crc = 7059b07c; size =     35780; name = SYSTM\SMHIFONT.NUT
+    file[]: crc = b4589ff5; size =     42746; name = SYSTM\TALKFONT.NUT
+    file[]: crc = 001aba9b; size =     78008; name = SYSTM\TIHIFONT.NUT
+    file[]: crc = 7678cbc7; size =     38432; name = SYSTM\TITLFONT.NUT
+    file[]: crc = 3dc7c0dd; size =     63916; name = SYSTM\TKHIFONT.NUT
+end
+
+//
+// German Single-Level Demo (Level 4) vFS1.15
+//
+// Sources:
+//   Redump: Star Wars - Making Magic (Germany)
+//   Redump: Star Wars - Yoda Stories (Germany)
+//
+demo[pc-demo-fs1.15-de-l4]:
+    name = German Single-Level Demo (Level$(NBSP)4) vFS1.15
+    EXENAME = REB2DEMO
+    anchorfile = REB2DEMO.EXE
+    imports = pc-demo-dh1.15-en-l4
+    file[]: crc = 0f9f67cf; size =     48900; name = CREDITS\O_OPEN_C.CHK
+    file[]: crc = edf01acd; size =  25031948; name = CREDITS\O_OPEN_C.SAN
+    file[]: crc = 6e9c254d; size =     85003; name = LAUNCH\LAUNCH.TRS
+    file[]: crc = c1013d36; size =     43066; name = LAUNCH\PICTFONT.NUT
+    file[]: crc = 59205930; size =     18460; name = LEV04\04BEG.CHK
+    file[]: crc = eabd7489; size =   9446338; name = LEV04\04BEG.SAN
+    file[]: crc = f886fbdb; size =      3692; name = LEV04\04END.CHK
+    file[]: crc = 4661015a; size =   1884636; name = LEV04\04END.SAN
+    file[]: crc = 87b8156c; size =      6204; name = LEV04\04OVER.CHK
+    file[]: crc = df72be98; size =   3170844; name = LEV04\04OVER.SAN
+    file[]: crc = 068bb9b5; size =     54180; name = LEV04\04PLAY.CHK
+    file[]: crc = 3836100c; size =  27734036; name = LEV04\04PLAY.SAN
+    file[]: crc = cd56818c; size =      5100; name = LEV04\04RETRY.CHK
+    file[]: crc = e30413c2; size =   2606306; name = LEV04\04RETRY.SAN
+    file[]: crc = 048a7364; size =      3792; name = OPEN\O_CREDIT.CHK
+    file[]: crc = 36a9a7d5; size =   1935698; name = OPEN\O_CREDIT.SAN
+    file[]: crc = a136b1de; size =     48532; name = OPEN\O_OPEN_A.CHK
+    file[]: crc = 5cb54751; size =  24843936; name = OPEN\O_OPEN_A.SAN
+    file[]: crc = 11bf2b5d; size =     44532; name = OPEN\O_OPEN_B.CHK
+    file[]: crc = 9fc294c6; size =  22794450; name = OPEN\O_OPEN_B.SAN
+    file[]: crc = b6a0fed1; size =     52460; name = SYSTM\DIHIFONT.NUT
+    file[]: crc = c5cb7d02; size =     18108; name = SYSTM\DISPFONT.NUT
+    file[]: crc = 7d084039; size =     51337; name = SYSTM\GAME.TRS
+    file[]: crc = d6340fcf; size =     20496; name = SYSTM\SMALFONT.NUT
+    file[]: crc = 996280da; size =     35832; name = SYSTM\SMHIFONT.NUT
+    file[]: crc = caa4f1c9; size =     42256; name = SYSTM\TALKFONT.NUT
+    file[]: crc = fc3c5245; size =     77364; name = SYSTM\TIHIFONT.NUT
+    file[]: crc = c873a623; size =     38302; name = SYSTM\TITLFONT.NUT
+    file[]: crc = acd02e23; size =     62846; name = SYSTM\TKHIFONT.NUT
+end
+
+//
+// French Single-Level Demo (Level 4) vDJ1.15
+//
+// Sources:
+//   Archive.org: Joystick French December 1996, Blue CD, https://archive.org/details/bluecd_202509
+//
+demo[pc-demo-dj1.15-fr-l4]:
+    name = French Single-Level Demo (Level$(NBSP)4) vDJ1.15
+    EXENAME = REB2DEMO
+    anchorfile = REB2DEMO.EXE
+    imports = pc-demo-fs1.15-de-l4
+    file[]: crc = 0bb6c2cd; size =    117727; name = LAUNCH\LAUNCH.TRS
+    file[]: crc = dd11ef26; size =     41866; name = LAUNCH\PICTFONT.NUT
+    file[]: crc = e0ffdfec; size =     18424; name = LEV04\04BEG.CHK
+    file[]: crc = 11d6d75b; size =   9428950; name = LEV04\04BEG.SAN
+    file[]: crc = 01258f8d; size =      3672; name = LEV04\04END.CHK
+    file[]: crc = 8c95cb62; size =   1875588; name = LEV04\04END.SAN
+    file[]: crc = 40a76e2f; size =      6184; name = LEV04\04OVER.CHK
+    file[]: crc = 14a4807d; size =   3161066; name = LEV04\04OVER.SAN
+    file[]: crc = dccba851; size =     54116; name = LEV04\04PLAY.CHK
+    file[]: crc = 13120189; size =  27703056; name = LEV04\04PLAY.SAN
+    file[]: crc = c025e108; size =      5104; name = LEV04\04RETRY.CHK
+    file[]: crc = 1644caf6; size =   2608480; name = LEV04\04RETRY.SAN
+    file[]: crc = 567d09ea; size =     48532; name = OPEN\O_OPEN_A.CHK
+    file[]: crc = ad43abc2; size =  24843746; name = OPEN\O_OPEN_A.SAN
+    file[]: crc = 7cd3e3af; size =     44432; name = OPEN\O_OPEN_B.CHK
+    file[]: crc = aa68c9f6; size =  22744338; name = OPEN\O_OPEN_B.SAN
+    file[]: crc = 6370308d; size =     52268; name = SYSTM\DIHIFONT.NUT
+    file[]: crc = 109f2ffa; size =     18100; name = SYSTM\DISPFONT.NUT
+    file[]: crc = c3b8e0b7; size =     61288; name = SYSTM\GAME.TRS
+end
+
+//
+// Italian Single-Level Demo (Level 4) vDX1.14
+//
+// Sources:
+//   Redump: Star Wars - Yoda Stories + Star Wars - Screen Entertainment (Italy)
+//
+demo[pc-demo-dx1.14-it-l4]:
+    name = Italian Single-Level Demo (Level$(NBSP)4) vDX1.14
+    imports = pc-demo-fs1.15-de-l4
+    file[]: crc = 94dba546; size =     48928; name = CREDITS\O_OPEN_C.CHK
+    file[]: crc = da9224b2; size =  25046254; name = CREDITS\O_OPEN_C.SAN
+    file[]: crc = 62124bf5; size =    110735; name = LAUNCH\LAUNCH.TRS
+    file[]: crc = 1c22c1fd; size =     42758; name = LAUNCH\PICTFONT.NUT
+    file[]: crc = dfdc7bf0; size =     18432; name = LEV04\04BEG.CHK
+    file[]: crc = 9a1394c4; size =   9432888; name = LEV04\04BEG.SAN
+    file[]: crc = b3c5a37e; size =      3660; name = LEV04\04END.CHK
+    file[]: crc = 7aa40824; size =   1867994; name = LEV04\04END.SAN
+    file[]: crc = 9976ba7b; size =      6184; name = LEV04\04OVER.CHK
+    file[]: crc = 80bb93d0; size =   3160966; name = LEV04\04OVER.SAN
+    file[]: crc = eff23dca; size =     54116; name = LEV04\04PLAY.CHK
+    file[]: crc = 4a275a36; size =  27702326; name = LEV04\04PLAY.SAN
+    file[]: crc = 649ea458; size =      5108; name = LEV04\04RETRY.CHK
+    file[]: crc = b3cafae8; size =   2610466; name = LEV04\04RETRY.SAN
+    file[]: crc = 7acb851b; size =     48540; name = OPEN\O_OPEN_A.CHK
+    file[]: crc = 837ee214; size =  24846388; name = OPEN\O_OPEN_A.SAN
+    file[]: crc = 9aabfcc3; size =     44424; name = OPEN\O_OPEN_B.CHK
+    file[]: crc = b9dbc31d; size =  22740834; name = OPEN\O_OPEN_B.SAN
+    file[]: crc = 29f2ff19; size =     52436; name = SYSTM\DIHIFONT.NUT
+    file[]: crc = ea63652e; size =     18170; name = SYSTM\DISPFONT.NUT
+    file[]: crc = cd92864c; size =     48284; name = SYSTM\GAME.TRS
+end
+
+//
+// Spanish Single-Level Demo (Level 4) vDT1.15
+//
+// Sources:
+//   Archive.org: YODASPANISH.iso.zip, https://archive.org/details/yd-strs-es.-7z
+//
+demo[pc-demo-dt1.15-es-l4]:
+    name = Spanish Single-Level Demo (Level$(NBSP)4) vDT1.15
+    imports = pc-demo-fs1.15-de-l4
+    file[]: crc = d70b12ba; size =     93393; name = LAUNCH\LAUNCH.TRS
+    file[]: crc = 2ee7ce3f; size =     18424; name = LEV04\04BEG.CHK
+    file[]: crc = 5a9df369; size =   9428798; name = LEV04\04BEG.SAN
+    file[]: crc = a621492f; size =      3668; name = LEV04\04END.CHK
+    file[]: crc = e18255f5; size =   1872154; name = LEV04\04END.SAN
+    file[]: crc = 0b9a9448; size =      6204; name = LEV04\04OVER.CHK
+    file[]: crc = 56f9b1d2; size =   3170814; name = LEV04\04OVER.SAN
+    file[]: crc = 574c5f1f; size =     54148; name = LEV04\04PLAY.CHK
+    file[]: crc = acfd227f; size =  27718504; name = LEV04\04PLAY.SAN
+    file[]: crc = a71f7323; size =      5084; name = LEV04\04RETRY.CHK
+    file[]: crc = 40a1345e; size =   2598138; name = LEV04\04RETRY.SAN
+    file[]: crc = 7787f610; size =     48544; name = OPEN\O_OPEN_A.CHK
+    file[]: crc = 3d0e8f50; size =  24848806; name = OPEN\O_OPEN_A.SAN
+    file[]: crc = 83f617c1; size =     44564; name = OPEN\O_OPEN_B.CHK
+    file[]: crc = 115bf1fa; size =  22812532; name = OPEN\O_OPEN_B.SAN
+    file[]: crc = 5f5a6b97; size =     52268; name = SYSTM\DIHIFONT.NUT
+    file[]: crc = 934457f6; size =     18100; name = SYSTM\DISPFONT.NUT
+    file[]: crc = 04e4c1a3; size =     49905; name = SYSTM\GAME.TRS
+end
+
+//
+// Portuguese (Brazil) Single-Level Demo (Level 4), vDX1.15
+//
+// Sources:
+//   Archive.org: Guerra nas Estrelas Histórias de Yoda (1997) (PT-BR), https://archive.org/details/historias-de-yoda-pt-br
+//
+demo[pc-demo-dx1.15-pt-l4]:
+    name = Portuguese (Brazil) Single-Level Demo (Level$(NBSP)4) vDX1.15
+    imports = pc-demo-fs1.15-de-l4
+    file[]: crc = d3bb3a75; size =    114838; name = LAUNCH\LAUNCH.TRS
+    file[]: crc = 879775b1; size =     18448; name = LEV04\04BEG.CHK
+    file[]: crc = 82b29f49; size =   9440518; name = LEV04\04BEG.SAN
+    file[]: crc = d394ce6d; size =      3680; name = LEV04\04END.CHK
+    file[]: crc = e70a58b1; size =   1878616; name = LEV04\04END.SAN
+    file[]: crc = c896d28c; size =      6180; name = LEV04\04OVER.CHK
+    file[]: crc = dc7c11d1; size =   3159874; name = LEV04\04OVER.SAN
+    file[]: crc = f86fe643; size =     54152; name = LEV04\04PLAY.CHK
+    file[]: crc = 64a89237; size =  27721688; name = LEV04\04PLAY.SAN
+    file[]: crc = c566642d; size =      5112; name = LEV04\04RETRY.CHK
+    file[]: crc = 09d41b69; size =   2611264; name = LEV04\04RETRY.SAN
+    file[]: crc = 9b82e493; size =      3768; name = OPEN\O_CREDIT.CHK
+    file[]: crc = 26b4416c; size =   1924336; name = OPEN\O_CREDIT.SAN
+    file[]: crc = ce336693; size =     48544; name = OPEN\O_OPEN_A.CHK
+    file[]: crc = da445308; size =  24849350; name = OPEN\O_OPEN_A.SAN
+    file[]: crc = 314fd81d; size =     44484; name = OPEN\O_OPEN_B.CHK
+    file[]: crc = 18e56982; size =  22770476; name = OPEN\O_OPEN_B.SAN
+    file[]: crc = 21e401be; size =     59077; name = SYSTM\GAME.TRS
+    file[]: crc = 91ef266f; size =     68688; name = SYSTM\PICTFONT.NUT
+end
+
+//
+// English Special Edition Demo vDF1.11 (levels 1,2,3)
+//
+// Sources:
+//   Archive.org: Rebel Assault II Special Edition, https://archive.org/details/star-wars-rebel-assault-ii-demo-cd
+//
+demo[pc-demo-df1.11-en]:
+    name = English Special Edition Demo vDF1.11
+    EXENAME = REBEL2SE
+    anchorfile = REBEL2SE.EXE
+    imports = common
+    file[]:                                   name = README.TXT
+    file[]: crc = 89f45c52; size =      9732; name = REBEL2SE.EXE
+    file[]: crc = 21b5f179; size =     89656; name = LAUNCH\LAUNCH.TRS
+    file[]: crc = 6d76157e; size =     44168; name = LAUNCH\PICTFONT.NUT
+    file[]: crc = a7e5bca8; size =    662441; name = LAUNCH\RA2.EXE
+    file[]: crc = 15cce268; size =     32608; name = LEV01\01BEG.CHK
+    file[]: crc = 95138513; size =  16690696; name = LEV01\01BEG.SAN
+    file[]: crc = 74a8c046; size =      2228; name = LEV01\01DIE_A.CHK
+    file[]: crc = 4fe9bc39; size =   1135960; name = LEV01\01DIE_A.SAN
+    file[]: crc = a41dbf8f; size =      1944; name = LEV01\01DIE_B.CHK
+    file[]: crc = 62d1e907; size =    990272; name = LEV01\01DIE_B.SAN
+    file[]: crc = 957863f3; size =      5948; name = LEV01\01END.CHK
+    file[]: crc = a58b3e70; size =   3039354; name = LEV01\01END.SAN
+    file[]: crc = 54263723; size =      3616; name = LEV01\01OVER.CHK
+    file[]: crc = a7e737cf; size =   1846306; name = LEV01\01OVER.SAN
+    file[]: crc = b39bb51a; size =     47260; name = LEV01\01P01.CHK
+    file[]: crc = acc41712; size =  24191030; name = LEV01\01P01.SAN
+    file[]: crc = 57227b24; size =      1724; name = LEV01\01RETRY.CHK
+    file[]: crc = 8b1c4662; size =    878186; name = LEV01\01RETRY.SAN
+    file[]: crc = d005e410; size =     17136; name = LEV02\02BEG.CHK
+    file[]: crc = a62b03b4; size =   8768794; name = LEV02\02BEG.SAN
+    file[]: crc = b5857fa1; size =     35892; name = LEV02\02CUT.CHK
+    file[]: crc = ab9c35c1; size =  18372224; name = LEV02\02CUT.SAN
+    file[]: crc = 5c3d82a3; size =      2656; name = LEV02\02DIE.CHK
+    file[]: crc = fbdfde21; size =   1355522; name = LEV02\02DIE.SAN
+    file[]: crc = 57b6ad9e; size =     24696; name = LEV02\02END.CHK
+    file[]: crc = e9e71b3f; size =  12638328; name = LEV02\02END.SAN
+    file[]: crc = d5d82b83; size =      6968; name = LEV02\02OVER.CHK
+    file[]: crc = 30b5c201; size =   3562230; name = LEV02\02OVER.SAN
+    file[]: crc = d97d9c13; size =      1384; name = LEV02\02PST1.CHK
+    file[]: crc = e0717f27; size =    702558; name = LEV02\02PST1.SAN
+    file[]: crc = 0ecfb11e; size =      1736; name = LEV02\02PST2.CHK
+    file[]: crc = c2bc992e; size =    883158; name = LEV02\02PST2.SAN
+    file[]: crc = a8629485; size =      1160; name = LEV02\02RETRY.CHK
+    file[]: crc = d2af8645; size =    589502; name = LEV02\02RETRY.SAN
+    file[]: crc = 70f9398d; size =      1956; name = LEV02\P1\02P01_A.CHK
+    file[]: crc = 42031f9e; size =    996300; name = LEV02\P1\02P01_A.SAN
+    file[]: crc = 4934feb8; size =      1248; name = LEV02\P1\02P01_B.CHK
+    file[]: crc = 291d3618; size =    633692; name = LEV02\P1\02P01_B.SAN
+    file[]: crc = e08e2f09; size =      1452; name = LEV02\P1\02P01_C.CHK
+    file[]: crc = 22b8a066; size =    739052; name = LEV02\P1\02P01_C.SAN
+    file[]: crc = f5a83253; size =      1464; name = LEV02\P1\02P01_D.CHK
+    file[]: crc = 914530bb; size =    743882; name = LEV02\P1\02P01_D.SAN
+    file[]: crc = 77103bf5; size =      3092; name = LEV02\P2\02P02_A.CHK
+    file[]: crc = eeb16bed; size =   1578598; name = LEV02\P2\02P02_A.SAN
+    file[]: crc = 17ad5296; size =      2072; name = LEV02\P2\02P02_B.CHK
+    file[]: crc = cbcd945e; size =   1056096; name = LEV02\P2\02P02_B.SAN
+    file[]: crc = a024ee3f; size =      2332; name = LEV02\P2\02P02_C.CHK
+    file[]: crc = 0dcfde4a; size =   1187880; name = LEV02\P2\02P02_C.SAN
+    file[]: crc = 75ac795d; size =      2680; name = LEV02\P2\02P02_D.CHK
+    file[]: crc = 2bcbba84; size =   1366830; name = LEV02\P2\02P02_D.SAN
+    file[]: crc = d1d5ad70; size =      1608; name = LEV02\P2\02P02_E.CHK
+    file[]: crc = f118b005; size =    818650; name = LEV02\P2\02P02_E.SAN
+    file[]: crc = 4a66249b; size =      2340; name = LEV02\P2\02P02_F.CHK
+    file[]: crc = 3e9525a7; size =   1192456; name = LEV02\P2\02P02_F.SAN
+    file[]: crc = 790d7476; size =      3932; name = LEV02\P3\02P03_A.CHK
+    file[]: crc = 7191d292; size =   2008896; name = LEV02\P3\02P03_A.SAN
+    file[]: crc = 927bd5b2; size =      3160; name = LEV02\P3\02P03_B.CHK
+    file[]: crc = e2f913ba; size =   1613100; name = LEV02\P3\02P03_B.SAN
+    file[]: crc = 38cb8aa2; size =      2908; name = LEV02\P3\02P03_C.CHK
+    file[]: crc = 248d62d5; size =   1484142; name = LEV02\P3\02P03_C.SAN
+    file[]: crc = 58c9ae11; size =      1940; name = LEV02\P3\02P03_D.CHK
+    file[]: crc = 50a08d32; size =    987214; name = LEV02\P3\02P03_D.SAN
+    file[]: crc = 621fa4a4; size =      2976; name = LEV02\P3\02P03_E.CHK
+    file[]: crc = ba772fd0; size =   1519068; name = LEV02\P3\02P03_E.SAN
+    file[]: crc = 78c19de3; size =      2364; name = LEV02\P3\02P03_F.CHK
+    file[]: crc = 279aee6a; size =   1204398; name = LEV02\P3\02P03_F.SAN
+    file[]: crc = 1e956b1f; size =      2028; name = LEV02\P3\02P03_G.CHK
+    file[]: crc = 522250b3; size =   1033270; name = LEV02\P3\02P03_G.SAN
+    file[]: crc = 8f2f3119; size =      1576; name = LEV02\P3\02P03_H.CHK
+    file[]: crc = ab1348ca; size =    801716; name = LEV02\P3\02P03_H.SAN
+    file[]: crc = 01af41fb; size =      1436; name = LEV02\P3\02P03_I.CHK
+    file[]: crc = 548064a3; size =    729110; name = LEV02\P3\02P03_I.SAN
+    file[]: crc = 91136e00; size =      4608; name = LEV03\03BEG.CHK
+    file[]: crc = ff9ad97e; size =   2354298; name = LEV03\03BEG.SAN
+    file[]: crc = 9013913a; size =      2328; name = LEV03\03DIE_A.CHK
+    file[]: crc = 81e38012; size =   1187264; name = LEV03\03DIE_A.SAN
+    file[]: crc = 53a8e4d1; size =      2348; name = LEV03\03DIE_B.CHK
+    file[]: crc = 087ad77a; size =   1197732; name = LEV03\03DIE_B.SAN
+    file[]: crc = 465a09cf; size =      2704; name = LEV03\03DIE_C.CHK
+    file[]: crc = ec649123; size =   1380230; name = LEV03\03DIE_C.SAN
+    file[]: crc = 064cb072; size =      4384; name = LEV03\03END.CHK
+    file[]: crc = 81cffecc; size =   2239204; name = LEV03\03END.SAN
+    file[]: crc = 266e26ec; size =      4676; name = LEV03\03OVER.CHK
+    file[]: crc = afcce455; size =   2388550; name = LEV03\03OVER.SAN
+    file[]: crc = fb6cbf82; size =     23816; name = LEV03\03PLAY1.CHK
+    file[]: crc = 6fe171a6; size =  12187856; name = LEV03\03PLAY1.SAN
+    file[]: crc = 3b6fc3ff; size =     39440; name = LEV03\03PLAY2.CHK
+    file[]: crc = 86c0f666; size =  20187946; name = LEV03\03PLAY2.SAN
+    file[]: crc = 06f87ec1; size =      2752; name = LEV03\03POST1.CHK
+    file[]: crc = 2768fc43; size =   1403534; name = LEV03\03POST1.SAN
+    file[]: crc = 85e2a6f6; size =      3936; name = LEV03\03RETRY.CHK
+    file[]: crc = dc538316; size =   2009498; name = LEV03\03RETRY.SAN
+    file[]: crc = 691bbfaa; size =      1756; name = LEV03\03RETRYB.CHK
+    file[]: crc = c49d0ecd; size =    893918; name = LEV03\03RETRYB.SAN
+    file[]: crc = 048a7364; size =      3792; name = OPEN\O_CREDIT.CHK
+    file[]: crc = 36a9a7d5; size =   1935698; name = OPEN\O_CREDIT.SAN
+    file[]: crc = 2946e8eb; size =     48560; name = OPEN\O_OPEN_A.CHK
+    file[]: crc = f167f187; size =  24858242; name = OPEN\O_OPEN_A.SAN
+    file[]: crc = 8e99ccc0; size =       104; name = OPEN\O_PLAYDE.CHK
+    file[]: crc = 255281ab; size =     47324; name = OPEN\O_PLAYDE.SAN
+    file[]: crc = 39a74df5; size =      3497; name = SYSTM\BLAST.SAD
+    file[]: crc = 38d584f6; size =     20106; name = SYSTM\DIHIFONT.NUT
+    file[]: crc = 7556e00d; size =     10348; name = SYSTM\DISPFONT.NUT
+    file[]: crc = dc032c83; size =     47152; name = SYSTM\GAME.TRS
+    file[]: crc = dbb5d5f5; size =     46330; name = SYSTM\GAME_Z.TRS
+    file[]: crc = 5af06b48; size =     30738; name = SYSTM\POHIFONT.NUT
+    file[]: crc = 3619a558; size =     17188; name = SYSTM\POVFONT.NUT
+    file[]: crc = d6340fcf; size =     20496; name = SYSTM\SMALFONT.NUT
+    file[]: crc = 996280da; size =     35832; name = SYSTM\SMHIFONT.NUT
+    file[]: crc = caa4f1c9; size =     42256; name = SYSTM\TALKFONT.NUT
+    file[]: crc = fc3c5245; size =     77364; name = SYSTM\TIHIFONT.NUT
+    file[]: crc = c873a623; size =     38302; name = SYSTM\TITLFONT.NUT
+    file[]: crc = acd02e23; size =     62846; name = SYSTM\TKHIFONT.NUT
+end
+
+//
+// Windows version of above
+//
+// Sources:
+//   Archive.org: Rebel Assault II Special Edition, https://archive.org/details/star-wars-rebel-assault-ii-demo-cd
+//
+demo[pc-demo-wd1.0-en-win]:
+    name = English Special Edition Demo vWD1.0 (Windows)
+    imports = pc-demo-df1.11-en, win32-base
+    launch = "D:\LAUNCH\RA2SE95.EXE" /obiwan
+    anchorfile = RA2SE95.EXE
+    anchordepth = 1
+    file[]: crc = 0618f137; size =    142848; name = RA2START.EXE; replace = REBEL2SE.EXE; optional = true
+    file[]: crc = 19f47419; size =    316928; name = LAUNCH\RA2SE95.EXE; replace = LAUNCH\RA2.EXE
+    file[]: crc = 6e7e7cd4; size =     10921; name = LAUNCH\W95LNH.TRS
+    file[]: crc = 9093f37f; size =     11314; name = LAUNCH\W95LNH.TXT; optional = true
+    file[]:                                   name = LAUNCH\W95MANL.TRS
+    file[]: crc = 2a4c508b; size =     32032; name = LAUNCH\WNBGFNT.NUT
+    file[]: crc = 88ec34b0; size =     13738; name = LAUNCH\WNHIFNT.NUT
+    file[]: crc = 7f100948; size =    266752; name = LAUNCH\WNLAUNCH.DLL
+    file[]: crc = c00dd6d2; size =     26380; name = LAUNCH\WNMIDFNT.NUT
+    file[]: crc = 2e81e6c2; size =     44166; name = LAUNCH\WNPCTFNT.NUT
+end
+
+//
+// English The Dreighton Encounter Demo vDG1.15 (levels 1,2,4)
+//
+// Sources:
+//   Redump: LucasArts Super Sampler, The (USA) (1997)
+//   Redump: Star Wars - Rebel Assault II - Encounter on Dreighton (USA) (Demo)
+//
+demo[pc-demo-dg1.15-en]:
+    name = English The Dreighton Encounter Demo vDG1.15
+    EXENAME = REBEL2DE
+    anchorfile = REBEL2DE.EXE
+    imports = common
+    file[]:                                   name = README.TXT
+    file[]: crc = 981a96c9; size =      9732; name = REBEL2DE.EXE
+    file[]:                                   name = LAUNCH\LAUNCH.TRS
+    file[]: crc = 6d76157e; size =     44168; name = LAUNCH\PICTFONT.NUT
+    file[]: crc = 5c74c123; size =    663561; name = LAUNCH\RA2.EXE
+    file[]: crc = 15cce268; size =     32608; name = LEV01\01BEG.CHK
+    file[]: crc = 95138513; size =  16690696; name = LEV01\01BEG.SAN
+    file[]: crc = 74a8c046; size =      2228; name = LEV01\01DIE_A.CHK
+    file[]: crc = 4fe9bc39; size =   1135960; name = LEV01\01DIE_A.SAN
+    file[]: crc = a41dbf8f; size =      1944; name = LEV01\01DIE_B.CHK
+    file[]: crc = 62d1e907; size =    990272; name = LEV01\01DIE_B.SAN
+    file[]: crc = 957863f3; size =      5948; name = LEV01\01END.CHK
+    file[]: crc = a58b3e70; size =   3039354; name = LEV01\01END.SAN
+    file[]: crc = 54263723; size =      3616; name = LEV01\01OVER.CHK
+    file[]: crc = a7e737cf; size =   1846306; name = LEV01\01OVER.SAN
+    file[]: crc = b39bb51a; size =     47260; name = LEV01\01P01.CHK
+    file[]: crc = acc41712; size =  24191030; name = LEV01\01P01.SAN
+    file[]: crc = 57227b24; size =      1724; name = LEV01\01RETRY.CHK
+    file[]: crc = 8b1c4662; size =    878186; name = LEV01\01RETRY.SAN
+    file[]: crc = d005e410; size =     17136; name = LEV02\02BEG.CHK
+    file[]: crc = a62b03b4; size =   8768794; name = LEV02\02BEG.SAN
+    file[]: crc = b5857fa1; size =     35892; name = LEV02\02CUT.CHK
+    file[]: crc = ab9c35c1; size =  18372224; name = LEV02\02CUT.SAN
+    file[]: crc = 5c3d82a3; size =      2656; name = LEV02\02DIE.CHK
+    file[]: crc = fbdfde21; size =   1355522; name = LEV02\02DIE.SAN
+    file[]: crc = 57b6ad9e; size =     24696; name = LEV02\02END.CHK
+    file[]: crc = e9e71b3f; size =  12638328; name = LEV02\02END.SAN
+    file[]: crc = d5d82b83; size =      6968; name = LEV02\02OVER.CHK
+    file[]: crc = 30b5c201; size =   3562230; name = LEV02\02OVER.SAN
+    file[]: crc = d97d9c13; size =      1384; name = LEV02\02PST1.CHK
+    file[]: crc = e0717f27; size =    702558; name = LEV02\02PST1.SAN
+    file[]: crc = 0ecfb11e; size =      1736; name = LEV02\02PST2.CHK
+    file[]: crc = c2bc992e; size =    883158; name = LEV02\02PST2.SAN
+    file[]: crc = a8629485; size =      1160; name = LEV02\02RETRY.CHK
+    file[]: crc = d2af8645; size =    589502; name = LEV02\02RETRY.SAN
+    file[]: crc = 70f9398d; size =      1956; name = LEV02\P1\02P01_A.CHK
+    file[]: crc = 42031f9e; size =    996300; name = LEV02\P1\02P01_A.SAN
+    file[]: crc = 4934feb8; size =      1248; name = LEV02\P1\02P01_B.CHK
+    file[]: crc = 291d3618; size =    633692; name = LEV02\P1\02P01_B.SAN
+    file[]: crc = e08e2f09; size =      1452; name = LEV02\P1\02P01_C.CHK
+    file[]: crc = 22b8a066; size =    739052; name = LEV02\P1\02P01_C.SAN
+    file[]: crc = f5a83253; size =      1464; name = LEV02\P1\02P01_D.CHK
+    file[]: crc = 914530bb; size =    743882; name = LEV02\P1\02P01_D.SAN
+    file[]: crc = 77103bf5; size =      3092; name = LEV02\P2\02P02_A.CHK
+    file[]: crc = eeb16bed; size =   1578598; name = LEV02\P2\02P02_A.SAN
+    file[]: crc = 17ad5296; size =      2072; name = LEV02\P2\02P02_B.CHK
+    file[]: crc = cbcd945e; size =   1056096; name = LEV02\P2\02P02_B.SAN
+    file[]: crc = a024ee3f; size =      2332; name = LEV02\P2\02P02_C.CHK
+    file[]: crc = 0dcfde4a; size =   1187880; name = LEV02\P2\02P02_C.SAN
+    file[]: crc = 75ac795d; size =      2680; name = LEV02\P2\02P02_D.CHK
+    file[]: crc = 2bcbba84; size =   1366830; name = LEV02\P2\02P02_D.SAN
+    file[]: crc = d1d5ad70; size =      1608; name = LEV02\P2\02P02_E.CHK
+    file[]: crc = f118b005; size =    818650; name = LEV02\P2\02P02_E.SAN
+    file[]: crc = 4a66249b; size =      2340; name = LEV02\P2\02P02_F.CHK
+    file[]: crc = 3e9525a7; size =   1192456; name = LEV02\P2\02P02_F.SAN
+    file[]: crc = 790d7476; size =      3932; name = LEV02\P3\02P03_A.CHK
+    file[]: crc = 7191d292; size =   2008896; name = LEV02\P3\02P03_A.SAN
+    file[]: crc = 927bd5b2; size =      3160; name = LEV02\P3\02P03_B.CHK
+    file[]: crc = e2f913ba; size =   1613100; name = LEV02\P3\02P03_B.SAN
+    file[]: crc = 38cb8aa2; size =      2908; name = LEV02\P3\02P03_C.CHK
+    file[]: crc = 248d62d5; size =   1484142; name = LEV02\P3\02P03_C.SAN
+    file[]: crc = 58c9ae11; size =      1940; name = LEV02\P3\02P03_D.CHK
+    file[]: crc = 50a08d32; size =    987214; name = LEV02\P3\02P03_D.SAN
+    file[]: crc = 621fa4a4; size =      2976; name = LEV02\P3\02P03_E.CHK
+    file[]: crc = ba772fd0; size =   1519068; name = LEV02\P3\02P03_E.SAN
+    file[]: crc = 78c19de3; size =      2364; name = LEV02\P3\02P03_F.CHK
+    file[]: crc = 279aee6a; size =   1204398; name = LEV02\P3\02P03_F.SAN
+    file[]: crc = 1e956b1f; size =      2028; name = LEV02\P3\02P03_G.CHK
+    file[]: crc = 522250b3; size =   1033270; name = LEV02\P3\02P03_G.SAN
+    file[]: crc = 8f2f3119; size =      1576; name = LEV02\P3\02P03_H.CHK
+    file[]: crc = ab1348ca; size =    801716; name = LEV02\P3\02P03_H.SAN
+    file[]: crc = 01af41fb; size =      1436; name = LEV02\P3\02P03_I.CHK
+    file[]: crc = 548064a3; size =    729110; name = LEV02\P3\02P03_I.SAN
+    file[]: crc = 879775b1; size =     18448; name = LEV04\04BEG.CHK
+    file[]: crc = 82b29f49; size =   9440518; name = LEV04\04BEG.SAN
+    file[]: crc = c0b9c3a6; size =     62016; name = LEV04\04CUT.CHK
+    file[]: crc = b0d26fed; size =  31747870; name = LEV04\04CUT.SAN
+    file[]: crc = 7b90c90c; size =      3516; name = LEV04\04DIE_A.CHK
+    file[]: crc = f485cfbe; size =   1795288; name = LEV04\04DIE_A.SAN
+    file[]: crc = d394ce6d; size =      3680; name = LEV04\04END.CHK
+    file[]: crc = e70a58b1; size =   1878616; name = LEV04\04END.SAN
+    file[]: crc = c896d28c; size =      6180; name = LEV04\04OVER.CHK
+    file[]: crc = dc7c11d1; size =   3159874; name = LEV04\04OVER.SAN
+    file[]: crc = f86fe643; size =     54152; name = LEV04\04PLAY.CHK
+    file[]: crc = 64a89237; size =  27721688; name = LEV04\04PLAY.SAN
+    file[]: crc = c566642d; size =      5112; name = LEV04\04RETRY.CHK
+    file[]: crc = 09d41b69; size =   2611264; name = LEV04\04RETRY.SAN
+    file[]: crc = 39a74df5; size =      3497; name = SYSTM\BLAST.SAD
+    file[]: crc = 38d584f6; size =     20106; name = SYSTM\DIHIFONT.NUT
+    file[]: crc = 7556e00d; size =     10348; name = SYSTM\DISPFONT.NUT
+    file[]: crc = ec0d164b; size =     47158; name = SYSTM\GAME.TRS
+    file[]: crc = dbb5d5f5; size =     46330; name = SYSTM\GAME_Z.TRS
+    file[]: crc = 5af06b48; size =     30738; name = SYSTM\POHIFONT.NUT
+    file[]: crc = 3619a558; size =     17188; name = SYSTM\POVFONT.NUT
+    file[]: crc = 2577eab0; size =     20450; name = SYSTM\SMALFONT.NUT
+    file[]: crc = 7059b07c; size =     35780; name = SYSTM\SMHIFONT.NUT
+    file[]: crc = b4589ff5; size =     42746; name = SYSTM\TALKFONT.NUT
+    file[]: crc = 001aba9b; size =     78008; name = SYSTM\TIHIFONT.NUT
+    file[]: crc = 7678cbc7; size =     38432; name = SYSTM\TITLFONT.NUT
+    file[]: crc = 3dc7c0dd; size =     63916; name = SYSTM\TKHIFONT.NUT
+end
+
+//
+// Windows version of above
+//
+// Sources:
+//   Redump: LucasArts Super Sampler, The (USA) (1997)
+//   Redump: Star Wars - Rebel Assault II - Encounter on Dreighton (USA) (Demo)
+//
+demo[pc-demo-wd1.09-en-win]:
+    name = English The Dreighton Encounter Demo vWD1.09 (Windows)
+    imports = pc-demo-dg1.15-en, win32-base
+    launch = "D:\LAUNCH\RA2DE95.EXE" /obiwan
+    anchorfile = RA2DE95.EXE
+    anchordepth = 1
+    file[]: crc = e69153e5; size =    158720; name = RA2START.EXE; replace = REBEL2DE.EXE; optional = true
+    file[]: crc = 8e0b897e; size =    294400; name = LAUNCH\RA2DE95.EXE; replace = LAUNCH\RA2.EXE
+    file[]: crc = bac7c9e1; size =     11298; name = LAUNCH\W95LNH.TRS
+    file[]: crc = 9093f37f; size =     11314; name = LAUNCH\W95LNH.TXT; optional = true
+    file[]:                                   name = LAUNCH\W95MANL.TRS
+    file[]: crc = 2a4c508b; size =     32032; name = LAUNCH\WNBGFNT.NUT
+    file[]: crc = 88ec34b0; size =     13738; name = LAUNCH\WNHIFNT.NUT
+    file[]: crc = c2853ed2; size =    266240; name = LAUNCH\WNLAUNCH.DLL
+    file[]: crc = c00dd6d2; size =     26380; name = LAUNCH\WNMIDFNT.NUT
+    file[]: crc = 2e81e6c2; size =     44166; name = LAUNCH\WNPCTFNT.NUT
+end
+
+end

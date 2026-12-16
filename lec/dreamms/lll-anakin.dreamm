@@ -1,0 +1,83 @@
+//
+// Star Wars: Anakin’s Speedway
+//
+desc[lll-anakin]:
+
+name = Star Wars: Anakin’s Speedway
+icon = lll-anakin.png
+machine = pc
+osenv = windows
+rootpath = C:\Program Files\Lucas Learning\Star Wars Anakin's Speedway
+EXENAME = Anakin's Speedway
+launch = "$(rootpath)\$(EXENAME).exe"
+filter = lucaslearning, kids, starwars
+
+//
+// filesystem
+//
+mount[]: vpath = C:\;                                                  srcpath = $(ifsdeltapath); writable = true
+mount[]: vpath = $(rootpath);                                          srcpath = $(ifsinstallpath)
+mount[]: vpath = D:\Lucas Learning Folder\Star Wars Anakin's Speedway; srcpath = $(ifsinstallpath)
+
+//
+// registry
+//
+REGISTRY = [[[$(CRLF)
+    REGEDIT4
+    [HKEY_LOCAL_MACHINE\Software\Lucas Learning\Star Wars Anakin's Speedway\1.0]
+    "InstallPath"="$$(rootpath)"
+    "SourcePath"="D:\\Lucas Learning Folder\\Star Wars Anakin's Speedway\\"
+]]]
+
+//
+// initialization script
+//
+script[init]:
+    code = [[[$(CRLF)
+        winregistry_import_raw("$$(REGISTRY)");
+    ]]]
+end
+
+//
+// English
+//
+game[pc-1.0-en]:
+    name = English
+    anchorfile = Anakin's Speedway.exe
+    file[]: crc = 05c0f8da; size =    536576; name = Anakin's Speedway.EXE
+    file[]: crc = e0d1c2b1; size =       102; name = DATA.TAG
+    file[]: crc = d430d06b; size =      5195; name = data1.cab
+    file[]: crc = 56bf75c1; size =  93816714; name = lang.dat
+    file[]: crc = f5175e62; size =    147456; name = LaunchSpeedway.exe
+    file[]: crc = 363c4e5c; size =       375; name = layout.bin
+    file[]: crc = e5bfce22; size =       417; name = os.dat
+    file[]:                                   name = ReadMe.txt
+    file[]: crc = 4ee0d8b3; size =     32278; name = smallbox.BMP
+    file[]:                                   name = TS Guide.doc
+    file[]: crc = e97df923; size =  93954291; name = Data\Lang.dat
+    file[]: crc = 2da84a95; size =  55212731; name = Data\Main.dat
+    file[]: crc = 967a90d1; size =  18641839; name = Data\MainHD.dat
+    file[]: crc = fa28291e; size =   6285991; name = Data\PL_AND_CD.dat
+    file[]: crc = b48500ef; size =  12437269; name = Data\PL_AND_HD.dat
+    file[]: crc = b4fa47d3; size =   5027995; name = Data\PL_BAR_CD.dat
+    file[]: crc = 67df127d; size =  13483157; name = Data\PL_BAR_HD.dat
+    file[]: crc = 92667cf4; size =   5246519; name = Data\PL_TAT_CD.dat
+    file[]: crc = 58ac138c; size =  12318527; name = Data\PL_TAT_HD.dat
+    file[]: crc = c299c956; size =        90; name = Data\Settings
+    file[]: crc = ff33602a; size =    181292; name = The Team\Badi.rle
+    file[]: crc = 3e5c1656; size =     79074; name = The Team\Brian.rle
+    file[]: crc = 7807d974; size =     85622; name = The Team\Carolyn.rle
+    file[]: crc = 364ce755; size =     73924; name = The Team\Chris.rle
+    file[]: crc = 860ee16e; size =     75930; name = The Team\Colleen.rle
+    file[]: crc = f3cb33cb; size =     79500; name = The Team\Darrell.rle
+    file[]: crc = 01f8232f; size =     77906; name = The Team\James.rle
+    file[]: crc = c7ccf66d; size =     76614; name = The Team\KC.rle
+    file[]: crc = 9b468da2; size =     80740; name = The Team\Ken.rle
+    file[]: crc = 249c5c6c; size =     79828; name = The Team\Kitty.rle
+    file[]: crc = 9a029afb; size =     86966; name = The Team\Laura.rle
+    file[]: crc = 7a142ca9; size =     80716; name = The Team\Maryn.rle
+    file[]: crc = e0ca5b9b; size =     82098; name = The Team\Tom.rle
+    file[]: crc = b1f6d735; size =     72974; name = The Team\Tony.rle
+end
+
+end

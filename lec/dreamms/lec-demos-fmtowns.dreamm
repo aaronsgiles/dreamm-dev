@@ -1,0 +1,131 @@
+//
+// Various FM Towns demos
+//
+desc[lec-demos-fmtowns]:
+
+name = FM$(NBSP)Towns Multi$(NBHY)Game Demos
+icon = lec-demos-fmtowns.png
+machine = fmtowns
+osenv = fmtowns
+mips = $(MIPS_FMTOWNS)
+nothrottle = 30
+ramkb = 2048
+rootpath = D:\
+launch = D:\$(EXENAME).EXP
+filter = lucasfilm, adventure
+
+//
+// filesystem
+//
+mount[]: vpath = A:\; srcpath = $(ifsdeltapath); writable = true
+mount[]: vpath = D:\; srcpath = $(ifsinstallpath)
+
+//
+// idle skipping
+//
+idle[]: match = 0fb705(4)|c1e802|66a3(4)|803d(4)00|7408|(8)|0fb705(4)|0fbf15(4)|3bd0|7fcd
+
+//
+// warnings
+//
+warning[slow]: text = Be patient, I take a little while to start up!
+
+//
+// Indy Crusade & Loom
+//
+// Sources:
+//   Redump: Zak McKracken and the Alien Mindbenders (Japan) (En,Ja)
+//   Redump: Zak McKracken and the Alien Mindbenders (Japan) (En,Ja) (Rev A)
+//
+demo[indy3-loom]:
+    name = Indy Last Crusade + Loom
+    EXENAME = INDYLOOM
+    anchorfile = INDYLOOM.EXP
+    anchordepth = 1
+    file[]: crc = 9155bb20; size =  71376; name = RUN386.EXE
+    file[]: crc = 579cef29; size = 202003; name = INDYLOOM.EXP
+    file[]: crc = 5b208b33; size =   7520; name = 00.LFL
+    file[]: crc = df4e2627; size =  28063; name = 01.LFL
+    file[]: crc = 1beb9f72; size =  41311; name = 02.LFL
+    file[]: crc = 927ababb; size =  78068; name = 03.LFL
+    file[]: crc = ef154c32; size = 110458; name = 04.LFL
+    file[]: crc = 7a2ecb91; size =  96605; name = 05.LFL
+    file[]: crc = e25fe7bb; size =  82394; name = 06.LFL
+    file[]: crc = 7cf909a3; size =  46043; name = 07.LFL
+    file[]: crc = dca0ace3; size = 116633; name = 08.LFL
+    file[]: crc = bbbafa93; size =  83013; name = 09.LFL
+    file[]: crc = bc2ce847; size =  98733; name = 10.LFL
+    file[]: crc = 734ef361; size =  40339; name = 11.LFL
+    file[]: crc = 43b28f89; size =  51639; name = 12.LFL
+    file[]: crc = e9e30a80; size =  84149; name = 13.LFL
+    file[]: crc = 755fd7b9; size =  53623; name = 14.LFL
+    file[]: crc = db8090c5; size =  80379; name = 15.LFL
+    file[]: crc = bfe46d73; size =   2042; name = 99.LFL
+    file[]: name = CDDA.SOU; cdda = 38/246/244/104/83/241/159/185/244/263/69/72/31/155/116/190/244/247/152/255/139/35/269
+end
+
+//
+// Indy Crusade & Zak McKracken
+//
+// Sources:
+//   Redump: Loom (Japan)
+//
+demo[indy3-zak]:
+    name = Indy Last Crusade + Zak McKracken
+    EXENAME = INDYZAK
+    anchorfile = INDYZAK.EXP
+    anchordepth = 1
+    file[]: crc = 9155bb20; size =  71376; name = RUN386.EXE
+    file[]: crc = 579cef29; size = 202003; name = INDYZAK.EXP
+    file[]: crc = a5e8e756; size =   7520; name = 00.LFL
+    file[]: crc = 3418423f; size =  22807; name = 01.LFL
+    file[]: crc = cad0d7c0; size =  25142; name = 02.LFL
+    file[]: crc = 70d16ebd; size =  49794; name = 03.LFL
+    file[]: crc = 451d19fa; size =  61866; name = 04.LFL
+    file[]: crc = 872b1cf9; size =  63440; name = 05.LFL
+    file[]: crc = ff8f0e8a; size =  60545; name = 06.LFL
+    file[]: crc = c19d3e90; size =  32238; name = 07.LFL
+    file[]: crc = b70449bd; size =  39509; name = 08.LFL
+    file[]: crc = a094986b; size =  27070; name = 16.LFL
+    file[]: crc = 3f56ef83; size =  31514; name = 17.LFL
+    file[]: crc = 0b604f33; size = 122582; name = 18.LFL
+    file[]: crc = 5bf7d7a0; size =  60350; name = 19.LFL
+    file[]: crc = 4b3d48d1; size =  45193; name = 20.LFL
+    file[]: crc = 7633bd9b; size =  28180; name = 21.LFL
+    file[]: crc = bfe46d73; size =   2042; name = 99.LFL
+    file[]: name = CDDA.SOU; cdda = 158/125/186/90/174/95/319/274/164/146/198/95/175/93/316/279/35/79
+end
+
+//
+// Zak McKraken & Loom
+//
+// Sources:
+//   Redump: Indiana Jones and the Last Crusade (Japan) (En,Ja)
+//
+demo[zak-loom]:
+    name = Zak McKracken + Loom
+    EXENAME = ZAKLOOM
+    anchorfile = ZAKLOOM.EXP
+    anchordepth = 1
+    file[]: crc = fa6c6dd3; size =  74320; name = RUN386.EXE
+    file[]: crc = 5b0215d2; size = 197779; name = ZAKLOOM.EXP
+    file[]: crc = 7c149b9c; size =   7520; name = 00.LFL
+    file[]: crc = 99719695; size =  22394; name = 01.LFL
+    file[]: crc = 5cf7fafb; size =  28098; name = 02.LFL
+    file[]: crc = 36874b82; size =  31467; name = 03.LFL
+    file[]: crc = bb2633ea; size =  81087; name = 04.LFL
+    file[]: crc = 5bf7d7a0; size =  60350; name = 05.LFL
+    file[]: crc = 4b3d48d1; size =  45193; name = 06.LFL
+    file[]: crc = b966a2dd; size =  27033; name = 07.LFL
+    file[]: crc = 909f56eb; size =  67153; name = 08.LFL
+    file[]: crc = b10d58ff; size =  58962; name = 09.LFL
+    file[]: crc = ce15d644; size =  64280; name = 10.LFL
+    file[]: crc = 46339eb3; size =  24034; name = 11.LFL
+    file[]: crc = 4c645819; size =  38627; name = 12.LFL
+    file[]: crc = 11cce21a; size =  53300; name = 13.LFL
+    file[]: crc = 56bcafbf; size =  41245; name = 14.LFL
+    file[]: crc = bfe46d73; size =   2042; name = 99.LFL
+    file[]: name = CDDA.SOU; cdda = 205/68/118/143/119/70/171/209/151/107/180/173/34/39/83/143
+end
+
+end

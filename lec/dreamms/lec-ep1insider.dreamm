@@ -1,0 +1,97 @@
+//
+// Star Wars: Episode I Insider's Guide
+//
+desc[lec-ep1insider]:
+
+name = Star Wars: Episode$(NBSP)I Insider’s Guide
+icon = lec-ep1insider.png
+machine = pc
+osenv = windows
+rootpath = C:\Program Files\LucasArts\Episode I Insider's Guide
+launch = "$(rootpath)\epig.exe"
+filter = lucasarts, multimedia, starwars
+
+//
+// filesystem
+//
+mount[]: vpath = C:\;         srcpath = $(ifsdeltapath); writable = true
+mount[]: vpath = $(rootpath); srcpath = $(ifsinstallpath)
+mount[]: vpath = $(rootpath); srcpath = $(ifsinstallpath)/DISK1; disc = 1
+mount[]: vpath = $(rootpath); srcpath = $(ifsinstallpath)/DISK2; disc = 2
+
+//
+// registry
+//
+REGISTRY = [[[$(CRLF)
+    REGEDIT4
+    [HKEY_LOCAL_MACHINE\Software\LucasArts Entertainment Company LLC\Episode I Insider's Guide\v1.0]
+    "CD Path"="D:"
+    "Executable"="$$(rootpath)\\epig.EXE"
+    "Install Path"="$$(rootpath)"
+    "Install Type"=dword:00000009
+    "Source Dir"="D:\\"
+    "Source Path"="D:"
+]]]
+
+//
+// initialization script
+//
+script[init]:
+    code = [[[$(CRLF)
+        winregistry_import_raw("$$(REGISTRY)");
+    ]]]
+end
+
+//
+// warnings
+//
+warning[discs]:
+    condition = is_game()
+    text = This game requires manual disc swapping. You will need to manually change discs when asked. Use the in-game menu or Alt/Cmd+1 to insert disc 1 and Alt/Cmd+2 to insert disc 2.
+end
+
+//
+// English
+//
+game[pc-en]:
+    name = English
+    anchorfile = EPIG.EXE
+    anchordepth = 1
+    file[]: crc = e63a1d21; size =    849920; name = epig.exe
+    file[]: crc = 2eb71263; size = 634971485; name = DISK1\BUNDLE.000; exactonly = true
+    file[]: crc = 19aa0901; size =    514094; name = DISK1\BUNDLE.001; exactonly = true
+    file[]: crc = a058ca7f; size =   1439690; name = DISK2\BUNDLE.000; exactonly = true
+    file[]: crc = 42499f77; size = 658121347; name = DISK2\BUNDLE.001; exactonly = true
+end
+
+//
+// German
+//
+game[pc-de]:
+    name = German
+    anchorfile = EPIG.EXE
+    anchordepth = 1
+    file[]: crc = b8bea50e; size =    849920; name = EPIG.EXE
+    file[]: crc = 0089ff47; size = 636416000; name = DISK1\BUNDLE.000; exactonly = true
+    file[]: crc = d0fc82d1; size =    514346; name = DISK1\BUNDLE.001; exactonly = true
+    file[]: crc = 6a259706; size =   1439942; name = DISK2\BUNDLE.000; exactonly = true
+    file[]: crc = 25cdea0d; size = 661541753; name = DISK2\BUNDLE.001; exactonly = true
+end
+
+//
+// French
+//
+game[pc-fr]:
+    name = French
+    anchorfile = EPIG.EXE
+    anchordepth = 1
+    safedisc = 5d70cae7
+    file[]: crc = f6aea1d2; size =    239423; name = EPIG.EXE
+    file[]: crc = ffb73b03; size =    849920; name = EPIG.icd
+    file[]: crc = e444989f; size = 618206141; name = DISK1\BUNDLE.000; exactonly = true
+    file[]: crc = 66cd0d6a; size =    514598; name = DISK1\BUNDLE.001; exactonly = true
+    file[]: crc = d0b592dc; size =   1439942; name = DISK2\BUNDLE.000; exactonly = true
+    file[]: crc = aeb57ea8; size = 656523491; name = DISK2\BUNDLE.001; exactonly = true
+end
+
+end

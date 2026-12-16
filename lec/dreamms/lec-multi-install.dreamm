@@ -1,0 +1,113 @@
+//
+// LucasArts Collection
+//
+desc[lec-collections]:
+
+name = LucasArts Collection
+icon = lec-collections
+machine = pc
+osenv = dos
+ramkb = 640
+rootpath = A:\
+launch = $(rootpath)\INSTALL.EXE
+installid = *
+
+//
+// filesystem
+//
+mount[]: vpath = C:\; srcpath = $(ifsdeltapath); writable = true
+mount[]: vpath = $(rootpath); srcpath = $(ifsinstallpath)
+
+//
+// autoinstall script
+//
+script[autoinstall]:
+    condition = is_installer()
+    code = [[[$(CRLF)
+        if (!prop("noautoinstall"))
+        {
+            input_lockout(true);
+            $(AUTOINSTALL_SCRIPT)
+            input_lockout(false);
+        }
+    ]]]
+end
+
+//
+// 3.5" floppy version (7 disks)
+//
+CA_INSTALL_SCRIPT = [[[$(CRLF)
+    wait("int21", 0x0b); keyboard_type("\r"); sleep(250);
+    wait("int21", 0x0b); keyboard_type("\r"); sleep(250);
+    wait("int21", 0x08); keyboard_type("12345");
+    keyboard_type("\r", 0);
+    wait("int21", 0x19); wait("int21", 0x19); wait("int21", 0x0b); keyboard_type(" ", 0);
+    wait("int21", 0x19); wait("int21", 0x19); wait("int21", 0x0b); keyboard_type(" ", 0);
+    wait("int21", 0x19); wait("int21", 0x19); wait("int21", 0x0b); keyboard_type(" ", 0);
+    wait("int21", 0x19); wait("int21", 0x19); wait("int21", 0x0b); keyboard_type(" ", 0);
+    wait("int21", 0x19); wait("int21", 0x19); wait("int21", 0x0b); keyboard_type(" ", 0);
+]]]
+
+installer[pc-ca-en-7x1.4m]:
+    name = Classic Adventures English (7×1.4M Floppy) Installer
+    anchorfile = LOOM___A.XXX
+    AUTOINSTALL_SCRIPT = $(CA_INSTALL_SCRIPT)
+    file[]: crc = b53dcbab; size =   24762; name = INSTALL.EXE
+    file[]: crc = 4174a3d6; size =  394088; name = LOOM___A.XXX; exactonly = true
+    file[]: crc = 7ae20880; size =  401060; name = MANIAC_A.XXX; exactonly = true
+    file[]: crc = f5c01037; size =  633717; name = ZAK____A.XXX; exactonly = true
+    file[]: crc = aa6bce95; size =  571088; name = INDY___B.XXX; exactonly = true
+    file[]: crc = 0b20e5bb; size =  874101; name = LOOM___B.XXX; exactonly = true
+    file[]: crc = bad93c38; size = 1454088; name = INDY___C.XXX; exactonly = true
+    file[]: crc = 236df9e4; size = 1454088; name = INDY___D.XXX; exactonly = true
+    file[]: crc = 1862cf92; size =   73054; name = INDY___E.XXX; exactonly = true
+    file[]: crc = 8031c667; size = 1384088; name = MONKEY_E.XXX; exactonly = true
+    file[]: crc = 259cb30a; size = 1454088; name = MONKEY_F.XXX; exactonly = true
+    file[]: crc = 0eab4918; size =  697641; name = MONKEY_G.XXX; exactonly = true
+end
+
+//
+// 5.25" floppy version (8 disks)
+//
+installer[pc-ca-en-8x1.2m]:
+    name = Classic Adventures English (8×1.2M Floppy) Installer
+    anchorfile = MONKEY_H.XXX
+    AUTOINSTALL_SCRIPT = $(CA_INSTALL_SCRIPT)
+    file[]: crc = b53dcbab; size =   24762; name = INSTALL.EXE
+    file[]: crc = d3b7f854; size =  152424; name = LOOM___A.XXX; exactonly = true
+    file[]: crc = 7ae20880; size =  401060; name = MANIAC_A.XXX; exactonly = true
+    file[]: crc = f5c01037; size =  633717; name = ZAK____A.XXX; exactonly = true
+    file[]: crc = ed4f6399; size =   92424; name = INDY___B.XXX; exactonly = true
+    file[]: crc = 60fde838; size = 1115765; name = LOOM___B.XXX; exactonly = true
+    file[]: crc = 320583b5; size = 1212424; name = INDY___C.XXX; exactonly = true
+    file[]: crc = fa02f73d; size = 1212424; name = INDY___D.XXX; exactonly = true
+    file[]: crc = a57a6e5d; size = 1035046; name = INDY___E.XXX; exactonly = true
+    file[]: crc = 7e557efe; size =  176424; name = MONKEY_E.XXX; exactonly = true
+    file[]: crc = 2b12fbe1; size = 1212424; name = MONKEY_F.XXX; exactonly = true
+    file[]: crc = c42df4d3; size = 1212424; name = MONKEY_G.XXX; exactonly = true
+    file[]: crc = 2b07c4b3; size =  934553; name = MONKEY_H.XXX; exactonly = true
+end
+
+//
+// LucasArts Air Combat Classics
+//
+installer[pc-acc-en-3x1.4m]:
+    name = Air Combat Classics (3×1.4M Floppy) Installer
+    anchorfile = CLASSICS.001
+    rootpath = C:\
+    AUTOINSTALL_SCRIPT = [[[
+        wait("int16", 0x00); keyboard_type("\r"); sleep(250);
+        wait("int16", 0x00); keyboard_type("\r"); sleep(250);
+        wait("int16", 0x00); keyboard_type("`50`50`50`50`50`50\r"); sleep(250);
+        wait("int16", 0x00); keyboard_type("n"); sleep(250);
+    ]]]
+    file[]:                                   name = DETECT.EXE
+    file[]:                 size =        43; name = DISK.ID
+    file[]: crc = 9549ec5b; size =    157926; name = INSTALL.EXE
+    file[]:                                   name = README.TXT
+    file[]: crc = 123c60bc; size =   1251008; name = CLASSICS.001; exactonly = true
+    file[]: crc = 10a7bdc9; size =   1457152; name = CLASSICS.002; exactonly = true
+    file[]: crc = 0ff55f8f; size =    481082; name = CLASSICS.003; exactonly = true
+end
+
+end

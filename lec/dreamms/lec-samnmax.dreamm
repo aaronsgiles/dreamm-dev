@@ -1,0 +1,1126 @@
+//
+// Sam & Max Hit the Road
+//
+desc[lec-samnmax]:
+
+name = Sam & Max Hit the Road
+icon = lec-samnmax.png
+machine = pc
+osenv = dos
+mips = $(MIPS_386DX_33)
+ramkb = 8192
+rootpath = C:\SAMNMAX
+launch = $(rootpath)\$(EXENAME).EXE
+videohw = vga
+EXENAME = SAMNMAX
+SETMUSE32PATH = C:\SAMNMAX.CD
+DOTTENGINE = 0
+filter = lucasarts, adventure
+
+//
+// sound drivers
+//
+WDRV = SB16
+WDINFO = 0x220,-1,-1,-1,0,0,0,0
+
+//
+// fragment with overrides for Windows versions
+//
+fragment[win32-base]:
+    osenv = windows
+    rootpath = C:\Program Files\LucasArts\Sam & Max Hit the Road
+    launch = "$(rootpath)\Sam & Max Hit the Road.exe"
+    mips = $(MIPS_MAX)
+    audiohw = gmidi
+    anchorfile = Sam & Max Hit the Road.exe
+end
+
+//
+// fragment with overrides for installers
+//
+fragment[install-base]:
+    rootpath = C:\
+    launch = C:\INSTALL.EXE
+    mips = $(MIPS_MAX)
+    AUTOINSTALL_SCRIPT = [[[$(CRLF)
+        wait("int21", 0x07); keyboard_type("\r");
+        wait("int21", 0x07); keyboard_type("\r");
+        wait("int21", 0x07); keyboard_type("\r");
+        wait("int21", 0x07); keyboard_type("`50");
+        wait("int21", 0x07); keyboard_type("`50");
+        wait("int21", 0x07); keyboard_type("`50");
+        wait("int21", 0x07); keyboard_type("`50");
+        wait("int21", 0x07); keyboard_type("\r");
+    ]]]
+end
+
+//
+// filesystem
+//
+mount[]: vpath = C:\;         srcpath = $(ifsdeltapath); writable = true
+mount[]: vpath = $(rootpath); srcpath = $(ifsinstallpath)
+
+//
+// sound configuration
+//
+config[sound]:
+    title = Sound Configuration
+    option[adlib]:
+        name = $(ADLIB_NAME)
+        audiohw = adlib+sb16
+        MDRV = FM2
+        MDINFO = 0x388,-1,-1,-1,0,0,0,0
+        CMDLINE_AUDIO = a
+        condition = file_exists("$$(rootpath)\\FM2.MDR") || file_exists("$$(rootpath)\\FM2.MSD")
+    end
+    option[sb16]:
+        name = $(SB16_NAME)
+        audiohw = sb16
+        MDRV = FM4
+        MDINFO = 0x220,7,1,-1,0,0,0,0
+        CMDLINE_AUDIO = s
+        condition = file_exists("$$(rootpath)\\FM4.MDR") || file_exists("$$(rootpath)\\FM4.MSD") || $(DOTTENGINE)
+        priority = 3
+    end
+    option[mt32]:
+        name = $(MT32_NAME)
+        audiohw = mt32+sb16
+        MDRV = ROLAND
+        MDINFO = 0x330,-1,-1,-1,0,0,0,0
+        CMDLINE_AUDIO = r
+        condition = file_exists("$$(rootpath)\\ROLAND.MDR") || file_exists("$$(rootpath)\\ROLAND.MSD")
+        priority = 1
+    end
+    option[gmidi]:
+        name = $(GMIDI_NAME)
+        audiohw = gmidi+sb16
+        MDRV = GMIDI
+        MDINFO = 0x330,-1,-1,-1,0,0,0,0
+        condition = file_exists("$$(rootpath)\\GMIDI.MDR") || file_exists("$$(rootpath)\\GMIDI.MSD") || is_windows()
+        priority = 2
+    end
+end
+
+//
+// registry (Windows)
+//
+REGISTRY = [[[$(CRLF)
+    REGEDIT4
+    [HKEY_CURRENT_USER\Software\LucasArts\Sam & Max Hit the Road]
+    "WindowX"=?dword:00000000
+    "WindowY"=?dword:00000000
+    "WindowWidth"=?dword:00000280
+    "WindowHeight"=?dword:000001e0
+    "WindowFullScreen"=dword:0000000$(FULLSCREEN)
+    "FixAspectRatio"=?dword:00000001
+    "SmoothGraphics"=?dword:00000000
+    "SwitchResolutions"=?dword:00000000
+]]]
+
+//
+// idle skipping
+//
+idle[]: match = 8b36(2)|c1ee02|833e(2)00|7403|(3)|3976fc|77ea
+idle[]: match = 6a(1)|9a(4)|83c402|833e(2)00|7507|833e(2)00|74e8        // pause
+idle[]: match = 6a(1)|90|0e|e8(2)|83c402|833e(2)00|7507|833e(2)00|74e8  // save
+idle[]: match = 8b1d(4)|c1eb02|833d(4)00|7403|(3)|e8(4)|a1(4)|0fbf5026|39d3|7cd9 // 32-bit
+idle[]: match = 6a(1)|e8(4)|83c404|66833d(4)00|750a|66833d(4)00|74e2             // 32-bit Pause
+idle[]: match = 8b36(2)|c1ee02|833e(2)00|7403|(3)|3976fc|77ea                   // DOTT engine demos
+
+//
+// initialization script (DOS)
+//
+script[init-dos]:
+    condition = is_dos()
+    code = [[[$(CRLF)
+        // create 16-bit SETMUSE.INI (non-CD versions)
+        file_save("$$(rootpath)\\SETMUSE.INI",
+            "`s:$(MDRV).MDR`p:14",              // MIDI driver name, padded to 14 bytes
+            "`s:$(WDRV).WDR`p:14",              // wave driver name, padded to 14 bytes
+            "`w:2",                             // 2 entries
+            "`s:$(MDRV).MDR`p:14`w:$(MDINFO)",  // MIDI driver name, padded to 14 bytes, plus config as words
+            "`s:$(WDRV).WDR`p:14`w:$(WDINFO)"); // wave driver name, padded to 14 bytes, plus config as words
+
+        // create 32-bit SETMUSE.INI (CD versions)
+        file_save("$$(SETMUSE32PATH)\\SETMUSE.INI",
+            "`s:$(MDRV).MSD`p:14",              // MIDI driver name, padded to 14 bytes
+            "`s:$(WDRV).WSD`p:14",              // wave driver name, padded to 14 bytes
+            "`d:2",                             // 2 entries
+            "`s:$(MDRV).MSD`p:14`d:$(MDINFO)",  // MIDI driver name, padded to 14 bytes, plus config as dwords
+            "`s:$(WDRV).WSD`p:14`d:$(WDINFO)"); // wave driver name, padded to 14 bytes, plus config as dwords
+    ]]]
+end
+
+//
+// initialization script (Windows)
+//
+script[init-win]:
+    condition = is_windows()
+    code = [[[$(CRLF)
+        winregistry_import_raw("$$(REGISTRY)");
+    ]]]
+end
+
+//
+// autoinstall script
+//
+script[autoinstall]:
+    condition = is_installer()
+    code = [[[$(CRLF)
+        if (!prop("noautoinstall"))
+        {
+            input_lockout(true);
+            $(AUTOINSTALL_SCRIPT)
+            input_lockout(false);
+        }
+    ]]]
+end
+
+//
+// mouse handling script
+//
+script[mouse]:
+    condition = is_game() || is_demo()
+    code = [[[$(CRLF)
+        detect_count = 5;
+        addrx = addry = 0;
+        hook("int33", "mousepoll", 0x0b);
+
+        func mousepoll()
+        {
+            if (addrx != 0 && addry != 0)
+            {
+                pos = mouse_pos_abs();
+                base = (addrx < 0x10000) ? (cpu_ds() * 16) : 0;
+                cpu_writemem(base + addrx, 2, pos[0] / 2);
+                cpu_writemem(base + addry, 2, pos[1]);
+            }
+            else if (detect_count > 0)
+            {
+                detect_count--;
+                csip = cpu_readmem(cpu_ss() * 16 + (cpu_esp() & 0xffff), 4);
+                code = (csip >> 16) * 16 + (csip & 0xffff);
+                if (cpu_readmem(code + 0x48, 2) == 0x13f) addrx = cpu_readmem(code + 0x46, 2); // real mode
+                if (cpu_readmem(code + 0x60, 2) == 0x0c7) addry = cpu_readmem(code + 0x5e, 2); // real mode
+                if (addrx == 0 || addry == 0)
+                {
+                    addr = cpu_findmem(0x100000, 0x100000, // protected mode
+                        0x66,0x01,0x05,-4,              // add word [<addrx>],ax
+                        -6,                             // ...
+                        0x66,0x01,0x05,-4,              // add word [<addry>],ax
+                        -19,                            // ...
+                        0x66,0x81,0x3d,-4,0x3f,0x01,    // cmp word [<addrx>],13fh
+                        -30,                            // ...
+                        0x66,0x81,0x3d,-4,0xc7,0x00     // cmp word [<addry>],0c7h
+                    );
+                    if (addr != 0)
+                    {
+                        addrx = cpu_readmem(addr + 42, 4);
+                        addry = cpu_readmem(addr + 81, 4);
+                    }
+                }
+                echo("addrx = ", hexstr(addrx), "  addry = ", hexstr(addry));
+                if (addrx != 0 && addry != 0)
+                    mouse_force_relative_zero(true);
+            }
+            else if (detect_count == 0)
+            {
+                detect_count--;
+                overlay_show("mouse", -1, "Unknown SPUTM version; Mouse integration disabled", 3);
+            }
+        }
+    ]]]
+end
+
+//
+// copy protection script
+//
+$(include cp-samnmax.inc)
+
+//
+// English v1.0/SPUTM 1993-10-21
+//
+game[pc-1.0-931021-en]:
+    name = English v1.0 (SPUTM$(NBSP)1993-10-21)
+    anchorfile = SAMNMAX.SM0
+    file[]: crc = bc25b8d8; size =    142055; name = SAMNMAX.EXE
+    file[]: crc = 358ac824; size =      9040; name = SAMNMAX.SM0
+    file[]: crc = 1496e5f0; size =  13358838; name = SAMNMAX.SM1
+    file[]: crc = 4a3ed8d8; size =   2256495; name = monster.sou
+    file[]: crc = c9dc015d; size =     33557; name = IMUSE.ENG
+    file[]: crc = 614a9d5a; size =      6608; name = FM2.MDR
+    file[]: crc = de334de5; size =      9232; name = FM4.MDR
+    file[]: crc = 6818c3fe; size =      2400; name = GMIDI.MDR
+    file[]: crc = b9f20f10; size =      3068; name = PAS.WDR
+    file[]: crc = bda0d03c; size =      3344; name = ROLAND.MDR
+    file[]: crc = ff211b84; size =      3216; name = SB16.WDR
+    file[]: crc = 4df2c279; size =      3850; name = SBCLONE.WDR
+    file[]: crc = 6e2ad77e; size =      4212; name = SBPRO.WDR
+    file[]:                                   name = SETMUSE.EXE; optional = true
+    file[]:                                   name = TESTMIDI; optional = true
+    file[]:                                   name = TESTWAVE; optional = true
+end
+
+//
+// installer for above
+//
+installer[pc-1.0-931021-en-install]:
+    name = English v1.0 (SPUTM$(NBSP)1993-10-21) 7×1.4M Floppy Installer
+    imports = install-base
+    installid = pc-1.0-931021-en
+    anchorfile = SAMNMAX.007
+    file[]: crc = fdb7c0d8; size =    116395; name = INSTALL.EXE
+    file[]:                                   name = README.TXT; optional = true
+    file[]: crc = 263767c1; size =   1330296; name = SAMNMAX.001; exactonly = true
+    file[]: crc = 4045eacb; size =   1457152; name = SAMNMAX.002; exactonly = true
+    file[]: crc = 561f3962; size =   1457152; name = SAMNMAX.003; exactonly = true
+    file[]: crc = 78be0a2d; size =   1457152; name = SAMNMAX.004; exactonly = true
+    file[]: crc = ae4713c4; size =   1457152; name = SAMNMAX.005; exactonly = true
+    file[]: crc = 18669fdc; size =   1457152; name = SAMNMAX.006; exactonly = true
+    file[]: crc = 45648062; size =    608229; name = SAMNMAX.007; exactonly = true
+end
+
+//
+// English v1.0/SPUTM 1993-11-17
+//
+game[pc-1.0-931117-en]:
+    name = English v1.0 (SPUTM$(NBSP)1993-11-17)
+    imports = pc-1.0-931021-en
+    file[]: crc = c043caf6; size =    142071; name = SAMNMAX.EXE
+    file[]: crc = 6ae8753d; size =      9040; name = SAMNMAX.SM0
+    file[]: crc = cf11d75c; size =  13358842; name = SAMNMAX.SM1
+end
+
+//
+// installer for above
+//
+installer[pc-1.0-931117-en-install]:
+    name = English v1.0 (SPUTM$(NBSP)1993-11-17) 7×1.4M Floppy Installer
+    imports = install-base
+    installid = pc-1.0-931117-en
+    anchorfile = SAMNMAX.007
+    file[]: crc = fdb7c0d8; size =    116395; name = INSTALL.EXE
+    file[]:                                   name = README.TXT; optional = true
+    file[]: crc = a1e5dda2; size =   1330296; name = SAMNMAX.001; exactonly = true
+    file[]: crc = cdfe0be6; size =   1457152; name = SAMNMAX.002; exactonly = true
+    file[]: crc = 939b0d32; size =   1457152; name = SAMNMAX.003; exactonly = true
+    file[]: crc = 9ad8dff3; size =   1457152; name = SAMNMAX.004; exactonly = true
+    file[]: crc = cb304ace; size =   1457152; name = SAMNMAX.005; exactonly = true
+    file[]: crc = e74c933c; size =   1457152; name = SAMNMAX.006; exactonly = true
+    file[]: crc = afe60574; size =    608250; name = SAMNMAX.007; exactonly = true
+end
+
+//
+// English Talkie (SPUTM 7.0.1)
+//
+game[pc-talkie-sputm701-en]:
+    name = English Talkie (SPUTM$(NBSP)7.0.1)
+    anchorfile = SAMNMAX.000
+    file[]: crc = 1d271606; size =    254199; name = SAMNMAX.EXE
+    file[]: crc = 3b750e06; size =    254196; name = DOS4GW.EXE // 1.95.2
+    file[]: crc = a277c40d; size =      9080; name = SAMNMAX.000
+    file[]: crc = e813ff59; size =  13790685; name = SAMNMAX.001
+    file[]: crc = 9d312b7d; size =    798571; name = SAMNMAX.RSC; optional = true
+    file[]: crc = 45442d28; size = 183195967; name = MONSTER.SOU
+    file[]:                                   name = BOOTMKR.EXE; optional = true
+    file[]: crc = 6045c666; size =      5009; name = CDPLAY.EXE; optional = true
+    file[]: crc = 88c2696a; size =      5632; name = EMIDI.MSD; optional = true
+    file[]: crc = 9d5e3d67; size =     10240; name = ENSONIQ.WSD; optional = true
+    file[]: crc = 63944ac9; size =      8720; name = FM2.MSD
+    file[]: crc = 81a9492b; size =     11651; name = FM4.MSD
+    file[]: crc = 62b57587; size =      3972; name = GMIDI.MSD
+    file[]: crc = 67f31a18; size =      7961; name = PAS.WSD; optional = true
+    file[]: crc = 9f01223b; size =      5062; name = ROLAND.MSD
+    file[]: crc = fecd97b4; size =      7781; name = SB16.WSD
+    file[]: crc = 28d7190d; size =      7891; name = SBCLONE.WSD; optional = true
+    file[]: crc = ce72f942; size =      9589; name = SBPRO.WSD; optional = true
+    file[]:                                   name = SETMUSE.EXE; optional = true
+    file[]: crc = 185a2d28; size =       354; name = TESTMIDI; optional = true
+    file[]: crc = d6d47607; size =     46689; name = TESTWAVE; optional = true
+end
+
+//
+// English Talkie (SPUTM 7.0.2)
+//
+game[pc-talkie-sputm702-en]:
+    name = English Talkie (SPUTM$(NBSP)7.0.2)
+    imports = pc-talkie-sputm701-en
+    file[]: crc = 92ee12e6; size =    254199; name = SAMNMAX.EXE
+end
+
+//
+// English Windows version
+//
+game[pc-talkie-en-win]:
+    name = English Talkie (Windows)
+    imports = win32-base
+    file[]: crc = 07bb3a09; size =    290816; name = Sam & Max Hit the Road.exe
+    file[]: crc = a277c40d; size =      9080; name = SAMNMAX\SAMNMAX.000
+    file[]: crc = e813ff59; size =  13790685; name = SAMNMAX\SAMNMAX.001
+    file[]: crc = 45442d28; size = 183195967; name = SAMNMAX\MONSTER.SOU
+end
+
+//
+// German v1.3
+//
+game[pc-1.3-de]:
+    name = German v1.3
+    anchorfile = SAMNMAX.SM0
+    file[]: crc = c043caf6; size =    142071; name = SAMNMAX.EXE
+    file[]: crc = ac8b1c3e; size =      9040; name = SAMNMAX.SM0
+    file[]: crc = b42555d6; size =  13386480; name = SAMNMAX.SM1
+    file[]: crc = 23e27268; size =   2225942; name = monster.sou
+    file[]: crc = c9dc015d; size =     33557; name = IMUSE.ENG
+    file[]: crc = d7caa38b; size =      6592; name = FM2.MDR
+    file[]: crc = d50c72e3; size =      9232; name = FM4.MDR
+    file[]: crc = 0631843b; size =      2400; name = GMIDI.MDR
+    file[]: crc = 7c387f20; size =      2948; name = PAS.WDR; optional = true
+    file[]: crc = bfbdd6e4; size =      3344; name = ROLAND.MDR
+    file[]: crc = cdb29da8; size =      3156; name = SB16.WDR
+    file[]: crc = ea7d3de5; size =      3830; name = SBCLONE.WDR; optional = true
+    file[]: crc = 7c3c78ba; size =      4224; name = SBPRO.WDR; optional = true
+    file[]:                                   name = SETMUSE.EXE; optional = true
+    file[]:                                   name = TESTMIDI; optional = true
+    file[]:                                   name = TESTWAVE; optional = true
+end
+
+//
+// installer for above
+//
+installer[pc-1.3-de-install]:
+    name = German v1.3 7×1.4M Floppy Installer
+    imports = install-base
+    installid = pc-1.3-de
+    anchorfile = SAMNMAX.007
+    file[]: crc = e90c3e59; size =    116811; name = INSTALL.EXE
+    file[]:                                   name = README.TXT; optional = true
+    file[]: crc = e7cff12d; size =   1330808; name = SAMNMAX.001; exactonly = true
+    file[]: crc = d41e09ab; size =   1457152; name = SAMNMAX.002; exactonly = true
+    file[]: crc = 210e4b9f; size =   1457152; name = SAMNMAX.003; exactonly = true
+    file[]: crc = 151f64f5; size =   1457152; name = SAMNMAX.004; exactonly = true
+    file[]: crc = 27f81a7a; size =   1457152; name = SAMNMAX.005; exactonly = true
+    file[]: crc = 86c156d6; size =   1457152; name = SAMNMAX.006; exactonly = true
+    file[]: crc = f46dcc0e; size =    649515; name = SAMNMAX.007; exactonly = true
+end
+
+//
+// German Talkie (SPUTM 7.0.1Intl)
+// Found on Zehn Adventures CD
+//
+game[pc-talkie-sputm701-de]:
+    name = German Talkie (SPUTM$(NBSP)7.0.1Intl)
+    anchorfile = SAMNMAX.000
+    file[]: crc = 21fae253; size =    254663; name = SAMNMAX.EXE
+    file[]: crc = 3b750e06; size =    254196; name = DOS4GW.EXE // 1.95.2
+    file[]: crc = 864111b2; size =      9080; name = SAMNMAX.000
+    file[]: crc = b7e5c45f; size =  13809343; name = SAMNMAX.001
+    file[]: crc = 70055281; size =    745895; name = SAMNMAX.RSC; optional = true
+    file[]: crc = e84a50c6; size = 210881596; name = MONSTER.SOU
+    file[]:                                   name = BOOTMKR.EXE; optional = true
+    file[]: crc = 6045c666; size =      5009; name = CDPLAY.EXE; optional = true
+    file[]: crc = de193569; size =      9728; name = FM2.MSD
+    file[]: crc = ac8b48ed; size =     13824; name = FM4.MSD
+    file[]: crc = 09e212ea; size =      5632; name = GMIDI.MSD
+    file[]: crc = c414c197; size =     10752; name = PAS.WSD; optional = true
+    file[]: crc = d86c17dc; size =      5632; name = ROLAND.MSD
+    file[]: crc = b7c2b64b; size =     10240; name = SB16.WSD
+    file[]: crc = 23f30f8d; size =     10240; name = SBCLONE.WSD; optional = true
+    file[]: crc = cf397136; size =     10752; name = SBPRO.WSD; optional = true
+    file[]:                                   name = SETMUSE.EXE; optional = true
+    file[]: crc = 185a2d28; size =       354; name = TESTMIDI; optional = true
+    file[]: crc = d6d47607; size =     46689; name = TESTWAVE; optional = true
+end
+
+//
+// German Windows version
+//
+game[pc-talkie-de-win]:
+    name = German Talkie (Windows)
+    imports = win32-base
+    file[]: crc = 5fdcd930; size =    290816; name = Sam & Max Hit the Road.exe
+    file[]: crc = 864111b2; size =      9080; name = SAMNMAX\SAMNMAX.000
+    file[]: crc = b7e5c45f; size =  13809343; name = SAMNMAX\SAMNMAX.001
+    file[]: crc = e84a50c6; size = 210881596; name = SAMNMAX\MONSTER.SOU
+end
+
+//
+// Italian v1.2
+//
+game[pc-1.2-it]:
+    name = Italian v1.2
+    anchorfile = SAMNMAX.SM0
+    file[]: crc = c043caf6; size =    142071; name = SAMNMAX.EXE
+    file[]: crc = 1797d12c; size =      9040; name = SAMNMAX.SM0
+    file[]: crc = 1c77217a; size =  13367402; name = SAMNMAX.SM1
+    file[]: crc = 9570886c; size =   2256495; name = monster.sou
+    file[]: crc = c9dc015d; size =     33557; name = IMUSE.ENG
+    file[]: crc = 799b04c1; size =      6608; name = FM2.MDR
+    file[]: crc = fcb0e9d9; size =      9232; name = FM4.MDR
+    file[]: crc = ef3404e1; size =      2400; name = GMIDI.MDR
+    file[]: crc = 1308a5df; size =      2946; name = PAS.WDR
+    file[]: crc = 2d445594; size =      3344; name = ROLAND.MDR
+    file[]: crc = 1e0296dd; size =      3168; name = SB16.WDR
+    file[]: crc = 6f98a24d; size =      3832; name = SBCLONE.WDR
+    file[]: crc = 93516649; size =      4214; name = SBPRO.WDR
+    file[]:                                   name = SETMUSE.EXE; optional = true
+    file[]:                                   name = TESTMIDI; optional = true
+    file[]:                                   name = TESTWAVE; optional = true
+end
+
+//
+// installer for above
+//
+installer[pc-1.2-it-install]:
+    name = Italian v1.2 7×1.4M Floppy Installer
+    imports = install-base
+    installid = pc-1.2-it
+    anchorfile = SAMNMAX.007
+    file[]: crc = 499f0f43; size =    116559; name = INSTALL.EXE
+    file[]:                                   name = README.TXT; optional = true
+    file[]: crc = 2a14b3d8; size =   1331320; name = SAMNMAX.001; exactonly = true
+    file[]: crc = 541dff24; size =   1457152; name = SAMNMAX.002; exactonly = true
+    file[]: crc = 86d08842; size =   1457152; name = SAMNMAX.003; exactonly = true
+    file[]: crc = d41f79ca; size =   1457152; name = SAMNMAX.004; exactonly = true
+    file[]: crc = 964805c9; size =   1457152; name = SAMNMAX.005; exactonly = true
+    file[]: crc = 502de643; size =   1457152; name = SAMNMAX.006; exactonly = true
+    file[]: crc = 1a5f4d72; size =    579415; name = SAMNMAX.007; exactonly = true
+end
+
+//
+// Italian Talkie (SPUTM 7.0.2F)
+//
+game[pc-talkie-sputm702f-it]:
+    name = Italian Talkie (SPUTM$(NBSP)7.0.2F)
+    anchorfile = SAMNMAX.000
+    file[]: crc = 7e518c45; size =    254663; name = SAMNMAX.EXE
+    file[]: crc = 3b750e06; size =    254196; name = DOS4GW.EXE // 1.95.2
+    file[]: crc = b6a5395f; size =      9080; name = SAMNMAX.000
+    file[]: crc = 56c1a80c; size =  13789910; name = SAMNMAX.001
+    file[]: crc = 93829dff; size =    745041; name = SAMNMAX.RSC; optional = true
+    file[]: crc = a1363ac5; size = 200190289; name = MONSTER.SOU
+    file[]:                                   name = BOOTMKR.EXE; optional = true
+    file[]: crc = 6045c666; size =      5009; name = CDPLAY.EXE; optional = true
+    file[]: crc = fb5b17a7; size =      9728; name = FM2.MSD
+    file[]: crc = a76146e8; size =     13824; name = FM4.MSD
+    file[]: crc = 18f0858b; size =      5632; name = GMIDI.MSD
+    file[]: crc = 47277a1a; size =     10752; name = PAS.WSD; optional = true
+    file[]: crc = 0651fd79; size =      5632; name = ROLAND.MSD
+    file[]: crc = 6352048c; size =     10240; name = SB16.WSD
+    file[]: crc = 05be73cd; size =     10240; name = SBCLONE.WSD; optional = true
+    file[]: crc = e8149b29; size =     10752; name = SBPRO.WSD; optional = true
+    file[]:                                   name = SETMUSE.EXE; optional = true
+    file[]: crc = 185a2d28; size =       354; name = TESTMIDI; optional = true
+    file[]: crc = d6d47607; size =     46689; name = TESTWAVE; optional = true
+end
+
+//
+// Italian Windows version
+//
+game[pc-talkie-it-win]:
+    name = Italian Talkie (Windows)
+    imports = win32-base
+    file[]: crc = 5fdcd930; size =    290816; name = Sam & Max Hit the Road.exe
+    file[]: crc = b6a5395f; size =      9080; name = SAMNMAX\SAMNMAX.000
+    file[]: crc = 56c1a80c; size =  13789910; name = SAMNMAX\SAMNMAX.001
+    file[]: crc = a1363ac5; size = 200190289; name = SAMNMAX\MONSTER.SOU
+end
+
+//
+// French v1.1
+//
+game[pc-1.1-fr]:
+    name = French v1.1
+    anchorfile = SAMNMAX.SM0
+    file[]: crc = c043caf6; size =    142071; name = SAMNMAX.EXE
+    file[]: crc = 775aaf63; size =      9040; name = SAMNMAX.SM0
+    file[]: crc = de71a1ed; size =  13380664; name = SAMNMAX.SM1
+    file[]: crc = 138e3b4f; size =   2288506; name = monster.sou
+    file[]: crc = c9dc015d; size =     33557; name = IMUSE.ENG
+    file[]: crc = 614a9d5a; size =      6608; name = FM2.MDR
+    file[]: crc = de334de5; size =      9232; name = FM4.MDR
+    file[]: crc = 6818c3fe; size =      2400; name = GMIDI.MDR
+    file[]: crc = b9f20f10; size =      3068; name = PAS.WDR
+    file[]: crc = bda0d03c; size =      3344; name = ROLAND.MDR
+    file[]: crc = ff211b84; size =      3216; name = SB16.WDR
+    file[]: crc = 4df2c279; size =      3850; name = SBCLONE.WDR
+    file[]: crc = 6e2ad77e; size =      4212; name = SBPRO.WDR
+    file[]:                                   name = SETMUSE.EXE; optional = true
+    file[]:                                   name = TESTMIDI; optional = true
+    file[]:                                   name = TESTWAVE; optional = true
+end
+
+//
+// installer for above
+//
+installer[pc-1.1-fr-install]:
+    name = French v1.1 7×1.4M Floppy Installer
+    imports = install-base
+    installid = pc-1.1-fr
+    anchorfile = SAMNMAX.007
+    file[]: crc = 6797a207; size =    116993; name = INSTALL.EXE
+    file[]:                                   name = README.TXT; optional = true
+    file[]: crc = 22c6e5f2; size =   1330296; name = SAMNMAX.001; exactonly = true
+    file[]: crc = 8bae532a; size =   1457152; name = SAMNMAX.002; exactonly = true
+    file[]: crc = ebc3ead0; size =   1457152; name = SAMNMAX.003; exactonly = true
+    file[]: crc = 98d66c27; size =   1457152; name = SAMNMAX.004; exactonly = true
+    file[]: crc = 6844419f; size =   1457152; name = SAMNMAX.005; exactonly = true
+    file[]: crc = ba5cff15; size =   1457152; name = SAMNMAX.006; exactonly = true
+    file[]: crc = 7c55e0ff; size =    713933; name = SAMNMAX.007; exactonly = true
+end
+
+//
+// French Talkie
+//
+game[pc-talkie-fr]:
+    name = French Talkie
+    anchorfile = SAMNMAX.000
+    file[]: crc = 92ee12e6; size =    254199; name = SAMNMAX.EXE
+    file[]: crc = 3b750e06; size =    254196; name = DOS4GW.EXE // 1.95.2
+    file[]: crc = 3166b5c4; size =      9080; name = SAMNMAX.000
+    file[]: crc = 44dd31df; size =  13803141; name = SAMNMAX.001
+    file[]: crc = 9d312b7d; size =    798571; name = SAMNMAX.RSC; optional = true
+    file[]: crc = 30b7f2d6; size = 212434788; name = MONSTER.SOU
+    file[]:                                   name = BOOTMKR.EXE; optional = true
+    file[]: crc = 939f5c9b; size =    918660; name = DIGMUSE.EXE; optional = true
+    file[]: crc = 63944ac9; size =      8720; name = FM2.MSD
+    file[]: crc = 81a9492b; size =     11651; name = FM4.MSD
+    file[]: crc = 62b57587; size =      3972; name = GMIDI.MSD
+    file[]: crc = 67f31a18; size =      7961; name = PAS.WSD; optional = true
+    file[]: crc = 9f01223b; size =      5062; name = ROLAND.MSD
+    file[]: crc = 92fa6be8; size =     37024; name = SAMUSE.EXE; optional = true
+    file[]: crc = fecd97b4; size =      7781; name = SB16.WSD
+    file[]: crc = 28d7190d; size =      7891; name = SBCLONE.WSD; optional = true
+    file[]: crc = ce72f942; size =      9589; name = SBPRO.WSD; optional = true
+end
+
+//
+// French Talkie (SPUTM 7.0.2F)
+//
+game[pc-talkie-sputm702f-fr]:
+    name = French Talkie (SPUTM$(NBSP)7.0.2F)
+    imports = pc-talkie-fr
+    file[]: crc = 7e518c45; size =    254663; name = SAMNMAX.EXE
+    file[]: crc = 496bbdd6; size =    747184; name = SAMNMAX.RSC; optional = true
+    file[]: crc = bd3e33f2; size =      9728; name = FM2.MSD
+    file[]: crc = 33b6496d; size =     13824; name = FM4.MSD
+    file[]: crc = fbcb34c4; size =      5632; name = GMIDI.MSD
+    file[]: crc = bffb5a65; size =     10752; name = PAS.WSD; optional = true
+    file[]: crc = a844890a; size =      5632; name = ROLAND.MSD
+    file[]: crc = 163c2e6b; size =     10240; name = SBCLONE.WSD; optional = true
+    file[]: crc = bdeb43de; size =     10752; name = SBPRO.WSD; optional = true
+end
+
+// NOTE: Steam & GOG ship the French release with MONSTER.SOG (OGG-compressed) so
+// even with the reconstructions below it will fail to install
+
+//
+// French Windows version
+//
+game[pc-talkie-fr-win]:
+    name = French Talkie (Windows)
+    imports = win32-base
+    file[]: crc = 5fdcd930; size =    290816; name = Sam & Max Hit the Road.exe
+    file[]: crc = 3166b5c4; size =      9080; name = SAMNMAX\SAMNMAX.000
+    file[]: crc = 44dd31df; size =  13803141; name = SAMNMAX\SAMNMAX.001
+    file[]: crc = 30b7f2d6; size = 212434788; name = SAMNMAX\MONSTER.SOU
+end
+
+//
+// Spanish v1.2
+//
+game[pc-1.2-es]:
+    name = Spanish v1.2
+    anchorfile = SAMNMAX.SM0
+    file[]: crc = c043caf6; size =    142071; name = SAMNMAX.EXE
+    file[]: crc = 477d867b; size =      9040; name = SAMNMAX.SM0
+    file[]: crc = ebe3c358; size =  13371801; name = SAMNMAX.SM1
+    file[]: crc = 4a3ed8d8; size =   2256495; name = monster.sou
+    file[]: crc = c9dc015d; size =     33557; name = IMUSE.ENG
+    file[]: crc = 011cfa64; size =      6608; name = FM2.MDR
+    file[]: crc = acecc0f6; size =      9232; name = FM4.MDR
+    file[]: crc = aa193181; size =      2416; name = GMIDI.MDR
+    file[]: crc = 3c3c88b8; size =      2946; name = PAS.WDR
+    file[]: crc = c758bd90; size =      3344; name = ROLAND.MDR
+    file[]: crc = e624fd7b; size =      3180; name = SB16.WDR
+    file[]: crc = b8c83c15; size =      3824; name = SBCLONE.WDR
+    file[]: crc = 3e318b48; size =      4218; name = SBPRO.WDR
+    file[]:                                   name = SETMUSE.EXE; optional = true
+    file[]:                                   name = TESTMIDI; optional = true
+    file[]:                                   name = TESTWAVE; optional = true
+end
+
+//
+// installer for above
+//
+installer[pc-1.2-es-install]:
+    name = Spanish v1.2 7×1.4M Floppy Installer
+    imports = install-base
+    installid = pc-1.2-es
+    anchorfile = SAMNMAX.007
+    file[]: crc = d4ad4b4c; size =    116442; name = INSTALL.EXE
+    file[]:                                   name = README.TXT; optional = true
+    file[]: crc = d126461c; size =   1330808; name = SAMNMAX.001; exactonly = true
+    file[]: crc = 30b0a95c; size =   1457152; name = SAMNMAX.002; exactonly = true
+    file[]: crc = 6de7973a; size =   1457152; name = SAMNMAX.003; exactonly = true
+    file[]: crc = 6a2c5ee3; size =   1457152; name = SAMNMAX.004; exactonly = true
+    file[]: crc = 78bb3ead; size =   1457152; name = SAMNMAX.005; exactonly = true
+    file[]: crc = 85b02bbe; size =   1457152; name = SAMNMAX.006; exactonly = true
+    file[]: crc = 4dd81126; size =    619311; name = SAMNMAX.007; exactonly = true
+end
+
+//
+// Spanish v1.4
+//
+game[pc-1.4-es]:
+    name = Spanish v1.4
+    imports = pc-1.2-es
+    file[]: crc = 3ed6d06f; size =      9035; name = SAMNMAX.SM0
+    file[]: crc = 81c1e732; size =  13345842; name = SAMNMAX.SM1
+    file[]: crc = 8c79aff3; size =      3160; name = SB16.WDR
+end
+
+//
+// installer for above
+//
+installer[pc-1.4-es-install]:
+    name = Spanish v1.4 7×1.4M Floppy Installer
+    imports = install-base
+    installid = pc-1.4-es
+    anchorfile = SAMNMAX.007
+    file[]: crc = 8bbb6a00; size =    116442; name = INSTALL.EXE
+    file[]:                                   name = README.TXT; optional = true
+    file[]: crc = 98699cd1; size =   1330808; name = SAMNMAX.001; exactonly = true
+    file[]: crc = 1a1d05de; size =   1457152; name = SAMNMAX.002; exactonly = true
+    file[]: crc = bd587302; size =   1457152; name = SAMNMAX.003; exactonly = true
+    file[]: crc = e2ad7f16; size =   1457152; name = SAMNMAX.004; exactonly = true
+    file[]: crc = a27b0ce2; size =   1457152; name = SAMNMAX.005; exactonly = true
+    file[]: crc = 822cc192; size =   1457152; name = SAMNMAX.006; exactonly = true
+    file[]: crc = 7359a07a; size =    609260; name = SAMNMAX.007; exactonly = true
+end
+
+//
+// Spanish Talkie (SPUTM 7.0.1Intl)
+//
+game[pc-talkie-sputm701intl-es]:
+    name = Spanish Talkie (SPUTM$(NBSP)7.0.1Intl)
+    anchorfile = SAMNMAX.000
+    file[]: crc = 21fae253; size =    254663; name = SAMNMAX.EXE
+    file[]: crc = 3b750e06; size =    254196; name = DOS4GW.EXE // 1.95.2
+    file[]: crc = 86499264; size =      9080; name = SAMNMAX.000
+    file[]: crc = 7dd52d61; size =  13794320; name = SAMNMAX.001
+    file[]: crc = 45442d28; size = 183195967; name = MONSTER.SOU
+    file[]:                                   name = BOOTMKR.EXE; optional = true
+    file[]: crc = 6045c666; size =      5009; name = CDPLAY.EXE; optional = true
+    file[]: crc = f67711fa; size =      9728; name = FM2.MSD
+    file[]: crc = e418b899; size =     13824; name = FM4.MSD
+    file[]: crc = cf378fa2; size =      5632; name = GMIDI.MSD
+    file[]: crc = d29cf369; size =     10752; name = PAS.WSD; optional = true
+    file[]: crc = 34abeced; size =      5632; name = ROLAND.MSD
+    file[]: crc = 8f4eae6c; size =    747466; name = SAMNMAX.RSC; optional = true
+    file[]: crc = 11cb72bc; size =     10240; name = SB16.WSD
+    file[]: crc = 939e3776; size =     10240; name = SBCLONE.WSD; optional = true
+    file[]: crc = fa85e1db; size =     10752; name = SBPRO.WSD; optional = true
+    file[]:                                   name = SETMUSE.EXE; optional = true
+    file[]: crc = 185a2d28; size =       354; name = TESTMIDI; optional = true
+    file[]: crc = d6d47607; size =     46689; name = TESTWAVE; optional = true
+end
+
+//
+// Sam & Max Demo History
+//
+// 93-05-21: Non-interactive demo based on DOTT engine
+// 93-07-21: Early WIP interactive demo based on DOTT engine
+// 93-10-28: Final demo based on shipping 16-bit (non-talkie) S&M engine
+// 93-11-19: Final German demo based on shipping 16-bit (non-talkie) S&M engine
+// 94-02-23: First 32-bit talkie demo with early 32-bit iMUSE
+// 94-03-18: 32-bit talkie demo with modern iMUSE, found on Rebel Assault/Sam & Max Super Sampler CD
+// 94-05-25: Common 32-bit talkie demo
+//
+
+//
+// English Demo 1993-05-21
+// file dates are not preserved by old DOTT installer
+// installer date is 1993-05-21
+//
+// Non-interactive demo
+// This demo uses the DOTT SPUTM engine and DOTT-era installer
+// Only SoundBlaster seems to work; audio for Roland/GMIDI cuts out
+//
+// Sources:
+//   Redump: Indiana Jones and the Fate of Atlantis (Belgium, Netherlands)
+//   Redump: Indiana Jones and the Fate of Atlantis (USA) (OEM)
+//   Redump: Indiana Jones and the Fate of Atlantis (USA) (Rerelease) (19950613)
+//   Redump: Indiana Jones and the Fate of Atlantis (USA)
+//   Redump: Indiana Jones und der Letzte Kreuzzug (Germany) (Covermount) (Rerelease) (19960822)
+//   Redump: Indiana Jones und der Letzte Kreuzzug (Germany) (Covermount) (Rerelease) (19970807)
+//   Redump: Indiana Jones und der Letzte Kreuzzug (Germany) (Covermount)
+//   Redump: Maniac Mansion - Day of the Tentacle (Europe)
+//   Redump: Maniac Mansion - Day of the Tentacle (Italy) (Rerelease)
+//   Redump: Maniac Mansion - Day of the Tentacle (USA, Europe)
+//   Redump: Maniac Mansion - Day of the Tentacle (USA) (Rerelease)
+//   Redump: Star Wars - Rebel Assault (Belgium, Netherlands)
+//   Redump: Star Wars - Rebel Assault (France)
+//   Redump: Star Wars - Rebel Assault (Italy) (Rerelease) (Alt)
+//   Redump: Star Wars - Rebel Assault (Italy) (Rerelease)
+//   Redump: Star Wars - Rebel Assault (USA, Europe) (v1.7)
+//   Redump: Star Wars - Rebel Assault (USA) (v1.2)
+//   Redump: Star Wars - Rebel Assault (USA) (v1.4)
+//   Redump: Star Wars - Rebel Assault (USA)
+//   Archive.org: Los Clásicos de LucasArts, https://archive.org/details/los-clasicos-de-lucas-arts
+//   Archive.org: LucasArts DEMO CD, https://archive.org/details/lucasarts-demo-cd
+//
+demo[pc-demo-930521-en]:
+    name = English Demo 1993-05-21
+    EXENAME = SAMDEMO
+    DOTTENGINE = 1
+    launch = $(rootpath)\$(EXENAME).EXE $(CMDLINE_AUDIO)
+    anchorfile = SAMDEMO.000
+    file[]: crc = 00cc932e; size =    144473; name = SAMDEMO.EXE
+    file[]: crc = 6b762342; size =      6478; name = SAMDEMO.000
+    file[]: crc = d1138878; size =    946311; name = SAMDEMO.001
+    file[]: crc = d4781be5; size =     21880; name = ADLIB.IMS
+    file[]: crc = 13c2acd1; size =     26112; name = ADLIB_W.IMS
+    file[]: crc = 1e8c8e99; size =     21860; name = DEFAULT.IMS
+    file[]: crc = 5482de98; size =     19280; name = GMIDI.IMS
+    file[]: crc = 5ceab79e; size =     23496; name = GMIDI_W.IMS
+    file[]: crc = 6604083f; size =     21896; name = NULL.IMS
+    file[]: crc = 0ac92f5e; size =     20552; name = ROLAND.IMS
+    file[]: crc = aee8ecc9; size =     24768; name = ROLAND_W.IMS
+    file[]: crc = 3f89f7f5; size =     18976; name = ROL_330.IMS; optional = true
+    file[]: crc = 21d0bd5e; size =     18976; name = ROL_332.IMS; optional = true
+    file[]: crc = e29b1790; size =     18976; name = ROL_334.IMS; optional = true
+    file[]: crc = e8cf61a6; size =     18976; name = ROL_336.IMS; optional = true
+    file[]: crc = 13c2acd1; size =     26112; name = SOUNBLAS.IMS
+    file[]: crc = 6604083f; size =     21896; name = SPEAKER.IMS
+end
+
+//
+// installer for above
+//
+installer[pc-demo-930521-en-install]:
+    name = English Demo 1993-05-21 Installer
+    imports = install-base
+    installid = pc-demo-930521-en
+    anchorfile = PCVIQA_A.SAM
+    AUTOINSTALL_SCRIPT = [[[$(CRLF)
+        wait("int21", 0x0b); keyboard_type("\r"); sleep(250);
+        wait("int21", 0x0b); keyboard_type("\r"); sleep(250);
+        wait("int21", 0x0b); keyboard_type("\r"); sleep(250);
+    ]]]
+    file[]: crc = e599325a; size =     34603; name = INSTALL.EXE
+    file[]: crc = 3f8f9374; size =    911023; name = PCVIQA_A.SAM; exactonly = true
+end
+
+//
+// alternate version of above; just a couple of bytes different in SAMDEMO.001
+//
+// Sources:
+//   Redump: Bestseller Games Ausgabe 2 (Germany) (Rerelease)
+//   Redump: Bestseller Games Ausgabe 2 (Germany)
+//
+demo[pc-demo-930521-en-bg02]:
+    name = English Demo 1993-05-21 (Bestseller Games)
+    imports = pc-demo-930521-en
+    file[]: crc = c372dda0; size =    946311; name = SAMDEMO.001
+end
+
+//
+// English Demo 1993-05-21 [alternate]
+//
+// Non-interactive demo
+// This is the same as the previous demo but all the sound drivers have been copied
+// over with the SoundBlaster one, lending credence to the idea that only SB is
+// tested/supported
+//
+// Sources:
+//   Redump: Indiana Jones and the Fate of Atlantis (Europe) (Rerelease)
+//
+demo[pc-demo-930521-en-alt]:
+    name = English Demo 1993-05-21 [alternate]
+    imports = pc-demo-930521-en
+    file[]: crc = 8dead1db; size =     21880; name = ADLIB.IMS
+    file[]: crc = b1b66ff3; size =     26112; name = ADLIB_W.IMS
+    file[]: crc = b1b66ff3; size =     26112; name = ROLAND.IMS
+    file[]: crc = b1b66ff3; size =     26112; name = ROLAND_W.IMS
+    file[]: crc = b1b66ff3; size =     26112; name = ROL_330.IMS; optional = true
+    file[]: crc = b1b66ff3; size =     26112; name = ROL_332.IMS; optional = true
+    file[]: crc = b1b66ff3; size =     26112; name = ROL_334.IMS; optional = true
+    file[]: crc = b1b66ff3; size =     26112; name = ROL_336.IMS; optional = true
+    file[]: crc = b1b66ff3; size =     26112; name = SOUNBLAS.IMS
+end
+
+//
+// English Demo 1993-07-21
+// file dates are 1993-07-21
+// installer date is 1993-08-18
+//
+// Early WIP interactive demo
+// This demo uses the DOTT SPUTM engine but a different installer, more like the
+// one used by international releases
+//
+// Sources:
+//   Archive.org: Game Killer Cheats-Patch-Hints, https://archive.org/details/Game_Killer_Cheats-Patch-Hints_MS-DOS
+//
+demo[pc-demo-930721-en]:
+    name = English Demo 1993-07-21
+    imports = pc-demo-930521-en
+    EXENAME = SNMIDEMO
+    anchorfile = snmidemo.000
+    file[]: crc = 2f78f6fc; size =    150223; name = snmidemo.exe; replace = SAMDEMO.EXE
+    file[]: crc = 2d6392d6; size =      6485; name = snmidemo.000; replace = SAMDEMO.000
+    file[]: crc = 15aa37aa; size =   2879068; name = snmidemo.001; replace = SAMDEMO.001
+    file[]: crc = 2fa4e4af; size =    974551; name = monster.sou
+end
+
+//
+// installer for above
+//
+installer[pc-demo-930721-en-install]:
+    name = English Demo 1993-07-21 Installer
+    imports = install-base
+    installid = pc-demo-930721-en
+    anchorfile = SNMIDEMO.002
+    AUTOINSTALL_SCRIPT = [[[$(CRLF)
+        wait("int21", 0x07); keyboard_type("C");
+        wait("int21", 0x07); keyboard_type("\r");
+        wait("int21", 0x07); keyboard_type("\r");
+    ]]]
+    file[]: crc = 16ee6aba; size =    113148; name = INSTALL.EXE
+    file[]: crc = 6742e0ed; size =   1344000; name = SNMIDEMO.001; exactonly = true
+    file[]: crc = 1dd8fd54; size =   1324554; name = SNMIDEMO.002; exactonly = true
+end
+
+//
+// English Demo
+// file date is 1993-10-26
+// installer date is 1993-10-28
+//
+// This demo uses the shipping English 16-bit S&M SPUTM engine
+//
+// Sources:
+//   Archive.org: CD Powerplay (Europress) Disc 1 - Spring '94, https://archive.org/details/cdpowerplayeuropressdisc1spring94
+//
+demo[pc-demo-931026-en]:
+    name = English Demo 1993-10-26
+    EXENAME = SNMDEMO
+    anchorfile = SNMDEMO.SM0
+    file[]: crc = bc25b8d8; size =    142055; name = SNMDEMO.EXE
+    file[]: crc = d64a1d6f; size =      7485; name = SNMDEMO.SM0
+    file[]: crc = ed702312; size =   1115255; name = SNMDEMO.SM1
+    file[]: crc = 31c02390; size =    374599; name = MONSTER.SOU
+    file[]: crc = c9dc015d; size =     33557; name = IMUSE.ENG
+    file[]: crc = 614a9d5a; size =      6608; name = FM2.MDR
+    file[]: crc = de334de5; size =      9232; name = FM4.MDR
+    file[]: crc = 6818c3fe; size =      2400; name = GMIDI.MDR
+    file[]: crc = fd955f8d; size =    116233; name = INSTALL.EXE; optional = true
+    file[]: crc = b9f20f10; size =      3068; name = PAS.WDR
+    file[]: crc = bda0d03c; size =      3344; name = ROLAND.MDR
+    file[]: crc = ff211b84; size =      3216; name = SB16.WDR
+    file[]: crc = 4df2c279; size =      3850; name = SBCLONE.WDR
+    file[]: crc = 6e2ad77e; size =      4212; name = SBPRO.WDR
+    file[]:                                   name = SETMUSE.EXE; optional = true
+    file[]:                                   name = SETMUSE.vlp; optional = true
+end
+
+//
+// installer for above
+//
+installer[pc-demo-931026-en-install]:
+    name = English Demo 1993-10-26 Installer
+    imports = install-base
+    AUTOINSTALL_SCRIPT = [[[$(CRLF)
+        wait("int21", 0x07); keyboard_type("\r");
+        wait("int21", 0x07); keyboard_type("\r");
+        wait("int21", 0x07); keyboard_type("\r");
+        wait("int21", 0x07); keyboard_type("`50");
+        wait("int21", 0x07); keyboard_type("`50");
+        wait("int21", 0x07); keyboard_type("`50");
+        wait("int21", 0x07); keyboard_type("\r");
+    ]]]
+    installid = pc-demo-931026-en
+    anchorfile = SNMDEMO.001
+    file[]: crc = fd955f8d; size =    116233; name = INSTALL.EXE
+    file[]:                                   name = README.TXT
+    file[]: crc = d0f26900; size =   1013848; name = SNMDEMO.001; exactonly = true
+end
+
+//
+// German Demo
+// file date is 1993-11-19
+//
+// This demo uses the shipping German 16-bit S&M SPUTM engine
+//
+// Sources:
+//   Redump: Bestseller Games Gold-Edition Ausgabe 1 (Germany)
+//   Redump: Gamebox - 50 Spiele (Germany)
+//   Redump: Maniac Mansion - Day of the Tentacle (Germany) (Alt)
+//   Redump: Maniac Mansion - Day of the Tentacle (Germany)
+//   Redump: Monkey Island 2 - LeChuck's Revenge (Germany)
+//   Redump: Softgold Presents - LucasArts Top Adventures CD-ROM Edition (Germany)
+//   Archive.org: TOPSHOTS Deluxe on CD - Traders, https://archive.org/details/traders-game
+//
+demo[pc-demo-931119-de]:
+    name = German Demo 1993-11-19
+    EXENAME = SDEMO
+    anchorfile = SDEMO.SM0
+    file[]: crc = c043caf6; size =    142071; name = SDEMO.EXE
+    file[]: crc = 16524737; size =      7485; name = SDEMO.SM0
+    file[]: crc = b39c9dac; size =   1118894; name = SDEMO.SM1
+    file[]: crc = 31c02390; size =    374599; name = MONSTER.SOU
+    file[]: crc = c9dc015d; size =     33557; name = IMUSE.ENG
+    file[]: crc = d7caa38b; size =      6592; name = FM2.MDR
+    file[]: crc = d50c72e3; size =      9232; name = FM4.MDR
+    file[]: crc = 0631843b; size =      2400; name = GMIDI.MDR
+    file[]: crc = 7c387f20; size =      2948; name = PAS.WDR
+    file[]: crc = bfbdd6e4; size =      3344; name = ROLAND.MDR
+    file[]: crc = cdb29da8; size =      3156; name = SB16.WDR
+    file[]: crc = ea7d3de5; size =      3830; name = SBCLONE.WDR
+    file[]: crc = 7c3c78ba; size =      4224; name = SBPRO.WDR
+    file[]:                                   name = SETMUSE.EXE; optional = true
+end
+
+//
+// Spanish Demo
+// file data is 1993-12-07
+//
+// This demo uses the shipping 32-bit S&M SPUTM engine
+// On the PC Gamer CD it has an old IMUSE.ENG and *.MDR/*>WDR files that aren't
+// actually used by the game
+//
+// Sources:
+//   Archive.org: PC MAGAZINE (ESP) 1994 Incredible Machine, https://archive.org/details/pc-magazine-esp-1994-incredible-machine.-7z
+//
+demo[pc-demo-931207-es]:
+    name = Spanish demo 1993-12-07
+    anchorfile = SAMNMAX.000
+    file[]: crc = 21fae253; size =    254663; name = SAMNMAX.EXE
+    file[]: crc = 866bff88; size =      7485; name = SAMNMAX.000
+    file[]: crc = eea15e3a; size =   1117492; name = SAMNMAX.001
+    file[]: crc = 3b750e06; size =    254196; name = DOS4GW.EXE // 1.95.2
+//    file[]: crc = 011cfa64; size =      6608; name = FM2.MDR
+    file[]: crc = f67711fa; size =      9728; name = FM2.MSD
+//    file[]: crc = acecc0f6; size =      9232; name = FM4.MDR
+    file[]: crc = e418b899; size =     13824; name = FM4.MSD
+//    file[]: crc = aa193181; size =      2416; name = GMIDI.MDR
+    file[]: crc = cf378fa2; size =      5632; name = GMIDI.MSD
+//    file[]: crc = c9dc015d; size =     33557; name = IMUSE.ENG
+    file[]: crc = 31c02390; size =    374599; name = MONSTER.SOU
+//    file[]: crc = 3c3c88b8; size =      2946; name = PAS.WDR
+    file[]: crc = d29cf369; size =     10752; name = PAS.WSD
+//    file[]: crc = c758bd90; size =      3344; name = ROLAND.MDR
+    file[]: crc = 34abeced; size =      5632; name = ROLAND.MSD
+//    file[]: crc = e624fd7b; size =      3180; name = SB16.WDR
+    file[]: crc = 11cb72bc; size =     10240; name = SB16.WSD
+//    file[]: crc = b8c83c15; size =      3824; name = SBCLONE.WDR
+    file[]: crc = 939e3776; size =     10240; name = SBCLONE.WSD
+//    file[]: crc = 3e318b48; size =      4218; name = SBPRO.WDR
+    file[]: crc = fa85e1db; size =     10752; name = SBPRO.WSD
+    file[]: crc = cc76a267; size =    121139; name = SETMUSE.EXE; optional = true
+    file[]: crc = 185a2d28; size =       354; name = TESTMIDI; optional = true
+    file[]: crc = d6d47607; size =     46689; name = TESTWAVE; optional = true
+end
+
+//
+// English Talkie Demo 1994-02-23
+// file date is 1994-02-23
+//
+// This demo uses the 32-bit S&M SPUTM engine but uses an older iMUSE
+// that still uses .MDR/.WDR extensions
+//
+// Sources needed
+//
+demo[pc-talkie-demo-940223-en]:
+    name = English Talkie Demo 1994-02-23
+    EXENAME = SAMDEMO
+    // alternate driver names ending in "DR"
+    MDRV32_ADLIB = 0x46 0x4d 0x32 0x2e 0x4d 0x44 0x52 0x00 0x00 0x00 0x00 0x00 0x00 0x00
+    MDRV32_SB16 = 0x46 0x4d 0x34 0x2e 0x4d 0x44 0x52 0x00 0x00 0x00 0x00 0x00 0x00 0x00
+    MDRV32_MT32 = 0x52 0x4f 0x4c 0x41 0x4e 0x44 0x2e 0x4d 0x44 0x52 0x00 0x00 0x00 0x00
+    MDRV32_GMIDI = 0x47 0x4d 0x49 0x44 0x49 0x2e 0x4d 0x44 0x52 0x00 0x00 0x00 0x00 0x00
+    WDRV32 = 0x53 0x42 0x31 0x36 0x2e 0x57 0x44 0x52 0x00 0x00 0x00 0x00 0x00 0x00
+    anchorfile = SAMDEMO.000
+    file[]: crc = 61c1adc0; size =    245193; name = SAMDEMO.EXE
+    file[]: crc = fe66d8a3; size =      7505; name = SAMDEMO.000
+    file[]: crc = 008ac87a; size =   1190307; name = SAMDEMO.001
+    file[]: crc = 1edb1e67; size =  13303304; name = MONSTER.SOU
+    file[]: crc = c50a7fb9; size =     37689; name = BOOTMKR.EXE
+    file[]: crc = f9890349; size =    811482; name = DEMO.RSC
+    file[]: crc = 3b750e06; size =    254196; name = DOS4GW.EXE // 1.95.2
+    file[]: crc = 63944ac9; size =      8720; name = FM2.MDR
+    file[]: crc = 81a9492b; size =     11651; name = FM4.MDR
+    file[]: crc = 62b57587; size =      3972; name = GMIDI.MDR
+    file[]: crc = 1812e37d; size =      7049; name = PAS.WDR
+    file[]: crc = 6f9be5ed; size =    109869; name = PLAYDEMO.EXE
+    file[]:                                   name = README.TXT
+    file[]: crc = 9f01223b; size =      5062; name = ROLAND.MDR
+    file[]: crc = 3a67e024; size =      7101; name = SB16.WDR
+    file[]: crc = 68a5960d; size =      7823; name = SBCLONE.WDR
+    file[]: crc = f7befc13; size =      9173; name = SBPRO.WDR
+    file[]:                                   name = SETMUSE.EXE; optional = true
+end
+
+//
+// English Talkie Demo 1994-03-18
+// file date is 1994-03-18
+//
+// Sources:
+//   Redump: Star Wars - Rebel Assault - Super Sampler (USA) (Alt)
+//   Redump: Star Wars - Rebel Assault - Super Sampler (USA)
+//
+demo[pc-talkie-sampdemo-en]:
+    name = English Talkie Demo 1994-03-18
+    EXENAME = SAMSAMP
+    SETMUSE32PATH = C:\SAMDEMO.CD
+    anchorfile = SAMSAMP.000
+    file[]: crc = 26b8e102; size =    254231; name = SAMSAMP.EXE
+    file[]: crc = 3b750e06; size =    254196; name = DOS4GW.EXE // 1.95.2
+    file[]: crc = fe66d8a3; size =      7505; name = SAMSAMP.000
+    file[]: crc = 008ac87a; size =   1190307; name = SAMSAMP.001
+    file[]: crc = 1edb1e67; size =  13303304; name = MONSTER.SOU
+    file[]: crc = 8d61a2b1; size =     51476; name = BOOTMKR.EXE
+    file[]: crc = 63944ac9; size =      8720; name = FM2.MSD
+    file[]: crc = 81a9492b; size =     11651; name = FM4.MSD
+    file[]: crc = 62b57587; size =      3972; name = GMIDI.MSD
+    file[]: crc = 67f31a18; size =      7961; name = PAS.WSD; optional = true
+    file[]: crc = 9f01223b; size =      5062; name = ROLAND.MSD
+    file[]: crc = fecd97b4; size =      7781; name = SB16.WSD
+    file[]: crc = 28d7190d; size =      7891; name = SBCLONE.WSD; optional = true
+    file[]: crc = ce72f942; size =      9589; name = SBPRO.WSD; optional = true
+    file[]: crc = cc76a267; size =    121139; name = SETMUSE.EXE; optional = true
+    file[]: crc = 185a2d28; size =       354; name = TESTMIDI; optional = true
+    file[]: crc = d6d47607; size =     46689; name = TESTWAVE; optional = true
+end
+
+//
+// English Talkie Demo 1994-05-25
+// file date is 1994-05-25
+//
+// This demo uses the 32-bit S&M SPUTM engine and modern iMUSE
+//
+// Sources:
+//   Archive.org: Joystick French December 1996, Blue CD, https://archive.org/details/bluecd_202509
+//
+demo[pc-talkie-demo-940525-en]:
+    name = English Talkie Demo 1994-05-25
+    EXENAME = SAMDEMO
+    SETMUSE32PATH = C:\SAMDEMO.CD
+    anchorfile = SAMDEMO.000
+    file[]: crc = 53a24ebd; size =    250059; name = SAMDEMO.EXE
+    file[]: crc = 3b750e06; size =    254196; name = DOS4GW.EXE // 1.95.2
+    file[]: crc = 112b0cbd; size =      7505; name = SAMDEMO.000
+    file[]: crc = a0b3f988; size =   1190282; name = SAMDEMO.001
+    file[]: crc = f9890349; size =    811482; name = DEMO.RSC
+    file[]: crc = 1edb1e67; size =  13303304; name = MONSTER.SOU
+    file[]: crc = 63944ac9; size =      8720; name = FM2.MSD
+    file[]: crc = 81a9492b; size =     11651; name = FM4.MSD
+    file[]: crc = 62b57587; size =      3972; name = GMIDI.MSD
+    file[]: crc = 67f31a18; size =      7961; name = PAS.WSD; optional = true
+    file[]: crc = 9f01223b; size =      5062; name = ROLAND.MSD
+    file[]: crc = fecd97b4; size =      7781; name = SB16.WSD
+    file[]: crc = 28d7190d; size =      7891; name = SBCLONE.WSD; optional = true
+    file[]: crc = ce72f942; size =      9589; name = SBPRO.WSD; optional = true
+    file[]:                                   name = SETMUSE.EXE; optional = true
+    file[]: crc = 185a2d28; size =       354; name = TESTMIDI; optional = true
+end
+
+end

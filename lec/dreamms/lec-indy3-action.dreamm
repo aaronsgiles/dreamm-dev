@@ -1,0 +1,142 @@
+//
+// Indiana Jones and the Last Crusade: The Action Game
+//
+desc[lec-indy3-action]:
+
+name = Indiana Jones and the Last Crusade: The Action Game
+icon = lec-indy3-action.png
+machine = pc
+osenv = dos
+mips = $(MIPS_286_10)
+ramkb = 1024
+rootpath = C:\INDY3A
+launch = $(rootpath)\INDY.COM $(CONFIG)
+audiohw = speaker
+filter = lucasfilm, action, indy
+
+//
+// filesystem
+//
+mount[]: vpath = C:\;         srcpath = $(ifsdeltapath); writable = true
+mount[]: vpath = $(rootpath); srcpath = $(ifsinstallpath)
+
+//
+// graphics configuration
+//
+config[graphics]:
+    title = Graphics Configuration
+    option[cga]:   name = $(CGA_NAME);    videohw = cga; CONFIG = 2
+    option[tandy]: name = $(TVIDEO_NAME); videohw = cga; CONFIG = 3; machine = tandy
+    option[ega]:   name = $(EGA_NAME);    videohw = ega; mips = $(MIPS_386SX_20); CONFIG = 1; priority = 1
+    option[vga]:   name = $(VGA_NAME);    videohw = vga; mips = $(MIPS_386SX_20); CONFIG = 1
+end
+
+//
+// script to set correct video mode at startup
+//
+script[modesel]:
+    condition = is_game()
+    code = [[[$(CRLF)
+        video_suppress(true);
+        input_lockout(true);
+        sleep(500);
+        keyboard_type("$(CONFIG)");
+        input_lockout(false);
+        video_suppress(false);
+    ]]]
+end
+
+//
+// English v1.0 1989-09-25 11:35am
+//
+game[pc-1.0-en]:
+    name = English v1.0
+    anchorfile = INDYMASK.RLC
+    file[]: crc = cab7d4db; size = 11055; name = BOYINDY.RLC
+    file[]: crc = fb40c962; size = 26354; name = BOYINDY.RLE
+    file[]: crc = f9b26588; size = 13520; name = BOYMASK.RLC
+    file[]: crc = 51818614; size =  8192; name = CHR1.CGA
+    file[]: crc = b6cb4496; size = 16384; name = CHR1.EGA
+    file[]: crc = b7fbee8d; size =  8192; name = CHR2.CGA
+    file[]: crc = f5323080; size = 16384; name = CHR2.EGA
+    file[]: crc = a6cc932d; size =  8192; name = CHR3.CGA
+    file[]: crc = 2c6363f5; size = 16384; name = CHR3.EGA
+    file[]: crc = f24a8609; size =  8192; name = CHR4.CGA
+    file[]: crc = 0398e5f6; size = 16384; name = CHR4.EGA
+    file[]: crc = 7600633b; size =  8192; name = CHR6.CGA
+    file[]: crc = 8ec49c40; size = 16384; name = CHR6.EGA
+    file[]: crc = f974e9f5; size =  8548; name = DIGI1.RLC
+    file[]: crc = 5f125c3c; size = 15925; name = DIGI1.RLE
+    file[]: crc = de2eafa6; size =  8461; name = DIGI2.RLC
+    file[]: crc = 6333d0df; size = 16448; name = DIGI2.RLE
+    file[]: crc = b3005c5e; size =  8625; name = DIGI3.RLC
+    file[]: crc = 00be4eb3; size = 16217; name = DIGI3.RLE
+    file[]: crc = f219cc6d; size =  8681; name = DIGI4.RLC
+    file[]: crc = 4487199e; size = 15619; name = DIGI4.RLE
+    file[]: crc = cb28ac5e; size = 48886; name = INDY.COM
+    file[]: crc = 7bed6569; size = 11646; name = INDY.RLC
+    file[]: crc = f6fd2362; size = 29497; name = INDY.RLE
+    file[]: crc = 93d94326; size = 13976; name = INDYMASK.RLC
+    file[]: crc = a8744359; size = 11462; name = L1MASK.RLC
+    file[]: crc = 18b22434; size =  9779; name = L2MASK.RLC
+    file[]: crc = 6e8ed05c; size =  9467; name = L3MASK.RLC
+    file[]: crc = 0e41ab86; size =  5733; name = L4MASK.RLC
+    file[]: crc = 935b8463; size =  9769; name = LEVEL1.RLC
+    file[]: crc = 994ad37b; size = 26994; name = LEVEL1.RLE
+    file[]: crc = 7cfed725; size =  7322; name = LEVEL2.RLC
+    file[]: crc = 654f2b5b; size = 22777; name = LEVEL2.RLE
+    file[]: crc = 2581dadf; size =  9972; name = LEVEL3.RLC
+    file[]: crc = 16b5f35a; size = 24809; name = LEVEL3.RLE
+    file[]: crc = 5234e134; size =  4552; name = LEVEL4.RLC
+    file[]: crc = bb54b69c; size = 12380; name = LEVEL4.RLE
+    file[]: crc = 0c6df474; size =  6004; name = LOGO.RLC
+    file[]: crc = c56e20b9; size = 13333; name = LOGO.RLE
+    file[]: crc = 81faa674; size =  6210; name = MAP1.CGA
+    file[]: crc = 9a5c2b83; size =  6210; name = MAP1.EGA
+    file[]: crc = e19a22ac; size =  6054; name = MAP2.CGA
+    file[]: crc = 8e2e80c2; size =  6918; name = MAP2.EGA
+    file[]: crc = f9df1e88; size =  5334; name = MAP3.CGA
+    file[]: crc = 5342f66f; size =  5556; name = MAP3.EGA
+    file[]: crc = 233cb335; size =  6111; name = MAP4.CGA
+    file[]: crc = a5f5241f; size =  6111; name = MAP4.EGA
+    file[]: crc = 51f3bca9; size =  1161; name = MAP5.CGA
+    file[]: crc = 9caf556f; size =  1161; name = MAP5.EGA
+    file[]: crc = fa27964d; size =   246; name = MAP6.CGA
+    file[]: crc = fa27964d; size =   246; name = MAP6.EGA
+    file[]: crc = 334f25e7; size = 11015; name = PANEL.RLC
+    file[]: crc = eb019e28; size = 18739; name = PANEL.RLE
+    file[]: crc = a476b915; size = 21837; name = TEXT.RLE
+    file[]: crc = 088dc909; size = 11744; name = TITLE.RLC
+    file[]: crc = 4da75f8c; size = 25403; name = TITLE.RLE
+end
+
+//
+// English v1.1 1989-09-25 6:30pm
+// identified as 1.1 in the readme
+//
+game[pc-1.1-en]:
+    name = English Prerelease 1989-09-25 6:30pm
+    imports = pc-1.0-en
+    file[]: crc = ec51079d; size = 48893; name = INDY.COM
+end
+
+//
+// English v1.0 (UK)
+//
+game[pc-1.0-uk]:
+    name = English v1.0 (UK)
+    imports = pc-1.0-en
+    file[]: crc = 096c3aea; size = 48896; name = INDY.COM
+end
+
+//
+// English v1.0 (KiXX release)
+// this has the protection NOPped out but we have two dumps from two sources that confirm it's legit
+//
+game[pc-1.0-uk-kixx]:
+    name = English v1.0 (UK KiXX release)
+    imports = pc-1.0-uk
+    file[]: crc = fb239165; size = 48896; name = INDY.COM
+end
+
+end

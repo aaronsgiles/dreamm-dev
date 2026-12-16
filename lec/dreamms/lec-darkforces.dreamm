@@ -1,0 +1,786 @@
+//
+// Star Wars: Dark Forces
+//
+desc[lec-darkforces]:
+
+name = Star Wars: Dark Forces
+icon = lec-darkforces.png
+machine = pc
+osenv = dos
+videohw = vga
+ramkb = 16384
+rootpath = C:\DARK
+launch = $(rootpath)\$(EXENAME).EXE
+filter = lucasarts, action, starwars
+
+//
+// fragment with overrides for installers
+//
+fragment[install-base]:
+    mips = $(MIPS_MAX)
+end
+
+//
+// local configuration
+//
+EXENAME = DARK
+CDID = Dark Forces Version 1.0 (Build 1)
+WDRV = SB16
+WDINFO = 0x220,-1,-1,-1,0,0,0,0
+
+//
+// filesystem
+//
+
+// when running the upgrader, the upgrade path is writable and takes priority
+mount[]: vpath = $(rootpath); srcpath = $(ifsupgradepath); writable = true; condition = is_upgrader()
+
+// hard disk: catch changes in the ifsdeltapath
+mount[]: vpath = C:\;         srcpath = $(ifsdeltapath); writable = true
+mount[]: vpath = $(rootpath); srcpath = $(ifsinstallpath)
+
+// CD-ROM: a temporarily-writable path for the CD.ID, plus read-only paths to the data files
+mount[cdid]: vpath = D:\;         srcpath = ram
+mount[]:     vpath = D:\;         srcpath = $(ifsinstallpath)
+mount[]:     vpath = D:\DARK;     srcpath = $(ifsinstallpath)
+
+//
+// sound configuration
+//
+config[sound]:
+    title = Sound Configuration
+    option[adlib]:
+        name = $(ADLIB_NAME); audiohw = adlib+sb16
+        MDRV = FM2
+        MDINFO = 0x388,-1,-1,-1,0,0,0,0
+    end
+    option[sb16]:
+        name = $(SB16_NAME); audiohw = sb16; priority = 3
+        MDRV = FM4
+        MDINFO = 0x220,7,1,-1,0,0,0,0
+    end
+    option[mt32]:
+        name = $(MT32_NAME); audiohw = mt32+sb16; priority = 1
+        MDRV = ROLAND
+        MDINFO = 0x330,-1,-1,-1,0,0,0,0
+    end
+    option[gmidi]:
+        name = $(GMIDI_NAME); audiohw = gmidi+sb16; priority = 2
+        MDRV = GMIDI
+        MDINFO = 0x330,-1,-1,-1,0,0,0,0
+    end
+end
+
+//
+// configuration utilities
+//
+configutil[]:
+    name = Controls Configuration
+    launch = $(rootpath)\SETUP.EXE
+    condition = file_exists("$$(rootpath)\\SETUP.EXE")
+    message = Only controller configuration changes will be honored here. All other configuration should be done within DREAMM.
+end
+configutil[]:
+    name = Controls Configuration
+    launch = $(rootpath)\INSTALL.EXE
+    condition = file_exists("$$(rootpath)\\INSTALL.EXE") && !file_exists("$$(rootpath)\\SETUP.EXE")
+    message = Only controller configuration changes will be honored here. All other configuration should be done within DREAMM.
+end
+configutil[]:
+    name = Controls Configuration
+    launch = $(rootpath)\KEYCONFI.EXE
+    condition = file_exists("$$(rootpath)\\KEYCONFI.EXE") && !file_exists("$$(rootpath)\\INSTALL.EXE") && !file_exists("$$(rootpath)\\SETUP.EXE")
+    message = Only controller configuration changes will be honored here. All other configuration should be done within DREAMM.
+end
+
+//
+// initialization script
+//
+script[init]:
+    code = [[[$(CRLF)
+
+        // create IMUSE.INI file
+        file_save("$$(rootpath)\\IMUSE.INI",
+            "`s:$(MDRV).MDR`p:14",              // MIDI driver name, padded to 14 bytes
+            "`s:$(WDRV).WDR`p:14",              // wave driver name, padded to 14 bytes
+            "`d:2",                             // 2 entries
+            "`s:$(MDRV).MDR`p:14`d:$(MDINFO)",  // MIDI driver name, padded to 14 bytes, plus config
+            "`s:$(WDRV).WDR`p:14`d:$(WDINFO)"); // wave driver name, padded to 14 bytes, plus config
+
+        // create the DARKPATH.CFG file
+        file_save("$$(rootpath)\\DARKPATH.CFG", "data=.\\");
+
+        // create CD.ID files, both locally and on the D drive
+        file_save("$$(rootpath)\\CD.ID", "$(CDID)");
+        mount_set_writable("cdid", true);
+        file_save("D:\\CD.ID", "$(CDID)");
+        mount_set_writable("cdid", false);
+    ]]]
+end
+
+//
+// idle skipping
+//
+idle[]: match = 833d(4)02|7d08|8b45fc|ff45fc|ebef                       // In game
+idle[]: match = e8(1)000000|6685c0|75f6|66833d(4)00|740f; patchoffs = 8 // Frontend
+
+//
+// patch for GMIDI timing
+//
+script[midi]:
+    code = [[[$(CRLF)
+        search = blob_create(
+                    0x8b,0x15,-4,   // mov edx,[xxx]
+                    0x52,           // push edx
+                    0xe8,-4,        // call xxxx
+                    0x83,0xc4,0x04, // add esp,4h
+                    0xa8,0x80,      // test al,80h
+                    0x75,0x04,      // jnz $+4
+                    0x31,0xc0,      // xor eax,eax
+                    0x5b,           // pop ebx
+                    0xc3,           // ret
+                    0x4b,           // dec ebx
+                    0x75,0xe6);     // jnz $-1ah
+        size = int(search);
+
+        func vsync()
+        {
+            if (cpu_protected() && cpu_ebx() >= 0xf0000000)
+            {
+                eip = cpu_lip();
+                ptr = cpu_findmem(eip - size, size * 2, search);
+                if (ptr != 0) echo("Found at " + hexstr(ptr) + "; eip = " + hexstr(eip));
+                if (eip >= ptr && eip < ptr + size)
+                {
+                    echo("Detected loop; escaping");
+                    cpu_set_ebx(0x100);
+                }
+            }
+        }
+    ]]]
+end
+
+//
+// English Build 1
+//
+game[pc-v1-en]:
+    name = English Build 1
+    anchordepth = 1
+    anchorfile = DARK.GOB
+    CDID = Dark Forces Version 1.0 (Build 1)
+    TIMING_ADDR = 0x2d80ac
+    file[]:                                   name = BOOTMKR.EXE; optional = true
+    file[]: crc = 6dcf1c66; size =   1172219; name = DARK.EXE
+    file[]: crc = 8e28cdf2; size =  14244049; name = DARK.GOB
+    file[]: crc = 3b750e06; size =    254196; name = DOS4GW.EXE // 1.95.2
+    file[]: crc = bdea9954; size =    585827; name = IMUSE.EXE
+    file[]:                                   name = JEDI.CFG
+    file[]: crc = 215a0d51; size =      2989; name = LOCAL.MSG
+    file[]:                                   name = INSTALL.EXE; optional = true // Not in GOG version
+    file[]:                                   name = SETUP.EXE; optional = true // GOG version has this instead
+    file[]: crc = cd011575; size =   5950117; name = SOUNDS.GOB
+    file[]: crc = de9d711b; size =   2816419; name = SPRITES.GOB
+    file[]: crc = dfebb844; size =   8929232; name = TEXTURES.GOB
+    file[]: crc = 4d1c2748; size =    386159; name = LFD\1E.LFD
+    file[]: crc = eed6db77; size =     51808; name = LFD\AGENTMNU.LFD
+    file[]: crc = 43ff9260; size =     69403; name = LFD\ARCEXT.LFD
+    file[]: crc = bb4a83fb; size =    449178; name = LFD\ARCFLY.LFD
+    file[]: crc = 50ae8b29; size =   1339773; name = LFD\AWARD1.LFD
+    file[]: crc = 8cea16c0; size =     99827; name = LFD\AWARD2.LFD
+    file[]: crc = 63de5e8d; size =    809308; name = LFD\AWARD3.LFD
+    file[]: crc = faf8a273; size =    837011; name = LFD\AWARD4.LFD
+    file[]: crc = 1fce4dec; size =    591083; name = LFD\BOBA.LFD
+    file[]: crc = 4608038f; size =    486992; name = LFD\BRIEF1.LFD
+    file[]: crc = 43cfa0e6; size =    378007; name = LFD\BRIEF2.LFD
+    file[]: crc = bfbfd5d1; size =    742172; name = LFD\CARGO1.LFD
+    file[]: crc = d8d6e00b; size =   1682384; name = LFD\CARGO3.LFD
+    file[]: crc = 189002fa; size =    611741; name = LFD\DARKLOGO.LFD
+    file[]: crc = eabbc0e8; size =   1073784; name = LFD\DFBRIEF.LFD
+    file[]: crc = ca3f7d60; size =     88001; name = LFD\ENDFLY.LFD
+    file[]: crc = 5cd2196d; size =    397323; name = LFD\EXECCOMP.LFD
+    file[]: crc = 2a8bd2dc; size =   1217657; name = LFD\EXECX.LFD
+    file[]: crc = 6eb4ddfd; size =    452579; name = LFD\EXITNEB.LFD
+    file[]: crc = d6ff7501; size =    223728; name = LFD\EXP1XX.LFD
+    file[]: crc = 6f8d6e1b; size =    932081; name = LFD\EXP2X.LFD
+    file[]: crc = 03ef670c; size =    428211; name = LFD\EXP3XX.LFD
+    file[]: crc = 4d96ef59; size =     85891; name = LFD\FTEXTCRA.LFD
+    file[]: crc = 098125a7; size =    611729; name = LFD\FULLCRED.LFD
+    file[]: crc = b2f26cc3; size =    824906; name = LFD\GROMAS1.LFD
+    file[]: crc = c4fe72cd; size =   1495927; name = LFD\GROMASX.LFD
+    file[]: crc = 78098108; size =   1292375; name = LFD\HOLOCU.LFD
+    file[]: crc = 3000c0fa; size =   1746245; name = LFD\JABBA1.LFD
+    file[]: crc = 9e3e8944; size =   1071870; name = LFD\JABBA2.LFD
+    file[]: crc = 3c023960; size =   1192747; name = LFD\JABBA3.LFD
+    file[]: crc = d56a7541; size =    569161; name = LFD\JABESCP.LFD
+    file[]: crc = 10656940; size =   7175669; name = LFD\JEDISFX.LFD
+    file[]: crc = a3ffc8c3; size =     87977; name = LFD\KFLYBY.LFD
+    file[]: crc = b4791ebf; size =     67779; name = LFD\LOGO.LFD
+    file[]: crc = 96fb2256; size =    216483; name = LFD\MADINE1.LFD
+    file[]: crc = 81f8610b; size =    207749; name = LFD\MENU.LFD
+    file[]: crc = ec43e40c; size =   1106290; name = LFD\NEB1.LFD
+    file[]: crc = 88468c79; size =   1244180; name = LFD\PIT.LFD
+    file[]: crc = b34e9a64; size =    869213; name = LFD\ROB1.LFD
+    file[]: crc = e7afe8c4; size =   1247007; name = LFD\ROBOTX.LFD
+    file[]: crc = bd465e0e; size =     19191; name = LFD\STANDARD.LFD
+    file[]: crc = 4d909bae; size =    124435; name = LFD\SUCCES.LFD
+    file[]: crc = 8b6a3069; size =    431268; name = LFD\SWLOGO.LFD
+    file[]: crc = 41387230; size =   1410657; name = LFD\TUBECOMP.LFD
+end
+
+//
+// English Build 2
+//
+game[pc-v2-en]:
+    name = English Build 2
+    imports = pc-v1-en
+    CDID = Dark Forces Version 1.0 (Build 2)
+    file[]: crc = 541cb4c9; size =   585827; name = IMUSE.EXE
+    file[]: crc = d3babab2; size = 14244049; name = DARK.GOB  // goddamn changed to maddogn
+    file[]: crc = dfebb844; size =  8929232; name = TEXTURES.GOB
+end
+
+//
+// German Build 1
+//
+game[pc-v1-de]:
+    name = German Build 1
+    anchorfile = DARK.GOB
+    imports = pc-v1-en
+    TIMING_ADDR = 0x2d8274
+    file[]: crc = 4dda5af7; size = 14244612; name = DARK.GOB
+    file[]: crc = 75428311; size =  6004961; name = SOUNDS.GOB
+    file[]: crc = b06ee053; size =   613136; name = IMUSE.EXE
+    file[]: crc = 98c04c66; size =     3281; name = LOCAL.MSG
+    file[]: crc = bd41e095; size =  8874709; name = TEXTURES.GOB
+    file[]: crc = 81ab8e73; size =    52091; name = LFD\AGENTMNU.LFD
+    file[]: crc = 7fa06b98; size =   487044; name = LFD\BRIEF1.LFD
+    file[]: crc = 6a2cf4db; size =   377781; name = LFD\BRIEF2.LFD
+    file[]: crc = c05e59c7; size =   605108; name = LFD\DARKLOGO.LFD
+    file[]: crc = 17710bbe; size =  1098948; name = LFD\DFBRIEF.LFD
+    file[]: crc = e17bd545; size =   397383; name = LFD\EXECCOMP.LFD
+    file[]: crc = a0371fa9; size =    99956; name = LFD\FTEXTCRA.LFD
+    file[]: crc = 13e0a2ac; size =  1292441; name = LFD\HOLOCU.LFD
+    file[]: crc = 7a6a19b7; size =  7303333; name = LFD\JEDISFX.LFD
+    file[]: crc = edaaecaf; size =    70169; name = LFD\LOGO.LFD
+    file[]: crc = 081e0c83; size =   216037; name = LFD\MADINE1.LFD
+    file[]: crc = faa36993; size =   227937; name = LFD\MENU.LFD
+    file[]: crc = 9bd19b7a; size =  1246387; name = LFD\PIT.LFD
+end
+
+//
+// German Build 2
+//
+game[pc-v2-de]:
+    name = German Build 2
+    imports = pc-v1-de
+    file[]: crc = c95f3761; size =  14254233; name = DARK.GOB
+    file[]: crc = 1548e41f; size =   6203144; name = SOUNDS.GOB
+    file[]: crc = f432937c; size =   1098724; name = LFD\DFBRIEF.LFD
+    file[]: crc = d4032349; size =    227937; name = LFD\MENU.LFD
+    file[]: crc = 6c38d929; size =   1246387; name = LFD\PIT.LFD
+end
+
+//
+// German upgraded
+//
+game[pc-up-de]:
+    name = German (updated)
+    imports = pc-v2-de
+    file[]: crc = d99a2bd5; size =      2140; name = JEDI.LVL
+    file[]: crc = f9970647; size =     37578; name = M05JAN01.VOC
+    file[]: crc = 64bf2603; size =     80285; name = M05KYL02.VOC
+    file[]:                                   name = README.TXT; optional = true
+    file[]: crc = 443f9d3f; size =      3696; name = TEXT.MSG
+    file[]: crc = f432937c; size =   1098724; name = LFD\DFBRIEF.LFD
+    file[]: crc = d4032349; size =    227937; name = LFD\MENU.LFD
+    file[]: crc = 6c38d929; size =   1246387; name = LFD\PIT.LFD
+end
+
+//
+// installer for above
+//
+upgrader[pc-up-de-install]:
+    name = German Update Installer
+    imports = install-base
+    upgradeids = pc-v1-de, pc-v2-de
+    fixdivover = true
+    anchorfile = DFUPDATE.EXE
+    launch = $(rootpath)\_DFUP.EXE $(rootpath) -d -o
+    file[]: crc = 517deedb; size =     19328; name = DFUPDATE.EXE; optional = true
+    file[]: crc = 3e7137ef; size =   1418216; name = _DFUP.EXE; exactonly = true
+end
+
+//
+// Spanish
+//
+game[pc-es]:
+    name = Spanish
+    imports = pc-v1-en
+    TIMING_ADDR = 0x2d82c8
+    file[]: crc = ae189ae0; size =  14266354; name = DARK.GOB
+    file[]: crc = 44caafcb; size =    676323; name = IMUSE.EXE
+    file[]: crc = 2c9f6a82; size =      3149; name = LOCAL.MSG
+    file[]: crc = 2ea82934; size =   5950117; name = SOUNDS.GOB  // single filename changed from DEFV0000.VOC to DEFV0081.VOC?
+    file[]: crc = 1be142c2; size =   9095332; name = TEXTURES.GOB
+    file[]: crc = 28ea95fc; size =     52563; name = LFD\AGENTMNU.LFD
+    file[]: crc = 0cf26d56; size =    615425; name = LFD\DARKLOGO.LFD
+    file[]: crc = e90947f8; size =   1109559; name = LFD\DFBRIEF.LFD
+    file[]: crc = 20b3b4d1; size =    108159; name = LFD\FTEXTCRA.LFD
+    file[]: crc = 1ef2472a; size =    615413; name = LFD\FULLCRED.LFD
+    file[]: crc = 870c08f3; size =     69839; name = LFD\LOGO.LFD
+    file[]: crc = 0ce09059; size =    210399; name = LFD\MENU.LFD
+end
+
+//
+// French
+//
+game[pc-fr]:
+    name = French
+    imports = pc-v1-en
+    TIMING_ADDR = 0x2d83d0
+    file[]: crc = 5178e704; size = 14270792; name = DARK.GOB
+    file[]: crc = fa8e4ff3; size =   616641; name = IMUSE.EXE
+    file[]: crc = acb89a82; size =     3298; name = LOCAL.MSG
+    file[]: crc = f6a4fd57; size =  6208024; name = SOUNDS.GOB
+    file[]: crc = 556cae1b; size =  9007418; name = TEXTURES.GOB
+    file[]: crc = 54adcba7; size =    53459; name = LFD\AGENTMNU.LFD
+    file[]: crc = 98ac3473; size =   633573; name = LFD\DARKLOGO.LFD
+    file[]: crc = 74214fdc; size =  1153455; name = LFD\DFBRIEF.LFD
+    file[]: crc = e0dad316; size =    87568; name = LFD\FTEXTCRA.LFD
+    file[]: crc = b94a81e6; size =   633561; name = LFD\FULLCRED.LFD
+    file[]: crc = 8e432a10; size =  7864352; name = LFD\JEDISFX.LFD
+    file[]: crc = b84612a0; size =    68490; name = LFD\LOGO.LFD
+    file[]: crc = 5efbcd33; size =   218747; name = LFD\MENU.LFD
+    file[]: crc = acf7f030; size =  1243287; name = LFD\PIT.LFD
+end
+
+//
+// French GOG version (1 file different)
+//
+game[pc-fr-gog]:
+    name = French (GOG)
+    imports = pc-fr
+    file[]: crc = 9b1587a7; size =  1153394; name = LFD\DFBRIEF.LFD  // Different for some reason.
+end
+
+//
+// Italian
+//
+game[pc-it]:
+    name = Italian
+    imports = pc-v1-en
+    TIMING_ADDR = 0x2d89bc
+    file[]: remove = INSTALL.EXE // can't use this INSTALL.EXE for configuration
+    file[]: crc = feaa7183; size =  14263615; name = DARK.GOB
+    file[]: crc = 7f315da3; size =    821459; name = IMUSE.EXE
+    file[]: crc = af08aa29; size =      3000; name = LOCAL.MSG
+    file[]: crc = 7dabdba1; size =   7826787; name = SOUNDS.GOB
+    file[]: crc = 31a87511; size =   9007418; name = TEXTURES.GOB  // couple of extra bitmaps added to end
+    file[]: crc = 09394de7; size =     50711; name = LFD\AGENTMNU.LFD
+    file[]: crc = 73d223f1; size =    600009; name = LFD\DARKLOGO.LFD
+    file[]: crc = fc52a726; size =   1031066; name = LFD\DFBRIEF.LFD
+    file[]: crc = 521338b9; size =     85395; name = LFD\FTEXTCRA.LFD
+    file[]: crc = 24553736; size =    599997; name = LFD\FULLCRED.LFD
+    file[]: crc = 72826ff3; size =   7064633; name = LFD\JEDISFX.LFD
+    file[]: crc = cdfe5322; size =     68889; name = LFD\LOGO.LFD
+    file[]: crc = 36d22cb3; size =    208131; name = LFD\MENU.LFD
+    file[]: crc = 7bd226cd; size =   1242985; name = LFD\PIT.LFD
+end
+
+//
+// Japanese
+//
+game[pc-jp]:
+    name = Japanese
+    imports = pc-v1-en
+    TIMING_ADDR = 0x2d829c
+    file[]: crc = 6e9e6624; size = 14259153; name = DARK.GOB
+    file[]: crc = 541cb4c9; size =   585827; name = IMUSE.EXE
+    file[]: crc = 34b61c52; size =  9300538; name = TEXTURES.GOB
+    file[]: crc = e6d50efc; size =    46299; name = LFD\AGENTMNU.LFD
+    file[]: crc = 2da40810; size =   499153; name = LFD\BRIEF1.LFD
+    file[]: crc = c13d11bc; size =   446731; name = LFD\BRIEF2.LFD
+    file[]: crc = 08e47a48; size =   634419; name = LFD\DARKLOGO.LFD
+    file[]: crc = 4cae7a0e; size =  1141447; name = LFD\DFBRIEF.LFD
+    file[]: crc = a5588acf; size =   426072; name = LFD\EXECCOMP.LFD
+    file[]: crc = dcaa1381; size =   431689; name = LFD\EXP3XX.LFD
+    file[]: crc = 98c8ed6e; size =    76223; name = LFD\FTEXTCRA.LFD
+    file[]: crc = ba795ec9; size =   634407; name = LFD\FULLCRED.LFD
+    file[]: crc = 2ef1fd34; size =  1301942; name = LFD\HOLOCU.LFD
+    file[]: crc = e2c7a075; size =   103205; name = LFD\KFLYBY.LFD
+    file[]: crc = ddaf89be; size =    69956; name = LFD\LOGO.LFD
+    file[]: crc = 2e6f3ee5; size =   245037; name = LFD\MADINE1.LFD
+    file[]: crc = 653b3214; size =   184813; name = LFD\MENU.LFD
+    file[]: crc = 475d4b20; size =  1252951; name = LFD\PIT.LFD
+    file[]: crc = c4b4cc68; size =   130919; name = LFD\SUCCES.LFD
+end
+
+//
+// Korean
+//
+game[pc-kr]:
+    name = Korean
+    imports = pc-v1-en
+    TIMING_ADDR = 0x2d80ec
+    file[]: crc = f96eac67; size = 14284562; name = DARK.GOB
+    file[]: crc = 541cb4c9; size =   585827; name = IMUSE.EXE
+    file[]: crc = 27e9b693; size =  5945592; name = SOUNDS.GOB
+    file[]: crc = d4bf05e6; size =  9067119; name = TEXTURES.GOB
+    file[]: crc = 59a0671d; size =    47107; name = LFD\AGENTMNU.LFD
+    file[]: crc = f82da202; size =   487292; name = LFD\BRIEF1.LFD
+    file[]: crc = 63e500e2; size =   378119; name = LFD\BRIEF2.LFD
+    file[]: crc = 0ff81c7f; size =   913465; name = LFD\DFBRIEF.LFD
+    file[]: crc = 8820070a; size =   397155; name = LFD\EXECCOMP.LFD
+    file[]: crc = 3d78aefa; size =    86279; name = LFD\FTEXTCRA.LFD
+    file[]: crc = ae29cb6a; size =  7203509; name = LFD\JEDISFX.LFD
+    file[]: crc = 6ac33105; size =    87977; name = LFD\KFLYBY.LFD
+    file[]: crc = 9944ab94; size =    66380; name = LFD\LOGO.LFD
+    file[]: crc = b186b185; size =   216493; name = LFD\MADINE1.LFD
+    file[]: crc = f9bec599; size =   195336; name = LFD\MENU.LFD
+    file[]: crc = 094b9e1a; size =  1243518; name = LFD\PIT.LFD
+end
+
+//
+// Slideshow Demo #1
+//
+// Sources:
+//   LucasArts FTP: Dfslide.zip
+//
+demo[pc-demo-en-slide1]:
+    name = English Slideshow Demo #1
+    anchorfile = DF00.PCX
+    launch = $(rootpath)\pcxview.exe -t 2 -f .2 -i files.lst
+    file[]: crc = c68270df; size =       345; name = BITMAP.NP
+    file[]: crc = d367774a; size =        34; name = DF.BAT; optional = true
+    file[]: crc = 4e56bc70; size =     36289; name = DF00.PCX
+    file[]: crc = c4e4c174; size =     43742; name = DF01.PCX
+    file[]: crc = 95d46118; size =     53579; name = DF02.PCX
+    file[]: crc = 02531a58; size =     41240; name = DF03.PCX
+    file[]: crc = fb52a4db; size =     54176; name = DF04.PCX
+    file[]: crc = 837220ad; size =     40327; name = DF05.PCX
+    file[]: crc = 15a4e531; size =     25237; name = DF06.PCX
+    file[]: crc = c3286f04; size =     58427; name = DF07.PCX
+    file[]: crc = 890375f2; size =     39645; name = DF08.PCX
+    file[]: crc = f0549a13; size =     41534; name = DF09.PCX
+    file[]: crc = 71af7afe; size =     21831; name = DF10.PCX
+    file[]: crc = bcc94850; size =     42010; name = DF11.PCX
+    file[]: crc = fa6bf9c7; size =     60235; name = DF12.PCX
+    file[]: crc = 37180009; size =     51441; name = DF13.PCX
+    file[]: crc = a225bf37; size =     38836; name = DF14.PCX
+    file[]: crc = e22b62b4; size =     47103; name = DF15.PCX
+    file[]:                                   name = DFORCES.DOC; optional = true
+    file[]: crc = 7dd43c8b; size =    240580; name = DOS4GW.EXE // 1.9
+    file[]: crc = d6e4b822; size =       163; name = FILES.LST
+    file[]: crc = 84b75d5a; size =     55398; name = PCXVIEW.EXE
+    file[]: crc = d4f822e9; size =       652; name = README.TXT; optional = true
+end
+
+//
+// Slideshow Demo #2
+//
+// Sources needed
+//   Archive.org: dfslide2.zip, https://archive.org/details/star-wars-dark-forces-slide-show-demos
+//
+demo[pc-demo-en-slide2]:
+    name = English Slideshow Demo #2
+    anchorfile = SH01.PCX
+    launch = $(rootpath)\pcxview.exe -t 2 -f .2 -i files.lst
+    file[]:                                          name = DFORCES.DOC; optional = true
+    file[]: crc = 1e37b09b; size =       571; name = DFSLIDE2.TXT
+    file[]: crc = 7dd43c8b; size =    240580; name = DOS4GW.EXE // 1.9
+    file[]: crc = ccb14a11; size =       401; name = FILES.LST
+    file[]: crc = 423511c9; size =     55058; name = PCXVIEW.EXE
+    file[]: crc = 98bed168; size =       691; name = README.TXT; optional = true
+    file[]: crc = 987bafc3; size =      6295; name = SH01.PCX
+    file[]: crc = 79ee2f25; size =     13070; name = SH02.PCX
+    file[]: crc = a98862e9; size =     16806; name = SH03.PCX
+    file[]: crc = 52e14841; size =     20265; name = SH04.PCX
+    file[]: crc = ed01ff81; size =     37213; name = SH05.PCX
+    file[]: crc = eccdd7ef; size =     50455; name = SH06.PCX
+    file[]: crc = bd90cdb0; size =     49366; name = SH07.PCX
+    file[]: crc = 479120bd; size =     49721; name = SH08.PCX
+    file[]: crc = a2af3c9b; size =     34658; name = SH09.PCX
+    file[]: crc = 8cd90516; size =     34769; name = SH10.PCX
+    file[]: crc = 68a8c956; size =     39686; name = SH11.PCX
+    file[]: crc = f2a2d020; size =     34841; name = SH12.PCX
+    file[]: crc = ada166ef; size =     38473; name = SH13.PCX
+    file[]: crc = cddf495a; size =     36791; name = SH14.PCX
+    file[]: crc = ab20119e; size =     43285; name = SH15.PCX
+    file[]: crc = da31d3a5; size =     35600; name = SH16.PCX
+    file[]: crc = 6268e573; size =     12583; name = SH17.PCX
+    file[]: crc = d325713e; size =     45697; name = SH18.PCX
+    file[]: crc = f33f75dc; size =     27155; name = SH19.PCX
+    file[]: crc = 552abd2e; size =     51904; name = SH20.PCX
+    file[]: crc = 9e43899d; size =     42361; name = SH21.PCX
+    file[]: crc = cd7f64a8; size =     43639; name = SH22.PCX
+    file[]: crc = d13af2ea; size =     39866; name = SH23.PCX
+    file[]: crc = e6070668; size =     34599; name = SH24.PCX
+    file[]: crc = 23504b71; size =     56173; name = SH25.PCX
+    file[]: crc = 95da3a09; size =     55786; name = SH26.PCX
+    file[]: crc = ceb99d24; size =     50679; name = SH27.PCX
+    file[]: crc = 2401b0d0; size =     28604; name = SH28.PCX
+    file[]: crc = b4ac4806; size =     41045; name = SH29.PCX
+    file[]: crc = 2657a4d3; size =     44650; name = SH30.PCX
+    file[]: crc = 373b5abf; size =     45394; name = SH31.PCX
+    file[]: crc = 41692233; size =     46508; name = SH32.PCX
+    file[]: crc = e396a90a; size =     48609; name = SH33.PCX
+    file[]: crc = 0bc5d39d; size =     50208; name = SH34.PCX
+    file[]: crc = c11eca43; size =     41823; name = SH35.PCX
+    file[]: crc = 113ee262; size =     39049; name = SH36.PCX
+    file[]: crc = 50b71501; size =     44260; name = SH37.PCX
+    file[]: crc = f587fc65; size =     32140; name = SH38.PCX
+    file[]: crc = ea7937af; size =     37504; name = SH39.PCX
+    file[]: crc = 33f2f005; size =     25226; name = SH40.PCX
+    file[]: crc = d367774a; size =        34; name = SLIDE.BAT; optional = true
+end
+
+//
+// English Demo 0.163D
+//
+// Sources:
+//   Archive.org: https://archive.org/details/BestOfStarWars (stripped down with all optional files removed)
+//   LucasArts FTP: Dforces.zip
+//
+demo[pc-demo-0.163-en]:
+    name = English Demo v0.163D
+    anchorfile = DARK.GOB
+    EXENAME = DF
+    TIMING_ADDR = 0x13f6d0
+    file[]: crc = dad8a427; size =   396329; name = 1E.LFD; optional = true
+    file[]: crc = 634c17ec; size =    69325; name = ARCEXT.LFD; optional = true
+    file[]: crc = 5fee162f; size =  2504268; name = BIGSFX.LFD; optional = true
+    file[]:                                  name = BOOTMKR.EXE; optional = true
+    file[]: crc = 165d5c3f; size =   486942; name = BRIEF1.LFD
+    file[]: crc = ea0dba16; size =   377867; name = BRIEF2.LFD
+    file[]: crc = a929bc82; size =   365587; name = DARK.GOB
+    file[]:                                  name = DARKPILO.CFG; optional = true
+    file[]: crc = ce52686f; size =    68748; name = DEMO.EXE
+    file[]: crc = 97e35816; size =  1161781; name = DF.EXE
+    file[]: crc = 166f2ac6; size =   655419; name = DFBRIEF.LFD
+    file[]: crc = 3b750e06; size =   254196; name = DOS4GW.EXE // 1.95.2
+    file[]: crc = 51c2f3b4; size =   396959; name = EXECCOMP.LFD; optional = true
+    file[]: crc = 27b8dc2b; size =  1217645; name = EXECX.LFD; optional = true
+    file[]: crc = beed1a89; size =   452261; name = EXITNEB.LFD; optional = true
+    file[]: crc = 4b4b709a; size =   100584; name = FTEXTCRA.LFD; optional = true
+    file[]: crc = f1378a9b; size =   626773; name = GEARUP.LFD; optional = true
+    file[]: crc = f9cc98c5; size =  1292351; name = HOLOCU.LFD; optional = true
+    file[]: crc = fc6b4ed5; size =   425380; name = IMUSE.EXE
+    file[]:                                  name = JEDI.CFG
+    file[]: crc = e285d3b1; size =   203193; name = JEDISFX.LFD; optional = true
+    file[]: crc = 171aa80a; size =    84112; name = KEYCONFI.EXE
+    file[]: crc = 43bc83f3; size =    87839; name = KFLYBY.LFD; optional = true
+    file[]: crc = 7d61c42c; size =    67755; name = LOGO.LFD; optional = true
+    file[]: crc = 304e83ef; size =   194670; name = MENU.LFD
+    file[]: crc = 3936e2f4; size =  1106210; name = NEB1.LFD; optional = true
+    file[]: crc = f11364c2; size =       23; name = SOUND.BAT
+    file[]: crc = 3b87a794; size =  1299033; name = SOUNDS.GOB
+    file[]: crc = 0cb4c8c5; size =  1039431; name = SPRITES.GOB
+    file[]: crc = bd465e0e; size =    19191; name = STANDARD.LFD
+    file[]: crc = 7d178563; size =   124315; name = SUCCES.LFD; optional = true
+    file[]: crc = 8b6a3069; size =   431268; name = SWLOGO.LFD; optional = true
+    file[]: crc = 584cfe13; size =     3150; name = TEXT.MSG
+    file[]: crc = ae7bd2e1; size =  1463875; name = TEXTURES.GOB
+    file[]: crc = 03432cec; size =  1410511; name = TUBECOMP.LFD; optional = true
+end
+
+//
+// German Demo 0.163D
+//
+// Sources:
+//    Redump: Star Wars - Dark Forces (Germany) (Rev 1)
+//    Archive.org: LucasArts DEMO CD, https://archive.org/details/lucasarts-demo-cd
+//
+demo[pc-demo-0.163-de]:
+    name = German Demo v0.163D
+    anchorfile = DARK.GOB
+    EXENAME = DF
+    TIMING_ADDR = 0x13f6d0
+    file[]:                                  name = BOOTMKR.EXE; optional = true
+    file[]: crc = a46cb4f2; size =   354839; name = DARK.GOB
+    file[]:                                  name = DARKPILO.CFG; optional = true
+    file[]: crc = 67c0fcc3; size =    89742; name = DEMO.EXE; optional = true
+    file[]: crc = 97e35816; size =  1161781; name = DF.EXE
+    file[]: crc = f6078faf; size =   116161; name = DFBRIEF.LFD
+    file[]: crc = 37590c69; size =       38; name = DFDEMO.BAT; optional = true
+    file[]: crc = 3b750e06; size =   254196; name = DOS4GW.EXE // 1.95.2
+    file[]: crc = af03a698; size =   531091; name = IMUSE.EXE
+    file[]:                                  name = JEDI.CFG
+    file[]: crc = 171aa80a; size =    84112; name = KEYCONFI.EXE
+    file[]: crc = fa845eb6; size =   211694; name = MENU.LFD
+    file[]: crc = f11364c2; size =       23; name = SOUND.BAT; optional = true
+    file[]: crc = a6684aea; size =  1320860; name = SOUNDS.GOB
+    file[]: crc = 0cb4c8c5; size =  1039431; name = SPRITES.GOB
+    file[]: crc = ee45d3bf; size =     1142; name = STANDARD.LFD
+    file[]: crc = 5e9a3033; size =  1517986; name = TEXTURES.GOB
+end
+
+//
+// English Demo 0.16D
+//
+// Sources:
+//   Redump: Chrysler Plymouth New Car Buyer's Guide CD-ROM (USA) (1994-12-28)
+//   Redump: LucasArts Bonus CD (Belgium, Netherlands)
+//   Redump: Star Wars - Dark Forces (France) (Rerelease)
+//   Redump: Star Wars - Dark Forces (Italy) (Rerelease)
+//   Redump: Star Wars - Dark Forces (Netherlands) (Alt)
+//   Redump: Star Wars - Dark Forces (Netherlands)
+//   Redump: Star Wars - Dark Forces (USA, Europe) (Alt)
+//   Redump: Star Wars - Dark Forces (USA, Europe)
+//   Redump: Star Wars - Dark Forces (USA) (Alt)
+//   Archive.org: Joystick French December 1996, Blue CD, https://archive.org/details/bluecd_202509
+//
+demo[pc-demo-0.16-en]:
+    name = English Demo v0.16D
+    anchorfile = DARK.GOB
+    EXENAME = DF
+    TIMING_ADDR = 0x13f6d0
+    file[]: crc = 684d9d92; size =   360716; name = DARK.GOB
+    file[]:                                  name = DARKPILO.CFG
+    file[]: crc = 8c7fb346; size =      538; name = DEFAULT.INI
+    file[]: crc = 54d001a6; size =  1156761; name = DF.EXE
+    file[]: crc = 3b750e06; size =   254196; name = DOS4GW.EXE // 1.95.2
+    file[]: crc = fc6b4ed5; size =   425380; name = IMUSE.EXE
+    file[]:                                  name = JEDI.CFG; optional = true
+    file[]: crc = 171aa80a; size =    84112; name = KEYCONFI.EXE; optional = true
+    file[]: crc = 3b87a794; size =  1299033; name = SOUNDS.GOB
+    file[]: crc = 0cb4c8c5; size =  1039431; name = SPRITES.GOB
+    file[]: crc = ae7bd2e1; size =  1463875; name = TEXTURES.GOB
+    file[]: crc = dad8a427; size =   396329; name = LFD\1E.LFD
+    file[]: crc = 5464d694; size =    66445; name = LFD\AGENTMNU.LFD
+    file[]: crc = 634c17ec; size =    69325; name = LFD\ARCEXT.LFD
+    file[]: crc = 165d5c3f; size =   486942; name = LFD\BRIEF1.LFD
+    file[]: crc = ea0dba16; size =   377867; name = LFD\BRIEF2.LFD
+    file[]: crc = da8b6661; size =   648053; name = LFD\DFBRIEF.LFD
+    file[]: crc = 51c2f3b4; size =   396959; name = LFD\EXECCOMP.LFD
+    file[]: crc = 27b8dc2b; size =  1217645; name = LFD\EXECX.LFD
+    file[]: crc = beed1a89; size =   452261; name = LFD\EXITNEB.LFD
+    file[]: crc = 4b4b709a; size =   100584; name = LFD\FTEXTCRA.LFD
+    file[]: crc = f1378a9b; size =   626773; name = LFD\GEARUP.LFD
+    file[]: crc = f9cc98c5; size =  1292351; name = LFD\HOLOCU.LFD
+    file[]: crc = a0841f10; size =  6605441; name = LFD\JEDISFX.LFD
+    file[]: crc = 43bc83f3; size =    87839; name = LFD\KFLYBY.LFD
+    file[]: crc = 7d61c42c; size =    67755; name = LFD\LOGO.LFD
+    file[]: crc = 304e83ef; size =   194670; name = LFD\MENU.LFD
+    file[]: crc = 3936e2f4; size =  1106210; name = LFD\NEB1.LFD
+    file[]: crc = 4ffd42a3; size =    18943; name = LFD\PILOTMEN.LFD
+    file[]: crc = bd465e0e; size =    19191; name = LFD\STANDARD.LFD
+    file[]: crc = 7d178563; size =   124315; name = LFD\SUCCES.LFD
+    file[]: crc = 8b6a3069; size =   431268; name = LFD\SWLOGO.LFD
+    file[]: crc = 03432cec; size =  1410511; name = LFD\TUBECOMP.LFD
+end
+
+//
+// English Demo 0.16D [alternate]
+//
+// Sources:
+//   Redump: Star Wars - Dark Forces (USA) (Rerelease) (19970831)
+//   Redump: Star Wars - Dark Forces (USA) (Rerelease) (19980519)
+//   Redump: Star Wars - Dark Forces (USA) (Rev 1)
+//   Archive.org: Dark Forces Korean, https://archive.org/details/star-wars-dark-forces-korean
+//
+demo[pc-demo-0.16-en-alt]:
+    name = English Demo v0.16D [alternate]
+    imports = pc-demo-0.16-en
+    file[]: crc = 6200e19e; size =   425380; name = IMUSE.EXE
+end
+
+//
+// English Demo 0.16D [PC Gamer]
+//
+// Sources:
+//   Archive.org: (Czech) Level 8 (1995-09) CD, https://archive.org/details/czlevel8cd
+//
+demo[pc-demo-0.16-en-pcgamer]:
+    name = English Demo v0.16D [PC Gamer]
+    imports = pc-demo-0.16-en
+    file[]: crc = b980d17e; size =   1500140; name = TEXTURES.GOB
+end
+
+//
+// English Demo 1.0D
+//
+// Sources:
+//   Redump: Full Throttle (France) (Covermount)
+//   Redump: Full Throttle (Italy) (Rerelease)
+//   Redump: Full Throttle (USA, Europe)
+//   Redump: Full Throttle (USA) (Alt)
+//   Redump: Full Throttle (USA) (Rerelease)
+//   Redump: LucasArts Super Sampler, The (USA)
+//   Archive.org: Full Throttle (PT-BR) (Win95) (1995), https://archive.org/details/fullthrottle_br
+//
+demo[pc-demo-1.0-en]:
+    name = English Demo v1.0D
+    anchorfile = DARK.GOB
+    anchordepth = 1
+    CDID = Dark Forces Demo    Version 1.0D (Build 1)
+    TIMING_ADDR = 0x2d361c
+    file[]: crc = 2977d7fc; size =  1172619; name = DARK.EXE
+    file[]: crc = a1b276a4; size =   800479; name = DARK.GOB
+    file[]: crc = 3b750e06; size =   254196; name = DOS4GW.EXE // 1.95.2
+    file[]: crc = 541cb4c9; size =   585827; name = IMUSE.EXE
+    file[]:                                  name = JEDI.CFG
+    file[]: crc = 215a0d51; size =     2989; name = LOCAL.MSG
+    file[]: crc = 7aa027b1; size =  5950117; name = SOUNDS.GOB
+    file[]: crc = dca1a7ac; size =   595456; name = SPRITES.GOB
+    file[]: crc = 9804b8a8; size =  1488631; name = TEXTURES.GOB
+    file[]: crc = 4d1c2748; size =   386159; name = LFD\1E.LFD
+    file[]: crc = eed6db77; size =    51808; name = LFD\AGENTMNU.LFD
+    file[]: crc = 43ff9260; size =    69403; name = LFD\ARCEXT.LFD
+    file[]: crc = 4608038f; size =   486992; name = LFD\BRIEF1.LFD
+    file[]: crc = 43cfa0e6; size =   378007; name = LFD\BRIEF2.LFD
+    file[]: crc = 189002fa; size =   611741; name = LFD\DARKLOGO.LFD
+    file[]: crc = eabbc0e8; size =  1073784; name = LFD\DFBRIEF.LFD
+    file[]: crc = 5cd2196d; size =   397323; name = LFD\EXECCOMP.LFD
+    file[]: crc = 2a8bd2dc; size =  1217657; name = LFD\EXECX.LFD
+    file[]: crc = 6eb4ddfd; size =   452579; name = LFD\EXITNEB.LFD
+    file[]: crc = 4d96ef59; size =    85891; name = LFD\FTEXTCRA.LFD
+    file[]: crc = 78098108; size =  1292375; name = LFD\HOLOCU.LFD
+    file[]: crc = 10656940; size =  7175669; name = LFD\JEDISFX.LFD
+    file[]: crc = a3ffc8c3; size =    87977; name = LFD\KFLYBY.LFD
+    file[]: crc = b4791ebf; size =    67779; name = LFD\LOGO.LFD
+    file[]: crc = 81f8610b; size =   207749; name = LFD\MENU.LFD
+    file[]: crc = ec43e40c; size =  1106290; name = LFD\NEB1.LFD
+    file[]: crc = bd465e0e; size =    19191; name = LFD\STANDARD.LFD
+    file[]: crc = 4d909bae; size =   124435; name = LFD\SUCCES.LFD
+    file[]: crc = 8b6a3069; size =   431268; name = LFD\SWLOGO.LFD
+    file[]: crc = 41387230; size =  1410657; name = LFD\TUBECOMP.LFD
+end
+
+//
+// English Special Edition
+//
+// Sources:
+//   Redump: Full Throttle & Dark Forces - 3-Level Special Edition (USA, Europe)
+//   Redump: LucasArts Super Sampler, The (USA) (1997)
+//
+demo[pc-se-en]:
+    name = English Special Edition
+    anchorfile = DARK.GOB
+    imports = pc-demo-1.0-en
+    CDID = Dark Forces SE      Version 1.0L (Build 1)
+    TIMING_ADDR = 0x2d40f8
+    file[]: crc = dbcf0579; size =  1172699; name = DARK.EXE
+    file[]: crc = 60346e85; size =  2794982; name = DARK.GOB
+    file[]:                                  name = INSTALL.EXE
+    file[]: crc = 5b8fb14a; size =  5950117; name = SOUNDS.GOB
+    file[]: crc = 29ded030; size =   966675; name = SPRITES.GOB
+    file[]: crc = 553ada5f; size =  2956944; name = TEXTURES.GOB
+end
+
+//
+// English Lite Version
+//
+// Sources:
+//   Redump: Star Wars - Dark Forces (USA) (Demo) (Alt)
+//   Redump: Star Wars - Dark Forces (USA) (Demo)
+//
+demo[pc-lite-en]:
+    name = English Lite Version
+    imports = pc-se-en
+    CDID = Dark Forces Lite    Version 1.0L (Build 1)
+    TIMING_ADDR = 0x2d4620
+    file[]: crc = 5f698dbb; size =  1172699; name = DARK.EXE
+    file[]: crc = 9a9e8123; size =  2794982; name = DARK.GOB // contains "god damn"
+end
+
+end

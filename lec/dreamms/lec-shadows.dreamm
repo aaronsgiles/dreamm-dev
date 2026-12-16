@@ -1,0 +1,807 @@
+//
+// Star Wars: Shadows of the Empire
+//
+desc[lec-shadows]:
+
+name = Star Wars: Shadows of the Empire
+icon = lec-shadows.png
+machine = pc
+osenv = windows
+rootpath = $(EXEDIR)$(EXESUBDIR)
+launch = "$(rootpath)\$(EXENAME).EXE"
+EXEDIR = C:\Program Files\LucasArts\Shadows
+EXESUBDIR = \SDATA
+EXENAME = SHADOWS
+maxfps = 30
+filter = lucasarts, action, starwars
+
+//
+// filesystem
+//
+mount[]: vpath = C:\;       srcpath = $(ifsdeltapath); writable = true
+mount[]: vpath = $(EXEDIR); srcpath = $(ifsinstallpath)
+mount[]: vpath = D:\;       srcpath = $(ifsinstallpath)
+
+//
+// registry
+//
+REGVER = Shadows of the Empire
+REGISTRY = [[[$(CRLF)
+    REGEDIT4
+    [HKEY_LOCAL_MACHINE\Software\LucasArts Entertainment Company\$(REGVER)]
+    "Executable"="$$(EXEDIR)$$(EXESUBDIR)\\SHADOWS.EXE"
+    "Install Path"="$$(EXEDIR)"
+    "SData Path"="$$(EXEDIR)\\SData\\"
+    "Slow Machine"="FALSE"
+    "Source Dir"="D:\\"
+    "Source Path"="D:"
+    "Video Path"="D:\\Sdata\\"
+]]]
+
+//
+// initialization script
+//
+CDLABEL = SHADOWS
+script[init]:
+    code = [[[$(CRLF)
+        // import registry
+        winregistry_import_raw("$$(REGISTRY)");
+
+        // set CD label
+        drive_set_label("D", "$(CDLABEL)");
+    ]]]
+end
+
+//
+// warnings
+//
+warning[highres]: text = Choosing any resolution higher than 1280×960 will cause cinematics to render incorrectly.
+warning[demo]: condition = !file_exists("$$(EXEDIR)\\SDATA\\DATA04.DLL"); text = This demo version is missing level 4 which is used for the “Test” feature in the initial dialog. If you choose this, the game will exit with an error.
+
+//
+// fragment containing common files
+//
+fragment[common]:
+    file[]: crc = 33306b35; size =    921654; name = SDATA\ASTROIDS.BMP
+    file[]: crc = 3440da4f; size =    194530; name = SDATA\ATAT_2.WAV
+    file[]: crc = 11f9d557; size =     91668; name = SDATA\ATST_2.WAV
+    file[]: crc = 34aa61de; size =     93672; name = SDATA\BADBIKE.WAV
+    file[]: crc = 7e226c10; size =    921654; name = SDATA\BATTLE.BMP
+    file[]: crc = f3eb6bc3; size =     51022; name = SDATA\BEAMLP1.WAV
+    file[]: crc = 5702537c; size =     10894; name = SDATA\BEEPS.WAV
+    file[]: crc = 27353808; size =    101786; name = SDATA\BIKEACCEL1.WAV
+    file[]: crc = bfe7cfb0; size =     11820; name = SDATA\BIKEHIT2.WAV
+    file[]: crc = 34aa61de; size =     93672; name = SDATA\BIKELP2.WAV
+    file[]: crc = ca6f549f; size =    921654; name = SDATA\BOBA.BMP
+    file[]: crc = 7ea6362d; size =      8260; name = SDATA\CHIME1.WAV
+    file[]: crc = 47c092ba; size =      7854; name = SDATA\CHIME3.WAV
+    file[]: crc = 97d13662; size =      8176; name = SDATA\CHIME4.WAV
+    file[]: crc = 682103a6; size =     49208; name = SDATA\CONTROOF.BMP
+    file[]: crc = f90227bd; size =     49208; name = SDATA\CONTROON.BMP
+    file[]: crc = aba5313b; size =     44446; name = SDATA\CONVEYER.WAV
+    file[]: crc = a77b4009; size =     98360; name = SDATA\CPANCKOF.BMP
+    file[]: crc = f5ac4b64; size =     98360; name = SDATA\CPANCKON.BMP
+    file[]: crc = a1c62c2b; size =    196662; name = SDATA\CPANMUS.BMP
+    file[]: crc = b8ef52c5; size =    196662; name = SDATA\CPANNONE.BMP
+    file[]: crc = 64539d17; size =    196662; name = SDATA\CPANSEEK.BMP
+    file[]: crc = 5819cab5; size =    196662; name = SDATA\CPANSFX.BMP
+    file[]: crc = 4c357646; size =     28934; name = SDATA\CREATATK.WAV
+    file[]: crc = 43629c2a; size =     25040; name = SDATA\CREATDIE.WAV
+    file[]: crc = ce0b1a1a; size =     19348; name = SDATA\CREATLRK.WAV
+    file[]: crc = 0c773333; size =     28268; name = SDATA\CRUNCH1.WAV
+    file[]: crc = f648fd5e; size =     15916; name = SDATA\CRUNCH2.WAV
+    file[]: crc = cb301532; size =     43820; name = SDATA\CRUNCH3.WAV
+    file[]: crc = e5e8792a; size =      3126; name = SDATA\CURSOR.BMP
+    file[]: crc = ddab5e47; size =     94208; name = SDATA\DATA00.DLL
+    file[]: crc = 1e7a6c99; size =     30720; name = SDATA\DATA01.DLL
+    file[]: crc = fdb41f8d; size =    421888; name = SDATA\DATA02.DLL
+    file[]: crc = 672505ea; size =    924672; name = SDATA\DATA03.DLL
+    file[]: crc = 8af73724; size =   1979904; name = SDATA\DATA04.DLL
+    file[]: crc = 475e87f8; size =   2365440; name = SDATA\DATA05.DLL
+    file[]: crc = 1bb39ad6; size =    261120; name = SDATA\DATA06.DLL
+    file[]: crc = 17313ee2; size =     77824; name = SDATA\DATA07.DLL
+    file[]: crc = 52ac8162; size =   2648576; name = SDATA\DATA08.DLL
+    file[]: crc = 9788bcb4; size =     32768; name = SDATA\DATA09.DLL
+    file[]: crc = d99db2e0; size =    825856; name = SDATA\DATA10.DLL
+    file[]: crc = adf9660c; size =     67072; name = SDATA\DATA11.DLL
+    file[]: crc = 4e67aedd; size =     55296; name = SDATA\DATA12.DLL
+    file[]: crc = f3218a88; size =     67584; name = SDATA\DATA13.DLL
+    file[]: crc = e2f195e9; size =   1704960; name = SDATA\DATA14.DLL
+    file[]: crc = 99adadd2; size =   2147840; name = SDATA\DATA15.DLL
+    file[]: crc = 3bad384c; size =     39936; name = SDATA\DATA16.DLL
+    file[]: crc = 4c381d93; size =   1378816; name = SDATA\DATA17.DLL
+    file[]: crc = c2302af7; size =     37888; name = SDATA\DATA18.DLL
+    file[]: crc = 2f55e278; size =    132608; name = SDATA\DATA19.DLL
+    file[]: crc = a53c734a; size =   1557504; name = SDATA\DATA20.DLL
+    file[]: crc = 92a7273b; size =   1671168; name = SDATA\DATA21.DLL
+    file[]: crc = b3ae6bfa; size =   1272832; name = SDATA\DATA22.DLL
+    file[]: crc = 186ae331; size =     33280; name = SDATA\DATA23.DLL
+    file[]: crc = 0c28cb9d; size =    118784; name = SDATA\DATA24.DLL
+    file[]: crc = 06e11075; size =   2680832; name = SDATA\DATA25.DLL
+    file[]: crc = 3cde58d1; size =   2000384; name = SDATA\DATA26.DLL
+    file[]: crc = 1c4b9640; size =   1628160; name = SDATA\DATA27.DLL
+    file[]: crc = 7a93af3d; size =    351232; name = SDATA\DATA28.DLL
+    file[]: crc = 6f7d1d84; size =    284160; name = SDATA\DATA29.DLL
+    file[]: crc = 5a48d6d1; size =    442368; name = SDATA\DATA30.DLL
+    file[]: crc = acd0a9cb; size =    232960; name = SDATA\DATA31.DLL
+    file[]: crc = ef058fa7; size =    150520; name = SDATA\DEATH2.WAV
+    file[]: crc = a338b000; size =     49208; name = SDATA\DEFAOF.BMP
+    file[]: crc = 13344022; size =     49208; name = SDATA\DEFAON.BMP
+    file[]: crc = c0edbcbf; size =     34460; name = SDATA\DISRUPTR.WAV
+    file[]: crc = 7133bc29; size =     41836; name = SDATA\DOOR.WAV
+    file[]: crc = 5b68b5cb; size =      9692; name = SDATA\DR-HOV-3.WAV
+    file[]: crc = 3aa8f5cc; size =      8620; name = SDATA\DR-HYD-1.WAV
+    file[]: crc = b04edf88; size =     25452; name = SDATA\DR-WLK-1.WAV
+    file[]: crc = 2aeb65ec; size =     31740; name = SDATA\DROIDDN2.WAV
+    file[]: crc = cb48cde2; size =     50780; name = SDATA\DROIDDN4.WAV
+    file[]: crc = fdbeff1d; size =      9452; name = SDATA\DROIDUP1.WAV
+    file[]: crc = d7f97f32; size =     26588; name = SDATA\DROIDUP3.WAV
+    file[]: crc = 4337a2b6; size =      9722; name = SDATA\ELEV2-2.WAV
+    file[]: crc = 4e1d02d5; size =     62216; name = SDATA\EX-LRG1.WAV
+    file[]: crc = e1ab16e1; size =     29134; name = SDATA\EX-MED-1.WAV
+    file[]: crc = 0b5be6c6; size =     47916; name = SDATA\EX-MED1.WAV
+    file[]: crc = 11842f18; size =     47372; name = SDATA\EX-SMAL1.WAV
+    file[]: crc = b514f0a4; size =     23386; name = SDATA\EX-TINY1.WAV
+    file[]: crc = f744226b; size =     98360; name = SDATA\EXGMNOOF.BMP
+    file[]: crc = 099ff36e; size =     98360; name = SDATA\EXGMNOON.BMP
+    file[]: crc = 765a59ee; size =     98360; name = SDATA\EXGMYESOF.BMP
+    file[]: crc = ea4e2cf6; size =     98360; name = SDATA\EXGMYESON.BMP
+    file[]: crc = ad943221; size =     49206; name = SDATA\EXITGMOF.BMP
+    file[]: crc = e819b536; size =     49206; name = SDATA\EXITGMON.BMP
+    file[]: crc = 9a0602fa; size =     49208; name = SDATA\EXITLVOF.BMP
+    file[]: crc = a76ab61a; size =     49208; name = SDATA\EXITLVON.BMP
+    file[]: crc = d7dc7cd6; size =     98358; name = SDATA\EXNOOF.BMP
+    file[]: crc = e521d203; size =     98358; name = SDATA\EXNOON.BMP
+    file[]: crc = dcf91f7c; size =     98360; name = SDATA\EXYESOF.BMP
+    file[]: crc = 98e97573; size =     98360; name = SDATA\EXYESON.BMP
+    file[]: crc = 5de25c0e; size =     40492; name = SDATA\FALCBY.WAV
+    file[]: crc = 4bea8439; size =     42604; name = SDATA\FALCFLY.WAV
+    file[]: crc = b4391667; size =    104800; name = SDATA\FALCLP2.WAV
+    file[]: crc = f7224193; size =     50604; name = SDATA\FALCOFF.WAV
+    file[]: crc = c62eb248; size =     10076; name = SDATA\FLMTHRW2.WAV
+    file[]: crc = dbc26fe6; size =    409568; name = SDATA\GAMEOVER.SAN
+    file[]: crc = aaf97bf5; size =     41452; name = SDATA\GARDDETH.WAV
+    file[]: crc = 134d6094; size =     27948; name = SDATA\GARDROAR.WAV
+    file[]: crc = bdbd1193; size =      5784; name = SDATA\GARDSTIK.WAV
+    file[]: crc = b6392242; size =    116212; name = SDATA\HERO.WAV
+    file[]: crc = 9533a454; size =     33836; name = SDATA\IG88TLK1.WAV
+    file[]: crc = bab88af1; size =    233900; name = SDATA\ILB01.WAV
+    file[]: crc = 09042b37; size =    132780; name = SDATA\ILB02.WAV
+    file[]: crc = 0fe604ae; size =    236076; name = SDATA\ILB03.WAV
+    file[]: crc = 203efe89; size =    119468; name = SDATA\ILB04.WAV
+    file[]: crc = 02678d7b; size =     53932; name = SDATA\ILB05.WAV
+    file[]: crc = 9fef7a9e; size =    156204; name = SDATA\ILB06.WAV
+    file[]: crc = c8ce1200; size =     66732; name = SDATA\ILB08.WAV
+    file[]: crc = acd629f4; size =     66092; name = SDATA\ILB09.WAV
+    file[]: crc = fe0f1720; size =    116780; name = SDATA\ILB10.WAV
+    file[]: crc = 8b665b13; size =    122668; name = SDATA\ILB11.WAV
+    file[]: crc = 63d3fdf2; size =     74796; name = SDATA\ILB13.WAV
+    file[]: crc = 5cc3423d; size =    110636; name = SDATA\ILB14.WAV
+    file[]: crc = 6fd0d3d4; size =     80428; name = SDATA\ILB15.WAV
+    file[]: crc = d50bcdea; size =     64300; name = SDATA\ILB16.WAV
+    file[]: crc = a64b5490; size =    210732; name = SDATA\ILB17.WAV
+    file[]: crc = 978b444d; size =    139324; name = SDATA\ILB18.WAV
+    file[]: crc = 98aa9ac3; size =    114104; name = SDATA\ILB21.WAV
+    file[]: crc = fc278b58; size =    118700; name = SDATA\ILB24.WAV
+    file[]: crc = cedb02a6; size =     25772; name = SDATA\ILB25.WAV
+    file[]: crc = 5e17d851; size =     87084; name = SDATA\ILB26.WAV
+    file[]: crc = ca9f1fa6; size =    153516; name = SDATA\ILB27.WAV
+    file[]: crc = 7b97aa13; size =    133420; name = SDATA\ILB29.WAV
+    file[]: crc = 59955865; size =     59692; name = SDATA\ILB30.WAV
+    file[]: crc = 13788c8b; size =     74284; name = SDATA\ILB31.WAV
+    file[]: crc = e81458f0; size =    149036; name = SDATA\ILB33.WAV
+    file[]: crc = fa045125; size =    130092; name = SDATA\ILB34.WAV
+    file[]: crc = 76fb877e; size =     68780; name = SDATA\ILB35.WAV
+    file[]: crc = 3a86fd18; size =    226476; name = SDATA\ILB36.WAV
+    file[]: crc = 8aadb929; size =    177964; name = SDATA\ILB37.WAV
+    file[]: crc = db474721; size =    155820; name = SDATA\ILB38.WAV
+    file[]: crc = 55c49bf9; size =     70700; name = SDATA\ILB39.WAV
+    file[]: crc = 4a4890c0; size =    107436; name = SDATA\ILB40.WAV
+    file[]: crc = 7f134d02; size =    100140; name = SDATA\ILB41.WAV
+    file[]: crc = bd89efd4; size =    243628; name = SDATA\ILB42.WAV
+    file[]: crc = cdd0590a; size =    227372; name = SDATA\ILB43.WAV
+    file[]: crc = 57ee8db8; size =    196652; name = SDATA\ILB44.WAV
+    file[]: crc = 115972d3; size =    145068; name = SDATA\ILB46.WAV
+    file[]: crc = 1d3449a4; size =     77166; name = SDATA\ILU01.WAV
+    file[]: crc = 54fe74cf; size =     28270; name = SDATA\ILU04.WAV
+    file[]: crc = ffe5cdf8; size =     61838; name = SDATA\ILU05.WAV
+    file[]: crc = 87282b62; size =     45450; name = SDATA\ILU07.WAV
+    file[]: crc = d133d716; size =    121772; name = SDATA\ILU13.WAV
+    file[]: crc = 0f414750; size =    116524; name = SDATA\ILU16.WAV
+    file[]: crc = 9189d899; size =    169260; name = SDATA\ILU17.WAV
+    file[]: crc = 76a7c4f8; size =     35628; name = SDATA\ILU19.WAV
+    file[]: crc = b15316b2; size =    185132; name = SDATA\ILU20.WAV
+    file[]: crc = e2165452; size =      9098; name = SDATA\ILU22.WAV
+    file[]: crc = e26a6f1d; size =     18990; name = SDATA\ILU23.WAV
+    file[]: crc = 08288fe7; size =     50348; name = SDATA\ILU25.WAV
+    file[]: crc = 8c258b44; size =     15018; name = SDATA\ILU26.WAV
+    file[]: crc = 536dd50a; size =     73644; name = SDATA\ILU28.WAV
+    file[]: crc = 1fd20f57; size =     19050; name = SDATA\ILU29.WAV
+    file[]: crc = 88aab1a3; size =     10410; name = SDATA\ILU31.WAV
+    file[]: crc = fd2ac824; size =     16366; name = SDATA\ILU32.WAV
+    file[]: crc = 32e08d7f; size =     10250; name = SDATA\ILU33.WAV
+    file[]: crc = d8cafc0c; size =     28936; name = SDATA\INVULN.WAV
+    file[]: crc = 62505894; size =     11000; name = SDATA\IR101.WAV
+    file[]: crc = 88d72859; size =      7908; name = SDATA\IR102.WAV
+    file[]: crc = 9e3ce59d; size =     12538; name = SDATA\IR103.WAV
+    file[]: crc = 0cfdd4b2; size =     15850; name = SDATA\IR104.WAV
+    file[]: crc = 71e7fe1d; size =     13046; name = SDATA\IR105.WAV
+    file[]: crc = 91a33368; size =      9518; name = SDATA\IR106.WAV
+    file[]: crc = c75811fd; size =     19018; name = SDATA\IR107.WAV
+    file[]: crc = 098525bb; size =     15850; name = SDATA\IR108.WAV
+    file[]: crc = 5031a9db; size =     55724; name = SDATA\IR109.WAV
+    file[]: crc = dbe0241d; size =     15886; name = SDATA\IR110.WAV
+    file[]: crc = f5d78b8e; size =     16750; name = SDATA\IR111.WAV
+    file[]: crc = 38fba386; size =     44204; name = SDATA\IR112.WAV
+    file[]: crc = e2a86df2; size =     14798; name = SDATA\IR113.WAV
+    file[]: crc = 7a9fc9fb; size =     10890; name = SDATA\IR114.WAV
+    file[]: crc = 873e6e98; size =      9738; name = SDATA\IR201.WAV
+    file[]: crc = c7cb8a00; size =      6890; name = SDATA\IR202.WAV
+    file[]: crc = 71ac845f; size =     11530; name = SDATA\IR203.WAV
+    file[]: crc = 6d987072; size =     17418; name = SDATA\IR204.WAV
+    file[]: crc = 40d56ad3; size =      8878; name = SDATA\IR205.WAV
+    file[]: crc = a6ea3664; size =      8110; name = SDATA\IR206.WAV
+    file[]: crc = 2c876c91; size =     18030; name = SDATA\IR207.WAV
+    file[]: crc = ae5af7db; size =     52524; name = SDATA\IR208.WAV
+    file[]: crc = 7badd364; size =     43052; name = SDATA\IR209.WAV
+    file[]: crc = d377d29b; size =     18286; name = SDATA\IR210.WAV
+    file[]: crc = b889ff92; size =     18126; name = SDATA\IR211.WAV
+    file[]: crc = 6d411bf4; size =     37164; name = SDATA\IR212.WAV
+    file[]: crc = f477b710; size =     13806; name = SDATA\IR213.WAV
+    file[]: crc = a610a8c4; size =     10286; name = SDATA\IR214.WAV
+    file[]: crc = a37a674e; size =      8138; name = SDATA\IR301.WAV
+    file[]: crc = 1c376481; size =      5518; name = SDATA\IR302.WAV
+    file[]: crc = 1acbbd5f; size =     12298; name = SDATA\IR303.WAV
+    file[]: crc = 3495851c; size =     16490; name = SDATA\IR304.WAV
+    file[]: crc = 3f1b4e33; size =     19374; name = SDATA\IR305.WAV
+    file[]: crc = 56351d94; size =      9870; name = SDATA\IR306.WAV
+    file[]: crc = 8f4cd2c5; size =     22126; name = SDATA\IR307.WAV
+    file[]: crc = 946c6b22; size =     67756; name = SDATA\IR308.WAV
+    file[]: crc = 34bd5b40; size =     44972; name = SDATA\IR309.WAV
+    file[]: crc = 71dd4095; size =     17486; name = SDATA\IR310.WAV
+    file[]: crc = 7485ac49; size =     17258; name = SDATA\IR311.WAV
+    file[]: crc = 00458397; size =     37036; name = SDATA\IR312.WAV
+    file[]: crc = 961e6779; size =     14798; name = SDATA\IR313.WAV
+    file[]: crc = 1a5b40a8; size =     10670; name = SDATA\IR314.WAV
+    file[]: crc = 91e5c06e; size =      8556; name = SDATA\JUMP-1.WAV
+    file[]: crc = 73422c2f; size =   9275340; name = SDATA\L00LOGO.SAN
+    file[]: crc = f8fd38c1; size =  36138210; name = SDATA\L01INTRO.SAN
+    file[]: crc = 1095e9b3; size =  13305492; name = SDATA\L02INTRO.SAN
+    file[]: crc = ff3d5aa1; size =   4608812; name = SDATA\L03INTRO.SAN
+    file[]: crc = 755fa34d; size =  33089332; name = SDATA\L04BOSS.SAN
+    file[]: crc = 814572b7; size =  61788960; name = SDATA\L04INTRO.SAN
+    file[]: crc = c7a60e5e; size =   6221868; name = SDATA\L05BOSS.SAN
+    file[]: crc = fec10b2c; size =  17412886; name = SDATA\L05INTRO.SAN
+    file[]: crc = 79398de1; size =   7893576; name = SDATA\L06INTRO.SAN
+    file[]: crc = 7f9a5ab9; size =  36583872; name = SDATA\L07INTRO.SAN
+    file[]: crc = 11420a15; size =  15764174; name = SDATA\L08INTRO.SAN
+    file[]: crc = c83e827b; size =  18835576; name = SDATA\L09BOSS.SAN
+    file[]: crc = 831fd7d6; size =  22013798; name = SDATA\L10INTRO.SAN
+    file[]: crc = 494478b4; size =  14254814; name = SDATA\L11LOSE.SAN
+    file[]: crc = 1efe4b1f; size =  23842118; name = SDATA\L11WIN.SAN
+    file[]: crc = 836cec1f; size =     10060; name = SDATA\LAND-1.WAV
+    file[]: crc = 4091596d; size =     19890; name = SDATA\LATCH1.WAV
+    file[]: crc = d543a5e6; size =      9228; name = SDATA\LEVER1.WAV
+    file[]: crc = 8e96b83b; size =    522036; name = SDATA\LONGTIME.SAN
+    file[]: crc = d806dea7; size =     49208; name = SDATA\NEXTOF.BMP
+    file[]: crc = 317d4110; size =     49208; name = SDATA\NEXTON.BMP
+    file[]: crc = 56e28167; size =      4958; name = SDATA\NOSHIELD.WAV
+    file[]: crc = 7e1d4f9d; size =      6198; name = SDATA\OFF.BMP
+    file[]: crc = 458ce673; size =      6198; name = SDATA\ON.BMP
+    file[]: crc = be3e6637; size =     22188; name = SDATA\OUTGUN1.WAV
+    file[]: crc = 286e5e3a; size =      9880; name = SDATA\PISTOL3.WAV
+    file[]: crc = 731d3668; size =     49208; name = SDATA\PREVOF.BMP
+    file[]: crc = abd139ed; size =     49208; name = SDATA\PREVON.BMP
+    file[]: crc = ee54d0f2; size =     27080; name = SDATA\PROBALRM.WAV
+    file[]: crc = f47cae3a; size =     27312; name = SDATA\PROBE-1.WAV
+    file[]: crc = daa3e210; size =     14262; name = SDATA\PROBFIR3.WAV
+    file[]: crc = f36544a1; size =     31240; name = SDATA\PROTON1.WAV
+    file[]: crc = d22f98dd; size =     10460; name = SDATA\PULSEPU.WAV
+    file[]: crc = b08574aa; size =     14584; name = SDATA\REPEATER.WAV
+    file[]: crc = 55933dec; size =     49208; name = SDATA\RESUMEOF.BMP
+    file[]: crc = 5cc41750; size =     49208; name = SDATA\RESUMEON.BMP
+    file[]: crc = 57fa44ee; size =     72440; name = SDATA\RUMBLE1.WAV
+    file[]: crc = f081a664; size =     22138; name = SDATA\SEEKING.WAV
+    file[]: crc = 22199de2; size =      6508; name = SDATA\SEEKPU.WAV
+    file[]: crc = 668a560f; size =     32836; name = SDATA\SEWER2.WAV
+    file[]: crc = 5bdd80c4; size =    921654; name = SDATA\SKYHOOK.BMP
+    file[]: crc = 0d45de33; size =      1590; name = SDATA\SLIDER.BMP
+    file[]: crc = fd2fbef1; size =     12194; name = SDATA\SPDRGUN2.WAV
+    file[]: crc = a4ecbdbb; size =     79738; name = SDATA\SPEEDER.WAV
+    file[]: crc = 4f180156; size =     43116; name = SDATA\SPLASH-3.WAV
+    file[]: crc = 4bb17d2e; size =     49208; name = SDATA\STANOF.BMP
+    file[]: crc = 1eca41b2; size =     49208; name = SDATA\STANON.BMP
+    file[]: crc = 23bc414e; size =     43530; name = SDATA\STONE_LOOP.WAV
+    file[]: crc = 8fb41cb1; size =     15980; name = SDATA\STUNPU.WAV
+    file[]: crc = 73805d1e; size =      9132; name = SDATA\SWITCH01.WAV
+    file[]: crc = ae9401a1; size =      8326; name = SDATA\TARGET_4.WAV
+    file[]: crc = 87f1105c; size =     36392; name = SDATA\TIE_BY1.WAV
+    file[]: crc = 052f72e3; size =     26236; name = SDATA\TI_LS04.WAV
+    file[]: crc = 3bb9e4f9; size =     49208; name = SDATA\TRADOF.BMP
+    file[]: crc = 3dc275ad; size =     49206; name = SDATA\TRADON.BMP
+    file[]: crc = e1474778; size =     56820; name = SDATA\TRAINLP.WAV
+    file[]: crc = f53baa65; size =    100246; name = SDATA\TRBOLASR.WAV
+    file[]: crc = bbf54e26; size =     15716; name = SDATA\TRPRDIE1.WAV
+    file[]: crc = 05c28ac7; size =      5118; name = SDATA\TRPRDIE2.WAV
+    file[]: crc = df13e9aa; size =     14956; name = SDATA\TRPRDIE4.WAV
+    file[]: crc = f58e56e7; size =     24582; name = SDATA\TRPRFALL4.WAV
+    file[]: crc = ace8cbff; size =      9836; name = SDATA\TRPRSCRM4.WAV
+    file[]: crc = 9d022acd; size =     49206; name = SDATA\USEROF.BMP
+    file[]: crc = cec9d749; size =     49206; name = SDATA\USERON.BMP
+    file[]: crc = e80c0249; size =     11026; name = SDATA\V-BLAST.WAV
+    file[]: crc = d7870bf9; size =      7932; name = SDATA\V-HEY.WAV
+    file[]: crc = 4b6721d3; size =      8236; name = SDATA\V-HEY2.WAV
+    file[]: crc = 6bc16503; size =      7708; name = SDATA\V-STOP.WAV
+    file[]: crc = 41a0207f; size =     13276; name = SDATA\V-THERE.WAV
+    file[]: crc = dfe39e66; size =     10348; name = SDATA\V-YOU.WAV
+    file[]: crc = bfbabbc9; size =    921654; name = SDATA\WALKER.BMP
+    file[]: crc = 7d816f6c; size =     44012; name = SDATA\WAMPROAR.WAV
+    file[]: crc = 4c991f5d; size =     54326; name = SDATA\WLKBST03.WAV
+end
+
+//
+// English
+//
+game[pc-en]:
+    name = English
+    imports = common
+    anchorfile = SHADOWS.EXE
+    anchordepth = 1
+    file[]: crc = 178db9e8; size =    691712; name = SOTE.EXE
+    file[]: crc = 08b0761a; size =     57344; name = SDATA\SHADOWFF.DLL
+    file[]: crc = 24bedd7d; size =   3646464; name = SDATA\SHADOWS.EXE
+    file[]: name = CDDA.SOU; cdda = 50/184/72/60/134/143/140/171/106/109/119/180/119; optional = true
+end
+
+//
+// English 1.1 upgrade
+//
+addon[1.1]:
+    name = v1.1 Upgrade
+    anchorfile = SHADOWFF.DLL
+    upgradeids = pc-en
+    file[]: crc = 3fff6250; size =     39424; name = SDATA\SHADOWFF.DLL
+    file[]: crc = aed3d04c; size =   3655168; name = SDATA\SHADOWS.EXE
+end
+
+//
+// English (GOG)
+//
+game[pc-en-gog]:
+    name = English (GOG)
+    imports = common
+    anchorfile = SHADOWS.EXE
+    anchordepth = 1
+    file[]:                                   name = ddraw.dll
+    file[]: crc = 178db9e8; size =    691712; name = SOTE.EXE
+    file[]: crc = 17107bf4; size =    112142; name = Sdata\libgcc_s_dw2-1.dll
+    file[]:                                   name = Sdata\libogg-0.dll
+    file[]:                                   name = Sdata\libvorbis-0.dll
+    file[]:                                   name = Sdata\libvorbisfile-3.dll
+    file[]: crc = 3fff6250; size =     39424; name = Sdata\SHADOWFF.DLL
+    file[]: crc = 7b73c79b; size =   3655168; name = Sdata\Shadows.exe
+    file[]: crc = aab5a874; size =     64526; name = Sdata\win32.dll
+    file[]: crc = eddbb840; size =   1147474; name = Sdata\MUSIC\Track02.ogg
+    file[]: crc = 742434de; size =   3996125; name = Sdata\MUSIC\Track03.ogg
+    file[]: crc = b8d7c2cf; size =   1678354; name = Sdata\MUSIC\Track04.ogg
+    file[]: crc = 5c7af81d; size =   1301280; name = Sdata\MUSIC\Track05.ogg
+    file[]: crc = 373e1462; size =   3062139; name = Sdata\MUSIC\Track06.ogg
+    file[]: crc = cc9513e1; size =   3134852; name = Sdata\MUSIC\Track07.ogg
+    file[]: crc = 9c8b199a; size =   3191816; name = Sdata\MUSIC\Track08.ogg
+    file[]: crc = 7ace4fd3; size =   3779981; name = Sdata\MUSIC\Track09.ogg
+    file[]: crc = 0a730068; size =   2290867; name = Sdata\MUSIC\Track10.ogg
+    file[]: crc = a151de89; size =   2523015; name = Sdata\MUSIC\Track11.ogg
+    file[]: crc = 1fbb8807; size =   2598502; name = Sdata\MUSIC\Track12.ogg
+    file[]: crc = e2fa2c9b; size =   3953720; name = Sdata\MUSIC\Track13.ogg
+    file[]: crc = b5d45f47; size =   2660714; name = Sdata\MUSIC\Track14.ogg
+end
+
+//
+// English (Steam)
+//
+game[pc-en-steam]:
+    name = English (Steam)
+    imports = pc-en-gog
+    file[]: crc = 9f3ed741; size =     72206; name = Sdata\win32.dll
+end
+
+//
+// English Single-Level Demo (1997-07-11)
+//
+// Sources:
+//   PC Games Sonderheft 1-99 (Germany) (Best of Star Wars).zip
+//
+demo[pc-demo-en-970711]:
+    name = English Single-Level Demo (1997-07-11)
+    anchorfile = SHADOWS.EXE
+    EXEDIR = C:\Program Files\LucasArts\Shadows Demo
+    REGVER = Shadows of the Empire Demo
+    EXESUBDIR = $(NULL)
+    file[]: crc = b3797b8f; size =   3706880; name = SHADOWS.EXE
+    file[]: crc = 4192c336; size =    363008; name = SOTE.exe
+    file[]: crc = 3bd07cc0; size =     51116; name = sdata\ATAT_2.WAV
+    file[]: crc = db47e1dd; size =     45856; name = sdata\ATST_2.WAV
+    file[]: crc = 34aa61de; size =     93672; name = sdata\BADBIKE.WAV
+    file[]: crc = f3eb6bc3; size =     51022; name = sdata\BEAMLP1.WAV
+    file[]: crc = 5702537c; size =     10894; name = sdata\BEEPS.WAV
+    file[]: crc = 27353808; size =    101786; name = sdata\BIKEACCEL1.WAV
+    file[]: crc = bfe7cfb0; size =     11820; name = sdata\BIKEHIT2.WAV
+    file[]: crc = 34aa61de; size =     93672; name = sdata\BIKELP2.WAV
+    file[]: crc = 7ea6362d; size =      8260; name = sdata\CHIME1.WAV
+    file[]: crc = 47c092ba; size =      7854; name = sdata\CHIME3.WAV
+    file[]: crc = 97d13662; size =      8176; name = sdata\CHIME4.WAV
+    file[]: crc = aba5313b; size =     44446; name = sdata\CONVEYER.WAV
+    file[]: crc = 4c357646; size =     28934; name = sdata\CREATATK.WAV
+    file[]: crc = 43629c2a; size =     25040; name = sdata\CREATDIE.WAV
+    file[]: crc = ce0b1a1a; size =     19348; name = sdata\CREATLRK.WAV
+    file[]: crc = 0c773333; size =     28268; name = sdata\CRUNCH1.WAV
+    file[]: crc = f648fd5e; size =     15916; name = sdata\CRUNCH2.WAV
+    file[]: crc = cb301532; size =     43820; name = sdata\CRUNCH3.WAV
+    file[]: crc = 69212edf; size =      3126; name = sdata\CURSOR.BMP
+    file[]: crc = 91d98c25; size =    228864; name = sdata\data00.dll
+    file[]: crc = 278fe385; size =    182784; name = sdata\data01.dll
+    file[]: crc = 9c5bcbef; size =    434688; name = sdata\data02.dll
+    file[]: crc = da90ae52; size =    980480; name = sdata\data03.dll
+    file[]: crc = f038e89b; size =     55296; name = sdata\data12.dll
+    file[]: crc = 0c58d49a; size =    238592; name = sdata\data31.dll
+    file[]: crc = ef058fa7; size =    150520; name = sdata\DEATH2.WAV
+    file[]: crc = c0edbcbf; size =     34460; name = sdata\DISRUPTR.WAV
+    file[]: crc = 7133bc29; size =     41836; name = sdata\DOOR.WAV
+    file[]: crc = 5b68b5cb; size =      9692; name = sdata\DR-HOV-3.WAV
+    file[]: crc = 3aa8f5cc; size =      8620; name = sdata\DR-HYD-1.WAV
+    file[]: crc = b04edf88; size =     25452; name = sdata\DR-WLK-1.WAV
+    file[]: crc = 2aeb65ec; size =     31740; name = sdata\DROIDDN2.WAV
+    file[]: crc = cb48cde2; size =     50780; name = sdata\DROIDDN4.WAV
+    file[]: crc = fdbeff1d; size =      9452; name = sdata\DROIDUP1.WAV
+    file[]: crc = d7f97f32; size =     26588; name = sdata\DROIDUP3.WAV
+    file[]: crc = 4337a2b6; size =      9722; name = sdata\ELEV2-2.WAV
+    file[]: crc = 2fcc3cc7; size =     62774; name = sdata\EX-LRG1.WAV
+    file[]: crc = e1ab16e1; size =     29134; name = sdata\EX-MED-1.WAV
+    file[]: crc = 0b5be6c6; size =     47916; name = sdata\EX-MED1.WAV
+    file[]: crc = 11842f18; size =     47372; name = sdata\EX-SMAL1.WAV
+    file[]: crc = b514f0a4; size =     23386; name = sdata\EX-TINY1.WAV
+    file[]: crc = 5de25c0e; size =     40492; name = sdata\FALCBY.WAV
+    file[]: crc = 4bea8439; size =     42604; name = sdata\FALCFLY.WAV
+    file[]: crc = b4391667; size =    104800; name = sdata\FALCLP2.WAV
+    file[]: crc = f7224193; size =     50604; name = sdata\FALCOFF.WAV
+    file[]: crc = c62eb248; size =     10076; name = sdata\FLMTHRW2.WAV
+    file[]: crc = 44631df8; size =      5252; name = sdata\FS_NEW.WAV
+    file[]: crc = aaf97bf5; size =     41452; name = sdata\GARDDETH.WAV
+    file[]: crc = 134d6094; size =     27948; name = sdata\GARDROAR.WAV
+    file[]: crc = bdbd1193; size =      5784; name = sdata\GARDSTIK.WAV
+    file[]: crc = b6392242; size =    116212; name = sdata\HERO.WAV
+    file[]: crc = 9533a454; size =     33836; name = sdata\IG88TLK1.WAV
+    file[]: crc = d8cafc0c; size =     28936; name = sdata\INVULN.WAV
+    file[]: crc = 91e5c06e; size =      8556; name = sdata\JUMP-1.WAV
+    file[]: crc = 836cec1f; size =     10060; name = sdata\LAND-1.WAV
+    file[]: crc = 4091596d; size =     19890; name = sdata\LATCH1.WAV
+    file[]: crc = d543a5e6; size =      9228; name = sdata\LEVER1.WAV
+    file[]: crc = f8e52ef7; size =   2707200; name = SDATA\LOGO.SAN
+    file[]: crc = 56e28167; size =      4958; name = sdata\NOSHIELD.WAV
+    file[]: crc = be3e6637; size =     22188; name = sdata\OUTGUN1.WAV
+    file[]: crc = 286e5e3a; size =      9880; name = sdata\PISTOL3.WAV
+    file[]: crc = ee54d0f2; size =     27080; name = sdata\PROBALRM.WAV
+    file[]: crc = f47cae3a; size =     27312; name = sdata\PROBE-1.WAV
+    file[]: crc = daa3e210; size =     14262; name = sdata\PROBFIR3.WAV
+    file[]: crc = f36544a1; size =     31240; name = sdata\PROTON1.WAV
+    file[]: crc = d22f98dd; size =     10460; name = sdata\PULSEPU.WAV
+    file[]: crc = b08574aa; size =     14584; name = sdata\REPEATER.WAV
+    file[]: crc = 57fa44ee; size =     72440; name = sdata\RUMBLE1.WAV
+    file[]: crc = f081a664; size =     22138; name = sdata\SEEKING.WAV
+    file[]: crc = 22199de2; size =      6508; name = sdata\SEEKPU.WAV
+    file[]: crc = 668a560f; size =     32836; name = sdata\SEWER2.WAV
+    file[]: crc = fd2fbef1; size =     12194; name = sdata\SPDRGUN2.WAV
+    file[]: crc = a22c60f1; size =     39772; name = sdata\SPEEDER.WAV
+    file[]: crc = 4f180156; size =     43116; name = sdata\SPLASH-3.WAV
+    file[]: crc = 23bc414e; size =     43530; name = sdata\STONE_LOOP.WAV
+    file[]: crc = 8fb41cb1; size =     15980; name = sdata\STUNPU.WAV
+    file[]: crc = 73805d1e; size =      9132; name = sdata\SWITCH01.WAV
+    file[]: crc = ae9401a1; size =      8326; name = sdata\TARGET_4.WAV
+    file[]: crc = 87f1105c; size =     36392; name = sdata\TIE_BY1.WAV
+    file[]: crc = 052f72e3; size =     26236; name = sdata\TI_LS04.WAV
+    file[]: crc = e1474778; size =     56820; name = sdata\TRAINLP.WAV
+    file[]: crc = 4e06ae29; size =     16864; name = sdata\TRBOLASR.WAV
+    file[]: crc = bbf54e26; size =     15716; name = sdata\TRPRDIE1.WAV
+    file[]: crc = 05c28ac7; size =      5118; name = sdata\TRPRDIE2.WAV
+    file[]: crc = df13e9aa; size =     14956; name = sdata\TRPRDIE4.WAV
+    file[]: crc = f58e56e7; size =     24582; name = sdata\TRPRFALL4.WAV
+    file[]: crc = ace8cbff; size =      9836; name = sdata\TRPRSCRM4.WAV
+    file[]: crc = e80c0249; size =     11026; name = sdata\V-BLAST.WAV
+    file[]: crc = d7870bf9; size =      7932; name = sdata\V-HEY.WAV
+    file[]: crc = 4b6721d3; size =      8236; name = sdata\V-HEY2.WAV
+    file[]: crc = 6bc16503; size =      7708; name = sdata\V-STOP.WAV
+    file[]: crc = 41a0207f; size =     13276; name = sdata\V-THERE.WAV
+    file[]: crc = dfe39e66; size =     10348; name = sdata\V-YOU.WAV
+    file[]: crc = 7d816f6c; size =     44012; name = sdata\WAMPROAR.WAV
+    file[]: crc = d434bcc9; size =     12666; name = sdata\WLKBST03.WAV
+end
+
+//
+// English Single-Level Demo (1997-07-11)
+//
+// Sources:
+//   Archive.org: PC Player 1997-11, https://archive.org/download/pcplayerarchiv93-01/1997/PC-Player%201997-11%20CD-ROM/
+//
+demo[pc-demo-en-970711-pcp]:
+    name = English Single-Level Demo (1997-07-11) (PC Player)
+    imports = pc-demo-en-970711
+    CDLABEL = PCPL1197
+    file[]: crc = 92080ec8; size =   3706880; name = SHADOWS.EXE
+end
+
+//
+// English Single-Level Demo (1997-07-24)
+//
+// Sources:
+//   Archive.org: PC Gamer Issue 66 - Star Wars, https://archive.org/details/pc-gamer-issue-66-star-wars
+//   Archive.org: PC Games Best of Star Wars, https://archive.org/details/BestOfStarWars
+//   LucasArts FTP: shadowsdemo.exe
+//
+demo[pc-demo-en-970724]:
+    name = English Single-Level Demo (1997-07-24)
+    imports = pc-demo-en-970711
+    file[]: crc = 41cf2b81; size =   3706368; name = shadows.exe
+    file[]: crc = 6e7dddff; size =    363008; name = SOTE.exe
+end
+
+//
+// English Battle of Hoth Demo
+//
+// Sources:
+//   Redump: Star Wars - Shadows of the Empire - Battle of Hoth (USA) (Demo) (Alt)
+//   Redump: Star Wars - Shadows of the Empire - Battle of Hoth (USA) (Demo)
+//
+demo[pc-boh-demo-en]:
+    name = Battle of Hoth Demo
+    anchorfile = SHADOWS.EXE
+    anchordepth = 1
+    EXEDIR = C:\Program Files\LucasArts\Shadows Battle of Hoth
+    REGVER = Shadows of the Empire DemoFF
+    file[]: crc = 2ea5010c; size =    690176; name = SOTE.EXE
+    file[]: name = CDDA.SOU; cdda = 52/186/74/62/136/145/142/173/108/111/121/182/117; optional = true
+    file[]: crc = 33306b35; size =    921654; name = SDATA\ASTROIDS.BMP
+    file[]: crc = 3440da4f; size =    194530; name = SDATA\ATAT_2.WAV
+    file[]: crc = 11f9d557; size =     91668; name = SDATA\ATST_2.WAV
+    file[]: crc = 34aa61de; size =     93672; name = SDATA\BADBIKE.WAV
+    file[]: crc = 7e226c10; size =    921654; name = SDATA\BATTLE.BMP
+    file[]: crc = f3eb6bc3; size =     51022; name = SDATA\BEAMLP1.WAV
+    file[]: crc = 5702537c; size =     10894; name = SDATA\BEEPS.WAV
+    file[]: crc = 27353808; size =    101786; name = SDATA\BIKEACCEL1.WAV
+    file[]: crc = bfe7cfb0; size =     11820; name = SDATA\BIKEHIT2.WAV
+    file[]: crc = 34aa61de; size =     93672; name = SDATA\BIKELP2.WAV
+    file[]: crc = ca6f549f; size =    921654; name = SDATA\BOBA.BMP
+    file[]: crc = 7ea6362d; size =      8260; name = SDATA\CHIME1.WAV
+    file[]: crc = 47c092ba; size =      7854; name = SDATA\CHIME3.WAV
+    file[]: crc = 97d13662; size =      8176; name = SDATA\CHIME4.WAV
+    file[]: crc = 682103a6; size =     49208; name = SDATA\CONTROOF.BMP
+    file[]: crc = f90227bd; size =     49208; name = SDATA\CONTROON.BMP
+    file[]: crc = aba5313b; size =     44446; name = SDATA\CONVEYER.WAV
+    file[]: crc = a77b4009; size =     98360; name = SDATA\CPANCKOF.BMP
+    file[]: crc = f5ac4b64; size =     98360; name = SDATA\CPANCKON.BMP
+    file[]: crc = a1c62c2b; size =    196662; name = SDATA\CPANMUS.BMP
+    file[]: crc = b8ef52c5; size =    196662; name = SDATA\CPANNONE.BMP
+    file[]: crc = 64539d17; size =    196662; name = SDATA\CPANSEEK.BMP
+    file[]: crc = 5819cab5; size =    196662; name = SDATA\CPANSFX.BMP
+    file[]: crc = 4c357646; size =     28934; name = SDATA\CREATATK.WAV
+    file[]: crc = 43629c2a; size =     25040; name = SDATA\CREATDIE.WAV
+    file[]: crc = ce0b1a1a; size =     19348; name = SDATA\CREATLRK.WAV
+    file[]: crc = 0c773333; size =     28268; name = SDATA\CRUNCH1.WAV
+    file[]: crc = f648fd5e; size =     15916; name = SDATA\CRUNCH2.WAV
+    file[]: crc = cb301532; size =     43820; name = SDATA\CRUNCH3.WAV
+    file[]: crc = e5e8792a; size =      3126; name = SDATA\CURSOR.BMP
+    file[]: crc = ddab5e47; size =     94208; name = SDATA\DATA00.DLL
+    file[]: crc = 1e7a6c99; size =     30720; name = SDATA\DATA01.DLL
+    file[]: crc = fdb41f8d; size =    421888; name = SDATA\DATA02.DLL
+    file[]: crc = 672505ea; size =    924672; name = SDATA\DATA03.DLL
+    file[]: crc = 8af73724; size =   1979904; name = SDATA\DATA04.DLL
+    file[]: crc = 475e87f8; size =   2365440; name = SDATA\DATA05.DLL
+    file[]: crc = 1bb39ad6; size =    261120; name = SDATA\DATA06.DLL
+    file[]: crc = 4e67aedd; size =     55296; name = SDATA\DATA12.DLL
+    file[]: crc = acd0a9cb; size =    232960; name = SDATA\DATA31.DLL
+    file[]: crc = ef058fa7; size =    150520; name = SDATA\DEATH2.WAV
+    file[]: crc = a338b000; size =     49208; name = SDATA\DEFAOF.BMP
+    file[]: crc = 13344022; size =     49208; name = SDATA\DEFAON.BMP
+    file[]: crc = c0edbcbf; size =     34460; name = SDATA\DISRUPTR.WAV
+    file[]: crc = 7133bc29; size =     41836; name = SDATA\DOOR.WAV
+    file[]: crc = 5b68b5cb; size =      9692; name = SDATA\DR-HOV-3.WAV
+    file[]: crc = 3aa8f5cc; size =      8620; name = SDATA\DR-HYD-1.WAV
+    file[]: crc = b04edf88; size =     25452; name = SDATA\DR-WLK-1.WAV
+    file[]: crc = 2aeb65ec; size =     31740; name = SDATA\DROIDDN2.WAV
+    file[]: crc = cb48cde2; size =     50780; name = SDATA\DROIDDN4.WAV
+    file[]: crc = fdbeff1d; size =      9452; name = SDATA\DROIDUP1.WAV
+    file[]: crc = d7f97f32; size =     26588; name = SDATA\DROIDUP3.WAV
+    file[]: crc = 4337a2b6; size =      9722; name = SDATA\ELEV2-2.WAV
+    file[]: crc = 4e1d02d5; size =     62216; name = SDATA\EX-LRG1.WAV
+    file[]: crc = e1ab16e1; size =     29134; name = SDATA\EX-MED-1.WAV
+    file[]: crc = 0b5be6c6; size =     47916; name = SDATA\EX-MED1.WAV
+    file[]: crc = 11842f18; size =     47372; name = SDATA\EX-SMAL1.WAV
+    file[]: crc = b514f0a4; size =     23386; name = SDATA\EX-TINY1.WAV
+    file[]: crc = f744226b; size =     98360; name = SDATA\EXGMNOOF.BMP
+    file[]: crc = 099ff36e; size =     98360; name = SDATA\EXGMNOON.BMP
+    file[]: crc = 765a59ee; size =     98360; name = SDATA\EXGMYESOF.BMP
+    file[]: crc = ea4e2cf6; size =     98360; name = SDATA\EXGMYESON.BMP
+    file[]: crc = ca3e5e73; size =     49206; name = SDATA\EXITGMOF.BMP
+    file[]: crc = 316ea027; size =     49206; name = SDATA\EXITGMON.BMP
+    file[]: crc = 9a0602fa; size =     49208; name = SDATA\EXITLVOF.BMP
+    file[]: crc = a76ab61a; size =     49208; name = SDATA\EXITLVON.BMP
+    file[]: crc = d7dc7cd6; size =     98358; name = SDATA\EXNOOF.BMP
+    file[]: crc = e521d203; size =     98358; name = SDATA\EXNOON.BMP
+    file[]: crc = dcf91f7c; size =     98360; name = SDATA\EXYESOF.BMP
+    file[]: crc = 98e97573; size =     98360; name = SDATA\EXYESON.BMP
+    file[]: crc = 5de25c0e; size =     40492; name = SDATA\FALCBY.WAV
+    file[]: crc = 4bea8439; size =     42604; name = SDATA\FALCFLY.WAV
+    file[]: crc = b4391667; size =    104800; name = SDATA\FALCLP2.WAV
+    file[]: crc = f7224193; size =     50604; name = SDATA\FALCOFF.WAV
+    file[]: crc = c62eb248; size =     10076; name = SDATA\FLMTHRW2.WAV
+    file[]: crc = dbc26fe6; size =    409568; name = SDATA\GAMEOVER.SAN
+    file[]: crc = aaf97bf5; size =     41452; name = SDATA\GARDDETH.WAV
+    file[]: crc = 134d6094; size =     27948; name = SDATA\GARDROAR.WAV
+    file[]: crc = bdbd1193; size =      5784; name = SDATA\GARDSTIK.WAV
+    file[]: crc = b6392242; size =    116212; name = SDATA\HERO.WAV
+    file[]: crc = 9533a454; size =     33836; name = SDATA\IG88TLK1.WAV
+    file[]: crc = bab88af1; size =    233900; name = SDATA\ILB01.WAV
+    file[]: crc = 09042b37; size =    132780; name = SDATA\ILB02.WAV
+    file[]: crc = 0fe604ae; size =    236076; name = SDATA\ILB03.WAV
+    file[]: crc = 203efe89; size =    119468; name = SDATA\ILB04.WAV
+    file[]: crc = 02678d7b; size =     53932; name = SDATA\ILB05.WAV
+    file[]: crc = 9fef7a9e; size =    156204; name = SDATA\ILB06.WAV
+    file[]: crc = c8ce1200; size =     66732; name = SDATA\ILB08.WAV
+    file[]: crc = acd629f4; size =     66092; name = SDATA\ILB09.WAV
+    file[]: crc = fe0f1720; size =    116780; name = SDATA\ILB10.WAV
+    file[]: crc = 8b665b13; size =    122668; name = SDATA\ILB11.WAV
+    file[]: crc = 63d3fdf2; size =     74796; name = SDATA\ILB13.WAV
+    file[]: crc = 5cc3423d; size =    110636; name = SDATA\ILB14.WAV
+    file[]: crc = 6fd0d3d4; size =     80428; name = SDATA\ILB15.WAV
+    file[]: crc = d50bcdea; size =     64300; name = SDATA\ILB16.WAV
+    file[]: crc = a64b5490; size =    210732; name = SDATA\ILB17.WAV
+    file[]: crc = 978b444d; size =    139324; name = SDATA\ILB18.WAV
+    file[]: crc = 98aa9ac3; size =    114104; name = SDATA\ILB21.WAV
+    file[]: crc = fc278b58; size =    118700; name = SDATA\ILB24.WAV
+    file[]: crc = cedb02a6; size =     25772; name = SDATA\ILB25.WAV
+    file[]: crc = 5e17d851; size =     87084; name = SDATA\ILB26.WAV
+    file[]: crc = ca9f1fa6; size =    153516; name = SDATA\ILB27.WAV
+    file[]: crc = 7b97aa13; size =    133420; name = SDATA\ILB29.WAV
+    file[]: crc = 59955865; size =     59692; name = SDATA\ILB30.WAV
+    file[]: crc = 13788c8b; size =     74284; name = SDATA\ILB31.WAV
+    file[]: crc = e81458f0; size =    149036; name = SDATA\ILB33.WAV
+    file[]: crc = fa045125; size =    130092; name = SDATA\ILB34.WAV
+    file[]: crc = 76fb877e; size =     68780; name = SDATA\ILB35.WAV
+    file[]: crc = 3a86fd18; size =    226476; name = SDATA\ILB36.WAV
+    file[]: crc = 8aadb929; size =    177964; name = SDATA\ILB37.WAV
+    file[]: crc = db474721; size =    155820; name = SDATA\ILB38.WAV
+    file[]: crc = 55c49bf9; size =     70700; name = SDATA\ILB39.WAV
+    file[]: crc = 4a4890c0; size =    107436; name = SDATA\ILB40.WAV
+    file[]: crc = 7f134d02; size =    100140; name = SDATA\ILB41.WAV
+    file[]: crc = bd89efd4; size =    243628; name = SDATA\ILB42.WAV
+    file[]: crc = cdd0590a; size =    227372; name = SDATA\ILB43.WAV
+    file[]: crc = 57ee8db8; size =    196652; name = SDATA\ILB44.WAV
+    file[]: crc = 115972d3; size =    145068; name = SDATA\ILB46.WAV
+    file[]: crc = 1d3449a4; size =     77166; name = SDATA\ILU01.WAV
+    file[]: crc = 54fe74cf; size =     28270; name = SDATA\ILU04.WAV
+    file[]: crc = ffe5cdf8; size =     61838; name = SDATA\ILU05.WAV
+    file[]: crc = 87282b62; size =     45450; name = SDATA\ILU07.WAV
+    file[]: crc = d133d716; size =    121772; name = SDATA\ILU13.WAV
+    file[]: crc = 0f414750; size =    116524; name = SDATA\ILU16.WAV
+    file[]: crc = 9189d899; size =    169260; name = SDATA\ILU17.WAV
+    file[]: crc = 76a7c4f8; size =     35628; name = SDATA\ILU19.WAV
+    file[]: crc = b15316b2; size =    185132; name = SDATA\ILU20.WAV
+    file[]: crc = e2165452; size =      9098; name = SDATA\ILU22.WAV
+    file[]: crc = e26a6f1d; size =     18990; name = SDATA\ILU23.WAV
+    file[]: crc = 08288fe7; size =     50348; name = SDATA\ILU25.WAV
+    file[]: crc = 8c258b44; size =     15018; name = SDATA\ILU26.WAV
+    file[]: crc = 536dd50a; size =     73644; name = SDATA\ILU28.WAV
+    file[]: crc = 1fd20f57; size =     19050; name = SDATA\ILU29.WAV
+    file[]: crc = 88aab1a3; size =     10410; name = SDATA\ILU31.WAV
+    file[]: crc = fd2ac824; size =     16366; name = SDATA\ILU32.WAV
+    file[]: crc = 32e08d7f; size =     10250; name = SDATA\ILU33.WAV
+    file[]: crc = d8cafc0c; size =     28936; name = SDATA\INVULN.WAV
+    file[]: crc = 62505894; size =     11000; name = SDATA\IR101.WAV
+    file[]: crc = 88d72859; size =      7908; name = SDATA\IR102.WAV
+    file[]: crc = 9e3ce59d; size =     12538; name = SDATA\IR103.WAV
+    file[]: crc = 0cfdd4b2; size =     15850; name = SDATA\IR104.WAV
+    file[]: crc = 71e7fe1d; size =     13046; name = SDATA\IR105.WAV
+    file[]: crc = 91a33368; size =      9518; name = SDATA\IR106.WAV
+    file[]: crc = c75811fd; size =     19018; name = SDATA\IR107.WAV
+    file[]: crc = 098525bb; size =     15850; name = SDATA\IR108.WAV
+    file[]: crc = 5031a9db; size =     55724; name = SDATA\IR109.WAV
+    file[]: crc = dbe0241d; size =     15886; name = SDATA\IR110.WAV
+    file[]: crc = f5d78b8e; size =     16750; name = SDATA\IR111.WAV
+    file[]: crc = 38fba386; size =     44204; name = SDATA\IR112.WAV
+    file[]: crc = e2a86df2; size =     14798; name = SDATA\IR113.WAV
+    file[]: crc = 7a9fc9fb; size =     10890; name = SDATA\IR114.WAV
+    file[]: crc = 873e6e98; size =      9738; name = SDATA\IR201.WAV
+    file[]: crc = c7cb8a00; size =      6890; name = SDATA\IR202.WAV
+    file[]: crc = 71ac845f; size =     11530; name = SDATA\IR203.WAV
+    file[]: crc = 6d987072; size =     17418; name = SDATA\IR204.WAV
+    file[]: crc = 40d56ad3; size =      8878; name = SDATA\IR205.WAV
+    file[]: crc = a6ea3664; size =      8110; name = SDATA\IR206.WAV
+    file[]: crc = 2c876c91; size =     18030; name = SDATA\IR207.WAV
+    file[]: crc = ae5af7db; size =     52524; name = SDATA\IR208.WAV
+    file[]: crc = 7badd364; size =     43052; name = SDATA\IR209.WAV
+    file[]: crc = d377d29b; size =     18286; name = SDATA\IR210.WAV
+    file[]: crc = b889ff92; size =     18126; name = SDATA\IR211.WAV
+    file[]: crc = 6d411bf4; size =     37164; name = SDATA\IR212.WAV
+    file[]: crc = f477b710; size =     13806; name = SDATA\IR213.WAV
+    file[]: crc = a610a8c4; size =     10286; name = SDATA\IR214.WAV
+    file[]: crc = a37a674e; size =      8138; name = SDATA\IR301.WAV
+    file[]: crc = 1c376481; size =      5518; name = SDATA\IR302.WAV
+    file[]: crc = 1acbbd5f; size =     12298; name = SDATA\IR303.WAV
+    file[]: crc = 3495851c; size =     16490; name = SDATA\IR304.WAV
+    file[]: crc = 3f1b4e33; size =     19374; name = SDATA\IR305.WAV
+    file[]: crc = 56351d94; size =      9870; name = SDATA\IR306.WAV
+    file[]: crc = 8f4cd2c5; size =     22126; name = SDATA\IR307.WAV
+    file[]: crc = 946c6b22; size =     67756; name = SDATA\IR308.WAV
+    file[]: crc = 34bd5b40; size =     44972; name = SDATA\IR309.WAV
+    file[]: crc = 71dd4095; size =     17486; name = SDATA\IR310.WAV
+    file[]: crc = 7485ac49; size =     17258; name = SDATA\IR311.WAV
+    file[]: crc = 00458397; size =     37036; name = SDATA\IR312.WAV
+    file[]: crc = 961e6779; size =     14798; name = SDATA\IR313.WAV
+    file[]: crc = 1a5b40a8; size =     10670; name = SDATA\IR314.WAV
+    file[]: crc = 91e5c06e; size =      8556; name = SDATA\JUMP-1.WAV
+    file[]: crc = 73422c2f; size =   9275340; name = SDATA\L00LOGO.SAN
+    file[]: crc = 6bfadce1; size =  36427144; name = SDATA\L01INTRO.SAN
+    file[]: crc = 1095e9b3; size =  13305492; name = SDATA\L02INTRO.SAN
+    file[]: crc = ff3d5aa1; size =   4608812; name = SDATA\L03INTRO.SAN
+    file[]: crc = 836cec1f; size =     10060; name = SDATA\LAND-1.WAV
+    file[]: crc = 4091596d; size =     19890; name = SDATA\LATCH1.WAV
+    file[]: crc = d543a5e6; size =      9228; name = SDATA\LEVER1.WAV
+    file[]: crc = 8e96b83b; size =    522036; name = SDATA\LONGTIME.SAN
+    file[]: crc = d806dea7; size =     49208; name = SDATA\NEXTOF.BMP
+    file[]: crc = 317d4110; size =     49208; name = SDATA\NEXTON.BMP
+    file[]: crc = 56e28167; size =      4958; name = SDATA\NOSHIELD.WAV
+    file[]: crc = 7e1d4f9d; size =      6198; name = SDATA\OFF.BMP
+    file[]: crc = 458ce673; size =      6198; name = SDATA\ON.BMP
+    file[]: crc = be3e6637; size =     22188; name = SDATA\OUTGUN1.WAV
+    file[]: crc = 286e5e3a; size =      9880; name = SDATA\PISTOL3.WAV
+    file[]: crc = 731d3668; size =     49208; name = SDATA\PREVOF.BMP
+    file[]: crc = abd139ed; size =     49208; name = SDATA\PREVON.BMP
+    file[]: crc = ee54d0f2; size =     27080; name = SDATA\PROBALRM.WAV
+    file[]: crc = f47cae3a; size =     27312; name = SDATA\PROBE-1.WAV
+    file[]: crc = daa3e210; size =     14262; name = SDATA\PROBFIR3.WAV
+    file[]: crc = f36544a1; size =     31240; name = SDATA\PROTON1.WAV
+    file[]: crc = d22f98dd; size =     10460; name = SDATA\PULSEPU.WAV
+    file[]: crc = b08574aa; size =     14584; name = SDATA\REPEATER.WAV
+    file[]: crc = 55933dec; size =     49208; name = SDATA\RESUMEOF.BMP
+    file[]: crc = 5cc41750; size =     49208; name = SDATA\RESUMEON.BMP
+    file[]: crc = 57fa44ee; size =     72440; name = SDATA\RUMBLE1.WAV
+    file[]: crc = f081a664; size =     22138; name = SDATA\SEEKING.WAV
+    file[]: crc = 22199de2; size =      6508; name = SDATA\SEEKPU.WAV
+    file[]: crc = 668a560f; size =     32836; name = SDATA\SEWER2.WAV
+    file[]: crc = 08b0761a; size =     57344; name = SDATA\SHADOWFF.DLL
+    file[]: crc = ea7d8423; size =   3644928; name = SDATA\SHADOWS.EXE
+    file[]: crc = 5bdd80c4; size =    921654; name = SDATA\SKYHOOK.BMP
+    file[]: crc = 0d45de33; size =      1590; name = SDATA\SLIDER.BMP
+    file[]: crc = fd2fbef1; size =     12194; name = SDATA\SPDRGUN2.WAV
+    file[]: crc = a4ecbdbb; size =     79738; name = SDATA\SPEEDER.WAV
+    file[]: crc = 4f180156; size =     43116; name = SDATA\SPLASH-3.WAV
+    file[]: crc = 4bb17d2e; size =     49208; name = SDATA\STANOF.BMP
+    file[]: crc = 1eca41b2; size =     49208; name = SDATA\STANON.BMP
+    file[]: crc = 23bc414e; size =     43530; name = SDATA\STONE_LOOP.WAV
+    file[]: crc = 8fb41cb1; size =     15980; name = SDATA\STUNPU.WAV
+    file[]: crc = 73805d1e; size =      9132; name = SDATA\SWITCH01.WAV
+    file[]: crc = ae9401a1; size =      8326; name = SDATA\TARGET_4.WAV
+    file[]: crc = 87f1105c; size =     36392; name = SDATA\TIE_BY1.WAV
+    file[]: crc = 052f72e3; size =     26236; name = SDATA\TI_LS04.WAV
+    file[]: crc = 3bb9e4f9; size =     49208; name = SDATA\TRADOF.BMP
+    file[]: crc = 3dc275ad; size =     49206; name = SDATA\TRADON.BMP
+    file[]: crc = e1474778; size =     56820; name = SDATA\TRAINLP.WAV
+    file[]: crc = f53baa65; size =    100246; name = SDATA\TRBOLASR.WAV
+    file[]: crc = bbf54e26; size =     15716; name = SDATA\TRPRDIE1.WAV
+    file[]: crc = 05c28ac7; size =      5118; name = SDATA\TRPRDIE2.WAV
+    file[]: crc = df13e9aa; size =     14956; name = SDATA\TRPRDIE4.WAV
+    file[]: crc = f58e56e7; size =     24582; name = SDATA\TRPRFALL4.WAV
+    file[]: crc = ace8cbff; size =      9836; name = SDATA\TRPRSCRM4.WAV
+    file[]: crc = 9d022acd; size =     49206; name = SDATA\USEROF.BMP
+    file[]: crc = cec9d749; size =     49206; name = SDATA\USERON.BMP
+    file[]: crc = e80c0249; size =     11026; name = SDATA\V-BLAST.WAV
+    file[]: crc = d7870bf9; size =      7932; name = SDATA\V-HEY.WAV
+    file[]: crc = 4b6721d3; size =      8236; name = SDATA\V-HEY2.WAV
+    file[]: crc = 6bc16503; size =      7708; name = SDATA\V-STOP.WAV
+    file[]: crc = 41a0207f; size =     13276; name = SDATA\V-THERE.WAV
+    file[]: crc = dfe39e66; size =     10348; name = SDATA\V-YOU.WAV
+    file[]: crc = bfbabbc9; size =    921654; name = SDATA\WALKER.BMP
+    file[]: crc = 7d816f6c; size =     44012; name = SDATA\WAMPROAR.WAV
+    file[]: crc = 4c991f5d; size =     54326; name = SDATA\WLKBST03.WAV
+end
+
+end
