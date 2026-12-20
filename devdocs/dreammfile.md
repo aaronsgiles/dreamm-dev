@@ -326,6 +326,7 @@ DREAMM has a collection of standard variables available to all files.
 |----------|---------|
 |`$(MIPS_FMTOWNS)`|"1.5"|
 |`$(MIPS_FMTOWNS_LATER)`|"2.5"|
+|`$(MIPS_8086)`|"0.24"|
 |`$(MIPS_286_10)`|"1.2"|
 |`$(MIPS_386SX_20)`|"3.1"|
 |`$(MIPS_386DX_33)`|"6.0"|
