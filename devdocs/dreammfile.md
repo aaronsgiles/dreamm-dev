@@ -616,7 +616,7 @@ The following properties are defined for configutil objects:
 |__condition__|Optional. Specifies the condition under which to this configutil is to be shown. See [Conditional Objects](#conditional-objects) for more detail.
 |__launch__|Required. The command to execute when the user selects this option.
 |__message__|Optional. An optional message to display to the user when launching the configuration utility program.
-|__title__|Required. The user-friendly name of the configuration option. This is used as the title of the option when displayed to the user in the frontend (though if the title ends with &ldquo;Configuration&rdquo;, that word is automatically removed in some cases for brevity).
+|__name__|Required. The user-friendly name of the configuration option. This is used as the title of the option when displayed to the user in the frontend (though if the title ends with &ldquo;Configuration&rdquo;, that word is automatically removed in some cases for brevity).
 |_other properties_|Optional. Any other user-specified properties here are valid, and are stored. These can be [System Properties](#system-properties) or user-defined properties (in ALL_CAPS), and will override any such properties defined in the containing __[desc](desc-objects)__ object, any active __[variant](#variant-objects)__ objects, and any active __[mount](#mount-objects)__ objects.
 
 
