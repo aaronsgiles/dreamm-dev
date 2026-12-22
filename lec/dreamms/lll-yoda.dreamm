@@ -138,6 +138,7 @@ end
 game[pc-1.0-it]:
     name = Italian
     imports = pc-1.0-en
+    safedisc = 320a2d5e
     REGKEY = HKEY_LOCAL_MACHINE\Software\Lucas Learning\Star Wars - La Sfida di Yoda\1.0
     file[]: crc = 2131cd10; size =       122; name = DATA.TAG
     file[]: crc = 308000ec; size =       469; name = data1.cab
@@ -147,11 +148,19 @@ game[pc-1.0-it]:
     file[]: crc = 76f172f8; size =       609; name = layout.bin
     file[]: crc = 2d71e76e; size =       450; name = os.dat
     file[]: crc = b6fd676f; size =     32278; name = smallbox.BMP
-    file[]: crc = 8a49b68f; size =    823296; name = Yoda's Challenge.exe
+    file[]: crc = a0806bd6; size =    280308; name = YODA'S CHALLENGE.EXE
+    file[]: crc = b9ec54b6; size =    823341; name = YODA'S CHALLENGE.ICD
     file[]: crc = 2676cd1f; size = 119184840; name = Data\Lang.dat
     file[]: crc = f3b8eaf1; size =  12449690; name = Data\LangHD.dat
     file[]: crc = f776e5be; size = 136657584; name = Data\Main.dat
     file[]: crc = 922275e8; size =  20623715; name = Data\MainHD.dat
+end
+
+game[pc-1.0-it-rerelease]:
+    name = Italian, Rerelease
+    imports = pc-1.0-it
+    file[]: crc = 8a49b68f; size =    823296; name = Yoda's Challenge.exe
+    file[]: remove = YODA'S CHALLENGE.ICD
 end
 
 end
