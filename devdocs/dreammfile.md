@@ -1,5 +1,3 @@
-![DREAMM](dreamm-logo.png)
-
 # .dreamm File Specification
 
 This document is an attempt to describe DREAMM’s internal text-based game description format.
@@ -8,7 +6,7 @@ It is a work in progress.
 
 ## Contents
 
-There’s a lot to go over, so let’s break things up like this:
+::::: {.toc}
 
 * [Core Concepts](#core-concepts)
    * [Properties](#properties)
@@ -39,6 +37,7 @@ There’s a lot to go over, so let’s break things up like this:
    * [charset objects](#charset-objects)
    * [file objects](#file-objects)
 
+:::::
 
 ## Core Concepts
 
@@ -67,7 +66,7 @@ where `<property>` is the name of the property to set and `<value>` is what you 
 
 Property names can be any sequence of letters, numbers, and underscores.
 
-> [!WARNING]
+> **WARNING:**
 > By convention, properties defined by DREAMM are all-lowercase.
 > If you specify an all-lowercase property that is not recognized, DREAMM will issue a warning.
 > Game-specific properties should be written in UPPERCASE; these will be fully ignored by DREAMM except for performing substitutions.
@@ -114,11 +113,11 @@ In this case, you probably want the property value to be escaped, so there is an
 Example:
 
 ```
- // FILEPATH has backslashes, which generally need to be escaped when used in C-like languages
- FILEPATH = C:\foo\bar\file.txt
+// FILEPATH has backslashes, which generally need to be escaped when used in C-like languages
+FILEPATH = C:\foo\bar\file.txt
 
- // hey look, our scripting engine is a C-like language; use $$() to escape the backslashes
- script = if (file_exists("$$(FILEPATH)")) echo("Found")
+// hey look, our scripting engine is a C-like language; use $$() to escape the backslashes
+script = if (file_exists("$$(FILEPATH)")) echo("Found")
 ```
 
 
@@ -128,11 +127,11 @@ There are several situations where supporting longer property values is highly u
 To make this work, DREAMM supports a heredoc-like mechanism that begins with the sequence `[[[` and ends with the opposite sequence `]]]` on its own line.
 
 ```
- <property> = [[[<delimiter>
-   <line-of-text>
-   <line-of-text>
-   ...
- ]]]
+<property> = [[[<delimiter>
+    <line-of-text>
+    <line-of-text>
+    ...
+]]]
 ```
 
 Any text that is included between the opening `[[[` sequence and the end of that first line will be used as the `<delimiter>` between each subsequent line of text.
@@ -144,34 +143,34 @@ If the resulting line is not empty, it is appended to the result, with the `<del
 Careful use of the `<delimiter>` can produce several useful effects, as in the examples below:
 
 ```
-  // this example produces a string 'ABC' with no spaces
-  // in this case, the delimiter is empty
-  // note that leading/trailing whitespace is trimmed for each line
-  nodelim = [[[
+// this example produces a string 'ABC' with no spaces
+// in this case, the delimiter is empty
+// note that leading/trailing whitespace is trimmed for each line
+nodelim = [[[
     A
     B
     C
-  ]]]
+]]]
 
-  // here we set the delimiter to be a carriage return plus linefeed
-  // this produces a string with a newline between each line
-  // note, however, tha the last line will not end with a $(CRLF), so if
-  // that is required, you will need to manually include it
-  linedelim = [[[$(CRLF)
+// here we set the delimiter to be a carriage return plus linefeed
+// this produces a string with a newline between each line
+// note, however, tha the last line will not end with a $(CRLF), so if
+// that is required, you will need to manually include it
+linedelim = [[[$(CRLF)
     line1
     line2
-  ]]]
+]]]
 
-  // in this example we use the string " and " as a delimiter
-  // note the use of the $(SP) substitution to insert explicit spaces that might otherwise be trimmed
-  // we also make use of comments within the string
-  // this produces the string: "Paul and John and Ringo"
-  anddelim = [[[$(SP)and$(SP)
+// in this example we use the string " and " as a delimiter
+// note the use of the $(SP) substitution to insert explicit spaces that might otherwise be trimmed
+// we also make use of comments within the string
+// this produces the string: "Paul and John and Ringo"
+anddelim = [[[$(SP)and$(SP)
     Paul  // this comment gets trimmed, along with the whitespace before it
     John
     // George -- this commmented out line ends up empty and thus discarded
     Ringo
-  ]]]
+]]]
 ```
 
 
@@ -180,7 +179,7 @@ Careful use of the `<delimiter>` can produce several useful effects, as in the e
 Objects are structured collections of properties and possibly other objects.
 Objects are introduced by a keyword, followed by either an empty pair of brackets `[]` or a bracketed id `[<id>]`, followed by a colon.
 
-> [!IMPORTANT]
+> **IMPORTANT:**
 > By convention, the bracketed id, if provided, must contain only lowercase characters, the digits 0-9, or hyphens.
 > DREAMM enforces this convention when parsing .dreamm files.
 
@@ -195,24 +194,24 @@ Note that single-line objects cannot have inner objects, so if you need those, y
 Here are some example objects to show the basic format:
 
 ```
-  // this is a simple single-line object, with no id
-  // properties are separated by semicolons
-  script[init]: condition = is_game(); code = drive_set_label("D", "My Drive Label")
+// this is a simple single-line object, with no id
+// properties are separated by semicolons
+script[init]: condition = is_game(); code = drive_set_label("D", "My Drive Label")
 
-  // here is the same object as a multi-line object
-  script[init]:
+// here is the same object as a multi-line object
+script[init]:
     condition = is_game()
     code = drive_set_label("D", "My Drive Label")
-  end
+end
 
-  // this a config object with an id of 'sound'
-  // note that there is a single 'title' property plus
-  // two inner 'option' objects, each defined as a single-line object
-  config[sound]:
+// this a config object with an id of 'sound'
+// note that there is a single 'title' property plus
+// two inner 'option' objects, each defined as a single-line object
+config[sound]:
     title = Sound Configuration
     option[speaker]: name = $(SPEAKER_NAME); audiohw = speaker
     option[adlib]:   name = $(ADLIB_NAME);   audiohw = adlib; priority = 1
-  end
+end
 ```
 
 
@@ -225,7 +224,7 @@ Typical conditions are a boolean combination of one or more properties.
 In addition, there are several functions can be used to query the environment that the system will be running:
 
 | Function | Description |
-|----------|-------------|
+|--|----------------------------|
 | `file_exists(<path>)` | Returns true if the file specified by `<path>` exists in the virtual filesystem. This is useful for enabling options based on the presence of certain installed files. |
 | `file_size(<path>)` | Returns the size of the file specified by `<path>` in the virtual filesystem, or 0 if not found. |
 | `is_game()` | Returns true if the base variant being run is a full game. |
@@ -239,22 +238,22 @@ In addition, there are several functions can be used to query the environment th
 Below is an example of how conditions can be used in practice:
 
 ```
-    // define some user properties
-    HAS_VIDEO = true
-    VIDEO_ENABLED = false
-    DRIVERPATH = C:\driver
+// define some user properties
+HAS_VIDEO = true
+VIDEO_ENABLED = false
+DRIVERPATH = C:\driver
 
-    config[video]:
-        // combine properties here using C-style expressions
-        condition = $(HAS_VIDEO) && $(VIDEO_ENABLED)
-        option[vga]:
-            name = $(VGA_NAME)
-            videohw = vga
-            // test for the presence of a file; note the $$() syntax
-            // so that the DRIVERPATH is escaped for use within the quoted string
-            condition = file_exists("$$(DRIVERPATH)\\vga.drv")
-        end
+config[video]:
+    // combine properties here using C-style expressions
+    condition = $(HAS_VIDEO) && $(VIDEO_ENABLED)
+    option[vga]:
+        name = $(VGA_NAME)
+        videohw = vga
+        // test for the presence of a file; note the $$() syntax
+        // so that the DRIVERPATH is escaped for use within the quoted string
+        condition = file_exists("$$(DRIVERPATH)\\vga.drv")
     end
+end
 ```
 
 
@@ -355,7 +354,7 @@ This final set of properties is then queried by the game to control certain para
 The list below describes each property, its potential values, and what it controls.
 
 |Property|Meaning|
-|:--------:|-------|
+|:--:|------------------------|
 |__altkeys__|Optional for all systems. Specifies which Alt keys are used by the game, to prevent DREAMM from using them.  Use `*` to indicate the `F12` key. For example, `altkeys=at1*` tells DREAMM to disable its internal `Alt-A`, `Alt-T`, and `Alt-1` shortcuts, as well as the `F12` key. |
 |__drivetypes__|Optional for all systems. Specifies what type of drive is associated with each drive letter. See the [drivetypes](#drivetypes) full description below for details. |
 |__fastmovs__|Optional for all systems. Specifies whether to optimize `REP MOVS` operations. This is useful for reducing CPU requirements on some games, but can produce compatibility issues.|
@@ -370,7 +369,7 @@ The list below describes each property, its potential values, and what it contro
  These properties only apply to __dos__ systems:
 
 |Property|Meaning|
-|:--------:|-------|
+|:--:|------------------------|
 |__audiohw__|Optional for __dos__ systems. Specifies the audio hardware installed on the system. Supported values are: __speaker__, __cms__, __adlib__, __sb16__, __mt32__, or __gmidi__. Multiple systems can be installed at once by combining with a `+` separator. For example `mt32+sb16`. To enable Tandy/PCjr audio use `machine=tandy`.|
 |__dosfiles__|Optional for __dos__ systems. This value is the equivalent of the `CONFIG.SYS` __FILES__ option, and specifies the maximum number of simultaneous open files each DOS program can have. The default value is 20.|
 |__dosmem__|Optional for __dos__ systems. Specifies one or more comma-separated memory configuration options for DOS machines. Possible values include: __noems__ to disable the EMS driver, even if more than 1MB of RAM is configured; or __noxms__ to disable the XMS driver, even if more than 1MB of RAM is configured.|
@@ -381,7 +380,7 @@ The list below describes each property, its potential values, and what it contro
 These properties only apply to __windows__ systems:
 
 |Property|Meaning|
-|:--------:|-------|
+|:--:|------------------------|
 |__audiohw__|Optional for __windows__ systems. If present, the only supported option on Windows is __gmidi__, which enables the Windows MIDI system.|
 |__locale__|Optional for __windows__ systems. Specifies the system locale when launching a game. Only these locales are currently supported: __en-US__, __de-DE__, __fr-FR__, __es-ES_tradnl__, __it-IT__, __ja-JP__, __zh-CN__, __zh-TW__, __ko-KR__.|
 |__maxfps__|Optional for __windows__ systems. Specifies the maximum frame rate for emulated video modes. By default, video modes run at typical refresh rates; however, for some games it may be beneficial to limit this to improve compatibility or reduce CPU load.
@@ -431,18 +430,18 @@ The following `<companyid>` values have been defined:
 
 In addition to the properties described below, __desc__ objects can hold a number of different objects:
 
-* [__variant__](#variant-objects) objects describe individual game versions, including required files
-* [__mount__](#mount-objects) objects describe the virtual filesystem presented to the game
-* [__config__](#config-objects) objects describe a set of configuration options for the user to choose from
-* [__configutil__](#configutil-objects) objects describe programs the user can launch to perform configuration
-* [__warning__](#warning-objects) objects describe warning messages that are displayed to the user
-* [__script__](#script-objects) objects describe scripts that can be run during execution
-* [__charset__](#charset-objects) objects describe character bitmap patterns for screen scraping
+* [variant](#variant-objects) objects describe individual game versions, including required files
+* [mount](#mount-objects) objects describe the virtual filesystem presented to the game
+* [config](#config-objects) objects describe a set of configuration options for the user to choose from
+* [configutil](#configutil-objects) objects describe programs the user can launch to perform configuration
+* [warning](#warning-objects) objects describe warning messages that are displayed to the user
+* [script](#script-objects) objects describe scripts that can be run during execution
+* [charset](#charset-objects) objects describe character bitmap patterns for screen scraping
 
  __desc__ objects recognize the following unique properties:
 
 |Property|Meaning|
-|:--------:|-------|
+|:--:|------------------------|
 |__filter__|Optional. Specifies a comma-separated set of categories to which the game belongs. This is used for filtering on the main game selection screen.|
 |__icon__|Optional. Specifies the filename of the icon to associate with this game. Icons are loaded from the `icon` directory of the DREAMM’s internal file system, and should be 256&times;256 pixel PNG files. If the icon is not found or not specified, a generic icon is substituted. Note that DREAMM groups games on its main selection screen by the icon name provided here, not by desc id.|
 |__name__|Required. Specifies the display name of the game. This is reflected in the final [System Properties](#system-properties) as __descname__.|
@@ -473,7 +472,7 @@ These describe the set of files needed to run the game, and how they should be l
 The following properties are defined for variants:
 
 |Property|Meaning|
-|:--------:|-------|
+|:--:|------------------------|
 |__anchordepth__|Optional. Specifies the number of directory levels above the location of the __anchorfile__ that should be included when searching for a game’s files. If not specified, then DREAMM will start the search in the directory where the __anchorfile__ was found.|
 |__anchorfile__|Required. Specifies a single filename that can be used as a quick check to decide whether to do a more thorough scan when installing a game. Typically this should be the most uniquely-named file specified for this variant.|
 |__imports__|Optional. Specifies a comma-separated list of other variant ids whose properties and objects you wish to import. Objects defined in the current variant take precedence over imported items. Imports can be used to describe variants that differ from other variants by just a few files. Multiple imports can also be used to assemble a variant from __fragment__s and/or other variants.|
@@ -508,16 +507,16 @@ In general, writable mounts should be listed at the top. Consider these to be &l
 Here is an example set of mounts:
 
 ```
- // the first mount catches all writes to the C: drive in the ~/hd path on the host system
- mount[]: vpath = C:\;         srcpath = ~/hd; writable = true
+// the first mount catches all writes to the C: drive in the ~/hd path on the host system
+mount[]: vpath = C:\;         srcpath = ~/hd; writable = true
 
- // the second mount is a read-only mount that points to the game's installation directory
- // and maps to the directory described by the 'rootpath' property
- mount[]: vpath = $(rootpath); srcpath = /path/to/game/install
+// the second mount is a read-only mount that points to the game's installation directory
+// and maps to the directory described by the 'rootpath' property
+mount[]: vpath = $(rootpath); srcpath = /path/to/game/install
 
- // the third mount is a read-only mount that maps the contents of the cdrom.cue image to
- // the root of the D: drive
- mount[]: vpath = D:\;         srcpath = /path/to/game/cdrom.cue
+// the third mount is a read-only mount that maps the contents of the cdrom.cue image to
+// the root of the D: drive
+mount[]: vpath = D:\;         srcpath = /path/to/game/cdrom.cue
 ```
 
 Regardless of operating system, DREAMM always treats the A: and B: drives as floppy discs, the C: drive as a hard disk, and the D: drive as a CD-ROM, unless overridden by the __[drivetypes](#drivetypes)__ property.
@@ -525,7 +524,7 @@ Regardless of operating system, DREAMM always treats the A: and B: drives as flo
  The following properties are defined for mounts:
 
 |Property|Meaning|
-|:--------:|-------|
+|:--:|------------------------|
 |__condition__|Optional. Specifies the condition under which to process this mount. See [Conditional Objects](#conditional-objects) for more detail.
 |__disc__|Optional. Specifies the name of the virtual disc associated with this mount. By default, mounts are visible no matter which disc is selected. However, if you are emulating a multi-disc game, and the game really needs it to appear as multiple discs, you can organize your installation files and mark certain paths as being from certain discs with this property. For an example, see the `lec-grimm.dreamm` file from DREAMM’s internal file system.
 |__optional__|Optional. Specifies a Boolean true/false to indicate whether this mount is optional. Normally, if the __srcpath__ cannot be found, DREAMM will fail to launch. Marking a mount as optional means that DREAMM will silently fail and move on to the next mount.
@@ -549,35 +548,35 @@ If a config object has only one viable __[option](#option-objects)__ (after eval
 Below is an example of a config object:
 
 ```
- // shows a sound configuration with 3 options: speaker, AdLib, or SoundBlaster 16
- // - the AdLib option is only offered if the ADLIB.DRV file exists
- // - the SoundBlaster 16 option is only offered if the SB.DRV file exists
- // - the default value (with highest priority) is SoundBlaster 16, unless the SB.DRV is missing,
- //    in which case the next highest priority item (AdLib) becomes the default
- // - if both SB.DRV and ADLIB.DRV are missing, only one option remains viable,
- //    and this configuration option will not be shown
- config[sound]:
+// shows a sound configuration with 3 options: speaker, AdLib, or SoundBlaster 16
+// - the AdLib option is only offered if the ADLIB.DRV file exists
+// - the SoundBlaster 16 option is only offered if the SB.DRV file exists
+// - the default value (with highest priority) is SoundBlaster 16, unless the SB.DRV is missing,
+//    in which case the next highest priority item (AdLib) becomes the default
+// - if both SB.DRV and ADLIB.DRV are missing, only one option remains viable,
+//    and this configuration option will not be shown
+config[sound]:
     title = Sound Configuration
     option[speaker]: name = $(SPEAKER_NAME); audiohw = speaker
     option[adlib]:
-       name = $(ADLIB_NAME)
-       audiohw = adlib
-       priority = 1
-       condition = file_exists("$$(rootpath)\\ADLIB.DRV")
+        name = $(ADLIB_NAME)
+        audiohw = adlib
+        priority = 1
+        condition = file_exists("$$(rootpath)\\ADLIB.DRV")
     end
     option[sb16]:
-       name = $(SB16_NAME)
-       audiohw = sb16
-       priority = 2
-       condition = file_exists("$$(rootpath)\\SB.DRV")
+        name = $(SB16_NAME)
+        audiohw = sb16
+        priority = 2
+        condition = file_exists("$$(rootpath)\\SB.DRV")
     end
- end
+end
 ```
 
 The following properties are defined for config objects:
 
 |Property|Meaning|
-|:--------:|-------|
+|:--:|------------------------|
 |__condition__|Optional. Specifies the condition under which to this config is to be shown. See [Conditional Objects](#conditional-objects) for more detail.
 |__title__|Required. The user-friendly name of the configuration option. This is used as the title of the option when displayed to the user in the frontend (though if the title ends with &ldquo;Configuration&rdquo;, that word is automatically removed in some cases for brevity).
 |__script__|Optional (and experimental!) If provided, specifies a set of [DREAMMScript](dreammscript.md) functions that populate and respond to selections in a more customizable fashion. The `populate` function is called to generate the set of options to display. See the `lec-xwa.dreamm` for the only existing example of how this works. Since this is experimental, it may change in the future.
@@ -593,7 +592,7 @@ This identifier is the value stored in `config.json` file for the containing con
 The following properties are defined for option objects:
 
 |Property|Meaning|
-|:--------:|-------|
+|:--:|------------------------|
 |__condition__|Optional. Specifies the condition under which this option is to be shown. See [Conditional Objects](#conditional-objects) for more detail.
 |__name__|Required. The user-friendly description of the option. This is used as the name of the option when displayed to the user in the frontend. In some circumstances, the name may be truncated by removing any parenthetical phrases for brevity.
 |__priority__|Optional. If provided, specifies the priority for this option, as an integer. When no valid option is selected, DREAMM will by default choose the option with the highest priority. If multiple valid options are available with the same priority, the one is selected as the default is undefined. The default priority is 0.
@@ -607,13 +606,13 @@ This is useful when a game provides options that don’t easily translate into D
 
 Configutil objects may have a bracketed id, but it is not required or used.
 
-> [!IMPORTANT]
+> **IMPORTANT:**
 > Because executing a configutil involves executing another program under emulation in the same context as the game, configutil options are only available in the frontend, when the game is not running.
 
 The following properties are defined for configutil objects:
 
 |Property|Meaning|
-|:--------:|-------|
+|:--:|------------------------|
 |__condition__|Optional. Specifies the condition under which to this configutil is to be shown. See [Conditional Objects](#conditional-objects) for more detail.
 |__launch__|Required. The command to execute when the user selects this option.
 |__message__|Optional. An optional message to display to the user when launching the configuration utility program.
@@ -644,7 +643,7 @@ end
 The following properties are defined for warning objects:
 
 |Property|Meaning|
-|:--------:|-------|
+|:--:|------------------------|
 |__condition__|Optional. Specifies the condition under which to this warning is to be shown. See [Conditional Objects](#conditional-objects) for more detail.
 |__text__|Required. This is the message to display. Links can be embedded via the (admittedly awkward) syntax of: `*[<text>~900$(SEMI)<link>]*`.
 
@@ -674,18 +673,17 @@ script[autoinstall]:
 The following properties are defined for script objects:
 
 |Property|Meaning|
-|:--------:|-------|
+|:--:|------------------------|
 |__condition__|Optional. Specifies the condition under which to this warning is to be shown. See [Conditional Objects](#conditional-objects) for more detail.
 |__code__|Required. This is the code of the script. For a complete description of DREAMM’s scripting language, please see the [DREAMMScript Reference](dreammscript.md). Because scripts are usually longer than a single line, it is common to use the [multi-line](#multi-line-values) mechanism when specifying the code, as seen above.
 
 
- <a name='file'></a>
 ### file Objects
 
 File objects describe the details of all the files required to run a game.
 DREAMM uses the list of file objects when scanning for and installing new games.
 
-> [!IMPORTANT]
+> **IMPORTANT:**
 > Any path specified in the file object’s __name__ field is relative to the installation path.
 > This means that the set of file objects should describe the final layout of the files as they will appear the install directory.
 > This layout does not necessarily correspond to the layout of the files on the source discs; DREAMM’s search algorithm is responsible for shuffling things to match your desired final layout.
@@ -705,42 +703,42 @@ If no file can be found that satisfies the above requirements, and the file is r
 Below are some examples to show how files are used:
 
 ```
- game[test1]:
-   // a normal file entry; it will be copied to the install path under the FOO\BAR directory
-   file[]: crc = f812ee1e; size =     27688; name = FOO\BAR\FILE1.DAT
+game[test1]:
+    // a normal file entry; it will be copied to the install path under the FOO\BAR directory
+    file[]: crc = f812ee1e; size =     27688; name = FOO\BAR\FILE1.DAT
 
-   // an optional file; it will be copied if present, but will not fail if not found
-   file[]: crc = 6a2882cb; size =    446494; name = FOO\BAR\FILE2.DAT; optional = true
+    // an optional file; it will be copied if present, but will not fail if not found
+    file[]: crc = 6a2882cb; size =    446494; name = FOO\BAR\FILE2.DAT; optional = true
 
-   // a file that must exist but can have any size or any CRC
-   file[]: name = FOO\BAR\FILE3.DAT
+    // a file that must exist but can have any size or any CRC
+    file[]: name = FOO\BAR\FILE3.DAT
 
-   // a file that has a bunch of garbage after the first 313536 bytes
-   file[]: crc = d00ebfb1; size =    313536; name = FOO\BAR\FILE4.DAT; truncate = true
+    // a file that has a bunch of garbage after the first 313536 bytes
+    file[]: crc = d00ebfb1; size =    313536; name = FOO\BAR\FILE4.DAT; truncate = true
 
-   // a CDDA description for a disc that has 9 audio tracks
-   file[]: name = CDDA.SOU; cdda = 146/143/178/148/145/146/59/79/39
- end
+    // a CDDA description for a disc that has 9 audio tracks
+    file[]: name = CDDA.SOU; cdda = 146/143/178/148/145/146/59/79/39
+end
 
- game[test2]:
-   // import properties and file objects from test1 above
-   imports = test1
+game[test2]:
+    // import properties and file objects from test1 above
+    imports = test1
 
-   // this version has a different FILE1.DAT
-   file[]: crc = ea0d8d23; size =     30452; name = FOO\BAR\FILE1.DAT
+    // this version has a different FILE1.DAT
+    file[]: crc = ea0d8d23; size =     30452; name = FOO\BAR\FILE1.DAT
 
-   // this version has FILE2.DAT but it was renamed to FOOBAR2.DAT
-   file[]: crc = 6a2882cb; size =    446494; name = FOO\BAR\FOOBAR2.DAT; replace = FOO\BAR\FILE2.DAT
+    // this version has FILE2.DAT but it was renamed to FOOBAR2.DAT
+    file[]: crc = 6a2882cb; size =    446494; name = FOO\BAR\FOOBAR2.DAT; replace = FOO\BAR\FILE2.DAT
 
-   // this version doesn't need FILE3.DAT
-   file[]: remove = FOO\BAR\FILE3.DAT
- end
+    // this version doesn't need FILE3.DAT
+    file[]: remove = FOO\BAR\FILE3.DAT
+end
 ```
 
 The following properties are defined for file objects:
 
 |Property|Meaning|
-|:--------:|-------|
+|:--:|------------------------|
 |__cdda__|Optional. Specifies a slash-separated list of track lengths, starting with track 2. This field should only be used with files named `CDDA.SOU`, which represent raw ripped audio tracks. Lengths are specified as seconds, and DREAMM has a fairly generous fuzzy match against the lengths.|
 |__crc__|Optional. Specifies the CRC of the file contents, as an 8-digit hex string. If not specified, then any file matching the filename portion of the __name__ property will be considered a potential match.|
 |__exactonly__|Optional. Specifies a Boolean true/false value indicating whether DREAMM should consider a file with a matching __name__ only if its CRC and size match exactly the provided __crc__ and __size__ fields. This is for the unusual case where there are multiple files with matching names (for example, two files with the same name but different contents on two separate discs), and provides some guardrails against DREAMM getting these files mixed up during its matching process.|
@@ -757,82 +755,82 @@ The following properties are defined for file objects:
 ### Generic DOS Template
 
 ```
- //
- // Generic DOS launch template
- // search for ### and modify to suit
- //
- desc[generic]:
+//
+// Generic DOS launch template
+// search for ### and modify to suit
+//
+desc[generic]:
 
- //
- // configure these variables
- //
- INSTALL_PATH = C:\GAME    ### the virtual path where the game files should appear to be installed
- EXE_NAME = GAME.EXE       ### the name of the game's executable (can be a .COM or .BAT file as well)
- HOST_INSTALL_PATH = .     ### the path on your host system where the files really live
- HOST_DELTA_PATH = ram     ### the path on your host system where changes should go, or 'ram' to ignore
- HOST_CDROM_PATH = $(NULL) ### the path on your host system to the CD-ROM image, or $(NULL) if none
+//
+// configure these variables
+//
+INSTALL_PATH = C:\GAME    ### the virtual path where the game files should appear to be installed
+EXE_NAME = GAME.EXE       ### the name of the game's executable (can be a .COM or .BAT file as well)
+HOST_INSTALL_PATH = .     ### the path on your host system where the files really live
+HOST_DELTA_PATH = ram     ### the path on your host system where changes should go, or 'ram' to ignore
+HOST_CDROM_PATH = $(NULL) ### the path on your host system to the CD-ROM image, or $(NULL) if none
 
- //
- // system properties
- //
+//
+// system properties
+//
 
- // friendly name for game
- name = ### My Game's Name
+// friendly name for game
+name = ### My Game's Name
 
- // regular PC running DOS
- machine = pc
- osenv = dos
+// regular PC running DOS
+machine = pc
+osenv = dos
 
- // rootpath is the "current directory" when launching
- rootpath = $(INSTALL_PATH)
+// rootpath is the "current directory" when launching
+rootpath = $(INSTALL_PATH)
 
- // we presume that the EXE lives in the rootpath
- launch = $(rootpath)\$(EXE_NAME)
+// we presume that the EXE lives in the rootpath
+launch = $(rootpath)\$(EXE_NAME)
 
- // automatically fix divide overflow errors
- fixdivover = true
+// automatically fix divide overflow errors
+fixdivover = true
 
- // set the CPU speed; see the list of options above
- mips = $(MIPS_P100)
+// set the CPU speed; see the list of options above
+mips = $(MIPS_P100)
 
- // RAM size; default is 16MB
- ramkb = 16384
+// RAM size; default is 16MB
+ramkb = 16384
 
- // audio hardware; specify speaker, cms, adlib, sb16, mt32, or gmidi,
- // or a combination like sb16+mt32
- audiohw = sb16
+// audio hardware; specify speaker, cms, adlib, sb16, mt32, or gmidi,
+// or a combination like sb16+mt32
+audiohw = sb16
 
- // video hardware; specify hercules, cga, mcga, ega, vga, or svga
- videohw = svga
+// video hardware; specify hercules, cga, mcga, ega, vga, or svga
+videohw = svga
 
- //
- // environment configuration
- //
- script[env]:
-     code = [[[$(CRLF)
-         // use this to configure any environment variables
-         // env_set("VARIABLE", "VALUE");
-     ]]]
- end
+//
+// environment configuration
+//
+script[env]:
+    code = [[[$(CRLF)
+        // use this to configure any environment variables
+        // env_set("VARIABLE", "VALUE");
+    ]]]
+end
 
- //
- // filesystem
- //
- mount[]: vpath = C:\; srcpath = $(HOST_DELTA_PATH); writable = true
- mount[]: vpath = $(rootpath); srcpath = $(HOST_INSTALL_PATH)
- mount[]: vpath = D:\; srcpath = $(HOST_CDROM_PATH); condition = "$(HOST_CDROM_PATH)" != ""
+//
+// filesystem
+//
+mount[]: vpath = C:\; srcpath = $(HOST_DELTA_PATH); writable = true
+mount[]: vpath = $(rootpath); srcpath = $(HOST_INSTALL_PATH)
+mount[]: vpath = D:\; srcpath = $(HOST_CDROM_PATH); condition = "$(HOST_CDROM_PATH)" != ""
 
- //
- // dummy game description
- //
- game[generic]:
-     name = generic
+//
+// dummy game description
+//
+game[generic]:
+    name = generic
 
-     // the anchorfile and file objects don't matter unless you're setting
-     // it up for DREAMM to formally install the game
-     anchorfile = DUMMY.TXT
-     file[]: name = DUMMY.TXT
- end
+    // the anchorfile and file objects don't matter unless you're setting
+    // it up for DREAMM to formally install the game
+    anchorfile = DUMMY.TXT
+    file[]: name = DUMMY.TXT
+end
 
- end
+end
 ```
