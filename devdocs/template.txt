@@ -7,14 +7,27 @@
 <!--#include virtual="/common-header.html" -->
 <style>
 body { line-height:140% }
-string { color:#03063a }
+strong { color:#03063a }
 ul+h3,ul+a+h3 { margin-top:30px }
-h4 { border-top:2px dotted; padding-top:20px }
-h3 { padding-top:30px; margin-top:30px; margin-left:-20px; margin-right:-20px; padding-left:20px; padding-right:20px; border-top:3px solid #030742 }
+h3
+{
+	padding:30px 20px 10px;
+	margin:30px -20px 10px;
+	border-top:3px solid #030742;
+}
+h4
+{
+	border-top:2px dotted; padding-top:20px;
+}
+ul
+{
+	margin-top:0
+}
 table { margin:0 auto; border-collapse:collapse }
 td,th { border:1px solid #a13223; padding:2px 10px }
 th { color:#a13223 }
 ol li { margin-bottom:5px }
+p+ul { margin-top:0 }
 
 code
 {
