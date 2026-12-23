@@ -122,7 +122,7 @@ file_close(file)
 #### blob objects
 
 **blob** objects represent an arbitrary block of binary data, with an optional mask.
-Blobs are created by [blob_create](#blob_create) and are used in a number of [file](#File-functions) and [CPU](#CPU-functions) functions as parameters.
+Blobs are created by [blob_create](#blob_create) and are used in a number of [file](#file-functions) and [CPU](#cpu-functions) functions as parameters.
 
 * To get the size of a blob, convert it to an integer type or use it in an integer expression.
 * To get a string representation of the blob, convert it to a string type, or use it in a string expression.
@@ -173,7 +173,7 @@ condition = file_exists("$$(rootpath)\\SETUP.EXE")
 ```
 
 > **IMPORTANT:** Because scripts are defined in .dreamm files, all dreamm file variable substitution is handled prior to the script being processed.
-> See the [.dreamm File Specification](dreammfile.html#substitution) for details on how variable substitution is handled.
+> See the [.dreamm File Specification](dreammfile.html#variable-substitution) for details on how variable substitution is handled.
 
 Condition environment expressions have access to the core scripting language, plus these functions:
 
@@ -309,12 +309,12 @@ The following notifications are currently defined for Windows environments:
 Below are detailed descriptions and examples of all the functions available in DREAMMScript.
 
 
-### General-purpose functions
+## General-purpose functions
 
 These functions are available to all scripts, both `condition` expressions as well as system scripts.
 
 
-#### chr
+### chr
 `chr(unicode)`
 
 Parameters:
@@ -324,7 +324,7 @@ Parameters:
 Returns a string consisting of the single Unicode character represented by **unicode**.
 
 
-#### echo
+### echo
 `echo(value[, value...])`
 
 Parameters:
@@ -336,7 +336,7 @@ Outputs one or more values as text to the script log stream.
 Each **value** is converted to a string and concatenated into a a final string, which is output as a single line.
 
 
-#### float
+### float
 `float(value)`
 
 Parameters:
@@ -349,7 +349,7 @@ String values are parsed into floating-point values, and integer values are prom
 The behavior of other value types depends on the particular type.
 
 
-#### float_from_bits
+### float_from_bits
 `float_from_bits(value, size)`
 
 Parameters:
@@ -361,7 +361,7 @@ Converts the raw bit pattern contained in **value** to a floating-point value.
 **size** specifies whether the bits contain a 4-byte float or an 8-byte double.
 
 
-#### float_to_bits
+### float_to_bits
 `float_to_bits(value, size)`
 
 Parameters:
@@ -373,7 +373,7 @@ Converts the floating-point **value** into its raw bit pattern.
 **size** specifies whether to convert it into a 4-byte float or an 8-byte double.
 
 
-#### hexstr
+### hexstr
 `hexstr(value[, mindigits])`
 
 Parameters:
@@ -386,7 +386,7 @@ Converts **value** to an integer and then produces a hexadecimal string.
 If **mindigits** is specifed, then the resulting string will have at least **mindigits** digits in it.
 
 
-#### if
+### if
 `if(bool, trueval, falseval)`
 
 Parameters:
@@ -398,7 +398,7 @@ Parameters:
 Selects either **trueval** or **falseval** based on whether **bool** evaluates to true or false.
 
 
-#### int
+### int
 `int(value)`
 
 Parameters:
@@ -411,7 +411,7 @@ String values are parsed into integers; floating-point values are truncated to i
 The behavior of other value types depends on the particular type.
 
 
-#### ord
+### ord
 `ord(string)`
 
 Parameters:
@@ -423,7 +423,7 @@ Returns an integer representing the Unicode value of the first character of **st
 This function is the opposite of [chr](#chr).
 
 
-#### str
+### str
 `str(value)`
 
 Parameters:
@@ -435,7 +435,7 @@ Integer and float values are converted to strings.
 
 The behavior of other value types depends on the particular type.
 
-#### strlen
+### strlen
 `strlen(string)`
 
 Parameters:
@@ -445,7 +445,7 @@ Parameters:
 Returns the length, in characters, of the provided **string**.
 
 
-#### strmap
+### strmap
 `strmap(key, map)`
 
 Parameters:
@@ -481,7 +481,7 @@ end
 ```
 
 
-#### strrstr
+### strrstr
 `strrstr(haystack, needle)`
 
 Parameters:
@@ -494,7 +494,7 @@ Returns the position of the last occurrence of **needle** in the string **haysta
 If **needle** is not found, this function returns -1.
 
 
-#### strstr
+### strstr
 `strstr(haystack, needle[, startpos])`
 
 Parameters:
@@ -510,7 +510,7 @@ If **startpos** is provided, the search starts from that character index; otherw
 If **needle** is not found, this function returns -1.
 
 
-#### strword
+### strword
 `strword(index, string)`
 
 Parameters:
@@ -522,7 +522,7 @@ Returns word number **index** from the given **string**.
 Words are assumed to be separated by spaces.
 
 
-#### substr
+### substr
 `substr(string, start[, length])`
 
 Parameters:
@@ -539,13 +539,13 @@ If **start** is negative, it represents a position from the end of the string; f
 
 
 
-### Environment functions
+## Environment functions
 
 These functions provide basic queries that can be used to determine characteristics about the game environment.
 These functions are available to all scripts.
 
 
-#### env_get
+### env_get
 `env_get(name)`
 
 Parameters:
@@ -559,7 +559,7 @@ This can be used at initialization time to examine the game’s environment vari
 Note that this reflects the environment as it will be passed to the system when starting the game, and won’t reflect any changes made by the game once it starts running.
 
 
-#### env_set
+### env_set
 `env_set(name, value)`
 
 Parameters:
@@ -574,7 +574,7 @@ This can be used at initialization time to set up or modify the game’s environ
 Note that this only affects the environment as it will be passed to the system when starting the game; once the game is running, this function won’t alter the running environment.
 
 
-#### file_exists
+### file_exists
 `file_exists(filename)`
 
 Parameters:
@@ -584,7 +584,7 @@ Parameters:
 Returns true if the given **filename** exists in the game’s virtual file system.
 
 
-#### file_size
+### file_size
 `file_size(filename)`
 
 Parameters:
@@ -594,7 +594,7 @@ Parameters:
 Returns the size of **filename** if it is present within the game’s virtual file system; otherwise it returns 0.
 
 
-#### game_id
+### game_id
 `game_id()`
 
 Returns the ID of the currently-running system as a tuple.
@@ -605,7 +605,7 @@ The first component is the ID of the game’s `desc` object, while the second co
 If the game has any add-ons, then there are additional components included, one for each addon present.
 
 
-#### game_running
+### game_running
 `game_running()`
 
 Returns true if the system is currently executing.
@@ -613,13 +613,13 @@ Returns true if the system is currently executing.
 This is useful to distinguish between the pre-launch and game environments, for scripts that might execute in both situations.
 
 
-#### is_composite
+### is_composite
 `is_composite()`
 
 Returns true if the composite video is enabled.
 
 
-#### is_dos, is_windows, is_fmtowns
+### is_dos, is_windows, is_fmtowns
 `is_dos() || is_windows() || is_fmtowns()`
 
 Returns true if the [system property](#dreamm.html#sysprops) `osenv` corresponds to the given operating system.
@@ -627,25 +627,25 @@ Returns true if the [system property](#dreamm.html#sysprops) `osenv` corresponds
 These functions are just more friendly ways of querying `prop("osenv")` and dissecting the results.
 
 
-#### is_game, is_demo, is_installer, is_upgrader
+### is_game, is_demo, is_installer, is_upgrader
 `is_game() || is_demo() || is_installer() || is_upgrader()`
 
 Returns true if the current environment is derived from a variant of the given type.
 
 
-#### is_hercules, is_ega, is_mcga, is_vga, is_svga
+### is_hercules, is_ega, is_mcga, is_vga, is_svga
 `is_hercules() || is_cga() || is_ega() || is_mcga() || is_vga() || is_svga()`
 
 Returns true if the given video mode is enabled.
 
 
-#### is_pcjr
+### is_pcjr
 `is_pcjr()`
 
 Returns true if the the BIOS ROM contains PCjr fingerprints, and also implies the existence of both 3-voice Tandy/PCjr sound and Tandy/PCjr-style video.
 
 
-#### is_tandy
+### is_tandy
 `is_tandy()`
 
 Returns true if the the BIOS ROM contains Tandy fingerprints, and also implies the existence of 3-voice Tandy/PCjr sound.
@@ -654,7 +654,7 @@ If the `videohw` property is set to `cga`, then `is_tandy()` additionally implie
 To check for the classic Tandy video mode, check `is_tandy() && is_cga()`.
 
 
-#### make_id
+### make_id
 `make_id(string)`
 
 Parameters:
@@ -664,7 +664,7 @@ Parameters:
 Converts the given **string** to a valid ID that meets the strictest requirements for .dreamm object IDs.
 
 
-#### prop
+### prop
 `prop(name)`
 
 Parameters:
@@ -677,12 +677,12 @@ If **name** doesn’t exist, it will return an empty string.
 
 
 
-### Disk and mount functions
+## Disk and mount functions
 
 These functions let you control the virtual filesystem configuration at the disk or mount level.
 Disk and mount functions are available in both pre-launch and in-game environments.
 
-#### disc_insert
+### disc_insert
 `disc_insert(name[, writeprotected])`
 
 Parameters:
@@ -698,7 +698,7 @@ This is only applicable if your game description contains [mounts](dreammfile.ht
 Returns true if a valid disc name was provided, or false otherwise.
 
 
-#### drive_set_label
+### drive_set_label
 `drive_set_label(letter, label)`
 
 Parameters:
@@ -714,7 +714,7 @@ This means if you have multiple discs you are swapping between, and the label ne
 Returns true if the change was successful, or false otherwise.
 
 
-#### mount_set_writable
+### mount_set_writable
 `mount_set_writable(id, writable)`
 
 Parameters:
@@ -731,13 +731,13 @@ Returns true if the change was successful, or false otherwise.
 
 
 
-### File functions
+## File functions
 
 These functions let you examine, create, and modify files within the game’s virtual filesystem.
 File functions are available in both pre-launch and in-game environments.
 
 
-#### file_close
+### file_close
 `file_close(file)`
 
 Parameters:
@@ -749,7 +749,7 @@ Closes the given **file** object, which must have been opened by [file_create](#
 Returns true if **file** was successfully closed.
 
 
-#### file_copy
+### file_copy
 `file_copy(destname, srcname[, srcname...])`
 
 Parameters:
@@ -765,7 +765,7 @@ This function returns the number of source files it successfully copied.
 
 
 
-#### file_crc
+### file_crc
 `file_crc(filename)`
 
 Parameters:
@@ -777,7 +777,7 @@ Loads the file specified by the given **filename** and computes the file’s CRC
 If the file is not found, this function will return 0.
 
 
-#### file_create
+### file_create
 `file_create(filename)`
 
 Parameters:
@@ -791,7 +791,7 @@ If the file already exists, it will be overwritten and truncated.
 This function returns a file object; you can test for success by checking `if (file)`.
 
 
-#### file_create_null
+### file_create_null
 `file_create_null(filename, size)`
 
 Parameters:
@@ -804,7 +804,7 @@ This file does not actually exist, but programs will see it as a file of the giv
 The file can be opened and read, but will just return zeros.
 
 
-#### file_delete
+### file_delete
 `file_delete(filename[, filename...])`
 
 Parameters:
@@ -817,7 +817,7 @@ This function returns the number of files it successfully deleted.
 
 
 
-#### file_exists
+### file_exists
 `file_exists(filename)`
 
 Parameters:
@@ -827,7 +827,7 @@ Parameters:
 Returns true if the given **filename** exists in the game’s virtual file system.
 
 
-#### file_load_blob
+### file_load_blob
 `file_load_blob(filename)`
 
 Parameters:
@@ -839,7 +839,7 @@ Reads the full contents of **filename** into a [blob object](#blob-objects).
 If the file is not found, the size of the resulting blob will be 0.
 
 
-#### file_load_string
+### file_load_string
 `file_load_string(filename)`
 
 Parameters:
@@ -851,7 +851,7 @@ Reads the full contents of **filename** into a string.
 If the file is not found, this function returns an empty string.
 
 
-#### file_open
+### file_open
 `file_open(filename[, writable])`
 
 Parameters:
@@ -867,7 +867,7 @@ This function returns a file object; you can test for success by checking `if (f
 
 
 
-#### file_read
+### file_read
 `file_read(file, count)`
 
 Parameters:
@@ -880,7 +880,7 @@ Reads **count** bytes from the **file** at the current position
 The data is returned as a [blob object](#blob-objects); the size of the resulting blob tells you how many bytes were read.
 
 
-#### file_read_stringz
+### file_read_stringz
 file_read_stringz(file)`
 
 Parameters:
@@ -894,7 +894,7 @@ If the file contains no nulls, then the entire file contents are read.
 Returns the result as a string.
 
 
-#### file_save
+### file_save
 `file_save(filename, [data...])`
 
 Parameters:
@@ -909,7 +909,7 @@ The **data** to write is specified in the same format as for [blob_create](#blob
 Returns true if successful, or false on a failure.
 
 
-#### file_seek
+### file_seek
 `file_seek(file[, offset[, whence]])`
 
 Parameters:
@@ -931,7 +931,7 @@ If **whence** is 2, then **offset** is relative to the current end of file.
 This function returns the resulting file position.
 
 
-#### file_size
+### file_size
 `file_size(filename)`
 
 Parameters:
@@ -941,7 +941,7 @@ Parameters:
 Returns the size of **filename** if it is present within the game’s virtual file system; otherwise it returns 0.
 
 
-#### file_write
+### file_write
 `file_write(file, [data...])`
 
 Parameters:
@@ -956,7 +956,7 @@ The **data** to write is specified in the same format as for [blob_create](#blob
 Returns the number of bytes written.
 
 
-#### path_cat
+### path_cat
 `path_cat(part, [part...])`
 
 Parameters:
@@ -967,7 +967,7 @@ Concatenates each **part** provided, separated by backslashes, into a final path
 
 
 
-#### path_change
+### path_change
 `path_change(path)`
 
 Parameters:
@@ -979,7 +979,7 @@ Changes the current directory to **path**.
 Returns true on success, or false on failure.
 
 
-#### path_create
+### path_create
 `path_create(path)`
 
 Parameters:
@@ -991,7 +991,7 @@ Creates a new directory named **path**.
 Returns true on success, or false on failure.
 
 
-#### path_enumerate
+### path_enumerate
 `path_enumerate(pathspec, function)`
 
 Parameters:
@@ -1008,7 +1008,7 @@ Enumerates all the files present in **pathspec**, by calling **function** for ea
 Returns the number of files enumerated.
 
 
-#### path_stem
+### path_stem
 `path_stem(path)`
 
 Parameters:
@@ -1019,13 +1019,13 @@ Returns the stem (aka filename minus extension) of the given path.
 
 
 
-### Blob functions
+## Blob functions
 
 These functions let you create and manipulate blobs, which are custom objects containing binary data and an optional mask.
 Blob functions are available in both pre-launch and in-game environments.
 
 
-#### blob_create
+### blob_create
 `blob_create([data[, data...]])`
 
 Parameters:
@@ -1088,7 +1088,7 @@ blob5a = blob_create("`b:0xcd,0x21`i:7`b:0xcd,0x21");
 ```
 
 
-#### blob_delete
+### blob_delete
 `blob_delete(blob, offset[, size])`
 
 Parameters:
@@ -1106,7 +1106,7 @@ If **size** is not specified, the blob is truncated to **offset**.
 Returns the resulting blob, which is the modified original (not a copy).
 
 
-#### blob_extract
+### blob_extract
 `blob_extract(blob, offset[, size])`
 
 Parameters:
@@ -1122,7 +1122,7 @@ If **offset** is negative, then the final **size** bytes are extracted from the 
 If **size** is not specified, this function extracts everything from **offset** until the end of the blob.
 
 
-###### blob_fill
+### blob_fill
 `blob_fill(blob, offset, repeats, data[, data...])`
 
 Parameters:
@@ -1145,7 +1145,7 @@ See [blob_create](#blob_create) for a description of how **data** is interpreted
 Returns the resulting blob, which is the modified original (not a copy).
 
 
-#### blob_find
+### blob_find
 `blob_find(blob, offset, data[, data...])`
 
 Parameters:
@@ -1163,7 +1163,7 @@ See [blob_create](#blob_create) for a description of how **data** is interpreted
 Returns a byte offset if found, or -1 if not found.
 
 
-#### blob_insert
+### blob_insert
 `blob_insert(blob, offset, data[, data...])`
 
 Parameters:
@@ -1183,7 +1183,7 @@ See [blob_create](#blob_create) for a description of how **data** is interpreted
 Returns the resulting blob, which is the modified original (not a copy).
 
 
-#### blob_mask_fill
+### blob_mask_fill
 `blob_mask_fill(blob, offset, repeats, data[, data...])`
 
 Parameters:
@@ -1206,7 +1206,7 @@ See [blob_create](#blob_create) for a description of how **data** is interpreted
 Returns the resulting blob, which is the modified original (not a copy).
 
 
-#### blob_mask_value
+### blob_mask_value
 `blob_mask_value(blob, offset[, size])`
 
 Parameters:
@@ -1222,7 +1222,7 @@ If **offset** is negative, it is treated as an offset from the end of the blob.
 If **size** is not specified, this function returns a single byte.
 
 
-#### blob_string
+### blob_string
 `blob_string(blob, offset[, maxlen])`
 
 Parameters:
@@ -1238,7 +1238,7 @@ If **offset** is negative, it is treated as an offset from the end of the blob.
 If **maxlen** is not specified, the remainder of the blob starting at **offset** until the first 0 byte will be returned.
 
 
-#### blob_value
+### blob_value
 `blob_value(blob, offset[, size])`
 
 Parameters:
@@ -1255,13 +1255,13 @@ If **size** is not specified, this function returns a single byte.
 
 
 
-### Notification functions
+## Notification functions
 
 These functions are used in conjunction with [notifications](#notifications).
 They are only available to in-game environments.
 
 
-#### hook
+### hook
 `hook(notification, function[, parameter])`
 
 Parameters:
@@ -1279,7 +1279,7 @@ See the [notifications](#notifications) section for a list of available notifica
 > **IMPORTANT:** Functions with names matching any of the standard [notifications](#notifications) are automatically registered as a hook for that notification.
 
 
-#### script_run_async
+### script_run_async
 `script_run_async(function[, parameter...])`
 
 Parameters:
@@ -1299,7 +1299,7 @@ Thus, if **function** never makes an asynchronous function call, it will execute
 This function returns a unique identifier that can be used by the [script_running](#script_running) function to see if the function has completed.
 
 
-#### script_running
+### script_running
 `script_running(id)`
 
 Parameters:
@@ -1311,7 +1311,7 @@ Returns true if the given script has not yet completed.
 The **id** passed here must be a value returned from a previous call to [script_run_async](#script_run_async).
 
 
-#### sleep [blocking]
+### sleep
 `sleep(msec)`
 
 Parameters:
@@ -1320,10 +1320,10 @@ Parameters:
 
 Suspends execution for **msec** milliseconds.
 
-This is a blocking function; it can only be executed from within an asynchronous script.
+> **NOTE:** This is a blocking function; it can only be executed from within an asynchronous script.
 
 
-#### wait [blocking]
+### wait
 `wait(notification[, parameter])`
 
 Parameters:
@@ -1337,17 +1337,17 @@ If a **parameter** is provided, execution will only resume if the notification p
 
 See the [notifications](#notifications) section for a list of available notifications and their parameters.
 
-This is a blocking function; it can only be executed from within an asynchronous script.
+> **NOTE:** This is a blocking function; it can only be executed from within an asynchronous script.
 
 
 
-### System functions
+## System functions
 
 These functions are used to control system-wide behaviors.
 They are only available to in-game environments.
 
 
-#### system_throttle
+### system_throttle
 `system_throttle([enable])`
 
 Parameters:
@@ -1365,12 +1365,12 @@ If you call it with no parameters, the current throttle setting remains unchange
 
 
 
-### Overlay functions
+## Overlay functions
 
 These functions allow scripts to show messages in overlays.
 They are only available to in-game environments.
 
-#### overlay_hide
+### overlay_hide
 `overlay_hide(id)`
 
 Parameters:
@@ -1380,7 +1380,7 @@ Parameters:
 Hides the previously-shown overlay with ID **id**.
 
 
-#### overlay_show
+### overlay_show
 `overlay_show(id, position, message[, duration])`
 
 Parameters:
@@ -1408,7 +1408,7 @@ If a **duration** parameter is provided, it auto-dismisses the overlay after the
 otherwise, the overlay remains onscreen until explicitly hidden.
 
 
-#### stats_display
+### stats_display
 `stats_display(string)`
 
 Parameters:
@@ -1420,13 +1420,13 @@ This is useful for less-obtrusive running information that you want onscreen at 
 
 
 
-### Keyboard functions
+## Keyboard functions
 
 These functions allow scripts to block and/or simulate keypresses.
 They are only available to in-game environments.
 
 
-#### keyboard_install_hook
+### keyboard_install_hook
 `keyboard_install_hook(scancode, function)`
 
 Parameters:
@@ -1439,7 +1439,7 @@ Registers a callback **function** to be called whenever the key matching **scanc
 Keys registered in this way are blocked from passing through to the emulated machine, so they can be used to add cheats or other helpers.
 
 
-#### keyboard_lockout
+### keyboard_lockout
 `keyboard_lockout(enable)`
 
 Parameters:
@@ -1454,7 +1454,7 @@ This can be used in scripts that take over input, in order to prevent the user f
 See also: [input_lockout](#input_lockout).
 
 
-###### keyboard_type [blocking]
+### keyboard_type
 `keyboard_type(text[, interkey[, makebreak]])`
 
 Parameters:
@@ -1477,23 +1477,23 @@ The default delay is 250ms.
 If **makebreak** is provided, then it specifies the delay between the key down and key up signals, in milliseconds.
 By default, both are sent immediately, with no delay between.
 
-This is a blocking function; it can only be executed from within an asynchronous script.
+> **NOTE:** This is a blocking function; it can only be executed from within an asynchronous script.
 
 
 
-### DOS mouse functions
+## DOS mouse functions
 
 These functions allow scripts to block and/or simulate mouse behaviors in emulated DOS machines.
 They are only available to in-game environments.
 
-#### mouse_buttons
+### mouse_buttons
 `mouse_buttons()`
 
 Returns the current state of the mouse buttons as a bitmask.
 Mouse button 0 (left) is bit 0, mouse button 1 (right) is bit 1, etc.
 
 
-#### mouse_click [blocking]
+### mouse_click
 `mouse_click(button[, duration])`
 
 Parameters:
@@ -1508,10 +1508,10 @@ Simulates a mouse button down/up sequence.
 If provided, **duration** controls how long the button is left in the down state, in milliseconds.
 The default duration is 250ms.
 
-This is a blocking function; it can only be executed from within an asynchronous script.
+> **NOTE:** This is a blocking function; it can only be executed from within an asynchronous script.
 
 
-#### mouse_force_relative_zero
+### mouse_force_relative_zero
 `mouse_force_relative_zero(enable)`
 
 Parameters:
@@ -1524,7 +1524,7 @@ When this mode is enabled, all attempts by the DOS mouse driver to read relative
 This can be used by scripts that take over mouse handling for games, ensuring that the games always see zero motion, under the assumption that the real coordinates are updated elsewhere in the script.
 
 
-#### mouse_lockout
+### mouse_lockout
 `mouse_lockout(enable)`
 
 Parameters:
@@ -1539,7 +1539,7 @@ This can be used in scripts that take over input, in order to prevent the user f
 See also: [input_lockout](#input_lockout).
 
 
-###### mouse_move_abs [blocking]
+### mouse_move_abs
 `mouse_move_abs(xcoord, ycoord[, pixpersec])`
 
 Parameters:
@@ -1558,12 +1558,12 @@ The default speed is 320 pixels/second.
 
 This can be used in scripts to position the mouse to a particular spot, for games that query the absolute position of the mouse from the mouse driver.
 
-This is a blocking function; it can only be executed from within an asynchronous script.
+> **NOTE:** This is a blocking function; it can only be executed from within an asynchronous script.
 
 See also: [mouse_move_rel](#mouse_move_rel).
 
 
-###### mouse_move_rel
+### mouse_move_rel
 `mouse_move_rel(xmickeys, ymickeys)`
 
 Parameters:
@@ -1578,7 +1578,7 @@ This can be used in scripts to affect mouse movement for games that query relati
 See also: [mouse_move_abs](#mouse_move_abs).
 
 
-###### mouse_pos_abs
+### mouse_pos_abs
 `mouse_pos_abs()`
 
 Returns the current absolute mouse position, as a screen position.
@@ -1586,13 +1586,13 @@ This value is returned as a 2-entry tuple, with the X coordinate in the first en
 
 
 
-### Misc input functions
+## Misc input functions
 
 These functions allow scripts to lock out certain types of inputs.
 They are only available to in-game environments.
 
 
-#### gameport_lockout
+### gameport_lockout
 `gameport_lockout(enable)`
 
 Parameters:
@@ -1607,7 +1607,7 @@ This can be used in scripts that take over input, in order to prevent the user f
 See also: [input_lockout](#input_lockout).
 
 
-#### input_lockout
+### input_lockout
 `input_lockout(enable)`
 
 Parameters:
@@ -1621,13 +1621,13 @@ This can be used in scripts that take over input, in order to prevent the user f
 
 
 
-### Screen scraping functions
+## Screen scraping functions
 
 These functions query the state of installed scaper objects.
 They are only available to in-game environments.
 
 
-#### scraper_fingerprint
+### scraper_fingerprint
 `scraper_fingerprint(region[, flags])`
 
 Parameters:
@@ -1652,7 +1652,7 @@ Often this function is used within scripts to output unexpected matches.
 Note that for this function (and [scraper_match](#scraper_match)) overlapping rectangles are treated as exclusive OR, meaning that only pixels that are contained within an odd number of rectangles are considered.
 
 
-#### scraper_match
+### scraper_match
 `scraper_match(region, fingerprints[, flags])`
 
 Parameters:
@@ -1672,7 +1672,7 @@ The **fingerprints** parameter is a string in the form of a comma-separated list
 If the specified fingerprint is the best match for the given **region**, then the return from this function will be the associated id.
 
 
-#### scraper_read
+### scraper_read
 `scraper_read(region[, flags])`
 
 Parameters:
@@ -1694,7 +1694,7 @@ The order of pixels is left-to-right, top-to-bottom within each rectangle.
 If multiple rectangles are described by **region** then the pixels for each rectangle are concatenated together into a single blob.
 
 
-#### scraper_region
+### scraper_region
 `scraper_region([region, ] rectangle[, ...])`
 
 Parameters:
@@ -1712,7 +1712,7 @@ Multiple rectangles can be specified in one command.
 Note that the behavior of multiple overlapping rectangles can vary depending on the function.
 
 
-#### scraper_rects
+### scraper_rects
 `scraper_rects(region)`
 
 Parameters:
@@ -1723,7 +1723,7 @@ This function returns a tuple of rectangles described by **region**, scaled to t
 Each rectangle is itself a tuple of coordinates in the order [ left, top, right, bottom ].
 
 
-#### scraper_string
+### scraper_string
 `scraper_string(*region*, *charset*, *color*[, *flags*])`
 
 Parameters:
@@ -1759,19 +1759,19 @@ For example, to specify both colors 2 and 4, provide a **color** of [2, 4].
 
 
 
-### Video functions
+## Video functions
 
 These functions query or control the state of the video output.
 They are only available to in-game environments.
 
-#### video_size
+### video_size
 `video_size()`
 
 Returns a tuple containing information about the current video mode.
 There are 5 entries in the tuple: [ pixel_width, pixel_height, bits_per_pixel, text_columns, text_rows ].
 
 
-#### video_suppress
+### video_suppress
 `video_suppress(enable)`
 
 Parameters:
@@ -1782,19 +1782,19 @@ This function enables or disables a video output.
 For example, it can be used to hide short-lived screens while selections are made.
 
 
-#### video_text
+### video_text
 `video_text()`
 
 Returns true if the current video mode is a text mode.
 
 
 
-### Floppy functions
+## Floppy functions
 
 These functions allow for loading/saving raw floppy sectors.
 They are only available to in-game environments.
 
-#### floppy_track_format
+### floppy_track_format
 `(1) floppy_track_format(drive, tracknum, headnum, sectors)`
 
 `(2) floppy_track_format(drive, tracknum, headnum, formatinfo)`
@@ -1830,7 +1830,7 @@ floppy_track_format("A:", 4, 1, blob_create(4, 1, 1, 2,
 ```
 
 
-#### floppy_sector_load
+### floppy_sector_load
 `floppy_sector_load(drive, tracknum, headnum, sectornum)`
 
 Parameters:
@@ -1846,7 +1846,7 @@ Data is returned as a [blob](#blob-objects).
 If unable to load the sector, an empty blob will be returned.
 
 
-#### floppy_sector_save
+### floppy_sector_save
 `floppy_sector_save(drive, tracknum, headnum, sectornum, blob)`
 
 Parameters:
@@ -1863,13 +1863,13 @@ Returns true if successful; false otherwise.
 
 
 
-### CPU functions
+## CPU functions
 
 These functions allow for querying or setting the current CPU state.
 They are only available to in-game environments.
 
 
-#### cpu_copymem
+### cpu_copymem
 `cpu_copymem(destaddr, srcaddr, size)`
 
 Parameters:
@@ -1881,7 +1881,7 @@ Parameters:
 Copies **size** bytes from CPU memory at virtual address **srcaddr** to virtual address **dstaddr**.
 
 
-#### cpu_crcmem
+### cpu_crcmem
 `cpu_crcmem(address, size)`
 
 Parameters:
@@ -1892,26 +1892,26 @@ Parameters:
 Computes and returns the CRC-32 of size bytes from CPU memory at virtual address address.
 
 
-#### cpu_cs, cpu_ds, cpu_es, cpu_fs, cpu_gs, cpu_ss
+### cpu_cs, cpu_ds, cpu_es, cpu_fs, cpu_gs, cpu_ss
 `cpu_cs() / cpu_ds() / cpu_es() / cpu_fs() / cpu_gs() / cpu_ss()`
 
 Returns the current value of the given segment selector.
 
 
-#### cpu_csbase, cpu_dsbase, cpu_esbase, cpu_fsbase, cpu_gsbase, cpu_ssbase
+### cpu_csbase, cpu_dsbase, cpu_esbase, cpu_fsbase, cpu_gsbase, cpu_ssbase
 `cpu_csbase() / cpu_dsbase() / cpu_esbase() / cpu_fsbase() / cpu_gsbase() / cpu_ssbase()`
 
 Returns the current base of the given segment.
 
 
-#### cpu_eax, cpu_ebx, cpu_ecx, cpu_edx, cpu_esi, cpu_edi, cpu_ebp, cpu_esp
+### cpu_eax, cpu_ebx, cpu_ecx, cpu_edx, cpu_esi, cpu_edi, cpu_ebp, cpu_esp
 `cpu_eax() / cpu_ebx() / cpu_ecx() / cpu_edx() / cpu_esi() / cpu_edi() / cpu_ebp() / cpu_esp()`
 
 Returns the current value of the general purpose register specified.
 To access 8-bit or 16-bit portions of registers, simply mask the results.
 
 
-#### cpu_findmem
+### cpu_findmem
 `cpu_findmem(address, size, data[, data...])`
 
 Parameters:
@@ -1926,7 +1926,7 @@ The **data** to search for is specified in the same format as for [blob_create](
 Masks are respected when searching, so wildcards can be used.
 
 
-#### cpu_install_hook
+### cpu_install_hook
 `cpu_install_hook(address, function)`
 
 Parameters:
@@ -1937,13 +1937,13 @@ Parameters:
 Installs a breakpoint at **address** that will call **function** when reached.
 
 
-#### cpu_protected
+### cpu_protected
 `cpu_protected()`
 
 Returns true if the CPU is currently running in protected mode.
 
 
-#### cpu_readmem
+### cpu_readmem
 `cpu_readmem(address, size)`
 
 Parameters:
@@ -1956,7 +1956,7 @@ Reads **size** bytes from CPU memory at virtual address **address**.
 If **size** is 1, 2, 4, or 8, the value is returned as an integer; otherwise, it is returned as a [blob](#blob-objects).
 
 
-#### cpu_set_eax, cpu_set_ebx, cpu_set_ecx, cpu_set_edx, cpu_set_esi, cpu_set_edi, cpu_set_ebp, cpu_set_esp
+### cpu_set_eax, cpu_set_ebx, cpu_set_ecx, cpu_set_edx, cpu_set_esi, cpu_set_edi, cpu_set_ebp, cpu_set_esp
 `cpu_set_eax(value) / cpu_set_ebx(value) / cpu_set_ecx(value) / cpu_set_edx(value) / cpu_set_esi(value) / cpu_set_edi(value) / cpu_set_ebp(value) / cpu_set_esp(value)`
 
 Parameters:
@@ -1966,7 +1966,7 @@ Parameters:
 Sets the value of the given general purpose register.
 
 
-#### cpu_writemem
+### cpu_writemem
 `cpu_writemem(address, size, data)`
 
 `cpu_writemem(address, blob)`
@@ -1986,13 +1986,13 @@ If the blob contains a mask, the mask is used when applying the data.
 
 
 
-### CD-DA functions
+## CD-DA functions
 
 These functions query or control playback of CD digital audio.
 They are only available to in-game environments.
 
 
-#### cdda_lba_to_track
+### cdda_lba_to_track
 `cdda_lba_to_track(lba)`
 
 Parameters:
@@ -2004,7 +2004,7 @@ Converts the provided linear block address **lba** to a track number (1-99).
 Invalid **lba** values return 0.
 
 
-#### cdda_measure_silence
+### cdda_measure_silence
 `cdda_measure_silence(track)`
 
 Parameters:
@@ -2016,7 +2016,7 @@ Scans the audio data for track number **track** to find the first non-zero secto
 Returns the track-relative sector index of the first non-zero sector.
 
 
-#### cdda_play
+### cdda_play
 `cdda_play(lbastart, lbastop)`
 
 Parameters:
@@ -2027,7 +2027,7 @@ Parameters:
 Begins audio playback at **lbastart**, stopping at **lbastop**.
 
 
-#### cdda_set_offset
+### cdda_set_offset
 `cdda_set_offset(sectors)`
 
 Parameters:
@@ -2037,13 +2037,13 @@ Parameters:
 Sets the global audio playback offset to **sectors**, meaning that all future play requests will be implicitly offset by the provided amount.
 
 
-#### cdda_status
+### cdda_status
 `cdda_status()`
 
 Returns 1 if CD audio is currently playing, 0 if CD audio is stopped or paused, or -1 if there is no CD audio available.
 
 
-#### cdda_track_to_lba
+### cdda_track_to_lba
 `cdda_track_to_lba(track)`
 
 Parameters:
@@ -2056,37 +2056,37 @@ Invalid **track** values return 0.
 
 
 
-### DOS functions
+## DOS functions
 
 These functions are specific to DOS systems.
 They are only available to in-game environments.
 
 
-#### dos_psp
+### dos_psp
 `dos_psp()`
 
 Returns the segment index of the current program’s PSP.
 
 
 
-### Windows functions
+## Windows functions
 
 These functions are specific to Windows systems.
 They are only available to in-game environments.
 
 
-#### winactive
+### winactive
 `winactive()`
 
 Returns a handle to the currently active window.
 
-#### wincontext_get
+### wincontext_get
 `wincontext_get()`
 
 Returns a handle to the currently executing process context.
 
 
-#### wincontext_set
+### wincontext_set
 `wincontext_set(process)`
 
 Parameters:
@@ -2096,7 +2096,7 @@ Parameters:
 Sets the currently active process context to **process**, which can be specified either by handle or by name.
 
 
-#### wincontrol_click
+### wincontrol_click
 `wincontrol_click(id[, window])`
 
 Parameters:
@@ -2109,7 +2109,7 @@ Simulates a click on the control specified by **id**.
 If **window** is specified, DREAMM looks for the control in the provided window; otherwise it looks in the active window.
 
 
-#### winregistry_import_file
+### winregistry_import_file
 `winregistry_import_file(filename)`
 
 Parameters:
@@ -2125,7 +2125,7 @@ The .REG file is interpreted as a standard Windows Registry file, with two minor
 
 
 
-#### winregistry_import_raw
+### winregistry_import_raw
 `winregistry_import_raw(string)`
 
 Parameters:
@@ -2137,7 +2137,7 @@ Treats **string** as a .REG file and imports those entries into the current regi
 Note that this registry string supports the same extensions described in [winregistry_import_file](#winregistry_import_file).
 
 
-#### winmodule_base
+### winmodule_base
 `winmodule_base(module)`
 
 Parameters:
@@ -2147,7 +2147,7 @@ Parameters:
 Returns the image base for the given **module**, which can be specified either by handle or by name.
 
 
-#### winmodule_size
+### winmodule_size
 `winmodule_size(module)`
 
 Parameters:
