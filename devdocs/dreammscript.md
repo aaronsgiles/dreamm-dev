@@ -1,4 +1,4 @@
-# dreammscript documentation
+# DREAMMScript documentation
 
 This page describes DREAMM’s internal scripting language.
 It is a work in progress.
@@ -1855,7 +1855,7 @@ Parameters:
 * **tracknum** — integer track number
 * **headnum** — integer head (side) number
 * **sectornum** — integer sector number
-* **blob** — a [blob](blob-objects) containing the data to write
+* **blob** — a [blob](#blob-objects) containing the data to write
 
 Writes the given **blob** to the **sectornum** on the floppy track described by the **drive**/**tracknum**/**headnum** combination.
 
@@ -2122,7 +2122,6 @@ The .REG file is interpreted as a standard Windows Registry file, with two minor
 
 * Registry keys are recursively created. This means you don’t need to provide empty keys leading up to the current key.
 * You can provide values that only get written if the value doesn’t already exist by using `=?` instead of `=`. For example `"WindowHeight"=?dword:000001e0` will only write the WindowHeight value if it’s not already present. This can be used to set default values that the user can later override.
-
 
 
 ### winregistry_import_raw

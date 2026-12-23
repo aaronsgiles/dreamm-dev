@@ -267,7 +267,7 @@ Each desc object contains properties and objects, some of which may contain addi
 
 Here is a reference for the hierarchy of supported objects:
 
-* [desc[id]](desc-objects) -- base descriptor
+* [desc[id]](#desc-objects) -- base descriptor
    * [mount[]](#mouse) -- one or more mounted directories/images in the virtual filesystem
    * [config[id]](#config-objects) -- zero or more configuration options
       * [option[id]](#option-objects) -- one or more options within a configuration
@@ -579,7 +579,7 @@ The following properties are defined for config objects:
 |:--:|------------------------|
 |__condition__|Optional. Specifies the condition under which to this config is to be shown. See [Conditional Objects](#conditional-objects) for more detail.
 |__title__|Required. The user-friendly name of the configuration option. This is used as the title of the option when displayed to the user in the frontend (though if the title ends with &ldquo;Configuration&rdquo;, that word is automatically removed in some cases for brevity).
-|__script__|Optional (and experimental!) If provided, specifies a set of [DREAMMScript](dreammscript.md) functions that populate and respond to selections in a more customizable fashion. The `populate` function is called to generate the set of options to display. See the `lec-xwa.dreamm` for the only existing example of how this works. Since this is experimental, it may change in the future.
+|__script__|Optional (and experimental!) If provided, specifies a set of [DREAMMScript](dreammscript.html) functions that populate and respond to selections in a more customizable fashion. The `populate` function is called to generate the set of options to display. See the `lec-xwa.dreamm` for the only existing example of how this works. Since this is experimental, it may change in the future.
 
 
 ### option Objects
@@ -675,7 +675,7 @@ The following properties are defined for script objects:
 |Property|Meaning|
 |:--:|------------------------|
 |__condition__|Optional. Specifies the condition under which to this warning is to be shown. See [Conditional Objects](#conditional-objects) for more detail.
-|__code__|Required. This is the code of the script. For a complete description of DREAMM’s scripting language, please see the [DREAMMScript Reference](dreammscript.md). Because scripts are usually longer than a single line, it is common to use the [multi-line](#multi-line-values) mechanism when specifying the code, as seen above.
+|__code__|Required. This is the code of the script. For a complete description of DREAMM’s scripting language, please see the [DREAMMScript Reference](dreammscript.html). Because scripts are usually longer than a single line, it is common to use the [multi-line](#multi-line-values) mechanism when specifying the code, as seen above.
 
 
 ### file Objects
