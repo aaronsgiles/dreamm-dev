@@ -5,6 +5,11 @@ desc[lec-somi]:
 
 name = The Secret of Monkey Island
 icon = lec-somi.png
+developer = Lucasfilm Games
+publisher = Lucasfilm Games
+releasedate = 1992
+genres = adventure
+
 machine = pc
 osenv = dos
 mips = $(MIPS_386SX_20)
@@ -238,11 +243,11 @@ addon[roland]:
 end
 
 //
-// English EGA (SPUTM 4.0.62) (4x720k Floppy)
+// English EGA (SPUTM 4.0.62) (4×720k Floppy)
 //
-game[pc-ega-sputm4.0.62-en-4x720k]:
-    name = English EGA (SPUTM$(NBSP)4.0.62) (4×720k$(NBSP)Floppy)
-    imports = ega-base
+game[pc-ega-sputm4.0.62-en-4x720k = ega-base]:
+    languages = en
+    version = EGA, SPUTM 4.0.62, 4×720k Floppy
     anchorfile = DISK04.LEC
     file[]: crc = c3f213ef; size =     71809; name = MONKEY.EXE
     file[]: crc = 3390ce86; size =      8357; name = 000.LFL
@@ -257,11 +262,11 @@ game[pc-ega-sputm4.0.62-en-4x720k]:
 end
 
 //
-// English EGA (SPUTM 4.0.62) (8x360k Floppy)
+// English EGA (SPUTM 4.0.62) (8×360k Floppy)
 //
-game[pc-ega-sputm4.0.62-en-8x360k]:
-    name = English EGA (SPUTM$(NBSP)4.0.62) (8×360k$(NBSP)Floppy)
-    imports = ega-base
+game[pc-ega-sputm4.0.62-en-8x360k = ega-base]:
+    languages = en
+    version = EGA, SPUTM 4.0.62, 8×360k Floppy
     anchorfile = DISK08.LEC
     file[]: crc = c3f213ef; size =     71809; name = MONKEY.EXE
     file[]: crc = 18ec619b; size =      8357; name = 000.LFL
@@ -280,21 +285,19 @@ game[pc-ega-sputm4.0.62-en-8x360k]:
 end
 
 //
-// English EGA (SPUTM 4.0.64) (8x360k Floppy)
+// English EGA (SPUTM 4.0.64) (8×360k Floppy)
 // found on Spanish "Monkey Island Jogos TV Guia"
 //
-game[pc-ega-sputm4.0.64-en-8x360k]:
-    name = English EGA (SPUTM$(NBSP)4.0.64) (8×360k$(NBSP)Floppy)
-    imports = pc-ega-sputm4.0.62-en-8x360k
+game[pc-ega-sputm4.0.64-en-8x360k = pc-ega-sputm4.0.62-en-8x360k]:
+    version = EGA, SPUTM 4.0.64, 8×360k Floppy
     file[]: crc = 7c8a75e2; size =     71680; name = MONKEY.EXE
 end
 
 //
-// English EGA (SPUTM 4.0.67) (4x720k Floppy)
+// English EGA (SPUTM 4.0.67) (4×720k Floppy)
 //
-game[pc-ega-sputm4.0.67-en-4x720k]:
-    name = English EGA (SPUTM$(NBSP)4.0.67) (4×720k$(NBSP)Floppy)
-    imports = pc-ega-sputm4.0.62-en-4x720k
+game[pc-ega-sputm4.0.67-en-4x720k = pc-ega-sputm4.0.62-en-4x720k]:
+    version = EGA, SPUTM 4.0.67, 4×720k Floppy
     file[]: crc = 6f11e4f1; size =     71861; name = MONKEY.EXE
 end
 
@@ -305,10 +308,9 @@ end
 // DREAMM extract the parts, then run a batch script to assemble DISK02.LEC for
 // final detection
 //
-installer[pc-ega-en-3x720k-install]:
-    name = English EGA (3×720k$(NBSP)Floppy) Installer
-    imports = pc-ega-sputm4.0.67-en-4x720k
+installer[pc-ega-en-3x720k-install = pc-ega-sputm4.0.67-en-4x720k]:
     installid = pc-ega-sputm4.0.67-en-4x720k
+    version = $(NULL)
     INSTALL_BATCH = [[[$(CRLF)
         copy DISK02_A.LEC+DISK02_B.LEC DISK02.LEC
     ]]]
@@ -319,11 +321,11 @@ installer[pc-ega-en-3x720k-install]:
 end
 
 //
-// English VGA v1.0 (SPUTM 5.0.12) (8x720k Floppy)
+// English VGA v1.0 (SPUTM 5.0.12) (8×720k Floppy)
 //
-game[pc-vga-1.0-sputm5.0.12-en-8x720k]:
-    name = English VGA v1.0 (SPUTM$(NBSP)5.0.12) (8x720k$(NBSP)Floppy)
-    imports = vga-base
+game[pc-vga-1.0-sputm5.0.12-en-8x720k = vga-base]:
+    languages = en
+    version = VGA, 1.0, SPUTM 5.0.12, 8×720k Floppy
     anchorfile = DISK08.LEC
     file[]: crc = f14950a0; size =     69557; name = MONKEY.EXE
     file[]: crc = b3ddfccd; size =      8357; name = 000.LFL
@@ -342,11 +344,11 @@ game[pc-vga-1.0-sputm5.0.12-en-8x720k]:
 end
 
 //
-// English VGA v1.0 (SPUTM 5.0.15) (4x1.2M Floppy)
+// English VGA v1.0 (SPUTM 5.0.15) (4×1.2M Floppy)
 //
-game[pc-vga-1.0-sputm5.0.15-en-4x1.2m]:
-    name = English VGA v1.0 (SPUTM$(NBSP)5.0.15) (4×1.2M$(NBSP)Floppy)
-    imports = vga-base
+game[pc-vga-1.0-sputm5.0.15-en-4x1.2m = vga-base]:
+    languages = en
+    version = VGA, 1.0, SPUTM 5.0.15, 4×1.2M Floppy
     anchorfile = DISK04.LEC
     file[]: crc = 530f20d3; size =     69589; name = MONKEY.EXE
     file[]: crc = da6aa41d; size =      8357; name = 000.LFL
@@ -361,20 +363,17 @@ game[pc-vga-1.0-sputm5.0.15-en-4x1.2m]:
 end
 
 //
-// English VGA v1.0 (SPUTM 5.0.16) (4x1.2M Floppy)
+// English VGA v1.0 (SPUTM 5.0.16) (4×1.2M Floppy)
 //
-game[pc-vga-1.0-sputm5.0.16-en-4x1.2m]:
-    name = English VGA v1.0 (SPUTM$(NBSP)5.0.16) (4×1.2M$(NBSP)Floppy)
-    imports = pc-vga-1.0-sputm5.0.15-en-4x1.2m
+game[pc-vga-1.0-sputm5.0.16-en-4x1.2m = pc-vga-1.0-sputm5.0.15-en-4x1.2m]:
+    version = VGA, 1.0, SPUTM 5.0.16, 4×1.2M Floppy
     file[]: crc = e1df5a34; size =     69589; name = MONKEY.EXE
 end
 
 //
 // installer for above
 //
-installer[pc-vga-1.0-sputm5.0.16-en-4x1.2m-install]:
-    name = English VGA v1.0 (SPUTM$(NBSP)5.0.16) (3×1.4M$(NBSP)Floppy) Installer
-    imports = install-base
+installer[pc-vga-1.0-sputm5.0.16-en-4x1.2m-install = install-base]:
     installid = pc-vga-1.0-sputm5.0.16-en-4x1.2m
     anchorfile = PCV10__A.MI1
     AUTOINSTALL_SCRIPT = [[[$(CRLF)
@@ -390,29 +389,27 @@ installer[pc-vga-1.0-sputm5.0.16-en-4x1.2m-install]:
 end
 
 //
-// English VGA v1.0 (SPUTM 5.0.16) (8x720k Floppy)
+// English VGA v1.0 (SPUTM 5.0.16) (8×720k Floppy)
 //
-game[pc-vga-1.0-sputm5.0.16-en-8x720k]:
-    name = English VGA v1.0 (SPUTM$(NBSP)5.0.16) (8×720k$(NBSP)Floppy)
-    imports = pc-vga-1.0-sputm5.0.12-en-8x720k
+game[pc-vga-1.0-sputm5.0.16-en-8x720k = pc-vga-1.0-sputm5.0.12-en-8x720k]:
+    version = VGA, 1.0, SPUTM 5.0.16, 8×720k Floppy
     file[]: crc = e1df5a34; size =     69589; name = MONKEY.EXE
 end
 
 //
-// English VGA v1.0 (SPUTM 5.0.19) (4x1.2M Floppy)
+// English VGA v1.0 (SPUTM 5.0.19) (4×1.2M Floppy)
 //
-game[pc-vga-1.0-sputm5.0.19-en-4x1.2m]:
-    name = English VGA v1.0 (SPUTM$(NBSP)5.0.19) (4×1.2M$(NBSP)Floppy)
-    imports = pc-vga-1.0-sputm5.0.16-en-4x1.2m
+game[pc-vga-1.0-sputm5.0.19-en-4x1.2m = pc-vga-1.0-sputm5.0.16-en-4x1.2m]:
+    version = VGA, 1.0, SPUTM 5.0.19, 4×1.2M Floppy
     file[]: crc = b9fc21db; size =     69781; name = MONKEY.EXE
 end
 
 //
-// English VGA v1.1 (SPUTM 5.0.15) (7x720k Floppy)
+// English VGA v1.1 (SPUTM 5.0.15) (7×720k Floppy)
 //
-game[pc-vga-1.1-sputm5.0.15-en-7x720k]:
-    name = English VGA v1.1 (SPUTM$(NBSP)5.0.15) (7×720k$(NBSP)Floppy)
-    imports = vga-base
+game[pc-vga-1.1-sputm5.0.15-en-7x720k = vga-base]:
+    languages = en
+    version = VGA, 1.1, SPUTM 5.0.15, 7×720k Floppy
     anchorfile = DISK07.LEC
     file[]: crc = 530f20d3; size =     69589; name = MONKEY.EXE
     file[]: crc = 88872747; size =      8357; name = 000.LFL
@@ -430,38 +427,35 @@ game[pc-vga-1.1-sputm5.0.15-en-7x720k]:
 end
 
 //
-// English VGA v1.1 (SPUTM 5.0.16) (7x720k Floppy)
+// English VGA v1.1 (SPUTM 5.0.16) (7×720k Floppy)
 //
-game[pc-vga-1.1-sputm5.0.16-en-7x720k]:
-    name = English VGA v1.1 (SPUTM$(NBSP)5.0.16) (7×720k$(NBSP)Floppy)
-    imports = pc-vga-1.1-sputm5.0.15-en-7x720k
+game[pc-vga-1.1-sputm5.0.16-en-7x720k = pc-vga-1.1-sputm5.0.15-en-7x720k]:
+    version = VGA, 1.1, SPUTM 5.0.16, 7×720k Floppy
     file[]: crc = e1df5a34; size =     69589; name = MONKEY.EXE
 end
 
 //
-// English VGA v1.1 (SPUTM 5.0.18i) (7x720k Floppy)
+// English VGA v1.1 (SPUTM 5.0.18i) (7×720k Floppy)
 //
-game[pc-vga-1.1-sputm5.0.18i-en-7x720k]:
-    name = English VGA v1.1 (SPUTM$(NBSP)5.0.18i) (7×720k$(NBSP)Floppy)
-    imports = pc-vga-1.1-sputm5.0.15-en-7x720k
+game[pc-vga-1.1-sputm5.0.18i-en-7x720k = pc-vga-1.1-sputm5.0.15-en-7x720k]:
+    version = VGA, 1.1, SPUTM 5.0.18i, 7×720k Floppy
     file[]: crc = ee833990; size =     69637; name = MONKEY.EXE
 end
 
 //
-// English VGA v1.1 (SPUTM 5.0.19) (7x720k Floppy)
+// English VGA v1.1 (SPUTM 5.0.19) (7×720k Floppy)
 //
-game[pc-vga-1.1-sputm5.0.19-en-7x720k]:
-    name = English VGA v1.1 (SPUTM$(NBSP)5.0.19) (7×720k$(NBSP)Floppy)
-    imports = pc-vga-1.1-sputm5.0.15-en-7x720k
+game[pc-vga-1.1-sputm5.0.19-en-7x720k = pc-vga-1.1-sputm5.0.15-en-7x720k]:
+    version = VGA, 1.1, SPUTM 5.0.19, 7×720k Floppy
     file[]: crc = b9fc21db; size =     69781; name = MONKEY.EXE
 end
 
 //
 // English VGA CD (SPUTM 5.3.02CD)
 //
-game[pc-vgacd-sputm5.3.02cd-en]:
-    name = English VGA CD (SPUTM$(NBSP)5.3.02CD)
-    imports = vgacd-base
+game[pc-vgacd-sputm5.3.02cd-en = vgacd-base]:
+    languages = en
+    version = VGA CD, SPUTM 5.3.02CD
     anchorfile = MONKEY.000
     file[]: crc = 3a5b0d54; size =    113345; name = MONKEY.EXE
     file[]: crc = 5a1a5f3e; size =      8955; name = MONKEY.000
@@ -477,9 +471,8 @@ end
 // English VGA CD (SPUTM 5.3.06CD)
 // Found on Monkey Island Madness CD
 //
-game[pc-vgacd-sputm5.3.06cd-en]:
-    name = English VGA CD (SPUTM$(NBSP)5.3.06CD)
-    imports = pc-vgacd-sputm5.3.02cd-en
+game[pc-vgacd-sputm5.3.06cd-en = pc-vgacd-sputm5.3.02cd-en]:
+    version = VGA CD, SPUTM 5.3.06CD
     file[]: crc = 176b32bc; size =    113359; name = MONKEY.EXE
     file[]: crc = de961111; size =     20736; name = ADLIB.IMS
     file[]: crc = ab14b477; size =     24904; name = SOUNBLAS.IMS
@@ -490,9 +483,8 @@ end
 // English VGA CD (SPUTM 5.3.06CD) (combo)
 // Found on Monkey 1/2 Combo CD
 //
-game[pc-vgacd-sputm5.3.06cd-en-combo]:
-    name = English VGA CD (SPUTM$(NBSP)5.3.06CD) (combo)
-    imports = pc-vgacd-sputm5.3.06cd-en
+game[pc-vgacd-sputm5.3.06cd-en-combo = pc-vgacd-sputm5.3.06cd-en]:
+    version = VGA CD, SPUTM 5.3.06CD, Combo Release
     EXENAME = MONKEY1
     anchorfile = MONKEY1.000
     file[]: crc = 176b32bc; size =    113359; name = MONKEY1.EXE; replace = MONKEY.EXE
@@ -505,7 +497,8 @@ end
 // English Ultimate Talkie Edition
 //
 game[pc-en-utalkie]:
-    name = English Ultimate Talkie Edition
+    languages = en
+    version = Ultimate Talkie
     VGA = true
     UTALKIE = true
     mips = $(MIPS_386DX_33)
@@ -528,9 +521,9 @@ end
 //
 // English FM Towns
 //
-game[fmtowns-en]:
-    name = English FM$(NBSP)Towns
-    imports = fmtowns-base
+game[fmtowns-en = fmtowns-base]:
+    languages = en
+    version = FM Towns
     launch = D:\MONKEY.EXP
     anchorfile = MONKEY.EXP
     anchordepth = 1
@@ -542,11 +535,11 @@ game[fmtowns-en]:
 end
 
 //
-// German EGA (4x720k Floppy)
+// German EGA (4×720k Floppy)
 //
-game[pc-ega-de-4x720k]:
-    name = German EGA (4×720k$(NBSP)Floppy)
-    imports = ega-base
+game[pc-ega-de-4x720k = ega-base]:
+    languages = de
+    version = EGA, 4×720k Floppy
     anchorfile = DISK04.LEC
     file[]: crc = 7c8a75e2; size =     71680; name = MONKEY.EXE
     file[]: crc = 25f3a7c7; size =      8357; name = 000.LFL
@@ -561,11 +554,11 @@ game[pc-ega-de-4x720k]:
 end
 
 //
-// German EGA (8x360k Floppy)
+// German EGA (8×360k Floppy)
 //
-game[pc-ega-de-8x360k]:
-    name = German EGA (8×360k$(NBSP)Floppy)
-    imports = ega-base
+game[pc-ega-de-8x360k = ega-base]:
+    languages = de
+    version = EGA, 8×360k Floppy
     anchorfile = DISK08.LEC
     file[]: crc = 7c8a75e2; size =     71680; name = MONKEY.EXE
     file[]: crc = 4092113a; size =      8367; name = 000.LFL
@@ -584,11 +577,11 @@ game[pc-ega-de-8x360k]:
 end
 
 //
-// German VGA v1.1 (SPUTM 5.0.16) (4x1.4M Floppy)
+// German VGA v1.1 (SPUTM 5.0.16) (4×1.4M Floppy)
 //
-game[pc-vga-1.1-sputm5.0.16-de-4x1.4m]:
-    name = German VGA v1.1 (SPUTM$(NBSP)5.0.16) (4×1.4M$(NBSP)Floppy)
-    imports = vga-base
+game[pc-vga-1.1-sputm5.0.16-de-4x1.4m = vga-base]:
+    languages = de
+    version = VGA, SPUTM 5.0.16, 4×1.4M Floppy
     anchorfile = DISK01.LEC
     file[]: crc = e1df5a34; size =     69589; name = MONKEY.EXE
     file[]: crc = 480d0e33; size =      8357; name = 000.LFL
@@ -606,10 +599,9 @@ end
 // German VGA v1.1 (SPUTM 5.0.16) (CD)
 // Found on LucasArts Classic Adventures (Germany)
 //
-game[pc-vga-1.1-sputm5.0.16-de-cd]:
-    name = German VGA v1.1 (SPUTM$(NBSP)5.0.16) (CD)
+game[pc-vga-1.1-sputm5.0.16-de-cd = pc-vga-1.1-sputm5.0.16-de-4x1.4m]:
+    version = VGA, SPUTM 5.0.16, CD
     EXENAME = MONKEYEX
-    imports = pc-vga-1.1-sputm5.0.16-de-4x1.4m
     file[]: crc = 9314dafc; size =    114169; name = MONKEYEX.EXE; replace = MONKEY.EXE
 end
 
@@ -617,9 +609,8 @@ end
 // German VGA v1.1 (SPUTM 5.0.18)
 // Found on Zehn Adventures CD
 //
-game[pc-vga-1.1-sputm5.0.18-de]:
-    name = German VGA v1.1 (SPUTM$(NBSP)5.0.18)
-    imports = pc-vga-1.1-sputm5.0.16-de-4x1.4m
+game[pc-vga-1.1-sputm5.0.18-de = pc-vga-1.1-sputm5.0.16-de-4x1.4m]:
+    version = VGA, SPUTM 5.0.18
     file[]: crc = ee833990; size =     69637; name = MONKEY.EXE
 end
 
@@ -627,18 +618,17 @@ end
 // German VGA v1.1 (SPUTM 5.0.19)
 // found here: https://archive.org/details/monkey-1_202307
 //
-game[pc-vga-1.1-sputm5.0.19-de]:
-    name = German VGA v1.0 (SPUTM$(NBSP)5.0.19)
-    imports = pc-vga-1.1-sputm5.0.16-de-4x1.4m
+game[pc-vga-1.1-sputm5.0.19-de = pc-vga-1.1-sputm5.0.16-de-4x1.4m]:
+    version = VGA, SPUTM 5.0.19
     file[]: crc = b9fc21db; size =     69781; name = MONKEY.EXE
 end
 
 //
 // German VGA CD (SPUTM 5.3.02CD)
 //
-game[pc-vgacd-sputm5.3.02cd-de]:
-    name = German VGA CD (SPUTM$(NBSP)5.3.02CD)
-    imports = vgacd-base
+game[pc-vgacd-sputm5.3.02cd-de = vgacd-base]:
+    languages = de
+    version = VGA CD
     anchorfile = MONKEY.000
     file[]: crc = 3a5b0d54; size =    113345; name = MONKEY.EXE
     file[]: crc = 70b3e13b; size =      8955; name = MONKEY.000
@@ -651,11 +641,11 @@ game[pc-vgacd-sputm5.3.02cd-de]:
 end
 
 //
-// French EGA (4x720k Floppy)
+// French EGA (4×720k Floppy)
 //
-game[pc-ega-fr-4x720k]:
-    name = French EGA (4×720k$(NBSP)Floppy)
-    imports = ega-base
+game[pc-ega-fr-4x720k = ega-base]:
+    languages = fr
+    version = EGA, 4×720k Floppy
     anchorfile = DISK04.LEC
     file[]: crc = 6f11e4f1; size =     71861; name = MONKEY.EXE
     file[]: crc = ab70c963; size =      8357; name = 000.LFL
@@ -672,10 +662,9 @@ end
 //
 // installer for above (same pattern as pc-ega-en-3x720k-install above)
 //
-installer[pc-ega-fr-3x720k-install]:
-    name = French EGA (3×720k$(NBSP)Floppy) Installer
-    imports = pc-ega-fr-4x720k
+installer[pc-ega-fr-3x720k-install = pc-ega-fr-4x720k]:
     installid = pc-ega-fr-4x720k
+    version = $(NULL)
     INSTALL_BATCH = [[[$(CRLF)
         copy DISK02_A.LEC+DISK02_B.LEC DISK02.LEC
     ]]]
@@ -686,11 +675,11 @@ installer[pc-ega-fr-3x720k-install]:
 end
 
 //
-// French EGA (8x360k Floppy)
+// French EGA (8×360k Floppy)
 //
-game[pc-ega-fr-8x360k]:
-    name = French EGA (8×360k$(NBSP)Floppy)
-    imports = ega-base
+game[pc-ega-fr-8x360k = ega-base]:
+    languages = fr
+    version = EGA, 8×360k Floppy
     anchorfile = DISK08.LEC
     file[]: crc = 6f11e4f1; size =     71861; name = MONKEY.EXE
     file[]: crc = ef94b209; size =      8357; name = 000.LFL
@@ -708,9 +697,7 @@ game[pc-ega-fr-8x360k]:
     file[]: crc = 1158d202; size =    350749; name = DISK08.LEC
 end
 
-installer[pc-ega-fr-8x360k-install]:
-    name = French EGA (8×360k$(NBSP)Floppy) Installer
-    imports = install-base
+installer[pc-ega-fr-8x360k-install = install-base]:
     installid = pc-ega-fr-8x360k
     launch = $(rootpath)\_INSTALL.BAT
     anchorfile = INSTALL.5
@@ -729,11 +716,11 @@ installer[pc-ega-fr-8x360k-install]:
 end
 
 //
-// French VGA v1.0 (SPUTM 5.0.16) (4x1.4M Floppy)
+// French VGA v1.0 (SPUTM 5.0.16) (4×1.4M Floppy)
 //
-game[pc-vga-1.0-sputm5.0.16-fr-4x1.4m]:
-    name = French VGA v1.0 (SPUTM$(NBSP)5.0.16) (4×1.4M$(NBSP)Floppy)
-    imports = vga-base
+game[pc-vga-1.0-sputm5.0.16-fr-4x1.4m = vga-base]:
+    languages = fr
+    version = VGA, 1.0, SPUTM 5.0.16, 4×1.4M Floppy
     anchorfile = DISK04.LEC
     file[]: crc = e1df5a34; size =     69589; name = MONKEY.EXE
     file[]: crc = 5c5e7158; size =      8357; name = 000.LFL
@@ -748,20 +735,19 @@ game[pc-vga-1.0-sputm5.0.16-fr-4x1.4m]:
 end
 
 //
-// French VGA v1.0 (SPUTM 5.0.18) (4x1.4M Floppy)
+// French VGA v1.0 (SPUTM 5.0.18) (4×1.4M Floppy)
 //
-game[pc-vga-1.0-sputm5.0.18-fr-4x1.4m]:
-    name = French VGA v1.0 (SPUTM$(NBSP)5.0.18) (4×1.4M$(NBSP)Floppy)
-    imports = pc-vga-1.0-sputm5.0.16-fr-4x1.4m
+game[pc-vga-1.0-sputm5.0.18-fr-4x1.4m = pc-vga-1.0-sputm5.0.16-fr-4x1.4m]:
+    version = VGA, 1.0, SPUTM 5.0.18, 4×1.4M Floppy
     file[]: crc = ee833990; size =     69637; name = MONKEY.EXE
 end
 
 //
-// French VGA v1.0 (SPUTM 5.0.16) (8x720k Floppy)
+// French VGA v1.0 (SPUTM 5.0.16) (8×720k Floppy)
 //
-game[pc-vga-1.0-sputm5.0.16-fr-8x720k]:
-    name = French VGA v1.0 (SPUTM$(NBSP)5.0.18) (8×720k$(NBSP)Floppy)
-    imports = vga-base
+game[pc-vga-1.0-sputm5.0.16-fr-8x720k = vga-base]:
+    languages = fr
+    version = VGA, 1.0, SPUTM 5.0.16, 8×720k Floppy
     anchorfile = DISK08.LEC
     file[]: crc = e1df5a34; size =     69589; name = MONKEY.EXE
     file[]: crc = b08fb64c; size =      8347; name = 000.LFL
@@ -782,9 +768,9 @@ end
 //
 // French VGA CD (SPUTM 5.3.02CD)
 //
-game[pc-vgacd-sputm5.3.02cd-fr]:
-    name = French VGA CD (SPUTM$(NBSP)5.3.02CD)
-    imports = vgacd-base
+game[pc-vgacd-sputm5.3.02cd-fr = vgacd-base]:
+    languages = fr
+    version = VGA CD, SPUTM 5.3.02CD
     anchorfile = MONKEY.000
     file[]: crc = 3a5b0d54; size =    113345; name = MONKEY.EXE
     file[]: crc = 0950886e; size =      8955; name = MONKEY.000
@@ -799,9 +785,8 @@ end
 //
 // French VGA CD (SPUTM 5.3.06CD)
 //
-game[pc-vgacd-sputm5.3.06cd-fr]:
-    name = French VGA CD (SPUTM$(NBSP)5.3.06CD)
-    imports = pc-vgacd-sputm5.3.02cd-fr
+game[pc-vgacd-sputm5.3.06cd-fr = pc-vgacd-sputm5.3.02cd-fr]:
+    version = VGA CD, SPUTM 5.3.06CD
     anchorfile = MONKEY1.000
     EXENAME = MONKEY1
     file[]: crc = 176b32bc; size =    113359; name = MONKEY1.EXE; replace = MONKEY.EXE
@@ -813,11 +798,11 @@ game[pc-vgacd-sputm5.3.06cd-fr]:
 end
 
 //
-// Spanish EGA 1991-04-01 (4x720k Floppy)
+// Spanish EGA 1991-04-01 (4×720k Floppy)
 //
-game[pc-ega-es-910401-4x720k]:
-    name = Spanish EGA 1991-04-01 (4×720k$(NBSP)Floppy)
-    imports = ega-base
+game[pc-ega-es-910401-4x720k = ega-base]:
+    languages = es
+    version = EGA, 1991-04-01, 4×720k Floppy
     anchorfile = DISK04.LEC
     file[]: crc = 7c8a75e2; size =     71680; name = MONKEY.EXE
     file[]: crc = 1f6bd414; size =      8357; name = 000.LFL
@@ -832,11 +817,11 @@ game[pc-ega-es-910401-4x720k]:
 end
 
 //
-// Spanish EGA 1991-04-01 (8x360k Floppy)
+// Spanish EGA 1991-04-01 (8×360k Floppy)
 //
-game[pc-ega-es-910401-8x360k]:
-    name = Spanish EGA 1991-04-01 (8×360k$(NBSP)Floppy)
-    imports = ega-base
+game[pc-ega-es-910401-8x360k = ega-base]:
+    languages = es
+    version = EGA, 1991-04-01, 8×360k Floppy
     anchorfile = DISK08.LEC
     file[]: crc = 7c8a75e2; size =     71680; name = MONKEY.EXE
     file[]: crc = 7a0a62e9; size =      8367; name = 000.LFL
@@ -855,11 +840,11 @@ game[pc-ega-es-910401-8x360k]:
 end
 
 //
-// Spanish EGA 1991-04-30 (4x720k Floppy)
+// Spanish EGA 1991-04-30 (4×720k Floppy)
 //
-game[pc-ega-es-910430-4x720k]:
-    name = Spanish EGA 1991-04-30 (4×720k$(NBSP)Floppy)
-    imports = ega-base
+game[pc-ega-es-910430-4x720k = ega-base]:
+    languages = es
+    version = EGA, 1991-04-03, 4×720k Floppy
     anchorfile = DISK04.LEC
     file[]: crc = 6f11e4f1; size =     71861; name = MONKEY.EXE
     file[]: crc = ba483c42; size =      8357; name = 000.LFL
@@ -874,11 +859,11 @@ game[pc-ega-es-910430-4x720k]:
 end
 
 //
-// Spanish VGA v1.0 (SPUTM 5.0.16) (4x1.4M Floppy)
+// Spanish VGA v1.0 (SPUTM 5.0.16) (4×1.4M Floppy)
 //
-game[pc-vga-1.0-sputm5.0.16-es-4x1.4m]:
-    name = Spanish VGA v1.0 (SPUTM 5.0.16) (4×1.4M$(NBSP)Floppy)
-    imports = vga-base
+game[pc-vga-1.0-sputm5.0.16-es-4x1.4m = vga-base]:
+    languages = es
+    version = VGA, SPUTM 5.0.16, 4×1.4M Floppy
     anchorfile = DISK04.LEC
     file[]: crc = e1df5a34; size =     69589; name = MONKEY.EXE
     file[]: crc = 79dcb5c8; size =      8357; name = 000.LFL
@@ -893,11 +878,11 @@ game[pc-vga-1.0-sputm5.0.16-es-4x1.4m]:
 end
 
 //
-// Spanish VGA v1.0 (SPUTM 5.0.16) (8x720k Floppy)
+// Spanish VGA v1.0 (SPUTM 5.0.16) (8×720k Floppy)
 //
-game[pc-vga-1.0-sputm5.0.16-es-8x720k]:
-    name = Spanish VGA v1.0 (SPUTM 5.0.16) (8×720k$(NBSP)Floppy)
-    imports = vga-base
+game[pc-vga-1.0-sputm5.0.16-es-8x720k = vga-base]:
+    languages = es
+    version = VGA, SPUTM 5.0.16, 8×720k Floppy
     anchorfile = DISK07.LEC
     file[]: crc = e1df5a34; size =     69589; name = MONKEY.EXE
     file[]: crc = 106bed18; size =      8357; name = 000.LFL
@@ -916,20 +901,19 @@ game[pc-vga-1.0-sputm5.0.16-es-8x720k]:
 end
 
 //
-// Spanish VGA v1.0 (SPUTM 5.0.18) (4x1.4M Floppy)
+// Spanish VGA v1.0 (SPUTM 5.0.18) (4×1.4M Floppy)
 //
-game[pc-vga-1.0-sputm5.0.18-es-4x1.4m]:
-    name = Spanish VGA v1.0 (SPUTM 5.0.18) (4×1.4M$(NBSP)Floppy)
-    imports = pc-vga-1.0-sputm5.0.16-es-4x1.4m
+game[pc-vga-1.0-sputm5.0.18-es-4x1.4m = pc-vga-1.0-sputm5.0.16-es-4x1.4m]:
+    version = VGA, 1.0, SPUTM 5.0.18, 4×1.4M Floppy
     file[]: crc = 0424df3b; size =    114265; name = MONKEY.EXE
 end
 
 //
 // Spanish VGA CD (SPUTM 5.3.02CD)
 //
-game[pc-vgacd-sputm5.3.02cd-es]:
-    name = Spanish VGA CD (SPUTM$(NBSP)5.3.02CD)
-    imports = vgacd-base
+game[pc-vgacd-sputm5.3.02cd-es = vgacd-base]:
+    languages = es
+    version = VGA CD, SPUTM 5.3.02CD
     anchorfile = MONKEY.000
     file[]: crc = 3a5b0d54; size =    113345; name = MONKEY.EXE
     file[]: crc = 5092187f; size =      8955; name = MONKEY.000
@@ -945,9 +929,9 @@ end
 // Spanish VGA CD (SPUTM 5.3.06CD) [MONKEY]
 // found on Spanish Monkey Madness CD
 //
-game[pc-vgacd-sputm5.3.06cd-es]:
-    name = Spanish VGA CD (SPUTM$(NBSP)5.3.06CD) [MONKEY]
-    imports = pc-vgacd-sputm5.3.02cd-es
+game[pc-vgacd-sputm5.3.06cd-es = pc-vgacd-sputm5.3.02cd-es]:
+    languages = es
+    version = VGA CD, SPUTM 5.3.06CD
     file[]: crc = 176b32bc; size =    113359; name = MONKEY.EXE
     file[]: crc = 5092187f; size =      8955; name = MONKEY.000
     file[]: crc = 0ce0b11c; size =   4782166; name = MONKEY.001
@@ -961,9 +945,8 @@ end
 // found on multi-language CD
 // same as above, but MONKEY -> MONKEY1
 //
-game[pc-vgacd-sputm5.3.06cd-es-alt]:
-    name = Spanish VGA CD (SPUTM$(NBSP)5.3.06CD) [MONKEY1]
-    imports = pc-vgacd-sputm5.3.06cd-es
+game[pc-vgacd-sputm5.3.06cd-es-alt = pc-vgacd-sputm5.3.06cd-es]:
+    version = VGA CD, SPUTM 5.3.06CD, MONKEY1 EXE
     EXENAME = MONKEY1
     anchorfile = MONKEY1.000
     file[]: crc = 176b32bc; size =    113359; name = MONKEY1.EXE; replace = MONKEY.EXE
@@ -972,11 +955,11 @@ game[pc-vgacd-sputm5.3.06cd-es-alt]:
 end
 
 //
-// Italian EGA (4x720k Floppy)
+// Italian EGA (4×720k Floppy)
 //
-game[pc-ega-it-4x720k]:
-    name = Italian EGA (4×720k$(NBSP)Floppy)
-    imports = ega-base
+game[pc-ega-it-4x720k = ega-base]:
+    languages = it
+    version = EGA, 4×720k Floppy
     anchorfile = DISK04.LEC
     file[]: crc = 7c8a75e2; size =     71680; name = MONKEY.EXE
     file[]: crc = 33de3871; size =      8357; name = 000.LFL
@@ -991,11 +974,11 @@ game[pc-ega-it-4x720k]:
 end
 
 //
-// Italian EGA (8x360k Floppy)
+// Italian EGA (8×360k Floppy)
 //
-game[pc-ega-it-8x360k]:
-    name = Italian EGA (8×360k$(NBSP)Floppy)
-    imports = ega-base
+game[pc-ega-it-8x360k = ega-base]:
+    languages = it
+    version = EGA, 8×360k Floppy
     anchorfile = DISK08.LEC
     file[]: crc = 7c8a75e2; size =     71680; name = MONKEY.EXE
     file[]: crc = 56bf8e8c; size =      8367; name = 000.LFL
@@ -1014,11 +997,11 @@ game[pc-ega-it-8x360k]:
 end
 
 //
-// Italian VGA v1.0 (4x1.4M Floppy)
+// Italian VGA v1.0 (4×1.4M Floppy)
 //
-game[pc-vga-1.0-it-4x1.4m]:
-    name = Italian VGA v1.0 (4×1.4M$(NBSP)Floppy)
-    imports = vga-base
+game[pc-vga-1.0-it-4x1.4m = vga-base]:
+    languages = it
+    version = VGA, 1.0, 4×1.4M Floppy
     anchorfile = DISK04.LEC
     file[]: crc = e1df5a34; size =     69589; name = MONKEY.EXE
     file[]: crc = 1dfd9a8b; size =      8357; name = 000.LFL
@@ -1035,9 +1018,9 @@ end
 //
 // Italian VGA CD (SPUTM 5.3.02CD)
 //
-game[pc-vgacd-sputm5.3.02cd-it]:
-    name = Italian VGA CD (SPUTM$(NBSP)5.3.02CD)
-    imports = vgacd-base
+game[pc-vgacd-sputm5.3.02cd-it = vgacd-base]:
+    languages = it
+    version = VGA CD, SPUTM 5.3.02CD
     anchorfile = MONKEY.000
     file[]: crc = 3a5b0d54; size =    113345; name = MONKEY.EXE
     file[]: crc = 704f5922; size =      8955; name = MONKEY.000
@@ -1052,9 +1035,8 @@ end
 //
 // Italian VGA CD (SPUTM 5.3.04CD)
 //
-game[pc-vgacd-sputm5.3.04cd-it]:
-    name = Italian VGA CD (SPUTM$(NBSP)5.3.04CD)
-    imports = pc-vgacd-sputm5.3.02cd-it
+game[pc-vgacd-sputm5.3.04cd-it = pc-vgacd-sputm5.3.02cd-it]:
+    version = VGA CD, SPUTM 5.3.04CD
     file[]: crc = 9b978ae3; size =     70580; name = MONKEY.EXE
     file[]: name = CDDA.SOU; cdda = 120/124/123/115/126/11/71/138/123/93/138/122/18/156/149/221/158/157/16/18/133/143/8/11/61/56/155
 end
@@ -1062,9 +1044,9 @@ end
 //
 // Japanese FM Towns
 //
-game[fmtowns-jp]:
-    name = Japanese FM$(NBSP)Towns
-    imports = fmtowns-base
+game[fmtowns-jp = fmtowns-base]:
+    languages = jp
+    version = FM Towns
     launch = D:\MONKEYK.EXP
     anchorfile = MONKEYK.EXP
     anchordepth = 1
@@ -1082,7 +1064,8 @@ end
 //   Archive.org: https://archive.org/details/secret-of-monkey-island-the-demo-v-2.0-1990-lucasfilm-games-llc-adventure
 //
 demo[pc-ega-demo-900823-en]:
-    name = English EGA Demo 1990-08-23
+    languages = en
+    version = 1990-08-23
     EXENAME = MIDEMO
     CMSDIABLE = true
     anchorfile = midemo.exe
@@ -1100,9 +1083,8 @@ end
 // Sources:
 //   Archive.org: https://archive.org/details/msdos_MIDEMO_shareware
 //
-demo[pc-ega-demo-900827-en]:
-    name = English EGA Demo 1990-08-27
-    imports = pc-ega-demo-900823-en
+demo[pc-ega-demo-900827-en = pc-ega-demo-900823-en]:
+    version = 1990-08-27
     file[]: crc = 1336a599; size =      7607; name = 000.lfl
     file[]: crc = d9428de7; size =    265547; name = disk01.lec
 end
@@ -1114,7 +1096,7 @@ end
 //   Archive.org: https://archive.org/details/secret-of-monkey-island-the-demo-de-1990-sybex-verlag-gmb-h-lucasfilm-games-llc-adventure
 //
 demo[pc-ega-demo-de]:
-    name = German EGA Demo
+    languages = de
     EXENAME = MIDEMO
     CMSDIABLE = true
     anchorfile = midemo.exe

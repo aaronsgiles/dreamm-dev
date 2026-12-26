@@ -5,6 +5,11 @@ desc[lec-shadows]:
 
 name = Star Wars: Shadows of the Empire
 icon = lec-shadows.png
+developer = LucasArts Entertainment Company
+publisher = LucasArts Entertainment Company
+releasedate = 1996
+genres = action
+
 machine = pc
 osenv = windows
 rootpath = $(EXEDIR)$(EXESUBDIR)
@@ -342,9 +347,8 @@ end
 //
 // English
 //
-game[pc-en]:
-    name = English
-    imports = common
+game[pc-en = common]:
+    languages = en
     anchorfile = SHADOWS.EXE
     anchordepth = 1
     file[]: crc = 178db9e8; size =    691712; name = SOTE.EXE
@@ -367,9 +371,9 @@ end
 //
 // English (GOG)
 //
-game[pc-en-gog]:
-    name = English (GOG)
-    imports = common
+game[pc-en-gog = common]:
+    languages = en
+    version = GOG
     anchorfile = SHADOWS.EXE
     anchordepth = 1
     file[]:                                   name = ddraw.dll
@@ -399,9 +403,8 @@ end
 //
 // English (Steam)
 //
-game[pc-en-steam]:
-    name = English (Steam)
-    imports = pc-en-gog
+game[pc-en-steam = pc-en-gog]:
+    version = Steam
     file[]: crc = 9f3ed741; size =     72206; name = Sdata\win32.dll
 end
 
@@ -412,7 +415,8 @@ end
 //   PC Games Sonderheft 1-99 (Germany) (Best of Star Wars).zip
 //
 demo[pc-demo-en-970711]:
-    name = English Single-Level Demo (1997-07-11)
+    languages = en
+    version = Single-Level, 1997-07-11
     anchorfile = SHADOWS.EXE
     EXEDIR = C:\Program Files\LucasArts\Shadows Demo
     REGVER = Shadows of the Empire Demo
@@ -522,9 +526,8 @@ end
 // Sources:
 //   Archive.org: PC Player 1997-11, https://archive.org/download/pcplayerarchiv93-01/1997/PC-Player%201997-11%20CD-ROM/
 //
-demo[pc-demo-en-970711-pcp]:
-    name = English Single-Level Demo (1997-07-11) (PC Player)
-    imports = pc-demo-en-970711
+demo[pc-demo-en-970711-pcp = pc-demo-en-970711]:
+    version = Single-Level, 1997-07-11, PC Player
     CDLABEL = PCPL1197
     file[]: crc = 92080ec8; size =   3706880; name = SHADOWS.EXE
 end
@@ -537,9 +540,8 @@ end
 //   Archive.org: PC Games Best of Star Wars, https://archive.org/details/BestOfStarWars
 //   LucasArts FTP: shadowsdemo.exe
 //
-demo[pc-demo-en-970724]:
-    name = English Single-Level Demo (1997-07-24)
-    imports = pc-demo-en-970711
+demo[pc-demo-en-970724 = pc-demo-en-970711]:
+    version = Single-Level, 1997-07-24
     file[]: crc = 41cf2b81; size =   3706368; name = shadows.exe
     file[]: crc = 6e7dddff; size =    363008; name = SOTE.exe
 end
@@ -552,7 +554,8 @@ end
 //   Redump: Star Wars - Shadows of the Empire - Battle of Hoth (USA) (Demo)
 //
 demo[pc-boh-demo-en]:
-    name = Battle of Hoth Demo
+    languages = en
+    version = Battle of Hoth
     anchorfile = SHADOWS.EXE
     anchordepth = 1
     EXEDIR = C:\Program Files\LucasArts\Shadows Battle of Hoth

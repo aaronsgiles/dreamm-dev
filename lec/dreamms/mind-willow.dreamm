@@ -5,6 +5,11 @@ desc[mind-willow]:
 
 name = Willow
 icon = mind-willow.png
+developer = Mindscape
+publisher = Mindscape
+releasedate = 1989
+genres = kids
+
 machine = pc
 osenv = dos
 mips = $(MIPS_286_10)
@@ -72,7 +77,8 @@ end
 // English (5/23/1988 version)
 //
 game[pc-en-880523]:
-    name = English (1988-05-23)
+    languages = en
+    version = 1988-05-23
     anchorfile = WILLOW.EXE
     file[]: crc = 921ccb36; size =      6121; name = ALDWIN.ARC
     file[]: crc = 0739e2ef; size =      1321; name = ALPHA3.ARC
@@ -125,7 +131,8 @@ end
 // English (7/12/1988 version)
 //
 game[pc-en-880712]:
-    name = English (1988-07-12)
+    languages = en
+    version = 1988-07-12
     anchorfile = WILLOW.EXE
     file[]: crc = 921ccb36; size =      6121; name = ALDWIN.MIN
     file[]: crc = 0739e2ef; size =      1321; name = ALPHA3.MIN
@@ -177,9 +184,8 @@ end
 //
 // Alternate version shipped on 1989 Vendex HeadStart LX-CD, the first PC (an 8088) to have a CD Drive
 //
-game[pc-en-vendex]:
-    name = English (Vendex HeadStart)
-    imports = pc-en-880712
+game[pc-en-vendex = pc-en-880712]:
+    version = 1988-07-12, Vendex HeadStart
     file[]: crc = 45bf7109; size =    110585; name = WILLOW.EXE
     file[]: crc = 00866273; size =      1198; name = PLAY.DAT // this is from the CD and guaranteed to be unmodified
 end

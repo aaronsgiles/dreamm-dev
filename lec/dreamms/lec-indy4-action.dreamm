@@ -5,6 +5,11 @@ desc[lec-indy4-action]:
 
 name = Indiana Jones and the Fate of Atlantis: The Action Game
 icon = lec-indy4-action.png
+developer = Attention to Detail Limited
+publisher = LucasArts Entertainment Company
+releasedate = 1992
+genres = adventure
+
 machine = pc
 osenv = dos
 mips = $(MIPS_386DX_33)
@@ -47,7 +52,7 @@ $(include cp-indy4-action.inc)
 // English
 //
 game[pc-1.0-en]:
-    name = English v1.0
+    languages = en
     anchorfile = EPILOAD.GT
     file[]:                                  name = HISCORES
     file[]: crc = e3018bf0; size =    48846; name = INDY4A.EXE

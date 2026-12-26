@@ -5,6 +5,11 @@ desc[lec-makingmagic]:
 
 name = Star Wars: Making Magic
 icon = lec-makingmagic.png
+developer = LucasArts Entertainment Company
+publisher = LucasArts Entertainment Company
+releasedate = 1996
+genres = multimedia
+
 machine = pc
 osenv = dos
 ramkb = 8192
@@ -79,7 +84,7 @@ end
 // English
 //
 game[pc-en]:
-    name = English
+    languages = en
     anchorfile = MKGMAGIC.EXE
     file[]: crc = 5cfab750; size =      9446; name = MKGMAGIC.EXE
     file[]:                                   name = UVCONFIG.EXE; optional = true
@@ -785,9 +790,8 @@ end
 //
 // German
 //
-game[pc-de]:
-    name = German
-    imports = pc-en
+game[pc-de = pc-en]:
+    languages = de
     file[]: crc = a4009078; size =     65674; name = DATA\LAUNCH\LAUNCH.TRS
     file[]: crc = 692306eb; size =    638729; name = DATA\LAUNCH\NH.EXE
     file[]: crc = f436d99c; size =     31407; name = DATA\SYSTEM\HOPE.SPJ
@@ -828,9 +832,8 @@ end
 //
 // French
 //
-game[pc-fr]:
-    name = French
-    imports = pc-de
+game[pc-fr = pc-de]:
+    languages = fr
     file[]: crc = f2e1aa1a; size =     89807; name = DATA\LAUNCH\LAUNCH.TRS
     file[]: crc = 77ba0805; size =     64190; name = DATA\SYSTEM\HOPE.TRS
 end
@@ -838,9 +841,8 @@ end
 //
 // Italian
 //
-game[pc-it]:
-    name = Italian
-    imports = pc-de
+game[pc-it = pc-de]:
+    languages = it
     file[]: crc = c6d6db7a; size =     77579; name = DATA\LAUNCH\LAUNCH.TRS
     file[]: crc = cd7f7ce4; size =     31407; name = DATA\SYSTEM\HOPE.SPJ
     file[]: crc = 110355e2; size =     60031; name = DATA\SYSTEM\HOPE.TRS
@@ -849,9 +851,8 @@ end
 //
 // Spanish
 //
-game[pc-es]:
-    name = Spanish
-    imports = pc-de
+game[pc-es = pc-de]:
+    languages = es
     file[]: crc = 96ffcd3f; size =     78091; name = DATA\LAUNCH\LAUNCH.TRS
     file[]: crc = bed58914; size =     64514; name = DATA\SYSTEM\HOPE.TRS
 end
@@ -859,9 +860,8 @@ end
 //
 // Portuguese (Brazil)
 //
-game[pc-pt]:
-    name = Portuguese (Brazil)
-    imports = pc-de
+game[pc-pt = pc-de]:
+    languages = br
     file[]: crc = 159138b4; size =     78725; name = DATA\LAUNCH\LAUNCH.TRS
     file[]: crc = cd7f7ce4; size =     31407; name = DATA\SYSTEM\HOPE.SPJ
     file[]: crc = 255e2f27; size =     62696; name = DATA\SYSTEM\HOPE.TRS
@@ -870,9 +870,8 @@ end
 //
 // Japanese
 //
-game[pc-jp]:
-    name = Japanese (Windows)
-    imports = pc-de, win32-base
+game[pc-jp = pc-de, win32-base]:
+    languages = jp
     anchorfile = MAGIC.EXE
     launch = D:\DATA\MKGMAGIC.EXE
     file[]: crc = acfb2dc9; size =    276992; name = MAGIC.EXE
@@ -916,7 +915,7 @@ end
 //   Archive.org: Joystick French December 1996, Blue CD, https://archive.org/details/bluecd_202509
 //
 demo[pc-fr-demo]:
-    name = French demo
+    languages = fr
     anchorfile = SHOW.SMK
     launch = D:\SMACKPLY.EXE SHOW.SMK
     file[]: crc = 8c80de04; size =  33595992; name = SHOW.SMK

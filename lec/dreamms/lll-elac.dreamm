@@ -5,6 +5,11 @@ desc[lll-elac]:
 
 name = Star Wars: Early Learning Activity Center
 icon = lll-elac.png
+developer = Lucas Learning
+publisher = Lucas Learning
+releasedate = 2000
+genres = kids
+
 machine = pc
 osenv = windows
 rootpath = C:\Program Files\Lucas Learning\Star Wars Early Learning
@@ -42,7 +47,7 @@ end
 // English
 //
 game[pc-1.0-en]:
-    name = English
+    languages = en
     anchorfile = ACTIVITY CENTER.EXE
     REGNAME = Star Wars Early Learning Activity Center
     file[]: crc = f650d135; size =    770048; name = ACTIVITY CENTER.EXE
@@ -67,9 +72,8 @@ end
 //
 // German
 //
-game[pc-1.0-de]:
-    name = German
-    imports = pc-1.0-en
+game[pc-1.0-de = pc-1.0-en]:
+    languages = de
     REGNAME = Star Wars Erste Schritte
     file[]: crc = a426c04f; size =    770048; name = Activity Center.exe
     file[]: crc = dbd5911c; size =    173878; name = BBRD1.BMP
@@ -89,9 +93,8 @@ end
 //
 // French
 //
-game[pc-1.0-fr]:
-    name = French
-    imports = pc-1.0-en
+game[pc-1.0-fr = pc-1.0-en]:
+    languages = fr
     REGNAME = Star Wars Planète Eveil Atelier d'activités
     file[]: crc = a968ecb9; size =    770048; name = Activity Center.exe
     file[]: crc = 186be460; size =       119; name = DATA.TAG
@@ -108,9 +111,8 @@ end
 //
 // Italian
 //
-game[pc-1.0-it]:
-    name = Italian
-    imports = pc-1.0-en
+game[pc-1.0-it = pc-1.0-en]:
+    languages = it
     REGNAME = Star Wars Prime Scoperte
     file[]: crc = d78f3d9e; size =    770048; name = Activity Center.exe
     file[]: crc = 90962458; size =       120; name = DATA.TAG

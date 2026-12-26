@@ -5,6 +5,11 @@ desc[lec-rebel2]:
 
 name = Star Wars: Rebel Assault II
 icon = lec-rebel2.png
+developer = LucasArts Entertainment Company
+publisher = LucasArts Entertainment Company
+releasedate = 1995
+genres = action
+
 machine = pc
 osenv = dos
 ramkb = 8192
@@ -272,11 +277,11 @@ end
 //
 // English vFA1.06
 //
-game[pc-fa1.06-en]:
-    name = English vFA1.06
+game[pc-fa1.06-en = common]:
+    languages = en
+    version = FA1.06
     EXENAME = REBEL2
     anchorfile = REBEL2.EXE
-    imports = common
     file[]: crc = aae273c5; size =      9430; name = REBEL2.EXE
     file[]: crc = 9b82e493; size =      3768; name = FINAL\F_CREDIT.CHK
     file[]: crc = 26b4416c; size =   1924336; name = FINAL\F_CREDIT.SAN
@@ -715,9 +720,8 @@ end
 //
 // English vFA1.08
 //
-game[pc-fa1.08-en]:
-    name = English vFA1.08
-    imports = pc-fa1.06-en
+game[pc-fa1.08-en = pc-fa1.06-en]:
+    version = FA1.08
     file[]: crc = bb774d74; size =     89448; name = LAUNCH\LAUNCH.TRS
     file[]: crc = 9b37488f; size =    657721; name = LAUNCH\RA2.EXE
     file[]: crc = f8e6a3e5; size =     46746; name = SYSTM\GAME.TRS
@@ -732,9 +736,8 @@ end
 //
 // Windows version of above
 //
-game[pc-fa1.08-en-win]:
-    name = English vFA1.08 (Windows)
-    imports = pc-fa1.08-en, win32-base
+game[pc-fa1.08-en-win = pc-fa1.08-en, win32-base]:
+    version = FA1.08, Windows
     anchorfile = RA2WIN95.EXE
     anchordepth = 1
     file[]: crc = 0618f137; size =    142848; name = RA2START.EXE; replace = REBEL2.EXE; optional = true
@@ -753,27 +756,25 @@ end
 //
 // English vFA1.09
 //
-game[pc-fa1.09-en]:
-    name = English vFA1.09
-    imports = pc-fa1.08-en
+game[pc-fa1.09-en = pc-fa1.08-en]:
+    version = FA1.09
     file[]: crc = fb631ed9; size =     92068; name = LAUNCH\LAUNCH.TRS
 end
 
 //
 // Windows version of above
 //
-game[pc-fa1.09-en-win]:
-    name = English vFA1.09 (Windows)
-    imports = pc-fa1.08-en-win
+game[pc-fa1.09-en-win = pc-fa1.08-en-win]:
+    version = FA1.09, Windows
     file[]: crc = fb631ed9; size =     92068; name = LAUNCH\LAUNCH.TRS
 end
 
 //
 // German vFA1.06
 //
-game[pc-fa1.06-de]:
-    name = German vFA1.06
-    imports = pc-fa1.08-en
+game[pc-fa1.06-de = pc-fa1.08-en]:
+    languages = de
+    version = FA1.06
     file[]: crc = 0f9f67cf; size =     48900; name = CREDITS\O_OPEN_C.CHK
     file[]: crc = edf01acd; size =  25031948; name = CREDITS\O_OPEN_C.SAN
     file[]: crc = 048a7364; size =      3792; name = FINAL\F_CREDIT.CHK
@@ -948,10 +949,9 @@ end
 // Windows version of above
 // Marked as test as it's missing the Win95 launcher (RA2START.EXE) and all the text is in Spanish
 //
-game[pc-wf1.08-de-win]:
+game[pc-wf1.08-de-win = pc-fa1.06-de, win32-base]:
     test = true
-    name = German vFA1.06 (Windows)
-    imports = pc-fa1.06-de, win32-base
+    version = FA1.06, Windows
     anchorfile = RA2WIN95.EXE
     anchordepth = 1
     file[]: crc = ea22ecb3; size =    158208; name = RA2START.EXE; replace = REBEL2.EXE; optional = true
@@ -968,9 +968,9 @@ end
 //
 // French vFL1.14
 //
-game[pc-fl1.14-fr]:
-    name = French vFL1.14
-    imports = pc-fa1.08-en
+game[pc-fl1.14-fr = pc-fa1.08-en]:
+    languages = fr
+    version = FL1.14
     file[]: crc = 01f87e3e; size =     48900; name = CREDITS\O_OPEN_C.CHK
     file[]: crc = b4f42dc3; size =  25031758; name = CREDITS\O_OPEN_C.SAN
     file[]: crc = 048a7364; size =      3792; name = FINAL\F_CREDIT.CHK
@@ -1150,10 +1150,9 @@ end
 // Windows version of above
 // Marked as test as it's missing the Win95 launcher (RA2START.EXE) and all the text is in Spanish
 //
-game[pc-wf1.08-fr-win]:
+game[pc-wf1.08-fr-win = pc-fl1.14-fr, win32-base]:
     test = true
-    name = French vFL1.14 (Windows)
-    imports = pc-fl1.14-fr, win32-base
+    version = FL1.14, Windows
     anchorfile = RA2WIN95.EXE
     anchordepth = 1
     file[]: crc = ea22ecb3; size =    158208; name = RA2START.EXE; replace = REBEL2.EXE; optional = true
@@ -1170,9 +1169,9 @@ end
 //
 // Italian vFQ1.14
 //
-game[pc-fq1.14-it]:
-    name = Italian vFQ1.14
-    imports = pc-fa1.08-en
+game[pc-fq1.14-it = pc-fa1.08-en]:
+    languages = it
+    version = FQ1.14
     file[]: crc = 95aaef3e; size =     48904; name = CREDITS\O_OPEN_C.CHK
     file[]: crc = 12912a49; size =  25034418; name = CREDITS\O_OPEN_C.SAN
     file[]: crc = 048a7364; size =      3792; name = FINAL\F_CREDIT.CHK
@@ -1351,9 +1350,8 @@ end
 //
 // Windows version of above
 //
-game[pc-wf1.08-it-win]:
-    name = Italian vWF1.08 (Windows)
-    imports = pc-fq1.14-it, win32-base
+game[pc-wf1.08-it-win = pc-fq1.14-it, win32-base]:
+    version = WF1.08, Windows
     anchorfile = RA2WIN95.EXE
     anchordepth = 1
     file[]: crc = ea22ecb3; size =    158208; name = RA2START.EXE; replace = REBEL2.EXE; optional = true
@@ -1370,9 +1368,9 @@ end
 //
 // Spanish vFI1.14
 //
-game[pc-fi1.14-es]:
-    name = Spanish vFI1.14
-    imports = pc-fa1.08-en
+game[pc-fi1.14-es = pc-fa1.08-en]:
+    languages = es
+    version = FI1.14
     file[]: crc = e225c0a4; size =     48912; name = CREDITS\O_OPEN_C.CHK
     file[]: crc = 2215503d; size =  25036818; name = CREDITS\O_OPEN_C.SAN
     file[]: crc = 048a7364; size =      3792; name = FINAL\F_CREDIT.CHK
@@ -1553,9 +1551,8 @@ end
 //
 // Windows version of above
 //
-game[pc-wf1.08-es-win]:
-    name = Spanish vWF1.08 (Windows)
-    imports = pc-fi1.14-es, win32-base
+game[pc-wf1.08-es-win = pc-fi1.14-es, win32-base]:
+    version = WF1.08, Windows
     anchorfile = RA2WIN95.EXE
     anchordepth = 1
     file[]: crc = ea22ecb3; size =    158208; name = RA2START.EXE; replace = REBEL2.EXE; optional = true
@@ -1572,9 +1569,9 @@ end
 //
 // Portuguese (Brazil) vFA1.12
 //
-game[pc-fa1.12-pt]:
-    name = Portuguese (Brazil) vFA1.12
-    imports = pc-fa1.08-en
+game[pc-fa1.12-pt = pc-fa1.08-en]:
+    languages = br
+    version = FA1.12
     file[]: crc = 048a7364; size =      3792; name = FINAL\F_CREDIT.CHK
     file[]: crc = 36a9a7d5; size =   1935698; name = FINAL\F_CREDIT.SAN
     file[]: crc = 6c5711e1; size =    114731; name = LAUNCH\LAUNCH.TRS
@@ -1590,9 +1587,9 @@ end
 //
 // Japanese vFR1.14
 //
-game[pc-fr1.14-jp]:
-    name = Japanese vFR1.14
-    imports = pc-fa1.08-en
+game[pc-fr1.14-jp = pc-fa1.08-en]:
+    languages = jp
+    version = FR1.14
     file[]: crc = 955c6b75; size =    262144; name = LAUNCH\KANJI.FNT
     file[]: crc = a1efc799; size =     69552; name = LAUNCH\LAUNCH.TRS
     file[]: crc = 5c74c123; size =    663561; name = LAUNCH\RA2.EXE
@@ -1657,10 +1654,9 @@ end
 //
 // Windows version of above
 //
-game[pc-wf1.10-jp-win]:
-    name = Japanese vWF1.10 (Windows)
+game[pc-wf1.10-jp-win = pc-fr1.14-jp, win32-base]:
+    version = WF1.10, Windows
     locale = ja-jp
-    imports = pc-fr1.14-jp, win32-base
     anchorfile = RA2WIN95.EXE
     anchordepth = 1
     file[]: crc = 36d0b36f; size =    140800; name = RA2START.EXE; replace = REBEL2.EXE; optional = true
@@ -1691,7 +1687,8 @@ end
 //   Archive.org: Full Throttle (PT-BR) (Win95) (1995), https://archive.org/details/fullthrottle_br
 //
 demo[pc-nidemo-en]:
-    name = English Non-Interactive Demo
+    languages = en
+    version = Non-Interactive
     EXENAME = RBL2DEMO
     anchorfile = RBL2DEMO.EXE
     anchordepth = 1 // on the Full Throttle CDs need to scan a level up to find DOS4GW
@@ -1707,7 +1704,8 @@ end
 // Sources needed
 //
 demo[pc-nidemolaunch-en]:
-    name = English Non-Interactive Demo with Launcher
+    languages = en
+    version = Non-Interactive with Launcher
     EXENAME = REBEL2
     anchorfile = REBEL2.EXE
     file[]: crc = 3b750e06; size =    254196; name = DOS4GW.EXE // 1.95.2
@@ -1728,9 +1726,9 @@ end
 //   Redump: Dig, The - Super Sampler (USA)
 //   Archive.org: Chrysler-Plymouth LucasArts Demo CD, https://archive.org/details/chrysler-plymouth-lucasarts-demodisc-1
 //
-demo[pc-demo-db1.03-en-l6]:
-    name = English Single-Level Demo (Level$(NBSP)6) vDB1.03
-    imports = common
+demo[pc-demo-db1.03-en-l6 = common]:
+    languages = en
+    version = Level 6, DB1.03
     EXENAME = RBL2DEMO
     anchorfile = RBL2DEMO.EXE
     file[]: crc = 30f5fe54; size =      9736; name = RBL2DEMO.EXE
@@ -1790,11 +1788,10 @@ end
 // Sources:
 //   Archive.org: Rebel Assault II Demo CD, https://archive.org/details/star-wars-rebel-assault-ii-demo-cd
 //
-demo[pc-demo-db1.03-en-l6-8]:
-    name = English 2-Level Demo (Levels$(NBSP)6+8) vDB1.03
+demo[pc-demo-db1.03-en-l6-8 = pc-demo-db1.03-en-l6, common]:
+    version = Levels 6 & 8, DB1.03
     EXENAME = REB2DEMO
     anchorfile = REB2DEMO.EXE
-    imports = pc-demo-db1.03-en-l6, common
     file[]: crc = 6f8ca4eb; size =      9736; name = REB2DEMO.EXE; replace = RBL2DEMO.EXE
     file[]: crc = 3aea11ab; size =       164; name = CREDITS\CRED_AM.CHK
     file[]: crc = 2818a9a2; size =     78890; name = CREDITS\CRED_AM.SAN
@@ -1829,10 +1826,9 @@ end
 //   Redump: LucasArts Bonus CD (Belgium, Netherlands)
 //   Redump: Star Wars - Rebel Assault (Germany) (Rerelease)
 //
-demo[pc-demo-da1.06-en-l6]:
-    name = English Single-Level Demo (Level$(NBSP)6) vDA1.06
+demo[pc-demo-da1.06-en-l6 = pc-demo-db1.03-en-l6, common]:
+    version = Level 6, DA1.06
     EXENAME = RBL2DEMO
-    imports = pc-demo-db1.03-en-l6, common
     file[]: crc = 55f1700e; size =     89447; name = LAUNCH\LAUNCH.TRS
     file[]: crc = e809b354; size =     89518; name = LAUNCH\LAUNCH_D.TRS
     file[]: crc = 32934578; size =     89518; name = LAUNCH\LAUNCH_E.TRS
@@ -1863,11 +1859,11 @@ end
 // Sources:
 //   Archive.org: PC Gamer Issue 66 - Star Wars, https://archive.org/details/pc-gamer-issue-66-star-wars
 //
-demo[pc-demo-dh1.15-en-l4]:
-    name = English Single-Level Demo (Level$(NBSP)4) vDH1.15
+demo[pc-demo-dh1.15-en-l4 = common]:
+    languages = en
+    version = Level 4, DH1.15
     EXENAME = REB2DEMO
     anchorfile = REB2DEMO.EXE
-    imports = common
     file[]: crc = fd4c0efc; size =      9732; name = REB2DEMO.EXE
     file[]: crc = 8505da95; size =     92171; name = LAUNCH\LAUNCH.TRS
     file[]: crc = 6d76157e; size =     44168; name = LAUNCH\PICTFONT.NUT
@@ -1909,11 +1905,11 @@ end
 //   Redump: Star Wars - Making Magic (Germany)
 //   Redump: Star Wars - Yoda Stories (Germany)
 //
-demo[pc-demo-fs1.15-de-l4]:
-    name = German Single-Level Demo (Level$(NBSP)4) vFS1.15
+demo[pc-demo-fs1.15-de-l4 = pc-demo-dh1.15-en-l4]:
+    languages = de
+    version = Level 4, FS1.15
     EXENAME = REB2DEMO
     anchorfile = REB2DEMO.EXE
-    imports = pc-demo-dh1.15-en-l4
     file[]: crc = 0f9f67cf; size =     48900; name = CREDITS\O_OPEN_C.CHK
     file[]: crc = edf01acd; size =  25031948; name = CREDITS\O_OPEN_C.SAN
     file[]: crc = 6e9c254d; size =     85003; name = LAUNCH\LAUNCH.TRS
@@ -1951,11 +1947,11 @@ end
 // Sources:
 //   Archive.org: Joystick French December 1996, Blue CD, https://archive.org/details/bluecd_202509
 //
-demo[pc-demo-dj1.15-fr-l4]:
-    name = French Single-Level Demo (Level$(NBSP)4) vDJ1.15
+demo[pc-demo-dj1.15-fr-l4 = pc-demo-fs1.15-de-l4]:
+    languages = fr
+    version = Level 4, DJ1.15
     EXENAME = REB2DEMO
     anchorfile = REB2DEMO.EXE
-    imports = pc-demo-fs1.15-de-l4
     file[]: crc = 0bb6c2cd; size =    117727; name = LAUNCH\LAUNCH.TRS
     file[]: crc = dd11ef26; size =     41866; name = LAUNCH\PICTFONT.NUT
     file[]: crc = e0ffdfec; size =     18424; name = LEV04\04BEG.CHK
@@ -1983,9 +1979,9 @@ end
 // Sources:
 //   Redump: Star Wars - Yoda Stories + Star Wars - Screen Entertainment (Italy)
 //
-demo[pc-demo-dx1.14-it-l4]:
-    name = Italian Single-Level Demo (Level$(NBSP)4) vDX1.14
-    imports = pc-demo-fs1.15-de-l4
+demo[pc-demo-dx1.14-it-l4 = pc-demo-fs1.15-de-l4]:
+    languages = it
+    version = Level 4, DX1.14
     file[]: crc = 94dba546; size =     48928; name = CREDITS\O_OPEN_C.CHK
     file[]: crc = da9224b2; size =  25046254; name = CREDITS\O_OPEN_C.SAN
     file[]: crc = 62124bf5; size =    110735; name = LAUNCH\LAUNCH.TRS
@@ -2015,9 +2011,9 @@ end
 // Sources:
 //   Archive.org: YODASPANISH.iso.zip, https://archive.org/details/yd-strs-es.-7z
 //
-demo[pc-demo-dt1.15-es-l4]:
-    name = Spanish Single-Level Demo (Level$(NBSP)4) vDT1.15
-    imports = pc-demo-fs1.15-de-l4
+demo[pc-demo-dt1.15-es-l4 = pc-demo-fs1.15-de-l4]:
+    languages = es
+    version = Level 4, DT1.14
     file[]: crc = d70b12ba; size =     93393; name = LAUNCH\LAUNCH.TRS
     file[]: crc = 2ee7ce3f; size =     18424; name = LEV04\04BEG.CHK
     file[]: crc = 5a9df369; size =   9428798; name = LEV04\04BEG.SAN
@@ -2044,9 +2040,9 @@ end
 // Sources:
 //   Archive.org: Guerra nas Estrelas Histórias de Yoda (1997) (PT-BR), https://archive.org/details/historias-de-yoda-pt-br
 //
-demo[pc-demo-dx1.15-pt-l4]:
-    name = Portuguese (Brazil) Single-Level Demo (Level$(NBSP)4) vDX1.15
-    imports = pc-demo-fs1.15-de-l4
+demo[pc-demo-dx1.15-pt-l4 = pc-demo-fs1.15-de-l4]:
+    languages = br
+    version = Level 4, DX1.15
     file[]: crc = d3bb3a75; size =    114838; name = LAUNCH\LAUNCH.TRS
     file[]: crc = 879775b1; size =     18448; name = LEV04\04BEG.CHK
     file[]: crc = 82b29f49; size =   9440518; name = LEV04\04BEG.SAN
@@ -2074,11 +2070,11 @@ end
 // Sources:
 //   Archive.org: Rebel Assault II Special Edition, https://archive.org/details/star-wars-rebel-assault-ii-demo-cd
 //
-demo[pc-demo-df1.11-en]:
-    name = English Special Edition Demo vDF1.11
+demo[pc-demo-df1.11-en = common]:
+    languages = en
+    version = Special Edition, DF1.11
     EXENAME = REBEL2SE
     anchorfile = REBEL2SE.EXE
-    imports = common
     file[]:                                   name = README.TXT
     file[]: crc = 89f45c52; size =      9732; name = REBEL2SE.EXE
     file[]: crc = 21b5f179; size =     89656; name = LAUNCH\LAUNCH.TRS
@@ -2201,9 +2197,8 @@ end
 // Sources:
 //   Archive.org: Rebel Assault II Special Edition, https://archive.org/details/star-wars-rebel-assault-ii-demo-cd
 //
-demo[pc-demo-wd1.0-en-win]:
-    name = English Special Edition Demo vWD1.0 (Windows)
-    imports = pc-demo-df1.11-en, win32-base
+demo[pc-demo-wd1.0-en-win = pc-demo-df1.11-en, win32-base]:
+    version = Special Edition, WD1.0, Windows
     launch = "D:\LAUNCH\RA2SE95.EXE" /obiwan
     anchorfile = RA2SE95.EXE
     anchordepth = 1
@@ -2226,11 +2221,11 @@ end
 //   Redump: LucasArts Super Sampler, The (USA) (1997)
 //   Redump: Star Wars - Rebel Assault II - Encounter on Dreighton (USA) (Demo)
 //
-demo[pc-demo-dg1.15-en]:
-    name = English The Dreighton Encounter Demo vDG1.15
+demo[pc-demo-dg1.15-en = common]:
+    languages = en
+    version = The Dreighton Encounter, DG1.15
     EXENAME = REBEL2DE
     anchorfile = REBEL2DE.EXE
-    imports = common
     file[]:                                   name = README.TXT
     file[]: crc = 981a96c9; size =      9732; name = REBEL2DE.EXE
     file[]:                                   name = LAUNCH\LAUNCH.TRS
@@ -2340,9 +2335,8 @@ end
 //   Redump: LucasArts Super Sampler, The (USA) (1997)
 //   Redump: Star Wars - Rebel Assault II - Encounter on Dreighton (USA) (Demo)
 //
-demo[pc-demo-wd1.09-en-win]:
-    name = English The Dreighton Encounter Demo vWD1.09 (Windows)
-    imports = pc-demo-dg1.15-en, win32-base
+demo[pc-demo-wd1.09-en-win = pc-demo-dg1.15-en, win32-base]:
+    version = The Dreighton Encounter, DG1.15, Windows
     launch = "D:\LAUNCH\RA2DE95.EXE" /obiwan
     anchorfile = RA2DE95.EXE
     anchordepth = 1

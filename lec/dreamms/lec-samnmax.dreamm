@@ -5,6 +5,11 @@ desc[lec-samnmax]:
 
 name = Sam & Max Hit the Road
 icon = lec-samnmax.png
+developer = LucasArts Entertainment Company
+publisher = LucasArts Entertainment Company
+releasedate = 1993
+genres = adventure
+
 machine = pc
 osenv = dos
 mips = $(MIPS_386DX_33)
@@ -241,7 +246,8 @@ $(include cp-samnmax.inc)
 // English v1.0/SPUTM 1993-10-21
 //
 game[pc-1.0-931021-en]:
-    name = English v1.0 (SPUTM$(NBSP)1993-10-21)
+    languages = en
+    version = 1.0, SPUTM 1993-10-21
     anchorfile = SAMNMAX.SM0
     file[]: crc = bc25b8d8; size =    142055; name = SAMNMAX.EXE
     file[]: crc = 358ac824; size =      9040; name = SAMNMAX.SM0
@@ -264,10 +270,9 @@ end
 //
 // installer for above
 //
-installer[pc-1.0-931021-en-install]:
-    name = English v1.0 (SPUTM$(NBSP)1993-10-21) 7×1.4M Floppy Installer
-    imports = install-base
+installer[pc-1.0-931021-en-install = install-base]:
     installid = pc-1.0-931021-en
+    version = 7×1.4M Floppy
     anchorfile = SAMNMAX.007
     file[]: crc = fdb7c0d8; size =    116395; name = INSTALL.EXE
     file[]:                                   name = README.TXT; optional = true
@@ -283,9 +288,8 @@ end
 //
 // English v1.0/SPUTM 1993-11-17
 //
-game[pc-1.0-931117-en]:
-    name = English v1.0 (SPUTM$(NBSP)1993-11-17)
-    imports = pc-1.0-931021-en
+game[pc-1.0-931117-en = pc-1.0-931021-en]:
+    version = 1.0, SPUTM 1993-11-17
     file[]: crc = c043caf6; size =    142071; name = SAMNMAX.EXE
     file[]: crc = 6ae8753d; size =      9040; name = SAMNMAX.SM0
     file[]: crc = cf11d75c; size =  13358842; name = SAMNMAX.SM1
@@ -294,10 +298,9 @@ end
 //
 // installer for above
 //
-installer[pc-1.0-931117-en-install]:
-    name = English v1.0 (SPUTM$(NBSP)1993-11-17) 7×1.4M Floppy Installer
-    imports = install-base
+installer[pc-1.0-931117-en-install = install-base]:
     installid = pc-1.0-931117-en
+    version = 7×1.4M Floppy
     anchorfile = SAMNMAX.007
     file[]: crc = fdb7c0d8; size =    116395; name = INSTALL.EXE
     file[]:                                   name = README.TXT; optional = true
@@ -314,7 +317,8 @@ end
 // English Talkie (SPUTM 7.0.1)
 //
 game[pc-talkie-sputm701-en]:
-    name = English Talkie (SPUTM$(NBSP)7.0.1)
+    languages = en
+    version = Talkie, SPUTM 7.0.1
     anchorfile = SAMNMAX.000
     file[]: crc = 1d271606; size =    254199; name = SAMNMAX.EXE
     file[]: crc = 3b750e06; size =    254196; name = DOS4GW.EXE // 1.95.2
@@ -342,18 +346,17 @@ end
 //
 // English Talkie (SPUTM 7.0.2)
 //
-game[pc-talkie-sputm702-en]:
-    name = English Talkie (SPUTM$(NBSP)7.0.2)
-    imports = pc-talkie-sputm701-en
+game[pc-talkie-sputm702-en = pc-talkie-sputm701-en]:
+    version = Talkie, SPUTM 7.0.2
     file[]: crc = 92ee12e6; size =    254199; name = SAMNMAX.EXE
 end
 
 //
 // English Windows version
 //
-game[pc-talkie-en-win]:
-    name = English Talkie (Windows)
-    imports = win32-base
+game[pc-talkie-en-win = win32-base]:
+    languages = en
+    version = Windows
     file[]: crc = 07bb3a09; size =    290816; name = Sam & Max Hit the Road.exe
     file[]: crc = a277c40d; size =      9080; name = SAMNMAX\SAMNMAX.000
     file[]: crc = e813ff59; size =  13790685; name = SAMNMAX\SAMNMAX.001
@@ -364,7 +367,7 @@ end
 // German v1.3
 //
 game[pc-1.3-de]:
-    name = German v1.3
+    languages = de
     anchorfile = SAMNMAX.SM0
     file[]: crc = c043caf6; size =    142071; name = SAMNMAX.EXE
     file[]: crc = ac8b1c3e; size =      9040; name = SAMNMAX.SM0
@@ -387,10 +390,9 @@ end
 //
 // installer for above
 //
-installer[pc-1.3-de-install]:
-    name = German v1.3 7×1.4M Floppy Installer
-    imports = install-base
+installer[pc-1.3-de-install = install-base]:
     installid = pc-1.3-de
+    version = 7×1.4M Floppy
     anchorfile = SAMNMAX.007
     file[]: crc = e90c3e59; size =    116811; name = INSTALL.EXE
     file[]:                                   name = README.TXT; optional = true
@@ -408,7 +410,8 @@ end
 // Found on Zehn Adventures CD
 //
 game[pc-talkie-sputm701-de]:
-    name = German Talkie (SPUTM$(NBSP)7.0.1Intl)
+    languages = de
+    version = Talkie, SPUTM 7.0.1Intl
     anchorfile = SAMNMAX.000
     file[]: crc = 21fae253; size =    254663; name = SAMNMAX.EXE
     file[]: crc = 3b750e06; size =    254196; name = DOS4GW.EXE // 1.95.2
@@ -434,9 +437,9 @@ end
 //
 // German Windows version
 //
-game[pc-talkie-de-win]:
-    name = German Talkie (Windows)
-    imports = win32-base
+game[pc-talkie-de-win = win32-base]:
+    languages = de
+    version = Windows
     file[]: crc = 5fdcd930; size =    290816; name = Sam & Max Hit the Road.exe
     file[]: crc = 864111b2; size =      9080; name = SAMNMAX\SAMNMAX.000
     file[]: crc = b7e5c45f; size =  13809343; name = SAMNMAX\SAMNMAX.001
@@ -447,7 +450,7 @@ end
 // Italian v1.2
 //
 game[pc-1.2-it]:
-    name = Italian v1.2
+    languages = it
     anchorfile = SAMNMAX.SM0
     file[]: crc = c043caf6; size =    142071; name = SAMNMAX.EXE
     file[]: crc = 1797d12c; size =      9040; name = SAMNMAX.SM0
@@ -470,10 +473,9 @@ end
 //
 // installer for above
 //
-installer[pc-1.2-it-install]:
-    name = Italian v1.2 7×1.4M Floppy Installer
-    imports = install-base
+installer[pc-1.2-it-install = install-base]:
     installid = pc-1.2-it
+    version = 7×1.4M Floppy
     anchorfile = SAMNMAX.007
     file[]: crc = 499f0f43; size =    116559; name = INSTALL.EXE
     file[]:                                   name = README.TXT; optional = true
@@ -490,7 +492,8 @@ end
 // Italian Talkie (SPUTM 7.0.2F)
 //
 game[pc-talkie-sputm702f-it]:
-    name = Italian Talkie (SPUTM$(NBSP)7.0.2F)
+    languages = it
+    version = Talkie, SPUTM 7.0.2F
     anchorfile = SAMNMAX.000
     file[]: crc = 7e518c45; size =    254663; name = SAMNMAX.EXE
     file[]: crc = 3b750e06; size =    254196; name = DOS4GW.EXE // 1.95.2
@@ -516,9 +519,9 @@ end
 //
 // Italian Windows version
 //
-game[pc-talkie-it-win]:
-    name = Italian Talkie (Windows)
-    imports = win32-base
+game[pc-talkie-it-win = win32-base]:
+    languages = it
+    version = Windows
     file[]: crc = 5fdcd930; size =    290816; name = Sam & Max Hit the Road.exe
     file[]: crc = b6a5395f; size =      9080; name = SAMNMAX\SAMNMAX.000
     file[]: crc = 56c1a80c; size =  13789910; name = SAMNMAX\SAMNMAX.001
@@ -529,7 +532,7 @@ end
 // French v1.1
 //
 game[pc-1.1-fr]:
-    name = French v1.1
+    languages = fr
     anchorfile = SAMNMAX.SM0
     file[]: crc = c043caf6; size =    142071; name = SAMNMAX.EXE
     file[]: crc = 775aaf63; size =      9040; name = SAMNMAX.SM0
@@ -552,10 +555,9 @@ end
 //
 // installer for above
 //
-installer[pc-1.1-fr-install]:
-    name = French v1.1 7×1.4M Floppy Installer
-    imports = install-base
+installer[pc-1.1-fr-install = install-base]:
     installid = pc-1.1-fr
+    version = 7×1.4M Floppy
     anchorfile = SAMNMAX.007
     file[]: crc = 6797a207; size =    116993; name = INSTALL.EXE
     file[]:                                   name = README.TXT; optional = true
@@ -572,7 +574,8 @@ end
 // French Talkie
 //
 game[pc-talkie-fr]:
-    name = French Talkie
+    languages = fr
+    version = Talkie
     anchorfile = SAMNMAX.000
     file[]: crc = 92ee12e6; size =    254199; name = SAMNMAX.EXE
     file[]: crc = 3b750e06; size =    254196; name = DOS4GW.EXE // 1.95.2
@@ -596,9 +599,8 @@ end
 //
 // French Talkie (SPUTM 7.0.2F)
 //
-game[pc-talkie-sputm702f-fr]:
-    name = French Talkie (SPUTM$(NBSP)7.0.2F)
-    imports = pc-talkie-fr
+game[pc-talkie-sputm702f-fr = pc-talkie-fr]:
+    version = Talkie, SPUTM 7.0.2F
     file[]: crc = 7e518c45; size =    254663; name = SAMNMAX.EXE
     file[]: crc = 496bbdd6; size =    747184; name = SAMNMAX.RSC; optional = true
     file[]: crc = bd3e33f2; size =      9728; name = FM2.MSD
@@ -616,9 +618,9 @@ end
 //
 // French Windows version
 //
-game[pc-talkie-fr-win]:
-    name = French Talkie (Windows)
-    imports = win32-base
+game[pc-talkie-fr-win = win32-base]:
+    languages = fr
+    version = Windows
     file[]: crc = 5fdcd930; size =    290816; name = Sam & Max Hit the Road.exe
     file[]: crc = 3166b5c4; size =      9080; name = SAMNMAX\SAMNMAX.000
     file[]: crc = 44dd31df; size =  13803141; name = SAMNMAX\SAMNMAX.001
@@ -629,7 +631,8 @@ end
 // Spanish v1.2
 //
 game[pc-1.2-es]:
-    name = Spanish v1.2
+    languages = es
+    version = 1.2
     anchorfile = SAMNMAX.SM0
     file[]: crc = c043caf6; size =    142071; name = SAMNMAX.EXE
     file[]: crc = 477d867b; size =      9040; name = SAMNMAX.SM0
@@ -652,10 +655,9 @@ end
 //
 // installer for above
 //
-installer[pc-1.2-es-install]:
-    name = Spanish v1.2 7×1.4M Floppy Installer
-    imports = install-base
+installer[pc-1.2-es-install = install-base]:
     installid = pc-1.2-es
+    version = 7×1.4M Floppy
     anchorfile = SAMNMAX.007
     file[]: crc = d4ad4b4c; size =    116442; name = INSTALL.EXE
     file[]:                                   name = README.TXT; optional = true
@@ -671,9 +673,8 @@ end
 //
 // Spanish v1.4
 //
-game[pc-1.4-es]:
-    name = Spanish v1.4
-    imports = pc-1.2-es
+game[pc-1.4-es = pc-1.2-es]:
+    version = 1.4
     file[]: crc = 3ed6d06f; size =      9035; name = SAMNMAX.SM0
     file[]: crc = 81c1e732; size =  13345842; name = SAMNMAX.SM1
     file[]: crc = 8c79aff3; size =      3160; name = SB16.WDR
@@ -682,10 +683,9 @@ end
 //
 // installer for above
 //
-installer[pc-1.4-es-install]:
-    name = Spanish v1.4 7×1.4M Floppy Installer
-    imports = install-base
+installer[pc-1.4-es-install = install-base]:
     installid = pc-1.4-es
+    version = 7×1.4M Floppy
     anchorfile = SAMNMAX.007
     file[]: crc = 8bbb6a00; size =    116442; name = INSTALL.EXE
     file[]:                                   name = README.TXT; optional = true
@@ -702,7 +702,8 @@ end
 // Spanish Talkie (SPUTM 7.0.1Intl)
 //
 game[pc-talkie-sputm701intl-es]:
-    name = Spanish Talkie (SPUTM$(NBSP)7.0.1Intl)
+    languages = es
+    version = Talkie, SPUTM 7.0.1Intl
     anchorfile = SAMNMAX.000
     file[]: crc = 21fae253; size =    254663; name = SAMNMAX.EXE
     file[]: crc = 3b750e06; size =    254196; name = DOS4GW.EXE // 1.95.2
@@ -770,7 +771,8 @@ end
 //   Archive.org: LucasArts DEMO CD, https://archive.org/details/lucasarts-demo-cd
 //
 demo[pc-demo-930521-en]:
-    name = English Demo 1993-05-21
+    languages = en
+    version = Non-Interactive, 1993-05-21
     EXENAME = SAMDEMO
     DOTTENGINE = 1
     launch = $(rootpath)\$(EXENAME).EXE $(CMDLINE_AUDIO)
@@ -797,9 +799,7 @@ end
 //
 // installer for above
 //
-installer[pc-demo-930521-en-install]:
-    name = English Demo 1993-05-21 Installer
-    imports = install-base
+installer[pc-demo-930521-en-install = install-base]:
     installid = pc-demo-930521-en
     anchorfile = PCVIQA_A.SAM
     AUTOINSTALL_SCRIPT = [[[$(CRLF)
@@ -818,9 +818,8 @@ end
 //   Redump: Bestseller Games Ausgabe 2 (Germany) (Rerelease)
 //   Redump: Bestseller Games Ausgabe 2 (Germany)
 //
-demo[pc-demo-930521-en-bg02]:
-    name = English Demo 1993-05-21 (Bestseller Games)
-    imports = pc-demo-930521-en
+demo[pc-demo-930521-en-bg02 = pc-demo-930521-en]:
+    version = Non-Interactive, 1993-05-21, Bestseller Games
     file[]: crc = c372dda0; size =    946311; name = SAMDEMO.001
 end
 
@@ -835,9 +834,8 @@ end
 // Sources:
 //   Redump: Indiana Jones and the Fate of Atlantis (Europe) (Rerelease)
 //
-demo[pc-demo-930521-en-alt]:
-    name = English Demo 1993-05-21 [alternate]
-    imports = pc-demo-930521-en
+demo[pc-demo-930521-en-alt = pc-demo-930521-en]:
+    version = Non-Interactive, 1993-05-21, alternate
     file[]: crc = 8dead1db; size =     21880; name = ADLIB.IMS
     file[]: crc = b1b66ff3; size =     26112; name = ADLIB_W.IMS
     file[]: crc = b1b66ff3; size =     26112; name = ROLAND.IMS
@@ -861,9 +859,8 @@ end
 // Sources:
 //   Archive.org: Game Killer Cheats-Patch-Hints, https://archive.org/details/Game_Killer_Cheats-Patch-Hints_MS-DOS
 //
-demo[pc-demo-930721-en]:
-    name = English Demo 1993-07-21
-    imports = pc-demo-930521-en
+demo[pc-demo-930721-en = pc-demo-930521-en]:
+    version = 1993-07-21
     EXENAME = SNMIDEMO
     anchorfile = snmidemo.000
     file[]: crc = 2f78f6fc; size =    150223; name = snmidemo.exe; replace = SAMDEMO.EXE
@@ -875,9 +872,7 @@ end
 //
 // installer for above
 //
-installer[pc-demo-930721-en-install]:
-    name = English Demo 1993-07-21 Installer
-    imports = install-base
+installer[pc-demo-930721-en-install = install-base]:
     installid = pc-demo-930721-en
     anchorfile = SNMIDEMO.002
     AUTOINSTALL_SCRIPT = [[[$(CRLF)
@@ -901,7 +896,8 @@ end
 //   Archive.org: CD Powerplay (Europress) Disc 1 - Spring '94, https://archive.org/details/cdpowerplayeuropressdisc1spring94
 //
 demo[pc-demo-931026-en]:
-    name = English Demo 1993-10-26
+    languages = en
+    version = 1993-10-26
     EXENAME = SNMDEMO
     anchorfile = SNMDEMO.SM0
     file[]: crc = bc25b8d8; size =    142055; name = SNMDEMO.EXE
@@ -925,9 +921,7 @@ end
 //
 // installer for above
 //
-installer[pc-demo-931026-en-install]:
-    name = English Demo 1993-10-26 Installer
-    imports = install-base
+installer[pc-demo-931026-en-install = install-base]:
     AUTOINSTALL_SCRIPT = [[[$(CRLF)
         wait("int21", 0x07); keyboard_type("\r");
         wait("int21", 0x07); keyboard_type("\r");
@@ -960,7 +954,7 @@ end
 //   Archive.org: TOPSHOTS Deluxe on CD - Traders, https://archive.org/details/traders-game
 //
 demo[pc-demo-931119-de]:
-    name = German Demo 1993-11-19
+    languages = de
     EXENAME = SDEMO
     anchorfile = SDEMO.SM0
     file[]: crc = c043caf6; size =    142071; name = SDEMO.EXE
@@ -991,7 +985,7 @@ end
 //   Archive.org: PC MAGAZINE (ESP) 1994 Incredible Machine, https://archive.org/details/pc-magazine-esp-1994-incredible-machine.-7z
 //
 demo[pc-demo-931207-es]:
-    name = Spanish demo 1993-12-07
+    languages = es
     anchorfile = SAMNMAX.000
     file[]: crc = 21fae253; size =    254663; name = SAMNMAX.EXE
     file[]: crc = 866bff88; size =      7485; name = SAMNMAX.000
@@ -1030,7 +1024,8 @@ end
 // Sources needed
 //
 demo[pc-talkie-demo-940223-en]:
-    name = English Talkie Demo 1994-02-23
+    languages = en
+    version = Talkie, 1994-02-23
     EXENAME = SAMDEMO
     // alternate driver names ending in "DR"
     MDRV32_ADLIB = 0x46 0x4d 0x32 0x2e 0x4d 0x44 0x52 0x00 0x00 0x00 0x00 0x00 0x00 0x00
@@ -1068,7 +1063,8 @@ end
 //   Redump: Star Wars - Rebel Assault - Super Sampler (USA)
 //
 demo[pc-talkie-sampdemo-en]:
-    name = English Talkie Demo 1994-03-18
+    languages = en
+    version = Talkie, 1994-03-18
     EXENAME = SAMSAMP
     SETMUSE32PATH = C:\SAMDEMO.CD
     anchorfile = SAMSAMP.000
@@ -1101,7 +1097,8 @@ end
 //   Archive.org: Joystick French December 1996, Blue CD, https://archive.org/details/bluecd_202509
 //
 demo[pc-talkie-demo-940525-en]:
-    name = English Talkie Demo 1994-05-25
+    languages = en
+    version = Talkie, 1994-05-25
     EXENAME = SAMDEMO
     SETMUSE32PATH = C:\SAMDEMO.CD
     anchorfile = SAMDEMO.000

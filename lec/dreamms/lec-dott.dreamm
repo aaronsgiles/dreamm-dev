@@ -5,6 +5,11 @@ desc[lec-dott]:
 
 name = Day of the Tentacle
 icon = lec-dott.png
+developer = LucasArts Entertainment Company
+publisher = LucasArts Entertainment Company
+releasedate = 1999
+genres = adventure
+
 machine = pc
 osenv = dos
 mips = $(MIPS_386DX_33)
@@ -167,7 +172,8 @@ end
 // English version 1.5
 //
 game[pc-1.5-en]:
-    name = English v1.5
+    languages = en
+    version = 1.5
     anchorfile = TENTACLE.000
     file[]: crc = e0fd1053; size =   148149; name = TENTACLE.EXE
     file[]: crc = 560deaf2; size =     7932; name = TENTACLE.000
@@ -234,10 +240,9 @@ end
 //
 // installer for above
 //
-installer[pc-1.5-en-6x1.4m-install]:
-    name = English v1.5, 6×1.4M Floppy Installer
+installer[pc-1.5-en-6x1.4m-install = install-base]:
     installid = pc-1.5-en
-    imports = install-base
+    version = 6×1.4M Floppy
     file[]: crc = 229e418d; size =  113388; name = INSTALL.EXE
     file[]: crc = f1055d69; size = 1343400; name = DOTT.001; exactonly = true
     file[]: crc = 2c1e8b86; size = 1457152; name = DOTT.002; exactonly = true
@@ -263,10 +268,9 @@ end
 //
 // installer for above
 //
-upgrader[pc-1.5-en-roland-upgrade-install]:
+upgrader[pc-1.5-en-roland-upgrade-install = install-base]:
     name = Roland Upgrade Installer
     upgradeids = pc-1.5-en
-    imports = install-base
     launch = C:\_INSTALL\UPGRADE.EXE
     anchorfile = UPGRADE.EXE
     file[]: crc = 1c2d7b6b; size =   1274101; name = UPGRADE.EXE; exactonly = true
@@ -275,9 +279,8 @@ end
 //
 // English version 1.6
 //
-game[pc-1.6-en]:
-    name = English v1.6
-    imports = pc-1.5-en
+game[pc-1.6-en = pc-1.5-en]:
+    version = 1.6
     file[]: crc = 17fe556b; size =     7932; name = TENTACLE.000
     file[]: crc = d05b5dfe; size = 11290730; name = TENTACLE.001
     file[]: crc = 39186422; size =    19360; name = GMIDI.IMS
@@ -287,10 +290,9 @@ end
 //
 // installer for above
 //
-installer[pc-1.6-en-8x1.2m-install]:
-    name = English v1.6, 8x1.2M Floppy Installer
+installer[pc-1.6-en-8x1.2m-install = install-base]:
     installid = pc-1.6-en
-    imports = install-base
+    version = 8×1.2M Floppy
     file[]: crc = 229e418d; size =  113388; name = INSTALL.EXE
     file[]: crc = f49c51b8; size = 1099688; name = DOTT.001; exactonly = true
     file[]: crc = 185adc1b; size = 1213440; name = DOTT.002; exactonly = true
@@ -305,9 +307,8 @@ end
 //
 // English version CD 1.6
 //
-game[pc-cd1.6-en]:
-    name = English vCD1.6
-    imports = pc-1.6-en
+game[pc-cd1.6-en = pc-1.6-en]:
+    version = CD1.6
     file[]: crc = a354dcfe; size =      7932; name = TENTACLE.000
     file[]: crc = 7d3c5da3; size =  11358470; name = TENTACLE.001
     file[]: crc = 6b435b7d; size = 268965339; name = MONSTER.SOU
@@ -318,9 +319,8 @@ end
 // English version CD 1.6 [alternate]
 // from DOTT+SamAndMax PC English [Europe] CD
 //
-game[pc-cd1.6-en-alt]:
-    name = English vCD1.6 [alternate]
-    imports = pc-cd1.6-en
+game[pc-cd1.6-en-alt = pc-cd1.6-en]:
+    version = CD1.6, alternate
     file[]: crc = 51d182a7; size =     21896; name = ADLIB.IMS
     file[]: crc = a0710438; size =     85613; name = TENTACLE.EXE
 end
@@ -329,7 +329,8 @@ end
 // German version 1.1
 //
 game[pc-1.1-de]:
-    name = German v1.1
+    languages = de
+    version = 1.1
     anchorfile = TENTACLE.000
     file[]: crc = 621f23d0; size =   148069; name = TENTACLE.EXE
     file[]: crc = 2738ad81; size =     7932; name = TENTACLE.000
@@ -399,10 +400,9 @@ end
 //
 // installer for German version 1.1
 //
-installer[pc-1.1-de-7x1.4m-install]:
-    name = German v1.1, 7×1.4M Floppy Installer
+installer[pc-1.1-de-7x1.4m-install = install-base]:
     installid = pc-1.1-de
-    imports = install-base
+    version = 7×1.4M Floppy
     file[]: crc = 84ec82b0; size =  113635; name = INSTALL.EXE
     file[]: crc = 80606908; size = 1343400; name = DOTT.001; exactonly = true
     file[]: crc = 1e137084; size = 1457152; name = DOTT.002; exactonly = true
@@ -417,18 +417,16 @@ end
 // German version 1.1 (alternate)
 // Same as previous except MANIAC.OVL is a different version
 //
-game[pc-1.1-de-alt]:
-    name = German v1.1 [alternate]
-    imports = pc-1.1-de
+game[pc-1.1-de-alt = pc-1.1-de]:
+    version = 1.1, alternate
     file[]: crc = 61d2064a; size =    69420; name = MANIAC\MANIAC.OVL
 end
 
 //
 // German CD version 1.1
 //
-game[pc-cd1.1-de]:
-    name = German vCD1.1
-    imports = pc-1.1-de-alt
+game[pc-cd1.1-de = pc-1.1-de-alt]:
+    version = CD1.1
     file[]: crc = e0fd1053; size =    148149; name = TENTACLE.EXE
     file[]: crc = f4dacfd7; size =      7932; name = TENTACLE.000
     file[]: crc = 70ce7738; size =  11373177; name = TENTACLE.001
@@ -443,7 +441,8 @@ end
 // French version 1.0
 //
 game[pc-1.0-fr]:
-    name = French v1.0
+    languages = fr
+    version = 1.0
     anchorfile = TENTACLE.000
     file[]: crc = 621f23d0; size =   148069; name = TENTACLE.EXE
     file[]: crc = 97653d06; size =     7932; name = TENTACLE.000
@@ -513,10 +512,9 @@ end
 //
 // installer for above
 //
-installer[pc-1.0-fr-7x1.4m-install]:
-    name = French v1.0, 7×1.4M Floppy Installer
+installer[pc-1.0-fr-7x1.4m-install = install-base]:
     installid = pc-1.0-fr
-    imports = install-base
+    version = 7×1.4M Floppy
     file[]: crc = 78aec424; size =  113717; name = INSTALL.EXE
     file[]: crc = 686ad5a7; size = 1342888; name = DOTT.001; exactonly = true
     file[]: crc = 8dfa2d82; size = 1457152; name = DOTT.002; exactonly = true
@@ -530,9 +528,8 @@ end
 //
 // French version 1.1
 //
-game[pc-1.1-fr]:
-    name = French v1.1
-    imports = pc-1.0-fr
+game[pc-1.1-fr = pc-1.0-fr]:
+    version = 1.1
     file[]: crc = 6fd97ddd; size =     7932; name = TENTACLE.000
     file[]: crc = 905bd3ee; size = 11300378; name = TENTACLE.001
 end
@@ -540,10 +537,9 @@ end
 //
 // installer for above
 //
-installer[pc-1.1-fr-7x1.4m-install]:
-    name = French v1.1, 7×1.4M Floppy Installer
+installer[pc-1.1-fr-7x1.4m-install = install-base]:
     installid = pc-1.1-fr
-    imports = install-base
+    version = 7×1.4M Floppy
     file[]: crc = 52a7dd5e; size =  113709; name = INSTALL.EXE
     file[]: crc = cd2c4e23; size = 1342888; name = DOTT.001; exactonly = true
     file[]: crc = 2e3307db; size = 1457152; name = DOTT.002; exactonly = true
@@ -557,9 +553,8 @@ end
 //
 // French CD version 1
 //
-game[pc-cd1-fr]:
-    name = French vCD1
-    imports = pc-1.1-fr
+game[pc-cd1-fr = pc-1.1-fr]:
+    version = CD1
     file[]: crc = e0fd1053; size =    148149; name = TENTACLE.EXE
     file[]: crc = 90925500; size =      7932; name = TENTACLE.000
     file[]: crc = 539a7eaa; size =  11369946; name = TENTACLE.001
@@ -575,9 +570,8 @@ end
 // French CD version 1 [alternate]
 // found on DOTT + Sam & Max combo CD
 //
-game[pc-cd1-fr-alt]:
-    name = French vCD1 [alternate]
-    imports = pc-cd1-fr
+game[pc-cd1-fr-alt = pc-cd1-fr]:
+    version = CD1, alternate
     file[]: crc = 51d182a7; size =     21896; name = ADLIB.IMS
     file[]: crc = a0710438; size =     85613; name = TENTACLE.EXE
 end
@@ -585,9 +579,9 @@ end
 //
 // French CD Windows version
 //
-game[pc-cd1-fr-win]:
-    name = French vCD1 (Windows)
-    imports = win32-base
+game[pc-cd1-fr-win = win32-base]:
+    languages = fr
+    version = CD1, Windows
     file[]: crc = d15f8ef6; size =    282624; name = Day of the Tentacle.exe
     file[]: crc = 90925500; size =      7932; name = DOTT\TENTACLE.000
     file[]: crc = 539a7eaa; size =  11369946; name = DOTT\TENTACLE.001
@@ -598,7 +592,8 @@ end
 // Italian version 1.0
 //
 game[pc-1.0-it]:
-    name = Italian v1.0
+    languages = it
+    version = 1.0
     anchorfile = TENTACLE.000
     file[]: crc = 621f23d0; size =   148069; name = TENTACLE.EXE
     file[]: crc = 19bba99b; size =     7932; name = TENTACLE.000
@@ -668,10 +663,9 @@ end
 //
 // installer for above
 //
-installer[pc-1.0-it-7x1.4m-install]:
-    name = Italian v1.0, 7×1.4M Floppy Installer
+installer[pc-1.0-it-7x1.4m-install = install-base]:
     installid = pc-1.0-it
-    imports = install-base
+    version = 7×1.4M Floppy
     AUTOINSTALL_SCRIPT = [[[$(CRLF)
         wait("int21", 0x07); keyboard_type("c");
         wait("int21", 0x07); keyboard_type("\r");
@@ -687,15 +681,11 @@ installer[pc-1.0-it-7x1.4m-install]:
     file[]: crc = 103dea7a; size =  914330; name = DOTT.007; exactonly = true
 end
 
-INSTALLER_SCRIPT = [[[$(CRLF)
-]]]
-
 //
 // Italian CD version 1
 //
-game[pc-cd1-it]:
-    name = Italian vCD1
-    imports = pc-1.0-it
+game[pc-cd1-it = pc-1.0-it]:
+    version = CD1
     file[]: crc = e0fd1053; size =    148149; name = TENTACLE.EXE
     file[]: crc = 34f89a97; size =      7932; name = TENTACLE.000
     file[]: crc = e5f347b5; size =  11371455; name = TENTACLE.001
@@ -711,7 +701,8 @@ end
 // Spanish version 1.1
 //
 game[pc-1.1-es]:
-    name = Spanish v1.1
+    languages = es
+    version = 1.1
     anchorfile = TENTACLE.000
     file[]: crc = 621f23d0; size =   148069; name = TENTACLE.EXE
     file[]: crc = 897c9e01; size =     7932; name = TENTACLE.000
@@ -782,10 +773,9 @@ end
 //
 // installer for above
 //
-installer[pc-1.1-es-7x1.4m-install]:
-    name = Spanish v1.1, 7×1.4M Floppy Installer
+installer[pc-1.1-es-7x1.4m-install = install-base]:
     installid = pc-1.1-es
-    imports = install-base
+    version = 7×1.4M Floppy
     AUTOINSTALL_SCRIPT = [[[$(CRLF)
         wait("int21", 0x07); keyboard_type("c");
         wait("int21", 0x07); keyboard_type("\r");
@@ -804,9 +794,8 @@ end
 //
 // Spanish CD version 1
 //
-game[pc-cd1.1-es]:
-    name = Spanish vCD1.1
-    imports = pc-1.1-es
+game[pc-cd1.1-es = pc-1.1-es]:
+    version = CD1.1
     file[]: crc = e0fd1053; size =    148149; name = TENTACLE.EXE
     file[]: crc = 50fc6a82; size =      7932; name = TENTACLE.000
     file[]: crc = 58bc51ea; size =  11378198; name = TENTACLE.001
@@ -849,7 +838,8 @@ end
 //   Archive.org: LucasArts DEMO CD, https://archive.org/details/lucasarts-demo-cd
 //
 demo[pc-demo-en]:
-    name = English Demo
+    languages = en
+    // version =
     EXENAME = DOTTDEMO
     GMIDI_MISSING = true // no GMIDI in the scripts
     anchorfile = DOTTDEMO.000
@@ -870,10 +860,9 @@ end
 //   LucasArts FTP: Dottdemo.zip
 //   Archive.org: Game Killer Cheats-Patch-Hints, https://archive.org/details/Game_Killer_Cheats-Patch-Hints_MS-DOS
 //
-demo[pc-demo-en-bbs]:
-    name = English Demo (BBS)
+demo[pc-demo-en-bbs = pc-demo-en]:
+    version = BBS
     EXENAME = DOTTDEMO
-    imports = pc-demo-en
     file[]: crc = 17990c9f; size =  145911; name = DOTTDEMO.EXE
     file[]: remove = GMIDI.IMS
 end
@@ -881,10 +870,8 @@ end
 //
 // installer for above
 //
-installer[pc-demo-en-bbs-install]:
-    name = English Demo (BBS) Installer
+installer[pc-demo-en-bbs-install = install-base]:
     installid = pc-demo-en-bbs
-    imports = install-base
     anchorfile = INSTALL.EXE
     AUTOINSTALL_SCRIPT = [[[$(CRLF)
         wait("int21", 0x07); keyboard_type("c");
@@ -901,10 +888,9 @@ end
 // Sources:
 //   Redump: Indiana Jones and the Fate of Atlantis (Europe) (Rerelease)
 //
-demo[pc-demo-en-uk]:
-    name = English Demo [UK alternate]
+demo[pc-demo-en-uk = pc-demo-en]:
+    version = UK
     EXENAME = DOTTDEMO
-    imports = pc-demo-en
     file[]: crc = 51d182a7; size =   21896; name = ADLIB.IMS
 end
 
@@ -914,10 +900,9 @@ end
 // Sources needed
 //   Archive.org: Day of the Tentacle Demo (Alternate), https://archive.org/details/dottdemo-640
 //
-demo[pc-demo-alt]:
-    name = English Demo [alternate]
+demo[pc-demo-alt = pc-demo-en]:
+    version = alternate
     EXENAME = DOTTDEMO
-    imports = pc-demo-en
     file[]: crc = 0f2e38c3; size =  148037; name = DOTTDEMO.EXE
     file[]: crc = a2407c6f; size =   21896; name = ADLIB.IMS
     file[]: crc = 39186422; size =   19360; name = GMIDI.IMS; optional = true
@@ -932,7 +917,7 @@ end
 //   Archive.org: Day of the Tentacle Demo (French), https://archive.org/details/dott-demo-fr
 //
 demo[pc-demo-fr]:
-    name = French Demo
+    languages = fr
     EXENAME = DOTTDEMO
     anchorfile = DOTTDEMO.000
     file[]: crc = 0f2e38c3; size =  148037; name = DOTTDEMO.EXE
@@ -958,7 +943,7 @@ end
 //   Archive.org: TOPSHOTS Deluxe on CD - Traders, https://archive.org/details/traders-game
 //
 demo[pc-demo-de]:
-    name = German Demo
+    languages = de
     EXENAME = DOTTDEMO
     anchorfile = DOTTDEMO.000
     file[]: crc = 0f2e38c3; size =  148037; name = DOTTDEMO.EXE
@@ -979,7 +964,7 @@ end
 //   Archive.org: PC MAGAZINE (ESP) 1994 Incredible Machine, https://archive.org/details/pc-magazine-esp-1994-incredible-machine.-7z
 //
 demo[pc-demo-es]:
-    name = Spanish Demo
+    languages = es
     EXENAME = DOTTDEMO
     anchorfile = DOTTDEMO.000
     file[]: crc = e0fd1053; size =    148149; name = DOTTDEMO.EXE

@@ -5,6 +5,11 @@ desc[lec-jedi]:
 
 name = Star Wars: Jedi Knight
 icon = lec-jedi.png
+developer = LucasArts Entertainment Company
+publisher = LucasArts Entertainment Company
+releasedate = 1997
+genres = action
+
 machine = pc
 osenv = windows
 rootpath = C:\Program Files\LucasArts\$(EXEDIR)
@@ -82,7 +87,7 @@ end
 // English
 //
 game[pc-en]:
-    name = English
+    languages = en
     anchorfile = JK.EXE
     anchordepth = 1
     file[]: crc = 56176b55; size =   1387520; name = JK.EXE
@@ -142,9 +147,8 @@ end
 //
 // English (Action Pack)
 //
-game[pc-en-ap]:
-    name = English (Action Pack)
-    imports = pc-en
+game[pc-en-ap = pc-en]:
+    version = Action Pack
     file[]: crc = 31b1b388; size =  51383488; name = DISK1\RESOURCE\VIDEO\01-02A.SMK
 end
 
@@ -152,7 +156,8 @@ end
 // English (GOG/Steam)
 //
 game[pc-gog-en]:
-    name = English (GOG/Steam)
+    languages = en
+    version = GOG/Steam
     anchorfile = JK1.GOB
     anchordepth = 1
     EXEDIR = Jedi Knight GOG
@@ -234,9 +239,8 @@ end
 //
 // Italian
 //
-game[pc-it]:
-    name = Italian
-    imports = pc-en
+game[pc-it = pc-en]:
+    languages = it
     file[]: crc = beb1baa2; size =  34861797; name = EPISODE\JK1.GOB
     file[]: crc = c44cc437; size =   5964341; name = EPISODE\JK1CTF.GOB
     file[]: crc = 7f851034; size =   3337501; name = EPISODE\JK1MP.GOB
@@ -272,9 +276,8 @@ end
 //
 // Italian (GOG/Steam)
 //
-game[pc-gog-it]:
-    name = Italian (GOG/Steam)
-    imports = pc-gog-en
+game[pc-gog-it = pc-gog-en]:
+    languages = it
     RESOLUTION_WARNING = false
     file[]: crc = 179a009b; size =  34861880; name = Episode\JK1.GOB
     file[]: crc = c44cc437; size =   5964341; name = Episode\JK1CTF.GOB
@@ -308,9 +311,8 @@ end
 //
 // Spanish
 //
-game[pc-es]:
-    name = Spanish
-    imports = pc-en
+game[pc-es = pc-en]:
+    languages = es
     file[]: crc = 835a56fd; size =  34862148; name = EPISODE\JK1.GOB
     file[]: crc = b54c054f; size =   5964330; name = EPISODE\JK1CTF.GOB
     file[]: crc = db493327; size =   3337506; name = EPISODE\JK1MP.GOB
@@ -346,9 +348,8 @@ end
 //
 // Spanish (GOG/Steam)
 //
-game[pc-gog-es]:
-    name = Spanish (GOG/Steam)
-    imports = pc-gog-en
+game[pc-gog-es = pc-gog-en]:
+    languages = es
     RESOLUTION_WARNING = false
     file[]: crc = 9cd6004f; size =  34862231; name = Episode\JK1.GOB
     file[]: crc = b54c054f; size =   5964330; name = Episode\JK1CTF.GOB
@@ -384,9 +385,8 @@ end
 // Not sure if this version really exists; since all known versions found so far have an English disc 2.
 // The Disc 2 files here are from the GOG version.
 //
-game[pc-fr]:
-    name = French
-    imports = pc-en
+game[pc-fr = pc-en]:
+    languages = fr
     file[]: crc = cab56286; size =  34862207; name = EPISODE\JK1.GOB
     file[]: crc = 8bec782e; size =   5964344; name = EPISODE\JK1CTF.GOB
     file[]: crc = 51d65653; size =   3337513; name = EPISODE\JK1MP.GOB
@@ -422,9 +422,9 @@ end
 //
 // French (English disc 2)
 //
-game[pc-fr-en2]:
-    name = French (English disc 2)
-    imports = pc-en
+game[pc-fr-en2 = pc-en]:
+    languages = fr
+    version = English Disc 2
     FRENCH_WARNING = true
     file[]: crc = cab56286; size =  34862207; name = EPISODE\JK1.GOB
     file[]: crc = 8bec782e; size =   5964344; name = EPISODE\JK1CTF.GOB
@@ -461,9 +461,8 @@ end
 //
 // French (GOG/Steam)
 //
-game[pc-gog-fr]:
-    name = French (GOG/Steam)
-    imports = pc-gog-en
+game[pc-gog-fr = pc-gog-en]:
+    languages = fr
     RESOLUTION_WARNING = false
     file[]: crc = 6f223455; size =  34862290; name = Episode\JK1.GOB
     file[]: crc = 8bec782e; size =   5964344; name = Episode\JK1CTF.GOB
@@ -497,9 +496,8 @@ end
 //
 // Portuguese (Brazil)
 //
-game[pc-pt]:
-    name = Portuguese (Brazil)
-    imports = pc-en
+game[pc-pt = pc-en]:
+    languages = br
     file[]: crc = 138cecb0; size =  34861352; name = EPISODE\JK1.GOB
     file[]: crc = b43296b9; size =   5964335; name = EPISODE\JK1CTF.GOB
     file[]: crc = 8cd28d0d; size =   3337511; name = EPISODE\JK1MP.GOB
@@ -539,7 +537,8 @@ end
 //   Redump: Star Wars - Jedi Knight - Dark Forces II - Pathways to the Force (USA)
 //
 demo[pc-1.0-en-pathdemo]:
-    name = Pathways to the Force Demo v1.0
+    languages = en
+    version = 1.0, Pathways to the Force
     anchorfile = JKPATH.EXE
     anchordepth = 1
     EXENAME = JKPATH
@@ -580,9 +579,8 @@ end
 //   Redump: Star Wars - Dark Forces (USA) (Rerelease) (19980813)
 //   Redump: Star Wars - Jedi Knight - Dark Forces II (USA) (Demo) (19980805)
 //
-demo[pc-1.1-en-pathdemo]:
-    name = Pathways to the Force Demo v1.1
-    imports = pc-1.0-en-pathdemo
+demo[pc-1.1-en-pathdemo = pc-1.0-en-pathdemo]:
+    version = 1.1, Pathways to the Force
     EXENAME = JKPATH
     EXEDIR = Jedi Knight Pathways
     REGVER = SE
@@ -599,7 +597,8 @@ end
 // Sources needed
 //
 demo[pc-en-demo-970915]:
-    name = English Demo 1997/09/15
+    languages = en
+    version = 1997-09-15
     anchorfile = JKDEMO.EXE
     EXENAME = JKDEMO
     EXEDIR = Jedi Knight Demo
@@ -638,9 +637,8 @@ end
 //   Archive.org: PC Gamer Issue 66 - Star Wars, https://archive.org/details/pc-gamer-issue-66-star-wars
 //   Archive.org: PC Games Best of Star Wars, https://archive.org/details/BestOfStarWars
 //
-demo[pc-en-demo-971001]:
-    name = English Demo 1997/10/01
-    imports = pc-en-demo-970915
+demo[pc-en-demo-971001 = pc-en-demo-970915]:
+    version = 1997-10-01
     file[]: crc = f9253ec3; size =   1948808; name = RESOURCE\VIDEO\SPLASH.SMK
 end
 

@@ -5,6 +5,11 @@ desc[lec-naboo]:
 
 name = Star Wars Episode$(NBSP)I: Battle for Naboo
 icon = lec-naboo.png
+developer = Factor 5
+publisher = LucasArts Entertainment Company
+releasedate = 2000
+genres = adventure
+
 machine = pc
 osenv = windows
 TRUE_ROOTPATH = C:\Program Files\LucasArts\Battle for Naboo
@@ -62,7 +67,7 @@ end
 // English
 //
 game[pc-en]:
-    name = English
+    languages = en
     anchorfile = BattleforNaboo.exe
     file[]: crc = ff5f1869; size =    159744; name = BattleforNaboo.exe
     file[]: crc = dfd38c40; size =   1359872; name = data_pc\BFN.exe
@@ -86,9 +91,8 @@ end
 //
 // German
 //
-game[pc-de]:
-    name = German
-    imports = pc-en
+game[pc-de = pc-en]:
+    languages = de
     file[]: crc = 167c4d97; size =    159744; name = BattleforNaboo.exe
     file[]: crc = 962baff3; size =   1359872; name = data_pc\bfn.exe
     file[]: crc = 3c7dbe50; size = 138546768; name = data_pc\data.bin
@@ -103,9 +107,8 @@ end
 //
 // French
 //
-game[pc-fr]:
-    name = French
-    imports = pc-en
+game[pc-fr = pc-en]:
+    languages = fr
     file[]: crc = 167c4d97; size =    159744; name = BattleforNaboo.exe
     file[]: crc = 962baff3; size =   1359872; name = data_pc\bfn.exe
     file[]: crc = 3c7dbe50; size = 138546768; name = data_pc\data.bin
@@ -120,9 +123,8 @@ end
 //
 // Italian
 //
-game[pc-it]:
-    name = Italian
-    imports = pc-en
+game[pc-it = pc-en]:
+    languages = it
     SECUROM_WARNING = true
     file[]: crc = 167c4d97; size =    159744; name = BattleforNaboo.exe
     file[]: crc = c4e1278d; size =   1677443; name = data_pc\bfn.exe
@@ -138,9 +140,8 @@ end
 //
 // Spanish
 //
-game[pc-es]:
-    name = Spanish
-    imports = pc-en
+game[pc-es = pc-en]:
+    languages = es
     file[]: crc = 167c4d97; size =    159744; name = BattleforNaboo.exe
     file[]: crc = 89ecb634; size =   1359872; name = data_pc\bfn.exe
     file[]: crc = 4668a9a2; size = 138546976; name = data_pc\data.bin

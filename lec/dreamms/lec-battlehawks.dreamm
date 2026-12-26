@@ -5,6 +5,11 @@ desc[lec-battlehawks]:
 
 name = Battlehawks: 1942
 icon = lec-battlehawks.png
+developer = Lucasfilm Games
+publisher = Lucasfilm Games
+releasedate = 1988
+genres = flightsim
+
 machine = pc
 osenv = dos
 mips = $(MIPS_286_10) // box says PC XT, AT, PS/2, TANDY
@@ -49,7 +54,8 @@ $(include cp-battlehawks.inc)
 // English v1.0 (1988-10-05)
 //
 game[pc-1.0-en]:
-    name = English v1.0
+    languages = en
+    version = 1.0
     anchorfile = BH.EXE
     file[]: crc = ae013d4f; size =    148055; name = BH.EXE
     file[]:                                   name = CAREER.TOP; optional = true
@@ -102,9 +108,8 @@ end
 //
 // English v1.1 (1993-08-26)
 //
-game[pc-1.1-en]:
-    name = English v1.1
-    imports = pc-1.0-en
+game[pc-1.1-en = pc-1.0-en]:
+    version = 1.1
     JOYSTICK_WARNING = true
     file[]: crc = 77e3a4b0; size =    148561; name = BH.EXE
 end

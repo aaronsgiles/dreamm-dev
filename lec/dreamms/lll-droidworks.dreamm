@@ -5,6 +5,11 @@ desc[lll-droidworks]:
 
 name = Star Wars: DroidWorks
 icon = lll-droidworks.png
+developer = Lucas Learning
+publisher = Lucas Learning
+releasedate = 1998
+genres = kids
+
 machine = pc
 osenv = windows
 rootpath = C:\Program Files\Lucas Learning\Star Wars DroidWorks
@@ -66,7 +71,7 @@ end
 // English
 //
 game[pc-1.0-en]:
-    name = English
+    languages = en
     anchorfile = dwStream.gob
     file[]: crc = bf8d1c21; size =   1299968; name = DroidWorks.exe
     file[]: crc = 1aa9ee9a; size = 174259022; name = dwCD.gob
@@ -111,7 +116,7 @@ end
 // German
 //
 game[pc-1.0-de]:
-    name = German
+    languages = de
     anchorfile = dwStream.gob
     safedisc = 1d930487
     file[]: crc = 102cb09d; size =    308278; name = BBRD1.BMP
@@ -170,7 +175,7 @@ end
 // French
 //
 game[pc-1.0-fr]:
-    name = French
+    languages = fr
     anchorfile = dwStream.gob
     file[]: crc = 102cb09d; size =    308278; name = BBRD1.BMP
     file[]: crc = 8cc2401b; size =    308278; name = BBRD2.BMP
@@ -231,7 +236,8 @@ end
 //   Redump: Star Wars - Episode I - The Gungan Frontier (USA)
 //
 demo[pc-en-demo-19980918]:
-    name = English Demo (1998-09-18)
+    languages = en
+    version = 1998-09-18
     anchorfile = DroidsDemo.exe
     launch = "$(rootpath)\DroidsDemo.exe"
     file[]: crc = 8a70cd78; size =   8120762; name = Complete_C.san
@@ -252,9 +258,8 @@ end
 //   Redump: Star Wars - Pit Droids (USA) (Rerelease)
 //   Redump: Star Wars - Pit Droids (USA)
 //
-demo[pc-en-demo-19990401]:
-    name = English Demo (1999-04-01)
-    imports = pc-en-demo-19980918
+demo[pc-en-demo-19990401 = pc-en-demo-19980918]:
+    version = 1999-04-01
     file[]: crc = e473e9e0; size =  31074241; name = dwCD.gob
     file[]: crc = c715fdb8; size =   4922956; name = dwStream.gob
 end
@@ -266,7 +271,7 @@ end
 //   Archive.org: Star Wars - Pit Droids (Droides Mecanos) FR, https://archive.org/details/star-wars-pit-droids-droides-mecanos-fr
 //
 demo[pc-fr-demo]:
-    name = French Demo
+    languages = fr
     anchorfile = DroidsDemo.exe
     launch = "$(rootpath)\DroidsDemo.exe"
     file[]: crc = e137c05b; size =   8227838; name = COMPLETE_C.SAN
@@ -286,7 +291,7 @@ end
 //   Archive.org: Star Wars Pit Droids German, https://archive.org/details/star-wars-pit-droids-german
 //
 demo[pc-de-demo]:
-    name = German Demo
+    languages = de
     anchorfile = DroidsDemo.exe
     launch = "$(rootpath)\DroidsDemo.exe"
     file[]: crc = 21b93e39; size =   8227816; name = COMPLETE_C.SAN

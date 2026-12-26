@@ -5,6 +5,11 @@ desc[lec-xvt]:
 
 name = Star Wars: X$(NBHY)Wing vs. TIE Fighter
 icon = lec-xvt.png
+developer = Totally Games
+publisher = LucasArts Entertainment Company
+releasedate = 1997
+genres = flightsim
+
 machine = pc
 osenv = windows
 TRUE_ROOTPATH = C:\Program Files\LucasArts\XWingTie
@@ -1399,10 +1404,9 @@ end
 //
 // English
 //
-game[pc-en]:
-    name = English
+game[pc-en = common]:
+    languages = en
     anchorfile = Z_XVT__.EXE
-    imports = common
     file[]: crc = a848851b; size =      7212; name = CREDITS.TXT
     file[]: crc = 880b2608; size =     13549; name = FRONTTXT.TXT
     file[]: crc = 66f4e05a; size =      3286; name = JOYSTICK.TXT
@@ -3425,9 +3429,9 @@ end
 //
 // GOG/Steam version
 //
-game[pc-en-gog]:
-    name = English (GOG/Steam)
-    imports = pc-en, bop-en
+game[pc-en-gog = pc-en, bop-en]:
+    name = $(NULL)
+    version = GOG/Steam
     upgradeids = $(NULL)
     anchorfile = libogg-0.dll
     anchordepth = 1
@@ -3471,9 +3475,8 @@ end
 //
 // German
 //
-game[pc-de]:
-    name = German
-    imports = pc-en
+game[pc-de = pc-en]:
+    languages = de
     file[]: crc = cfb2a4ca; size =      7281; name = CREDITS.TXT
     file[]: crc = 33c3e06f; size =     14512; name = FRONTTXT.TXT
     file[]: crc = 7df3fc33; size =       933; name = HANDBUCH.TXT; optional = true
@@ -5496,9 +5499,8 @@ end
 //
 // French
 //
-game[pc-fr]:
-    name = French
-    imports = pc-en
+game[pc-fr = pc-en]:
+    languages = fr
     file[]: crc = 19758f24; size =      7941; name = CREDITS.TXT
     file[]: crc = 7ea58cf3; size =     15497; name = FRONTTXT.TXT
     file[]: crc = 3ca18080; size =      3775; name = JOYSTICK.TXT
@@ -5617,9 +5619,8 @@ end
 //
 // Italian
 //
-game[pc-it]:
-    name = Italian
-    imports = pc-en
+game[pc-it = pc-en]:
+    languages = it
     file[]: crc = ea08792e; size =      7180; name = CREDITS.TXT
     file[]: crc = c10deaa5; size =     15176; name = FRONTTXT.TXT
     file[]: crc = 5e05246d; size =      4147; name = JOYSTICK.TXT
@@ -5734,9 +5735,8 @@ end
 //
 // Spanish
 //
-game[pc-es]:
-    name = Spanish
-    imports = pc-en
+game[pc-es = pc-en]:
+    languages = es
     file[]: crc = 74b7f937; size =      7334; name = CREDITS.TXT
     file[]: crc = a8ab75cb; size =     15304; name = FRONTTXT.TXT
     file[]: crc = fc8dbe1b; size =      3924; name = JOYSTICK.TXT
@@ -5889,11 +5889,10 @@ end
 //
 // English - Balance of Power
 //
-addon[bop-en]:
+addon[bop-en = common-bop]:
     name = Balance of Power English
     anchorfile = IMPTXT.SMK
     anchordepth = 1
-    imports = common-bop
     upgradeids = pc-en
 //    file[]: crc = c306b592; size =        40; name = Config.cfg
     file[]: crc = b0b98828; size =    231552; name = DPLAY50A.EXE
@@ -6076,11 +6075,10 @@ end
 //
 // German - Balance of Power
 //
-addon[bop-de]:
+addon[bop-de = common-bop]:
     name = Balance of Power German
     anchorfile = IMPTXT.SMK
     anchordepth = 1
-    imports = common-bop
     upgradeids = pc-de
 //    file[]: crc = c306b592; size =        40; name = Config.cfg
     file[]: crc = b0b98828; size =    231552; name = DPLAY50A.EXE
@@ -6264,11 +6262,10 @@ end
 //
 // Italian - Balance of Power
 //
-addon[bop-fr]:
+addon[bop-fr = common-bop]:
     name = Balance of Power French
     anchorfile = IMPTXT.SMK
     anchordepth = 1
-    imports = common-bop
     upgradeids = pc-fr
 //    file[]: crc = c306b592; size =        40; name = Config.cfg
     file[]: crc = a1d37771; size =     15527; name = FRONTTXT.TXT
@@ -6451,11 +6448,10 @@ end
 //
 // Italian - Balance of Power
 //
-addon[bop-it]:
+addon[bop-it = common-bop]:
     name = Balance of Power Italian
     anchorfile = IMPTXT.SMK
     anchordepth = 1
-    imports = common-bop
     upgradeids = pc-it
 //    file[]: crc = c306b592; size =        40; name = Config.cfg
     file[]: crc = be711995; size =     15207; name = FRONTTXT.TXT
@@ -6638,11 +6634,10 @@ end
 //
 // Spanish - Balance of Power
 //
-addon[bop-es]:
+addon[bop-es = common-bop]:
     name = Balance of Power Spanish
     anchorfile = IMPTXT.SMK
     anchordepth = 1
-    imports = common-bop
     upgradeids = pc-es
 //    file[]: crc = c306b592; size =        40; name = Config.cfg
     file[]: crc = b17eed8a; size =     15336; name = FRONTTXT.TXT
@@ -6830,9 +6825,8 @@ end
 //   Redump: Star Wars - X-Wing vs. TIE Fighter - The Academy (Australia)
 //   Redump: Star Wars - X-Wing vs. TIE Fighter - The Academy (USA) (Demo) (1997-08-12)
 //
-demo[pc-en-fs]:
-    name = Flight School
-    imports = pc-en
+demo[pc-en-fs = pc-en]:
+    version = Flight School
     REGVER = OEM
     file[]: crc = 048bdf26; size =   3261921; name = AMOVIE\AA.WRK
     file[]: crc = ac309230; size =    256896; name = FRONTRES\DEBMBR.BMP
@@ -6919,9 +6913,8 @@ end
 // Sources:
 //   Redump: Star Wars - X-Wing vs. TIE Fighter - The Academy (USA) (1998-02-24)
 //
-demo[pc-en-academy]:
-    name = The Academy
-    imports = pc-en-fs
+demo[pc-en-academy = pc-en-fs]:
+    version = The Academy
     LECNAME = LucasArts Entertainment Company LLC
     REGVER = OEM2
     file[]: crc = 40d4d1e7; size =     15217; name = FRONTTXT.TXT
@@ -7258,9 +7251,8 @@ end
 //   Redump: Star Wars - X-Wing - Collector's CD-ROM (USA) (Rerelease) (Alt)
 //   Redump: Star Wars - X-Wing - Collector's CD-ROM & Star Wars - X-Wing vs. TIE Fighter - Flight School (USA)
 //
-demo[pc-en-academy-xw95]:
-    name = The Academy (XWING95)
-    imports = pc-en-academy
+demo[pc-en-academy-xw95 = pc-en-academy]:
+    version = The Academy, XWING95
     file[]: crc = 44ffed25; size =     15229; name = FRONTTXT.TXT
     file[]: crc = 80685d52; size =     51767; name = STRINGS.TXT
     file[]: crc = bc0d1fae; size =    358912; name = XWINGTIE.EXE
@@ -7277,7 +7269,8 @@ end
 //   LucasArts FTP: Xvtdemo.exe
 //
 demo[pc-en-demo-19970605]:
-    name = Online Demo (1997-06-05)
+    languages = en
+    version = 1997-06-05
     anchorfile = z_xvt__.exe
     REGNAME = X-Wing vs. TIE Fighter Demo
     REGVER = demo
@@ -7926,9 +7919,8 @@ end
 //   Redump: LucasArts Super Sampler, The (USA) (1997)
 //   Redump: Shamrock's Fall '97 CD-ROM (USA)
 //
-demo[pc-en-demo-19970724]:
-    name = Online Demo (1997-07-24)
-    imports = pc-en-demo-19970605
+demo[pc-en-demo-19970724 = pc-en-demo-19970605]:
+    version = 1997-07-24
     anchorfile = z_xvt__.exe
     file[]: crc = 72b3abe1; size =    322560; name = xwingtie.exe
 end

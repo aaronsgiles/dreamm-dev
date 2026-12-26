@@ -5,6 +5,11 @@ desc[lec-strikefleet]:
 
 name = Strike Fleet
 icon = lec-strikefleet.png
+developer = Lucasfilm Games
+publisher = Electronic Arts
+releasedate = 1988
+genres = strategy
+
 machine = pc
 osenv = dos
 mips = $(MIPS_286_10)
@@ -53,7 +58,7 @@ $(include cp-strikefleet.inc)
 // English
 //
 game[pc-en]:
-    name = English
+    languages = en
     anchorfile = SFHD
     file[]: crc = 9e68721f; size =      8654; name = CPS2.DAT
     file[]: crc = 3c4ec362; size =     10240; name = FALKLNDS.DAT

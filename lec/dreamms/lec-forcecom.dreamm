@@ -5,6 +5,11 @@ desc[lec-forcecom]:
 
 name = Star Wars: Force Commander
 icon = lec-forcecom.png
+developer = Ronin Entertainment
+publisher = LucasArts Entertainment Company
+releasedate = 2000
+genres = strategy
+
 machine = pc
 osenv = windows
 TRUE_ROOTPATH = C:\Program Files\LucasArts\Force Commander
@@ -94,12 +99,11 @@ end
 // English
 //
 game[pc-en]:
-    name = English
+    languages = en
     anchorfile = Force.exe
     file[]: crc = dc43000a; size =    106496; name = Force.exe
     file[]:                                   name = Readme.txt
     file[]: crc = f83dbedc; size =       108; name = Resource\appname.ini
-    file[]: crc = ee864f94; size =    135680; name = Resource\DSETUP.DLL
     file[]: crc = ebe72ae5; size =   4943872; name = Resource\focom.exe
     file[]: crc = 2b154d99; size =    843776; name = Resource\FocomSetup.dll
     file[]: crc = ae5c879e; size =    276992; name = Resource\mss16.dll

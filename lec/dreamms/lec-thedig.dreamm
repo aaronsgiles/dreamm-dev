@@ -5,6 +5,11 @@ desc[lec-thedig]:
 
 name = The Dig
 icon = lec-thedig.png
+developer = LucasArts Entertainment Company
+publisher = LucasArts Entertainment Company
+releasedate = 1995
+genres = adventure
+
 machine = pc
 osenv = dos
 mips = $(MIPS_P75)
@@ -172,7 +177,8 @@ end
 // English v1.0 (SPUTM 7.5.0, iMUSE 1995-11-01)
 //
 game[pc-1.0-sputm7.5.0-imuse951101-en]:
-    name = English v1.0 (SPUTM 7.5.0, iMUSE 1995-11-01)
+    languages = en
+    version = SPUTM 7.5.0, iMUSE 1995-11-01
     anchorfile = DIG.LA1
     file[]:                                   name = ALLBOOT.EXE; optional = true
     file[]: crc = 482ccf72; size =     36804; name = BIGFONT.NUT
@@ -252,18 +258,16 @@ end
 //
 // English v1.0 (SPUTM 7.5.0, iMUSE 1995-12-04)
 //
-game[pc-1.0-sputm7.5.0-imuse951204-en]:
-    name = English v1.0 (SPUTM 7.5.0, iMUSE 1995-12-04)
-    imports = pc-1.0-sputm7.5.0-imuse951101-en
+game[pc-1.0-sputm7.5.0-imuse951204-en = pc-1.0-sputm7.5.0-imuse951101-en]:
+    version = SPUTM 7.5.0, iMUSE 1995-12-04
     file[]: crc = fee8ec43; size =    896600; name = IMUSE.EXE
 end
 
 //
 // English v1.0 (SPUTM 8.0.0, iMUSE 1996-06-03)
 //
-game[pc-1.0-sputm8.0.0-imuse960603-en]:
-    name = English v1.0 (SPUTM 8.0.0, iMUSE 1996-06-03)
-    imports = pc-1.0-sputm7.5.0-imuse951101-en
+game[pc-1.0-sputm8.0.0-imuse960603-en = pc-1.0-sputm7.5.0-imuse951101-en]:
+    version = SPUTM 8.0.0, iMUSE 1996-06-03
     file[]: crc = e78da0a7; size =    501603; name = DIG.EXE
     file[]:                                   name = DIG.TRS; optional = true
     file[]: crc = 939f5c9b; size =    918660; name = IMUSE.EXE
@@ -278,9 +282,8 @@ end
 //
 // English v1.0 (DIG95)
 //
-game[pc-1.0-en-dig95]:
-    name = English v1.0 (DIG95)
-    imports = pc-1.0-sputm8.0.0-imuse960603-en, win32-base
+game[pc-1.0-en-dig95 = pc-1.0-sputm8.0.0-imuse960603-en, win32-base]:
+    version = DIG95
     launch = "$(rootpath)\DIG95.EXE"
     anchorfile = DIG95.EXE
     DIG95 = 1
@@ -295,9 +298,8 @@ end
 //
 // English v1.0 (Windows)
 //
-game[pc-1.0-en-win]:
-    name = English v1.0 (Windows)
-    imports = pc-1.0-sputm8.0.0-imuse960603-en, win32-base
+game[pc-1.0-en-win = pc-1.0-sputm8.0.0-imuse960603-en, win32-base]:
+    version = Windows
     file[]: crc = 2583aae9; size =    401408; name = The Dig.exe; replace = DIG.EXE
     file[]: remove = DOS4GW.EXE
     file[]: remove = IMUSE.EXE
@@ -306,9 +308,9 @@ end
 //
 // French v1.0 (SPUTM 7.5.0, iMUSE 1995-11-28) (text only)
 //
-game[pc-1.0-sputm7.5.0-imuse951128-fr-textonly]:
-    name = French v1.0 (SPUTM 7.5.0, iMUSE 1995-11-28) (text only)
-    imports = pc-1.0-sputm7.5.0-imuse951101-en
+game[pc-1.0-sputm7.5.0-imuse951128-fr-textonly = pc-1.0-sputm7.5.0-imuse951101-en]:
+    languages = fr
+    version = Text-Only
     file[]: crc = a80777f2; size =    468637; name = DIG.EXE
     file[]:                                   name = DIG.TRS
     file[]: crc = c06db7b7; size =   1084422; name = IMUSE.EXE
@@ -319,9 +321,8 @@ end
 //
 // French v1.0 (SPUTM 7.5.0, iMUSE 1995-11-28)
 //
-game[pc-1.0-sputm7.5.0-imuse951128-fr]:
-    name = French v1.0 (SPUTM 7.5.0, iMUSE 1995-11-28)
-    imports = pc-1.0-sputm7.5.0-imuse951128-fr-textonly
+game[pc-1.0-sputm7.5.0-imuse951128-fr = pc-1.0-sputm7.5.0-imuse951128-fr-textonly]:
+    version = $(NULL)
     file[]: crc = a093c83b; size = 127279161; name = DIGVOICE.BUN
     file[]: crc = 1a0a181f; size =    257460; name = LANGUAGE.BND
     file[]: crc = 8f92cecc; size =     12178; name = VIDEO\DIGTXT.TRS
@@ -343,9 +344,8 @@ end
 //
 // French v1.0 (Windows)
 //
-game[pc-1.0-fr-win]:
-    name = French v1.0 (Windows)
-    imports = pc-1.0-sputm7.5.0-imuse951128-fr, win32-base
+game[pc-1.0-fr-win = pc-1.0-sputm7.5.0-imuse951128-fr, win32-base]:
+    version = Windows
     file[]: crc = 2583aae9; size =    401408; name = The Dig.exe; replace = DIG.EXE
     file[]: remove = DOS4GW.EXE
     file[]: remove = IMUSE.EXE
@@ -354,9 +354,9 @@ end
 //
 // German v1.0 (SPUTM 7.5.0i2, iMUSE 1996-05-15)
 //
-game[pc-1.0-sputm7.5.0i2-imuse960515-de]:
-    name = German v1.0 (SPUTM 7.5.0i2, iMUSE 1996-05-15)
-    imports = pc-1.0-sputm7.5.0-imuse951101-en
+game[pc-1.0-sputm7.5.0i2-imuse960515-de = pc-1.0-sputm7.5.0-imuse951101-en]:
+    languages = de
+    version = $(NULL)
     file[]: crc = 9bc155f9; size =    469313; name = DIG.EXE
     file[]:                                   name = DIG.TRS
     file[]: crc = 12073af3; size = 110794618; name = DIGVOICE.BUN
@@ -381,9 +381,9 @@ end
 //
 // Italian v1.0 (SPUTM 7.5.0i2, iMUSE 1995-12-01) (text only)
 //
-game[pc-1.0-sputm7.5.0i2-imuse951201-it-textonly]:
-    name = Italian v1.0 (SPUTM 7.5.0i2, iMUSE 1995-12-01) (text only)
-    imports = pc-1.0-sputm7.5.0-imuse951101-en
+game[pc-1.0-sputm7.5.0i2-imuse951201-it-textonly = pc-1.0-sputm7.5.0-imuse951101-en]:
+    languages = it
+    version = Text-Only
     file[]: crc = 3fd310ab; size =    463929; name = DIG.EXE
     file[]:                                   name = DIG.TRS
     file[]: crc = 521853a7; size =   1105975; name = IMUSE.EXE
@@ -394,9 +394,8 @@ end
 //
 // Italian v1.0 (SPUTM 7.5.0i2, iMUSE 1995-12-01)
 //
-game[pc-1.0-sputm7.5.0i2-imuse951201-it]:
-    name = Italian v1.0 (SPUTM 7.5.0i2, iMUSE 1995-12-01)
-    imports = pc-1.0-sputm7.5.0i2-imuse951201-it-textonly
+game[pc-1.0-sputm7.5.0i2-imuse951201-it = pc-1.0-sputm7.5.0i2-imuse951201-it-textonly]:
+    version = $(NULL)
     file[]: crc = 9bc155f9; size =    469313; name = DIG.EXE
     file[]:                                   name = DIG.TRS
     file[]: crc = 302e7cc0; size =  94870448; name = DIGVOICE.BUN
@@ -420,9 +419,8 @@ end
 //
 // Italian v1.0 (Windows)
 //
-game[pc-1.0-it-win]:
-    name = Italian v1.0 (Windows)
-    imports = pc-1.0-sputm7.5.0i2-imuse951201-it, win32-base
+game[pc-1.0-it-win = pc-1.0-sputm7.5.0i2-imuse951201-it, win32-base]:
+    version = Windows
     file[]: crc = 2583aae9; size =    401408; name = The Dig.exe; replace = DIG.EXE
     file[]: remove = DOS4GW.EXE
     file[]: remove = IMUSE.EXE
@@ -431,9 +429,9 @@ end
 //
 // Spanish v1.0 (SPUTM 7.5.0i2, iMUSE 1995-11-24)
 //
-game[pc-1.0-sputm7.5.0i2-imuse951124-es]:
-    name = Spanish v1.0 (SPUTM 7.5.0i2, iMUSE 1995-11-24)
-    imports = pc-1.0-sputm7.5.0-imuse951101-en
+game[pc-1.0-sputm7.5.0i2-imuse951124-es = pc-1.0-sputm7.5.0-imuse951101-en]:
+    languages = es
+    version = $(NULL)
     file[]: crc = 9bc155f9; size =    469313; name = DIG.EXE
     file[]:                                   name = DIG.TRS
     file[]: crc = e738ee9f; size =    919058; name = IMUSE.EXE
@@ -458,9 +456,8 @@ end
 //
 // Spanish v1.0 (Windows)
 //
-game[pc-1.0-es-win]:
-    name = Spanish v1.0 (Windows)
-    imports = pc-1.0-sputm7.5.0i2-imuse951124-es, win32-base
+game[pc-1.0-es-win = pc-1.0-sputm7.5.0i2-imuse951124-es, win32-base]:
+    version = Windows
     file[]: crc = 2583aae9; size =    401408; name = The Dig.exe; replace = DIG.EXE
     file[]: remove = DOS4GW.EXE
     file[]: remove = IMUSE.EXE
@@ -469,9 +466,9 @@ end
 //
 // Portuguese (Brazil) v1.0 (SPUTM 7.5.0i2, iMUSE date unknown)
 //
-game[pc-1.0-sputm7.5.0i2-pt]:
-    name = Portuguese (Brazil) v1.0 (SPUTM 7.5.0i2)
-    imports = pc-1.0-sputm7.5.0-imuse951101-en
+game[pc-1.0-sputm7.5.0i2-pt = pc-1.0-sputm7.5.0-imuse951101-en]:
+    languages = br
+    version = $(NULL)
     file[]: crc = 1f17a0fa; size =     36812; name = BIGFONT.NUT
     file[]: crc = 9bc155f9; size =    469313; name = DIG.EXE
     file[]: crc = b0d21796; size =    934096; name = IMUSE.EXE
@@ -482,9 +479,9 @@ end
 //
 // Korean v1.0 (SPUTM 8.0.0, iMUSE 1996-06-03)
 //
-game[pc-1.0-sputm8.0.0-imuse960603-kr]:
-    name = Korean v1.0 (SPUTM 8.0.0, iMUSE 1996-06-03)
-    imports = pc-1.0-sputm8.0.0-imuse960603-en
+game[pc-1.0-sputm8.0.0-imuse960603-kr = pc-1.0-sputm8.0.0-imuse960603-en]:
+    languages = kr
+    version = $(NULL)
     file[]: crc = 84d42912; size =    468941; name = DIG.EXE
     file[]: crc = ea321b59; size =  89032094; name = DIGVOICE.BUN
     file[]: crc = 61832b31; size =     10072; name = VIDEO\DIGTXT.TRS
@@ -508,9 +505,9 @@ end
 //
 // Chinese v1.0 (SPUTM 8.0.0, iMUSE 1996-06-03)
 //
-game[pc-1.0-sputm8.0.0-imuse960603-tw]:
-    name = Chinese v1.0 (SPUTM 8.0.0, iMUSE 1996-06-03)
-    imports = pc-1.0-sputm8.0.0-imuse960603-en
+game[pc-1.0-sputm8.0.0-imuse960603-tw = pc-1.0-sputm8.0.0-imuse960603-en]:
+    languages = tw
+    version = $(NULL)
     file[]: crc = 939f5c9b; size =    918660; name = IMUSE.EXE
     file[]: crc = 44473cd0; size =    408900; name = VIDEO\CHINESE.FNT
     file[]: crc = 8ac59a9b; size =      9662; name = VIDEO\DIGTXT.TRS
@@ -520,9 +517,9 @@ end
 //
 // Japanese DOS-V (SPUTM 8.0.0, iMUSE 1996-06-03)
 //
-game[pc-1.0-sputm8.0.0-imuse960603-jp]:
-    name = Japanese v1.0 (SPUTM 8.0.0, iMUSE 1996-06-03)
-    imports = pc-1.0-sputm8.0.0-imuse960603-en
+game[pc-1.0-sputm8.0.0-imuse960603-jp = pc-1.0-sputm8.0.0-imuse960603-en]:
+    languages = jp
+    version = $(NULL)
     file[]: crc = ccbc4bca; size =    468881; name = DIG.EXE
     file[]: crc = c32fc47b; size =     34626; name = VIDEO\DIG.TRS
     file[]: crc = 99a9d874; size =     10805; name = VIDEO\DIGTXT.TRS
@@ -533,9 +530,8 @@ end
 //
 // Japanese v1.0 (Windows)
 //
-game[pc-1.0-jp-win]:
-    name = Japanese v1.0 (Windows)
-    imports = pc-1.0-en-dig95
+game[pc-1.0-jp-win = pc-1.0-en-dig95]:
+    languages = jp
     file[]: crc = 84085148; size =    402944; name = DIG95.EXE
     file[]: crc = 99a9d874; size =     10805; name = VIDEO\DIGTXT.TRS
     file[]: crc = 955c6b75; size =    262144; name = VIDEO\KANJI16.FNT
@@ -556,7 +552,8 @@ end
 //   Redump: LucasArts Super Sampler, The (USA)
 //
 demo[pc-demo-sputm950605-imuse950407-en]:
-    name = English Demo 1995-06-05 (iMUSE 1995-04-07)
+    languages = en
+    version = 1995-06-05, iMUSE 1995-04-07
     anchorfile = DEMOFRNT.SAN
     anchordepth = 1
     file[]: crc = 67555bb0; size =    373137; name = DIG.EXE
@@ -802,9 +799,8 @@ end
 //   Redump: Gamebox - 50 Spiele (Germany)
 //   Redump: LucasArts Bonus CD (Belgium, Netherlands)
 //
-demo[pc-demo-sputm950605-imuse950414-en]:
-    name = English Demo 1995-06-05 (iMUSE 1995-04-14)
-    imports = pc-demo-sputm950605-imuse950407-en
+demo[pc-demo-sputm950605-imuse950414-en = pc-demo-sputm950605-imuse950407-en]:
+    version = 1995-06-05, iMUSE 1995-04-14
     file[]: crc = 95d35b4d; size =    254556; name = DOS4GW.EXE // 1.95
     file[]: crc = 2269905b; size =    833049; name = IMUSE.EXE
 end
@@ -816,7 +812,8 @@ end
 //   Archive.org: Chrysler-Plymouth LucasArts Demo CD, https://archive.org/details/chrysler-plymouth-lucasarts-demodisc-1
 //
 demo[pc-demo-sputm950912-imuse950414-en]:
-    name = English Demo 1995-09-12 (iMUSE 1995-04-14)
+    languages = en
+    version = 1995-09-12
     anchorfile = DIG.LA0
     file[]: crc = e2167994; size =    373137; name = DIG.EXE
     file[]: crc = 95d35b4d; size =    254556; name = DOS4GW.EXE // 1.95
@@ -1061,7 +1058,8 @@ end
 //   Redump: Dig, The - Super Sampler (USA)
 //
 demo[pc-demo-sputm7.5.0-imuse951101-en]:
-    name = English Demo 1995-11-13 (iMUSE 1995-11-01)
+    languages = en
+    version = 1995-11-13
     anchorfile = DIG.LA1
     file[]:                                   name = ALLBOOT.EXE; optional = true
     file[]: crc = 482ccf72; size =     36804; name = BIGFONT.NUT

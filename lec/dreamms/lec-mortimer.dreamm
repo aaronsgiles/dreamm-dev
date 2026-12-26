@@ -5,6 +5,11 @@ desc[lec-mortimer]:
 
 name = Mortimer and the Riddles of the Medallion
 icon = lec-mortimer.png
+developer = LucasArts Entertainment Company
+publisher = LucasArts Entertainment Company
+releasedate = 1996
+genres = action, kids
+
 machine = pc
 osenv = windows
 ramkb = 8192
@@ -46,7 +51,7 @@ end
 // English release
 //
 game[pc-en]:
-    name = English
+    languages = en
     anchorfile = MORTIMER.EXE
     file[]: crc = 3eca82af; size =     15872; name = DSETUP.DLL
     file[]: crc = 4eceae92; size =     33376; name = DSETUP16.DLL
@@ -536,7 +541,7 @@ end
 //   Redump: Chrysler Plymouth Virtual Auto Plaza (USA)
 //
 demo[pc-en-demo]:
-    name = English Demo
+    languages = en
     anchorfile = MORTIMER.EXE
     file[]: crc = 1f058e80; size =    290304; name = MORTIMER.EXE
     file[]:                                   name = README.TXT; optional = true

@@ -5,6 +5,11 @@ desc[lec-infernal]:
 
 name = Indiana Jones and the Infernal Machine
 icon = lec-infernal.png
+developer = LucasArts Entertainment Company
+publisher = LucasArts Entertainment Company
+releasedate = 1999
+genres = action
+
 machine = pc
 osenv = windows
 rootpath = C:\Program Files\LucasArts\The Infernal Machine
@@ -156,7 +161,8 @@ end
 // English v1.0
 //
 game[pc-1.0-en]:
-    name = English v1.0
+    languages = en
+    version = 1.0
     anchorfile = INDY3D.EXE
     anchordepth = 1
     file[]: crc = 73ea5344; size =      5080; name = JONES3D.CNT
@@ -184,22 +190,20 @@ game[pc-1.0-en]:
 end
 
 //
-// English v1.1 (1999-11-09, updated)
+// English v1.1, 1999-11-09, Updated
 //
-game[pc-1.1-991109-en-up]:
-    name = English v1.1 (1999-11-09, updated)
-    imports = pc-1.0-en
+game[pc-1.1-991109-en-up = pc-1.0-en]:
+    version = 1.1, 1999-11-09, Updated
     V1_WARNING = false
     file[]: crc = e405b02c; size =     20191; name = RESOURCE\Cog\nub_CatchVolodnikov.cog
     file[]: crc = 0b3f1354; size =   1539072; name = RESOURCE\INDY3D.EXE
 end
 
 //
-// English v1.1 (1999-11-22, updated)
+// English v1.1, 1999-11-22, Updated
 //
-game[pc-1.1-991122-en-up]:
-    name = English v1.1 (1999-11-22, updated)
-    imports = pc-1.0-en
+game[pc-1.1-991122-en-up = pc-1.0-en]:
+    version = 1.1, 1999-11-22, Updated
     V1_WARNING = false
     file[]: crc = e405b02c; size =     20191; name = RESOURCE\Cog\nub_CatchVolodnikov.cog
     file[]: crc = 6b00a7c1; size =   1539072; name = RESOURCE\INDY3D.EXE
@@ -208,9 +212,8 @@ end
 //
 // English v1.2 (updated)
 //
-game[pc-1.2-en-up]:
-    name = English v1.2 (updated)
-    imports = pc-1.0-en, updated-files
+game[pc-1.2-en-up = pc-1.0-en, updated-files]:
+    version = 1.2, Updated
     V1_WARNING = false
     file[]: crc = 7d658a39; size =   1539072; name = RESOURCE\INDY3D.EXE
 end
@@ -218,9 +221,8 @@ end
 //
 // English v1.2 (Steam)
 //
-game[pc-1.2-en-steam]:
-    name = English v1.2 (Steam)
-    imports = pc-1.2-en-up
+game[pc-1.2-en-steam = pc-1.2-en-up]:
+    version = 1.2, Steam
     file[]: crc = 66574eeb; size =   1545152; name = RESOURCE\INDY3D.EXE
     file[]: crc = 5466b38f; size =      7818; name = RESOURCE\Cog\00_CYN_Opening.cog
 end
@@ -228,9 +230,8 @@ end
 //
 // English v1.2
 //
-game[pc-1.2-en]:
-    name = English v1.2
-    imports = pc-1.0-en
+game[pc-1.2-en = pc-1.0-en]:
+    version = 1.2
     V1_WARNING = false
     file[]:                                   name = JONES3D.EXE
     file[]: crc = fb491f4e; size = 353666116; name = RESOURCE\CD1.GOB
@@ -243,7 +244,8 @@ end
 // English GOG version
 //
 game[pc-gog-en]:
-    name = English (GOG)
+    languages = en
+    version = GOG
     anchorfile = INDY3D.EXE
     REGROOT = HKEY_CURRENT_USER
     V1_WARNING = false
@@ -274,9 +276,9 @@ end
 //
 // German v1.0
 //
-game[pc-1.0-de]:
-    name = German v1.0
-    imports = pc-1.0-en
+game[pc-1.0-de = pc-1.0-en]:
+    languages = de
+    version = 1.0
     file[]: crc = 7e3ca037; size =      5743; name = JONES3D.CNT
     file[]: crc = 22c1d3ce; size = 354811054; name = RESOURCE\CD1.GOB
     file[]: crc = 38a0049b; size = 439727366; name = RESOURCE\CD2.GOB
@@ -290,22 +292,20 @@ game[pc-1.0-de]:
 end
 
 //
-// German v1.1 (1999-11-09, updated)
+// German v1.1, 1999-11-09, Updated
 //
-game[pc-1.1-991109-de-up]:
-    name = German v1.1 (1999-11-09, updated)
-    imports = pc-1.0-de
+game[pc-1.1-991109-de-up = pc-1.0-de]:
+    version = 1.1, 1999-11-09, Updated
     V1_WARNING = false
     file[]: crc = e405b02c; size =     20191; name = RESOURCE\Cog\nub_CatchVolodnikov.cog
     file[]: crc = 0b3f1354; size =   1539072; name = RESOURCE\INDY3D.EXE
 end
 
 //
-// German v1.1 (1999-11-22, updated)
+// German v1.1, 1999-11-22, Updated
 //
-game[pc-1.1-991122-de-up]:
-    name = German v1.1 (1999-11-22, updated)
-    imports = pc-1.0-de
+game[pc-1.1-991122-de-up = pc-1.0-de]:
+    version = 1.1, 1999-11-22, Updated
     V1_WARNING = false
     file[]: crc = e405b02c; size =     20191; name = RESOURCE\Cog\nub_CatchVolodnikov.cog
     file[]: crc = 6b00a7c1; size =   1539072; name = RESOURCE\INDY3D.EXE
@@ -314,9 +314,8 @@ end
 //
 // German v1.2 (updated)
 //
-game[pc-1.2-de-up]:
-    name = German v1.2 (updated)
-    imports = pc-1.0-de, updated-files
+game[pc-1.2-de-up = pc-1.0-de, updated-files]:
+    version = 1.2, Updated
     V1_WARNING = false
     file[]: crc = 7d658a39; size =   1539072; name = RESOURCE\INDY3D.EXE
 end
@@ -324,9 +323,9 @@ end
 //
 // French v1.0
 //
-game[pc-1.0-fr]:
-    name = French v1.0
-    imports = pc-1.0-en
+game[pc-1.0-fr = pc-1.0-en]:
+    languages = fr
+    version = 1.0
     file[]:                                   name = JONES3D.CNT // two releases that differ only in JONES3D.CNT and JONES3D.EXE
     file[]: crc = febf23c5; size = 438752909; name = RESOURCE\CD1.GOB
     file[]: crc = 2e18f3f2; size = 439185287; name = RESOURCE\CD2.GOB
@@ -340,22 +339,20 @@ game[pc-1.0-fr]:
 end
 
 //
-// French v1.1 (1999-11-09, updated)
+// French v1.1, 1999-11-09, Updated
 //
-game[pc-1.1-991109-fr-up]:
-    name = French v1.1 (1999-11-09, updated)
-    imports = pc-1.0-fr
+game[pc-1.1-991109-fr-up = pc-1.0-fr]:
+    version = 1.1, 1999-11-09, Updated
     V1_WARNING = false
     file[]: crc = e405b02c; size =     20191; name = RESOURCE\Cog\nub_CatchVolodnikov.cog
     file[]: crc = 0b3f1354; size =   1539072; name = RESOURCE\INDY3D.EXE
 end
 
 //
-// French v1.1 (1999-11-22, updated)
+// French v1.1, 1999-11-22, Updated
 //
-game[pc-1.1-991122-fr-up]:
-    name = French v1.1 (1999-11-22, updated)
-    imports = pc-1.0-fr
+game[pc-1.1-991122-fr-up = pc-1.0-fr]:
+    version = 1.1, 1999-11-22, Updated
     V1_WARNING = false
     file[]: crc = e405b02c; size =     20191; name = RESOURCE\Cog\nub_CatchVolodnikov.cog
     file[]: crc = 6b00a7c1; size =   1539072; name = RESOURCE\INDY3D.EXE
@@ -364,9 +361,8 @@ end
 //
 // French v1.2 (updated)
 //
-game[pc-1.2-fr-up]:
-    name = French v1.2 (updated)
-    imports = pc-1.0-fr, updated-files
+game[pc-1.2-fr-up = pc-1.0-fr, updated-files]:
+    version = 1.2, Updated
     V1_WARNING = false
     file[]: crc = 7d658a39; size =   1539072; name = RESOURCE\INDY3D.EXE
 end
@@ -374,9 +370,9 @@ end
 //
 // Italian v1.0
 //
-game[pc-1.0-it]:
-    name = Italian v1.0
-    imports = pc-1.0-en
+game[pc-1.0-it = pc-1.0-en]:
+    languages = it
+    version = 1.0
     SECUROM_WARNING = true
     file[]: crc = aebbd6f8; size =      5010; name = JONES3D.CNT
     file[]: crc = 5a5ee0e7; size = 440964747; name = RESOURCE\CD1.GOB
@@ -391,11 +387,10 @@ game[pc-1.0-it]:
 end
 
 //
-// Italian v1.1 (1999-11-09, updated)
+// Italian v1.1, 1999-11-09, Updated
 //
-game[pc-1.1-991109-it-up]:
-    name = Italian v1.1 (1999-11-09, updated)
-    imports = pc-1.0-it
+game[pc-1.1-991109-it-up = pc-1.0-it]:
+    version = 1.1, 1999-11-09, Updated
     V1_WARNING = false
     SECUROM_WARNING = false
     file[]: crc = e405b02c; size =     20191; name = RESOURCE\Cog\nub_CatchVolodnikov.cog
@@ -403,11 +398,10 @@ game[pc-1.1-991109-it-up]:
 end
 
 //
-// Italian v1.1 (1999-11-22, updated)
+// Italian v1.1, 1999-11-22, Updated
 //
-game[pc-1.1-991122-it-up]:
-    name = Italian v1.1 (1999-11-22, updated)
-    imports = pc-1.0-it
+game[pc-1.1-991122-it-up = pc-1.0-it]:
+    version = 1.1, 1999-11-22, Updated
     V1_WARNING = false
     SECUROM_WARNING = false
     file[]: crc = e405b02c; size =     20191; name = RESOURCE\Cog\nub_CatchVolodnikov.cog
@@ -417,9 +411,8 @@ end
 //
 // Italian v1.2 (updated)
 //
-game[pc-1.2-it-up]:
-    name = Italian v1.2 (updated)
-    imports = pc-1.0-it, updated-files
+game[pc-1.2-it-up = pc-1.0-it, updated-files]:
+    version = 1.2, Updated
     V1_WARNING = false
     SECUROM_WARNING = false
     file[]: crc = 7d658a39; size =   1539072; name = RESOURCE\INDY3D.EXE
@@ -428,9 +421,9 @@ end
 //
 // Spanish v1.0
 //
-game[pc-1.0-es]:
-    name = Spanish v1.0
-    imports = pc-1.0-en
+game[pc-1.0-es = pc-1.0-en]:
+    languages = es
+    version = 1.0
     file[]: crc = 1d53f230; size =      6299; name = JONES3D.CNT
     file[]: crc = 08b45aac; size = 354874264; name = RESOURCE\CD1.GOB
     file[]: crc = c59b5fb3; size = 440233424; name = RESOURCE\CD2.GOB
@@ -444,22 +437,20 @@ game[pc-1.0-es]:
 end
 
 //
-// Spanish v1.1 (1999-11-09, updated)
+// Spanish v1.1, 1999-11-09, Updated
 //
-game[pc-1.1-991109-es-up]:
-    name = Spanish v1.1 (1999-11-09, updated)
-    imports = pc-1.0-es
+game[pc-1.1-991109-es-up = pc-1.0-es]:
+    version = 1.1, 1999-11-09, Updated
     V1_WARNING = false
     file[]: crc = e405b02c; size =     20191; name = RESOURCE\Cog\nub_CatchVolodnikov.cog
     file[]: crc = 0b3f1354; size =   1539072; name = RESOURCE\INDY3D.EXE
 end
 
 //
-// Spanish v1.1 (1999-11-22, updated)
+// Spanish v1.1, 1999-11-22, Updated
 //
-game[pc-1.1-991122-es-up]:
-    name = Spanish v1.1 (1999-11-22, updated)
-    imports = pc-1.0-es
+game[pc-1.1-991122-es-up = pc-1.0-es]:
+    version = 1.1, 1999-11-22, Updated
     V1_WARNING = false
     file[]: crc = e405b02c; size =     20191; name = RESOURCE\Cog\nub_CatchVolodnikov.cog
     file[]: crc = 6b00a7c1; size =   1539072; name = RESOURCE\INDY3D.EXE
@@ -468,9 +459,8 @@ end
 //
 // Spanish v1.2 (updated)
 //
-game[pc-1.2-es-up]:
-    name = Spanish v1.2 (updated)
-    imports = pc-1.0-es, updated-files
+game[pc-1.2-es-up = pc-1.0-es, updated-files]:
+    version = 1.2, Updated
     V1_WARNING = false
     file[]: crc = 7d658a39; size =   1539072; name = RESOURCE\INDY3D.EXE
 end
@@ -545,7 +535,7 @@ end
 // Sources needed
 //
 demo[pc-en-demo]:
-    name = English Preview
+    languages = en
     anchorfile = INDY3D.EXE
     anchordepth = 1
     launch = "$(rootpath)\RESOURCE\indy3d.exe"
@@ -563,7 +553,7 @@ end
 // Sources needed
 //
 demo[pc-de-demo]:
-    name = German Preview
+    languages = de
     anchorfile = INDY3D.EXE
     anchordepth = 1
     launch = "$(rootpath)\RESOURCE\indy3d.exe"
@@ -582,7 +572,7 @@ end
 //   Archive.org: [Gallimard Jeunesse] [Credit Mutuel] - Rayman [Edition Rouge], https://archive.org/details/gj-cm-r-red
 //
 demo[pc-fr-demo]:
-    name = French Preview
+    languages = fr
     anchorfile = INDY3D.EXE
     anchordepth = 1
     launch = "$(rootpath)\RESOURCE\indy3d.exe"
@@ -600,7 +590,7 @@ end
 // Sources needed
 //
 demo[pc-it-demo]:
-    name = Italian Preview
+    languages = it
     anchorfile = INDY3D.EXE
     anchordepth = 1
     launch = "$(rootpath)\RESOURCE\indy3d.exe"
@@ -619,7 +609,7 @@ end
 //   Archive.org: Xtreme PC 26 - Xtreme CD 2 - Diciembre 1999, https://archive.org/details/26-xtreme-cd-2-diciembre-1999
 //
 demo[pc-es-demo]:
-    name = Spanish Preview
+    languages = es
     anchorfile = INDY3D.EXE
     anchordepth = 1
     launch = "$(rootpath)\RESOURCE\indy3d.exe"

@@ -5,12 +5,16 @@ desc[lec-alife]:
 
 name = Afterlife
 icon = lec-alife.png
+developer = LucasArts Entertainment Company
+publisher = LucasArts Entertainment Company
+releasedate = 1998
+genres = simulation
+
 machine = pc
 osenv = windows
 rootpath = C:\Program Files\LucasArts\Afterlife
 launch = "$(rootpath)\ALIFE.EXE" ALIFE.INI
 winres = $(RESOLUTION)x32
-filter = lucasarts, strategy
 RESNAME = ALIFE
 WINDOWS = true
 
@@ -92,7 +96,8 @@ end
 // English 1.0 Windows version
 //
 game[pc-1.0win-en]:
-    name = English v1.0 (Windows)
+    languages = en
+    version = 1.0, Windows
     anchorfile = ASCEN001.ASC
     file[]: crc = aa5cae1b; size = 148335487; name = ALIFE.000
     file[]: crc = 4e5aad95; size =   1254400; name = ALIFE.EXE
@@ -105,9 +110,8 @@ end
 //
 // English 1.0 DOS version
 //
-game[pc-1.0dos-en]:
-    name = English v1.0 (DOS)
-    imports = pc-1.0win-en, dos-base
+game[pc-1.0dos-en = pc-1.0win-en, dos-base]:
+    version = 1.0, DOS
     file[]: crc = 88766ee4; size =   1097715; name = ALIFEDOS.EXE; replace = ALIFE.EXE
     file[]: crc = cb214447; size =    265420; name = DOS4GW.EXE // 1.97.2
     file[]: crc = f9fae6a1; size =  86989080; name = FULL.000; optional = true
@@ -121,7 +125,8 @@ end
 // English Windows version
 //
 game[pc-1.1win-en]:
-    name = English v1.1 (Windows)
+    languages = en
+    version = 1.1, Windows
     anchorfile = ASCEN001.ASC
     file[]: crc = aa5cae1b; size = 148335487; name = ALIFE.000
     file[]: crc = 4378d01e; size =   1254400; name = ALIFE.EXE
@@ -135,7 +140,8 @@ end
 // German Windows version
 //
 game[pc-1.1win-de]:
-    name = German v1.1 (Windows)
+    languages = de
+    version = 1.1, Windows
     anchorfile = ASCEN001.ASC
     file[]: crc = c877a224; size = 143331561; name = ALIFE.000
     file[]: crc = 0fb1cf13; size =   1292800; name = ALIFE.EXE
@@ -148,9 +154,8 @@ end
 //
 // German DOS version
 //
-game[pc-1.1dos-de]:
-    name = German v1.1 (DOS)
-    imports = pc-1.1win-de, dos-base
+game[pc-1.1dos-de = pc-1.1win-de, dos-base]:
+    version = 1.1, DOS
     file[]: crc = ba5caad7; size =   1560911; name = ALIFEDOS.EXE; replace = ALIFE.EXE
     file[]: crc = cb214447; size =    265420; name = DOS4GW.EXE // 1.97.2
     file[]: crc = f9fae6a1; size =  86989080; name = FULL.000; optional = true
@@ -164,7 +169,8 @@ end
 // Spanish Windows version
 //
 game[pc-1.1win-es]:
-    name = Spanish v1.1 (Windows)
+    languages = es
+    version = 1.1, Windows
     anchorfile = ASCEN001.ASC
     file[]: crc = 5988883e; size = 143752316; name = ALIFE.000
     file[]: crc = 5f469f62; size =   1284096; name = ALIFE.EXE
@@ -177,9 +183,8 @@ end
 //
 // Spanish DOS version
 //
-game[pc-1.1dos-es]:
-    name = Spanish v1.1 (DOS)
-    imports = pc-1.1win-es, dos-base
+game[pc-1.1dos-es = pc-1.1win-es, dos-base]:
+    version = 1.1, DOS
     file[]: crc = 607681f9; size =   1551411; name = ALIFEDOS.EXE; replace = ALIFE.EXE
     file[]: crc = cb214447; size =    265420; name = DOS4GW.EXE // 1.97.2
     file[]: crc = 1fa8f0aa; size =   1747928; name = IMUSE.EXE
@@ -191,7 +196,8 @@ end
 // French Windows version
 //
 game[pc-1.1win-fr]:
-    name = French v1.1 (Windows)
+    languages = fr
+    version = 1.1, Windows
     anchorfile = ASCEN001.ASC
     file[]: crc = 144bc174; size = 143391396; name = ALIFE.000
     file[]: crc = 41969779; size =   1285632; name = ALIFE.EXE
@@ -204,9 +210,8 @@ end
 //
 // French DOS version
 //
-game[pc-1.1dos-fr]:
-    name = French v1.1 (DOS)
-    imports = pc-1.1win-fr, dos-base
+game[pc-1.1dos-fr = pc-1.1win-fr, dos-base]:
+    version = 1.1, DOS
     file[]: crc = e70d5633; size =   1556027; name = ALIFEDOS.EXE; replace = ALIFE.EXE
     file[]: crc = cb214447; size =    265420; name = DOS4GW.EXE // 1.97.2
     file[]: crc = 750fca43; size =   1745161; name = IMUSE.EXE
@@ -218,7 +223,8 @@ end
 // Italian Windows version
 //
 game[pc-1.1win-it]:
-    name = Italian v1.1 (Windows)
+    languages = it
+    version = 1.1, Windows
     anchorfile = ASCEN001.ASC
     file[]: crc = e8024d6f; size = 142788031; name = ALIFE.000
     file[]: crc = c1d21516; size =   1281536; name = ALIFE.EXE
@@ -231,9 +237,8 @@ end
 //
 // Italian DOS version
 //
-game[pc-1.1dos-it]:
-    name = Italian v1.1 (DOS)
-    imports = pc-1.1win-it, dos-base
+game[pc-1.1dos-it = pc-1.1win-it, dos-base]:
+    version = 1.1, DOS
     file[]: crc = 91574d62; size =   1551515; name = ALIFEDOS.EXE; replace = ALIFE.EXE
     file[]: crc = cb214447; size =    265420; name = DOS4GW.EXE // 1.97.2
     file[]: crc = 773ca80a; size =   1769004; name = IMUSE.EXE
@@ -245,7 +250,8 @@ end
 // Portuguese (Brazil) Windows version
 //
 game[pc-1.1win-pt]:
-    name = Portuguese (Brazil) v1.1 (Windows)
+    languages = br
+    version = 1.1, Windows
     anchorfile = ASCEN001.ASC
     file[]: crc = 4f0a4346; size = 142589556; name = ALIFE.000
     file[]: crc = a113f6c8; size =   1281536; name = ALIFE.EXE
@@ -258,9 +264,8 @@ end
 //
 // Portuguese (Brazil) DOS version
 //
-game[pc-1.1dos-pt]:
-    name = Portuguese (Brazil) v1.1 (DOS)
-    imports = pc-1.1win-pt, dos-base
+game[pc-1.1dos-pt = pc-1.1win-pt, dos-base]:
+    version = 1.1, DOS
     file[]: crc = ec6f189e; size =   1549411; name = ALIFEDOS.EXE; replace = ALIFE.EXE
     file[]: crc = cb214447; size =    265420; name = DOS4GW.EXE // 1.97.2
     file[]: crc = 3341f6ac; size =   1748025; name = IMUSE.EXE
@@ -279,7 +284,7 @@ end
 //   LucasArts FTP: Ademo.zip
 //
 demo[pc-demo-en]:
-    name = English Demo
+    languages = en
     anchorfile = ALFDEMO.000
     RESNAME = ALFDEMO
     launch = "$(rootpath)\ALFDEMO.EXE" ALIFE.INI
@@ -295,9 +300,8 @@ end
 // Sources:
 //   Archive.org: CD Magazine Temmuz 1996, https://archive.org/details/cd-magazine-temmuz-1996
 //
-demo[pc-demo-en-temmuz]:
-    name = English Demo (CD Magazine Temmuz 1996)
-    imports = pc-demo-en
+demo[pc-demo-en-temmuz = pc-demo-en]:
+    version = CD Magazine Temmuz 1996
     file[]: crc = cc560805; size =  24600670; name = ALFDEMO.000
 end
 

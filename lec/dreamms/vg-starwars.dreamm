@@ -5,6 +5,11 @@ desc[vg-starwars]:
 
 name = Star Wars
 icon = vg-starwars.png
+developer = Vector Grafix
+publisher = Brøderbund
+releasedate = 1989
+genres = action
+
 machine = pc
 rootpath = A:\
 launch = $(rootpath)\STARWARS.EXE $(VIDEO)
@@ -32,7 +37,8 @@ mount[]: vpath = $(rootpath); srcpath = $(ifsinstallpath)
 
 // STAR WARS (IBM) VERSION 1.0US
 game[brod-v1.0-720k]:
-    name = USA, v1.0, 720k
+    languages = en
+    version = 1.0, 720k Floppy
     BRODERBUND = true
     anchorfile = STARWARS.EXE
     file[]: crc = 6e93579f; size =    169948; name = STARWARS.EXE
@@ -42,7 +48,8 @@ end
 
 // STAR WARS (IBM) VERSION 1.0US
 game[brod-v1.1-360k]:
-    name = USA, v1.1, 360k
+    languages = en
+    version = 1.1, 360k Floppy
     BRODERBUND = true
     anchorfile = STARWARS.EXE
     file[]: crc = 87379d20; size =    100823; name = STARWARS.EXE
@@ -52,7 +59,9 @@ end
 
 // STAR WARS (IBM) VERSION 1.0UK
 game[domark]:
-    name = UK
+    languages = en
+    version = UK
+    publisher = Domark
     anchorfile = STARWARS.EXE
     file[]: crc = 2c2378ae; size =     99365; name = STARWARS.EXE
 end

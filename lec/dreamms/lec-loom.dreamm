@@ -251,11 +251,11 @@ addon[roland]:
 end
 
 //
-// English v1.0 (3x720k Floppy)
+// English v1.0 (3×720k Floppy)
 //
-game[pc-1.0-en-3x720k]:
-    name = English v1.0 (3×720k Floppy)
-    imports = ega-base
+game[pc-1.0-en-3x720k = ega-base]:
+    languages = en
+    version = EGA, 1.0, 3×720k Floppy
     file[]: crc = d3fa7819; size =   102339; name = LOOM.EXE
     file[]: crc = 7c4ddc1b; size =     5748; name = 00.LFL
     file[]: crc = d4bf1029; size =    55213; name = 01.LFL
@@ -334,20 +334,19 @@ game[pc-1.0-en-3x720k]:
 end
 
 //
-// English v1.0 (6x360k Floppy)
+// English v1.0 (6×360k Floppy)
 //
-game[pc-1.0-en-6x360k]:
-    name = English v1.0 (6×360k Floppy)
-    imports = pc-1.0-en-3x720k
+game[pc-1.0-en-6x360k = pc-1.0-en-3x720k]:
+    version = EGA, 1.0, 6×360k Floppy
     file[]: crc = e504f353; size =     5748; name = 00.LFL
 end
 
 //
-// English v1.1 (3x720k Floppy)
+// English v1.1 (3×720k Floppy)
 //
-game[pc-1.1-en-3x720k]:
-    name = English v1.1 (3×720k Floppy)
-    imports = ega-base
+game[pc-1.1-en-3x720k = ega-base]:
+    languages = en
+    version = EGA, 1.1, 3×720k Floppy
     file[]: crc = d3fa7819; size =   102339; name = LOOM.EXE
     file[]: crc = 00e3e47c; size =     5748; name = 00.LFL
     file[]: crc = 47c2fecd; size =    56136; name = 01.LFL
@@ -426,11 +425,10 @@ game[pc-1.1-en-3x720k]:
 end
 
 //
-// English v1.1, 6x360k Floppy
+// English v1.1, 6×360k Floppy
 //
-game[pc-1.1-en-6x360k]:
-    name = English v1.1 (6×360k Floppy)
-    imports = pc-1.1-en-3x720k
+game[pc-1.1-en-6x360k = pc-1.1-en-3x720k]:
+    version = EGA, 1.1, 6×360k Floppy
     file[]: crc = d3fa7819; size =   102339; name = LOOM.EXE
     file[]: crc = 79c1d06c; size =     5748; name = 00.LFL
     file[]: crc = b2c96491; size =    55324; name = 01.LFL
@@ -439,18 +437,17 @@ end
 //
 // English v1.1, Classic Adventures
 //
-game[pc-1.1-en-classic]:
-    name = English v1.1 (Classic Adventures)
-    imports = pc-1.1-en-6x360k
+game[pc-1.1-en-classic = pc-1.1-en-6x360k]:
+    version = EGA 1.1, Classic Adventures
     file[]: crc = 69060c00; size =    99872; name = LOOM.EXE
 end
 
 //
 // English VGA CD v40
 //
-game[pc-vga40-en]:
-    name = English VGA CD v40
-    imports = vga-base
+game[pc-vga40-en = vga-base]:
+    languages = en
+    version = VGA CD, v40
     file[]: crc = 8023c79e; size =   117129; name = LOOM.EXE
     file[]: crc = 3ef3e225; size =     8307; name = 000.LFL
     file[]: crc = 4406f959; size =     2613; name = 901.LFL
@@ -464,27 +461,25 @@ end
 //
 // English VGA CD v42
 //
-game[pc-vga42-en]:
-    name = English VGA CD v42
-    imports = pc-vga40-en
+game[pc-vga42-en = pc-vga40-en]:
+    version = VGA CD, v42
     file[]: crc = c932c39d; size =   117089; name = LOOM.EXE
 end
 
 //
 // English VGA CD v42 (Mac GOG)
 //
-game[pc-vga42-en-gog]:
-    name = English VGA CD v42 (GOG)
-    imports = pc-vga42-en
+game[pc-vga42-en-gog = pc-vga42-en]:
+    version = VGA CD, v42, Mac GOG
     file[]: crc = e6ef6efa; size =  70244453; name = Track1.ogg; replace = CDDA.SOU
 end
 
 //
 // Windows version
 //
-game[pc-vga42-en-win]:
-    name = English VGA CD (Windows)
-    imports = win32-base
+game[pc-vga42-en-win = win32-base]:
+    languages = en
+    version = Windows CD
     file[]: crc = ab6dce88; size =    592280; name = Loom.exe
     file[]: crc = 4406f959; size =      2613; name = LOOM\901.LFL
     file[]: crc = be383442; size =      4193; name = LOOM\902.LFL
@@ -497,11 +492,11 @@ end
 //
 // English FM Towns version
 //
-game[fmtowns-en]:
-    name = English FM$(NBSP)Towns
+game[fmtowns-en = fmtowns-base]:
+    languages = en
+    version = FM Towns
     anchorfile = LOOM.EXP
     anchordepth = 1
-    imports = fmtowns-base
     file[]: crc = 9155bb20; size =    71376; name = RUN386.EXE
     file[]: crc = 607dc7ee; size =   203171; name = LOOM.EXP
     file[]: crc = 72c0d02c; size =     7540; name = 00.LFL
@@ -586,11 +581,11 @@ game[fmtowns-en]:
 end
 
 //
-// German v1.2 (3x720k Floppy)
+// German v1.2 (3×720k Floppy)
 //
-game[pc-1.2-de-3x720k]:
-    name = German v1.2 (3×720k Floppy)
-    imports = ega-base
+game[pc-1.2-de-3x720k = ega-base]:
+    languages = de
+    version = 3×720k Floppy
     file[]: crc = d3fa7819; size =   102339; name = LOOM.EXE
     file[]: crc = 8d32491a; size =     5748; name = 00.LFL
     file[]: crc = 5938c24e; size =    55461; name = 01.LFL
@@ -669,11 +664,10 @@ game[pc-1.2-de-3x720k]:
 end
 
 //
-// German v1.2 (6x360k Floppy)
+// German v1.2 (6×360k Floppy)
 //
-game[pc-1.2-de-6x360k]:
-    name = German v1.2 (6×360k Floppy)
-    imports = pc-1.2-de-3x720k
+game[pc-1.2-de-6x360k = pc-1.2-de-3x720k]:
+    version = 6×360k Floppy
     file[]: crc = cb2a551d; size =    63629; name = LOOM.EXE
     file[]: crc = db2a0d3d; size =     5748; name = 00.LFL
     file[]: crc = 67c43568; size =     2168; name = 99.LFL
@@ -683,19 +677,18 @@ end
 // German v1.2 (Zehn Adventures)
 // Found on LucasArts Classic Adventures (Germany); Zehn Adventures CD
 //
-game[pc-1.2-de-za]:
-    name = German v1.2 (Zehn Adventures)
-    imports = pc-1.2-de-6x360k
+game[pc-1.2-de-za = pc-1.2-de-6x360k]:
+    version = Zehn Adventures
     EXENAME = LOOMEXE
     file[]: crc = b17c1195; size =   101859; name = LOOMEXE.EXE; replace = LOOM.EXE
 end
 
 //
-// French v1.2 (3x720k Floppy)
+// French v1.2 (3×720k Floppy)
 //
-game[pc-1.2-fr-3x720k]:
-    name = French v1.2 (3×720k Floppy)
-    imports = ega-base
+game[pc-1.2-fr-3x720k = ega-base]:
+    languages = fr
+    version = 3×720k Floppy
     file[]: crc = cb2a551d; size =    63629; name = LOOM.EXE
     file[]: crc = 0d65ff7e; size =     5748; name = 00.LFL
     file[]: crc = 21e0a26e; size =    55422; name = 01.LFL
@@ -774,29 +767,27 @@ game[pc-1.2-fr-3x720k]:
 end
 
 //
-// French v1.2 (3x720k Floppy) [alternate]
+// French v1.2 (3×720k Floppy) [alternate]
 //
-game[pc-1.2-fr-3x720k-alt]:
-    name = French v1.2 (3×720k Floppy) [alternate]
-    imports = pc-1.2-fr-3x720k
+game[pc-1.2-fr-3x720k-alt = pc-1.2-fr-3x720k]:
+    version = 3×720k Floppy, Alternate EXE
     file[]: crc = 0fc3ba99; size =   108357; name = LOOM.EXE  // Uncompressed EXE -- is this legit?
 end
 
 //
-// French v1.2 (6x360k Floppy)
+// French v1.2 (6×360k Floppy)
 //
-game[pc-1.2-fr-6x360k]:
-    name = French v1.2 (6×360k Floppy)
-    imports = pc-1.2-fr-3x720k
+game[pc-1.2-fr-6x360k = pc-1.2-fr-3x720k]:
+    version = 6×360k Floppy
     file[]: crc = 20122b69; size =     5748; name = 00.LFL
 end
 
 //
-// Spanish v1.2 (3x720k Floppy)
+// Spanish v1.2 (3×720k Floppy)
 //
-game[pc-1.2-es-3x720k]:
-    name = Spanish v1.2 (3×720k Floppy)
-    imports = ega-base
+game[pc-1.2-es-3x720k = ega-base]:
+    languages = es
+    version = 3×720k Floppy
     file[]: crc = b78fb25f; size =    62548; name = LOOM.EXE
     file[]: crc = 349a8d6a; size =     5748; name = 00.LFL
     file[]: crc = 4f1c7cd7; size =    55394; name = 01.LFL
@@ -875,24 +866,23 @@ game[pc-1.2-es-3x720k]:
 end
 
 //
-// Spanish v1.2 (6x360k Floppy)
+// Spanish v1.2 (6×360k Floppy)
 //
-game[pc-1.2-es-6x360k]:
-    name = Spanish v1.2 (6×360k Floppy)
-    imports = pc-1.2-es-3x720k
+game[pc-1.2-es-6x360k = pc-1.2-es-3x720k]:
+    version = 6×360k Floppy
     file[]: crc = ea62824f; size =     5748; name = 00.LFL
 end
 
 //
-// Hebrew v2.3 (6x360k Floppy)
+// Hebrew v2.3 (6×360k Floppy)
 // This is using the EXE from the English floppy. Most versions floating around have
 // the one from English Classic Adventures; which has the copy protection hacked out.
 // But the CP screens are translated and the game shipped with copy protection; so we
 // assume it must have come with a CP-enabled EXE.
 //
-game[pc-2.3-iw-6x360k]:
-    name = Hebrew v2.3 (6×360k Floppy)
-    imports = ega-base
+game[pc-2.3-iw-6x360k = ega-base]:
+    languages = iw
+    version = 6×360k Floppy
     file[]: crc = d3fa7819; size =   102339; name = LOOM.EXE
     file[]: crc = 2c0c2b00; size =     5748; name = 00.LFL
     file[]: crc = 47a2d507; size =    55264; name = 01.LFL
@@ -973,11 +963,11 @@ end
 //
 // Japanese FM Towns version
 //
-game[fmtowns-jp]:
-    name = Japanese FM$(NBSP)Towns
+game[fmtowns-jp = fmtowns-base]:
+    languages = jp
+    version = FM Towns
     anchorfile = LOOM.EXP
     anchordepth = 1
-    imports = fmtowns-base
     file[]: crc = 9155bb20; size =    71376; name = RUN386.EXE
     file[]: crc = 607dc7ee; size =   203171; name = LOOM.EXP
     file[]: crc = d8dd533c; size =     7540; name = 00.LFL
@@ -1062,7 +1052,8 @@ end
 // Sources needed
 //
 demo[pc-demo-en-short]:
-    name = English Short Demo
+    languages = en
+    version = Short
     EXENAME = LOOMDEMO
     anchorfile = 80.LFL
     file[]: crc = d3fa7819; size =   102339; name = LOOMDEMO.EXE
@@ -1093,7 +1084,8 @@ end
 //   LucasArts FTP: Loomdemo.zip
 //
 demo[pc-demo-en-long]:
-    name = English Long Demo
+    languages = en
+    version = Long
     EXENAME = LOOMDEMO
     anchorfile = 80.LFL
     file[]: crc = 808df084; size =   103689; name = LOOMDEMO.EXE

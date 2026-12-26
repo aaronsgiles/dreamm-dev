@@ -5,6 +5,11 @@ desc[swt-swchess]:
 
 name = Star Wars Chess
 icon = swt-swchess.png
+developer = The Software Toolworks
+publisher = The Software Toolworks
+releasedate = 1993
+genres = strategy
+
 machine = pc
 osenv = dos
 mips = $(MIPS_486DX2_50)
@@ -369,10 +374,10 @@ end
 //
 // World 1.0
 //
-game[pc-1.0]:
-    name = World 1.0
+game[pc-1.0 = drivers]:
+    languages = en, de, fr, es
+    version = 1.0
     anchorfile = swchess.gtl
-    imports = drivers
     file[]: crc = 86e12104; size =     11879; name = book.dat
     file[]: crc = a0d9883c; size =       496; name = click.dsf
     file[]: crc = 1b10b0e8; size =    469883; name = cwtest.vgh
@@ -710,10 +715,9 @@ end
 //
 // installer for above on 1.4M floppies
 //
-installer[pc-1.0-install]:
-    name = World v1.0 (14×1.4M Floppy) Installer
+installer[pc-1.0-install = installer-base, drivers]:
     installid = pc-1.0
-    imports = installer-base, drivers
+    version = 14×1.4M Floppy
     anchorfile = DI1.QPZ
     AUTOINSTALL_SCRIPT = [[[$(CRLF)
         func runit(initial, cardnum, subnum)
@@ -783,10 +787,10 @@ end
 //
 // World 1.1
 //
-game[pc-1.1]:
-    name = World 1.1
+game[pc-1.1 = drivers]:
+    languages = en, de, fr, es
+    version = 1.1
     anchorfile = swchess.gtl
-    imports = drivers
     file[]: crc = 86e12104; size =     11879; name = book.dat
     file[]: crc = 179e2f0d; size =      5176; name = capdata.cfg
     file[]: crc = 4cae2d20; size =      1365; name = readme.txt
@@ -1060,10 +1064,9 @@ end
 //
 // installer for above on 1.4M floppies
 //
-installer[pc-1.1-install]:
-    name = World v1.1 (8×1.4M Floppy) Installer
+installer[pc-1.1-install = installer-base, drivers]:
     installid = pc-1.1
-    imports = installer-base, drivers
+    version = 8×1.4M Floppy
     anchorfile = DI1.QPZ
     file[]: crc = 1e138798; size =     62816; name = INSTALL.EXE
     file[]: crc = aeec59e0; size =         4; name = DI1.QPZ
@@ -1092,7 +1095,8 @@ end
 // Windows version
 //
 game[pc-win]:
-    name = World (Windows)
+    languages = en, de, fr, es
+    version = Windows
     anchorfile = XCHESS.EXE
     osenv = windows
     rootpath = C:\STARWARS
@@ -1269,9 +1273,8 @@ end
 //
 // Windows version (Japan)
 //
-game[pc-win-jp]:
-    name = Japan (Windows)
-    imports = pc-win
+game[pc-win-jp = pc-win]:
+    languages = en, de, fr, es, jp
     locale = ja-jp
     file[]: crc = 74bcb70d; size =     93830; name = CC.DLL
     file[]: crc = 556787e6; size =    100352; name = CC256.DLL

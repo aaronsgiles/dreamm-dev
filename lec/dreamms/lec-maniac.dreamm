@@ -5,6 +5,11 @@ desc[lec-maniac]:
 
 name = Maniac Mansion
 icon = lec-maniac.png
+developer = Lucasfilm Games
+publisher = Lucasfilm Games
+releasedate = 1987
+genres = adventure
+
 machine = pc
 osenv = dos
 mips = $(MIPS_286_10)
@@ -135,7 +140,8 @@ $(include cp-maniac-zak.inc)
 // English Original
 //
 game[pc-orig-en]:
-    name = English Original
+    languages = en
+    version = Original
     anchorfile = 21.LFL
     file[]: crc = 8610c3c8; size =     70389; name = MANIAC.EXE
     file[]: crc = 6d5aa540; size =      1972; name = 00.LFL
@@ -196,18 +202,18 @@ end
 //
 // English Original (DOTT EXE)
 //
-game[pc-orig-en-dott]:
-    name = English Original (DOTT EXE)
-    imports = pc-orig-en
+game[pc-orig-en-dott = pc-orig-en]:
+    version = Original, DOTT EXE
     BROKENVGA = true
     file[]: crc = 6d982a96; size =     63647; name = MANIAC.EXE
 end
 
 //
-// English Enhanced 1989-08-03 (1x720k Floppy)
+// English Enhanced 1989-08-03 (1×720k Floppy)
 //
 game[pc-enh-890803-en-1x720k]:
-    name = English Enhanced 1989-08-03 (1×720k Floppy)
+    languages = en
+    version = Enhanced, 1989-08-03, 1×720k Floppy
     ENHANCED = true
     anchorfile = 21.LFL
     file[]: crc = b2199b55; size =     72899; name = MANIAC.EXE
@@ -268,20 +274,18 @@ game[pc-enh-890803-en-1x720k]:
 end
 
 //
-// English Enhanced 1989-08-03 (2x360k Floppy)
+// English Enhanced 1989-08-03 (2×360k Floppy)
 //
-game[pc-enh-890803-en-2x360k]:
-    name = English Enhanced 1989-08-03 (2×360k Floppy)
-    imports = pc-enh-890803-en-1x720k
+game[pc-enh-890803-en-2x360k = pc-enh-890803-en-1x720k]:
+    version = Enhanced, 1989-08-03, 2×360k Floppy
     file[]: crc = 620425f5; size =      1988; name = 00.LFL
 end
 
 //
-// English Enhanced 1989-10-31 (1x720k Floppy)
+// English Enhanced 1989-10-31 (1×720k Floppy)
 //
-game[pc-enh-891031-en-1x720k]:
-    name = English Enhanced 1989-10-31 (1×720k Floppy)
-    imports = pc-enh-890803-en-1x720k
+game[pc-enh-891031-en-1x720k = pc-enh-890803-en-1x720k]:
+    version = Enhanced, 1989-10-31, 1×720k Floppy
     file[]: crc = 9be3c79b; size =      1988; name = 00.LFL
     file[]: crc = 60d77cb1; size =      6871; name = 09.LFL
     file[]: crc = 7c7960d0; size =     10342; name = 17.LFL
@@ -299,19 +303,19 @@ game[pc-enh-891031-en-1x720k]:
 end
 
 //
-// English Enhanced 1989-10-31 (2x360k Floppy)
+// English Enhanced 1989-10-31 (2×360k Floppy)
 //
-game[pc-enh-891031-en-2x360k]:
-    name = English Enhanced 1989-10-31 (2×360k Floppy)
-    imports = pc-enh-891031-en-1x720k
+game[pc-enh-891031-en-2x360k = pc-enh-891031-en-1x720k]:
+    version = Enhanced, 1989-10-31, 2×360k Floppy
     file[]: crc = 5af93fe4; size =      1988; name = 00.LFL
 end
 
 //
-// French Enhanced (1x720k Floppy)
+// French Enhanced (1×720k Floppy)
 //
 game[pc-enh-fr-1x720k]:
-    name = French Enhanced (1x720k Floppy)
+    languages = fr
+    version = 1×720k Floppy
     ENHANCED = true
     anchorfile = 21.LFL
     file[]: crc = f2950a24; size =     72883; name = MANIAC.EXE
@@ -372,28 +376,27 @@ game[pc-enh-fr-1x720k]:
 end
 
 //
-// French Enhanced (2x360k Floppy)
+// French Enhanced (2×360k Floppy)
 //
-game[pc-enh-fr-2x360k]:
-    name = French Enhanced (2x360k Floppy)
-    imports = pc-enh-fr-1x720k
+game[pc-enh-fr-2x360k = pc-enh-fr-1x720k]:
+    version = 2×360k Floppy
     file[]: crc = 34ba562e; size =      1988; name = 00.LFL
 end
 
 //
 // French Enhanced (DOTT EXE)
 //
-game[pc-enh-fr-dott]:
-    name = French Enhanced (DOTT EXE)
-    imports = pc-enh-fr-1x720k
+game[pc-enh-fr-dott = pc-enh-fr-1x720k]:
+    version = DOTT EXE
     file[]: crc = 7aeaf310; size =     69180; name = MANIAC.EXE
 end
 
 //
-// German Enhanced (2x360k Floppy)
+// German Enhanced (2×360k Floppy)
 //
 game[pc-enh-de-2x360k]:
-    name = German Enhanced (2x360k Floppy)
+    languages = de
+    version = 2×360k Floppy
     ENHANCED = true
     anchorfile = 21.LFL
     file[]: crc = 7dff4999; size =     72659; name = MANIAC.EXE
@@ -457,8 +460,8 @@ end
 // installer for above
 //
 installer[pc-enh-de-2x360k-install]:
-    name = German Topshots Installer
     installid = pc-enh-de-2x360k
+    version = Topshots, 2×360k Floppy
     mips = $(MIPS_MAX)
     anchorfile = PMANIAC.EXE
     launch = $(rootpath)\PMANIAC.EXE
@@ -469,18 +472,18 @@ end
 // German Enhanced (Zehn Adventures)
 // Found on LucasArts Classic Adventures (Germany); Zehn Adventures CD
 //
-game[pc-enh-de-za]:
-    name = German Enhanced (Zehn Adventures)
+game[pc-enh-de-za = pc-enh-de-2x360k]:
+    version = Zehn Adventures
     EXENAME = MANIACEX
-    imports = pc-enh-de-2x360k
     file[]: crc = 52592ffe; size =     69420; name = MANIACEX.EXE; replace = MANIAC.EXE
 end
 
 //
-// Italian Enhanced (2x360k Floppy)
+// Italian Enhanced (2×360k Floppy)
 //
 game[pc-enh-it-2x360k]:
-    name = Italian Enhanced (2x360k Floppy)
+    languages = it
+    version = 2×360k Floppy
     ENHANCED = true
     anchorfile = 21.LFL
     file[]: crc = 1a98a44a; size =     71859; name = MANIAC.exe
@@ -543,17 +546,17 @@ end
 //
 // Italian Enhanced (DOTT EXE)
 //
-game[pc-enh-it-dott]:
-    name = Italian Enhanced (DOTT EXE)
-    imports = pc-enh-it-2x360k
+game[pc-enh-it-dott = pc-enh-it-2x360k]:
+    version = DOTT EXE
     file[]: crc = d0e9845f; size =     69004; name = MANIAC.exe
 end
 
 //
-// Spanish Enhanced (2x360k Floppy)
+// Spanish Enhanced (2×360k Floppy)
 //
 game[pc-enh-es-2x360k]:
-    name = Spanish Enhanced (2x360k Floppy)
+    languages = es
+    version = 2×360k Floppy
     ENHANCED = true
     anchorfile = 21.LFL
     file[]: crc = 4c6f1461; size =     72899; name = MANIAC.EXE
@@ -616,9 +619,8 @@ end
 //
 // Spanish Enhanced (DOTT EXE)
 //
-game[pc-enh-es-dott]:
-    name = Spanish Enhanced (DOTT EXE)
-    imports = pc-enh-es-2x360k
+game[pc-enh-es-dott = pc-enh-es-2x360k]:
+    version = DOTT EXE
     file[]: crc = cb578007; size =     69084; name = MANIAC.EXE
 end
 
@@ -631,7 +633,8 @@ end
 //   Digitoxin: Zak McKracken and the Alien Mindbenders (1988) (v1.1) (720K) [!].zip
 //
 demo[pc-orig-demo-en]:
-    name = English Original Demo
+    languages = en
+    version = Original
     anchorfile = 05.MAN
     file[]: crc = 42ebf136; size =     70389; name = MANIAC.EXE
     file[]: crc = 6d5aa540; size =      1972; name = 00.MAN
@@ -660,7 +663,8 @@ end
 // Sources needed
 //
 demo[pc-enh-demo-en]:
-    name = English Enhanced Demo
+    languages = en
+    version = Enhanced
     ENHANCED = true
     anchorfile = 05.LFL
     file[]: crc = badefbab; size =     73744; name = MANIAC.EXE

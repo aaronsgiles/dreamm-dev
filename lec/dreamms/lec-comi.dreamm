@@ -5,6 +5,11 @@ desc[lec-comi]:
 
 name = Curse of Monkey Island
 icon = lec-comi.png
+developer = LucasArts Entertainment Company
+publisher = LucasArts Entertainment Company
+releasedate = 1997
+genres = adventure
+
 machine = pc
 osenv = windows
 rootpath = C:\Program Files\LucasArts\Curse of Monkey Island
@@ -21,7 +26,7 @@ mount[]: vpath = $(rootpath); srcpath = $(ifsinstallpath)
 // English
 //
 game[pc-en]:
-    name = English
+    languages = en
     anchorfile = COMI.LA0
     file[]: crc = c1260dec; size =    484352; name = COMI.EXE
     file[]: crc = bea04514; size =     76791; name = COMI.LA0
@@ -57,9 +62,8 @@ end
 //
 // French
 //
-game[pc-fr]:
-    name = French
-    imports = pc-en
+game[pc-fr = pc-en]:
+    languages = fr
     file[]: crc = 698ca791; size =    485376; name = COMI.EXE
     file[]: crc = 050056e3; size =  14973666; name = RESOURCE\BBSAN.SAN
     file[]: crc = df24365e; size =  20818174; name = RESOURCE\CURSERNG.SAN
@@ -79,9 +83,8 @@ end
 //
 // German
 //
-game[pc-de]:
-    name = German
-    imports = pc-en
+game[pc-de = pc-en]:
+    languages = de
     file[]: crc = 698ca791; size =    485376; name = COMI.EXE
     file[]: crc = 8d02e3ae; size =  14973826; name = RESOURCE\BBSAN.SAN
     file[]: crc = 5aab753c; size =  20817434; name = RESOURCE\CURSERNG.SAN
@@ -103,9 +106,8 @@ end
 //
 // Italian
 //
-game[pc-it]:
-    name = Italian
-    imports = pc-en
+game[pc-it = pc-en]:
+    languages = it
     file[]: crc = 492c848d; size =    484864; name = COMI.EXE
     file[]: crc = 76cbbece; size =  14973516; name = RESOURCE\BBSAN.SAN
     file[]: crc = 0db03565; size =  20818168; name = RESOURCE\CURSERNG.SAN
@@ -125,9 +127,8 @@ end
 //
 // Spanish
 //
-game[pc-es]:
-    name = Spanish
-    imports = pc-en
+game[pc-es = pc-en]:
+    languages = es
     file[]: crc = bfca60d7; size =    485376; name = COMI.EXE
     file[]: crc = 44ef9541; size =  14973678; name = RESOURCE\BBSAN.SAN
     file[]: crc = 68e9c8cc; size =  20818330; name = RESOURCE\CURSERNG.SAN
@@ -147,9 +148,8 @@ end
 //
 // Portuguese (Brazil)
 //
-game[pc-br]:
-    name = Portuguese (Brazil)
-    imports = pc-en
+game[pc-br = pc-en]:
+    languages = br
     file[]: crc = 698ca791; size = 485376; name = COMI.EXE
     file[]: crc = dc2210f5; size = 132896; name = RESOURCE\FONT4.NUT
     file[]: crc = c1786ba6; size = 440586; name = RESOURCE\LANGUAGE.TAB
@@ -158,9 +158,8 @@ end
 //
 // Korean
 //
-game[pc-kr]:
-    name = Korean
-    imports = pc-en
+game[pc-kr = pc-en]:
+    languages = kr
     file[]: crc = 9749aad3; size = 486400; name = COMI.EXE
     file[]: crc = 835c53c1; size =  88904; name = RESOURCE\FONT0.NUT
     file[]: crc = 72e7a16a; size = 105692; name = RESOURCE\FONT1.NUT
@@ -173,9 +172,8 @@ end
 //
 // Chinese
 //
-game[pc-zh]:
-    name = Chinese
-    imports = pc-en
+game[pc-zh = pc-en]:
+    languages = zh
     file[]: crc = 9749aad3; size = 486400; name = COMI.EXE
     file[]: crc = 44473cd0; size = 408900; name = RESOURCE\CHINESE.FNT
     file[]: crc = 835c53c1; size =  88904; name = RESOURCE\FONT0.NUT
@@ -200,7 +198,7 @@ end
 //   LucasArts FTP: cursedemo.exe
 //
 demo[pc-demo]:
-    name = English Demo
+    languages = en
     anchorfile = COMI.LA0
     file[]: crc = 45577c44; size =   476672; name = COMI.EXE
     file[]: crc = 2f43bb49; size =    18041; name = COMI.LA0

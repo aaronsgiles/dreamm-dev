@@ -5,6 +5,11 @@ desc[lec-ep1insider]:
 
 name = Star Wars: Episode$(NBSP)I Insider’s Guide
 icon = lec-ep1insider.png
+developer = LucasArts Entertainment Company
+publisher = LucasArts Entertainment Company
+releasedate = 1999
+genres = multimedia
+
 machine = pc
 osenv = windows
 rootpath = C:\Program Files\LucasArts\Episode I Insider's Guide
@@ -54,7 +59,7 @@ end
 // English
 //
 game[pc-en]:
-    name = English
+    languages = en
     anchorfile = EPIG.EXE
     anchordepth = 1
     file[]: crc = e63a1d21; size =    849920; name = epig.exe
@@ -68,7 +73,7 @@ end
 // German
 //
 game[pc-de]:
-    name = German
+    languages = de
     anchorfile = EPIG.EXE
     anchordepth = 1
     file[]: crc = b8bea50e; size =    849920; name = EPIG.EXE
@@ -82,7 +87,7 @@ end
 // French
 //
 game[pc-fr]:
-    name = French
+    languages = fr
     anchorfile = EPIG.EXE
     anchordepth = 1
     safedisc = 5d70cae7

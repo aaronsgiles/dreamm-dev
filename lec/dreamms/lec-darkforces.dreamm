@@ -5,6 +5,11 @@ desc[lec-darkforces]:
 
 name = Star Wars: Dark Forces
 icon = lec-darkforces.png
+developer = LucasArts Entertainment Company
+publisher = LucasArts Entertainment Company
+releasedate = 1995
+genres = shooter
+
 machine = pc
 osenv = dos
 videohw = vga
@@ -164,7 +169,8 @@ end
 // English Build 1
 //
 game[pc-v1-en]:
-    name = English Build 1
+    languages = en
+    version = Build 1
     anchordepth = 1
     anchorfile = DARK.GOB
     CDID = Dark Forces Version 1.0 (Build 1)
@@ -230,9 +236,8 @@ end
 //
 // English Build 2
 //
-game[pc-v2-en]:
-    name = English Build 2
-    imports = pc-v1-en
+game[pc-v2-en = pc-v1-en]:
+    version = Build 2
     CDID = Dark Forces Version 1.0 (Build 2)
     file[]: crc = 541cb4c9; size =   585827; name = IMUSE.EXE
     file[]: crc = d3babab2; size = 14244049; name = DARK.GOB  // goddamn changed to maddogn
@@ -242,10 +247,9 @@ end
 //
 // German Build 1
 //
-game[pc-v1-de]:
-    name = German Build 1
+game[pc-v1-de = pc-v1-en]:
+    languages = de
     anchorfile = DARK.GOB
-    imports = pc-v1-en
     TIMING_ADDR = 0x2d8274
     file[]: crc = 4dda5af7; size = 14244612; name = DARK.GOB
     file[]: crc = 75428311; size =  6004961; name = SOUNDS.GOB
@@ -270,9 +274,8 @@ end
 //
 // German Build 2
 //
-game[pc-v2-de]:
-    name = German Build 2
-    imports = pc-v1-de
+game[pc-v2-de = pc-v1-de]:
+    version = Build 2
     file[]: crc = c95f3761; size =  14254233; name = DARK.GOB
     file[]: crc = 1548e41f; size =   6203144; name = SOUNDS.GOB
     file[]: crc = f432937c; size =   1098724; name = LFD\DFBRIEF.LFD
@@ -283,9 +286,8 @@ end
 //
 // German upgraded
 //
-game[pc-up-de]:
-    name = German (updated)
-    imports = pc-v2-de
+game[pc-up-de = pc-v2-de]:
+    version = Updated
     file[]: crc = d99a2bd5; size =      2140; name = JEDI.LVL
     file[]: crc = f9970647; size =     37578; name = M05JAN01.VOC
     file[]: crc = 64bf2603; size =     80285; name = M05KYL02.VOC
@@ -299,9 +301,8 @@ end
 //
 // installer for above
 //
-upgrader[pc-up-de-install]:
+upgrader[pc-up-de-install = install-base]:
     name = German Update Installer
-    imports = install-base
     upgradeids = pc-v1-de, pc-v2-de
     fixdivover = true
     anchorfile = DFUPDATE.EXE
@@ -313,9 +314,8 @@ end
 //
 // Spanish
 //
-game[pc-es]:
-    name = Spanish
-    imports = pc-v1-en
+game[pc-es = pc-v1-en]:
+    languages = es
     TIMING_ADDR = 0x2d82c8
     file[]: crc = ae189ae0; size =  14266354; name = DARK.GOB
     file[]: crc = 44caafcb; size =    676323; name = IMUSE.EXE
@@ -334,9 +334,8 @@ end
 //
 // French
 //
-game[pc-fr]:
-    name = French
-    imports = pc-v1-en
+game[pc-fr = pc-v1-en]:
+    languages = fr
     TIMING_ADDR = 0x2d83d0
     file[]: crc = 5178e704; size = 14270792; name = DARK.GOB
     file[]: crc = fa8e4ff3; size =   616641; name = IMUSE.EXE
@@ -357,18 +356,16 @@ end
 //
 // French GOG version (1 file different)
 //
-game[pc-fr-gog]:
-    name = French (GOG)
-    imports = pc-fr
+game[pc-fr-gog = pc-fr]:
+    version = GOG
     file[]: crc = 9b1587a7; size =  1153394; name = LFD\DFBRIEF.LFD  // Different for some reason.
 end
 
 //
 // Italian
 //
-game[pc-it]:
-    name = Italian
-    imports = pc-v1-en
+game[pc-it = pc-v1-en]:
+    languages = it
     TIMING_ADDR = 0x2d89bc
     file[]: remove = INSTALL.EXE // can't use this INSTALL.EXE for configuration
     file[]: crc = feaa7183; size =  14263615; name = DARK.GOB
@@ -390,9 +387,8 @@ end
 //
 // Japanese
 //
-game[pc-jp]:
-    name = Japanese
-    imports = pc-v1-en
+game[pc-jp = pc-v1-en]:
+    languages = jp
     TIMING_ADDR = 0x2d829c
     file[]: crc = 6e9e6624; size = 14259153; name = DARK.GOB
     file[]: crc = 541cb4c9; size =   585827; name = IMUSE.EXE
@@ -418,9 +414,8 @@ end
 //
 // Korean
 //
-game[pc-kr]:
-    name = Korean
-    imports = pc-v1-en
+game[pc-kr = pc-v1-en]:
+    languages = kr
     TIMING_ADDR = 0x2d80ec
     file[]: crc = f96eac67; size = 14284562; name = DARK.GOB
     file[]: crc = 541cb4c9; size =   585827; name = IMUSE.EXE
@@ -447,7 +442,8 @@ end
 //   LucasArts FTP: Dfslide.zip
 //
 demo[pc-demo-en-slide1]:
-    name = English Slideshow Demo #1
+    languages = en
+    version = Slideshow 1994-07-20
     anchorfile = DF00.PCX
     launch = $(rootpath)\pcxview.exe -t 2 -f .2 -i files.lst
     file[]: crc = c68270df; size =       345; name = BITMAP.NP
@@ -482,7 +478,8 @@ end
 //   Archive.org: dfslide2.zip, https://archive.org/details/star-wars-dark-forces-slide-show-demos
 //
 demo[pc-demo-en-slide2]:
-    name = English Slideshow Demo #2
+    languages = en
+    version = Slideshow 1994-09-29
     anchorfile = SH01.PCX
     launch = $(rootpath)\pcxview.exe -t 2 -f .2 -i files.lst
     file[]:                                          name = DFORCES.DOC; optional = true
@@ -542,7 +539,8 @@ end
 //   LucasArts FTP: Dforces.zip
 //
 demo[pc-demo-0.163-en]:
-    name = English Demo v0.163D
+    languages = en
+    version = 0.163D
     anchorfile = DARK.GOB
     EXENAME = DF
     TIMING_ADDR = 0x13f6d0
@@ -591,7 +589,8 @@ end
 //    Archive.org: LucasArts DEMO CD, https://archive.org/details/lucasarts-demo-cd
 //
 demo[pc-demo-0.163-de]:
-    name = German Demo v0.163D
+    languages = de
+    version = 0.163D
     anchorfile = DARK.GOB
     EXENAME = DF
     TIMING_ADDR = 0x13f6d0
@@ -630,7 +629,8 @@ end
 //   Archive.org: Joystick French December 1996, Blue CD, https://archive.org/details/bluecd_202509
 //
 demo[pc-demo-0.16-en]:
-    name = English Demo v0.16D
+    languages = en
+    version = 0.16D, Original iMUSE
     anchorfile = DARK.GOB
     EXENAME = DF
     TIMING_ADDR = 0x13f6d0
@@ -639,7 +639,7 @@ demo[pc-demo-0.16-en]:
     file[]: crc = 8c7fb346; size =      538; name = DEFAULT.INI
     file[]: crc = 54d001a6; size =  1156761; name = DF.EXE
     file[]: crc = 3b750e06; size =   254196; name = DOS4GW.EXE // 1.95.2
-    file[]: crc = fc6b4ed5; size =   425380; name = IMUSE.EXE
+    file[]: crc = fc6b4ed5; size =   425380; name = IMUSE.EXE // contains 'Worship SATAN' string
     file[]:                                  name = JEDI.CFG; optional = true
     file[]: crc = 171aa80a; size =    84112; name = KEYCONFI.EXE; optional = true
     file[]: crc = 3b87a794; size =  1299033; name = SOUNDS.GOB
@@ -678,10 +678,9 @@ end
 //   Redump: Star Wars - Dark Forces (USA) (Rev 1)
 //   Archive.org: Dark Forces Korean, https://archive.org/details/star-wars-dark-forces-korean
 //
-demo[pc-demo-0.16-en-alt]:
-    name = English Demo v0.16D [alternate]
-    imports = pc-demo-0.16-en
-    file[]: crc = 6200e19e; size =   425380; name = IMUSE.EXE
+demo[pc-demo-0.16-en-alt = pc-demo-0.16-en]:
+    version = 0.16D, Patched iMUSE
+    file[]: crc = 6200e19e; size =   425380; name = IMUSE.EXE // 'Worship SATAN' replaced with spaces
 end
 
 //
@@ -690,9 +689,8 @@ end
 // Sources:
 //   Archive.org: (Czech) Level 8 (1995-09) CD, https://archive.org/details/czlevel8cd
 //
-demo[pc-demo-0.16-en-pcgamer]:
-    name = English Demo v0.16D [PC Gamer]
-    imports = pc-demo-0.16-en
+demo[pc-demo-0.16-en-pcgamer = pc-demo-0.16-en]:
+    version = 0.16D, PC Gamer
     file[]: crc = b980d17e; size =   1500140; name = TEXTURES.GOB
 end
 
@@ -709,7 +707,8 @@ end
 //   Archive.org: Full Throttle (PT-BR) (Win95) (1995), https://archive.org/details/fullthrottle_br
 //
 demo[pc-demo-1.0-en]:
-    name = English Demo v1.0D
+    languages = en
+    version = 1.0D
     anchorfile = DARK.GOB
     anchordepth = 1
     CDID = Dark Forces Demo    Version 1.0D (Build 1)
@@ -753,10 +752,9 @@ end
 //   Redump: Full Throttle & Dark Forces - 3-Level Special Edition (USA, Europe)
 //   Redump: LucasArts Super Sampler, The (USA) (1997)
 //
-demo[pc-se-en]:
-    name = English Special Edition
+demo[pc-se-en = pc-demo-1.0-en]:
+    version = Special Edition
     anchorfile = DARK.GOB
-    imports = pc-demo-1.0-en
     CDID = Dark Forces SE      Version 1.0L (Build 1)
     TIMING_ADDR = 0x2d40f8
     file[]: crc = dbcf0579; size =  1172699; name = DARK.EXE
@@ -774,9 +772,8 @@ end
 //   Redump: Star Wars - Dark Forces (USA) (Demo) (Alt)
 //   Redump: Star Wars - Dark Forces (USA) (Demo)
 //
-demo[pc-lite-en]:
-    name = English Lite Version
-    imports = pc-se-en
+demo[pc-lite-en = pc-se-en]:
+    version = Lite Version
     CDID = Dark Forces Lite    Version 1.0L (Build 1)
     TIMING_ADDR = 0x2d4620
     file[]: crc = 5f698dbb; size =  1172699; name = DARK.EXE

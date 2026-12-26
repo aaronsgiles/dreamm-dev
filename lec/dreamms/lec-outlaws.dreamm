@@ -5,6 +5,11 @@ desc[lec-outlaws]:
 
 name = Outlaws
 icon = lec-outlaws.png
+developer = LucasArts Entertainment Company
+publisher = LucasArts Entertainment Company
+releasedate = 1997
+genres = action
+
 machine = pc
 osenv = windows
 rootpath = C:\Program Files\LucasArts\$(EXEDIR)
@@ -191,7 +196,8 @@ end
 // English v1.0
 //
 game[pc-1.0-en]:
-    name = English v1.0
+    languages = en
+    version = 1.0
     anchorfile = OLWIN.EXE
     file[]: crc = 28c07ad4; size =       221; name = DRYGULCH.RCM
     file[]: crc = b8761cc0; size =       214; name = FORT.RCM
@@ -248,9 +254,8 @@ end
 //
 // English v2.0
 //
-game[pc-2.0-en]:
-    name = English v2.0
-    imports = pc-1.0-en
+game[pc-2.0-en = pc-1.0-en]:
+    version = 2.0
     file[]: crc = 3d5d8ba2; size =      1246; name = KEYTABLE.LST
     file[]: crc = e92b8a60; size =     47104; name = LECaur3d.dll; optional = true
     file[]: crc = 8806c444; size =     35328; name = LECDDRAW.DLL
@@ -288,7 +293,8 @@ end
 // English v2.0 (GOG)
 //
 game[pc-2.0-en-gog]:
-    name = English v2.0 (GOG/Steam)
+    languages = en
+    version = 2.0 GOG/Steam
     anchorfile = OLWIN.EXE
     file[]: crc = 7c74062f; size =  10627488; name = CAE_SAB.SAN
     file[]: crc = 74abaf4a; size =  32428672; name = CLE_RAB.SAN
@@ -383,9 +389,9 @@ end
 //
 // Portuguese (Brazil) v2.0
 //
-game[pc-2.0-pt]:
-    name = Portuguese (Brazil) v2.0
-    imports = pc-2.0-en
+game[pc-2.0-pt = pc-2.0-en]:
+    languages = br
+    version = $(NULL)
     file[]: crc = 5502c1ec; size =     27513; name = OLIPTCH1.LAB
     file[]: crc = af5c1183; size =   5393557; name = OLIPTCH2.LAB
     file[]: crc = 20b60d04; size =     47616; name = LECDP3.DLL
@@ -414,9 +420,9 @@ end
 //
 // Italian v2.0
 //
-game[pc-2.0-it]:
-    name = Italian v2.0
-    imports = pc-2.0-en
+game[pc-2.0-it = pc-2.0-en]:
+    languages = it
+    version = $(NULL)
     file[]: crc = dc8fce24; size =   5415950; name = OLIPTCH2.LAB
     file[]: crc = bc730bfb; size =     45056; name = LECDP3.DLL
     file[]: crc = 452f6323; size =     39360; name = LECGDI.DLL
@@ -443,9 +449,9 @@ end
 //
 // French v2.0
 //
-game[pc-2.0-fr]:
-    name = French v2.0
-    imports = pc-2.0-en
+game[pc-2.0-fr = pc-2.0-en]:
+    languages = fr
+    version = $(NULL)
     TEXTMODE = 1        // need subtitles, set to on by the installer
     file[]: crc = 5fbb2146; size =   5569207; name = OLIPTCH2.LAB
     file[]: crc = 20b60d04; size =     47616; name = LECDP3.DLL
@@ -459,9 +465,9 @@ end
 //
 // Spanish v1.1.1
 //
-game[pc-1.1.1-es]:
-    name = Spanish v1.1.1
-    imports = pc-2.0-en
+game[pc-1.1.1-es = pc-2.0-en]:
+    languages = es
+    version = $(NULL)
     file[]: crc = 337df4bc; size =     34816; name = LECDDRAW.DLL
     file[]: crc = 502144db; size =     47104; name = LECDP3.DLL
     file[]: crc = 452f6323; size =     39360; name = LECGDI.DLL
@@ -490,9 +496,9 @@ end
 //
 // German v1.1.1
 //
-game[pc-1.1.1-de]:
-    name = German v1.1.1
-    imports = pc-2.0-en
+game[pc-1.1.1-de = pc-2.0-en]:
+    languages = de
+    version = $(NULL)
     file[]: crc = 337df4bc; size =     34816; name = LECDDRAW.DLL
     file[]: crc = 502144db; size =     47104; name = LECDP3.DLL
     file[]: crc = 452f6323; size =     39360; name = LECGDI.DLL
@@ -523,7 +529,8 @@ end
 // Sources needed
 //
 demo[pc-1.0-spdemo-en]:
-    name = English Demo v1.0
+    languages = en
+    version = Single-Player, 1.0
     anchorfile = OLDEMO.EXE
     EXENAME = OLDEMO
     EXEDIR = Outlaws Demo
@@ -573,7 +580,8 @@ end
 //   Shamrock's Fall '97 CD-ROM (USA)
 //
 demo[pc-1.1-spdemo-en]:
-    name = English Demo v1.1
+    languages = en
+    version = Single-Player, 1.1
     anchorfile = OLDEMO.EXE
     EXENAME = OLDEMO
     EXEDIR = Outlaws Demo
@@ -636,7 +644,8 @@ end
 //   Redump: Outlaws (USA) (Demonstration Program)
 //
 demo[pc-1.0-cddemo-en]:
-    name = English CD Demo v1.0
+    languages = en
+    version = CD
     anchorfile = OLCDD.EXE
     CDDEMO = 1
     EXENAME = OLCDD

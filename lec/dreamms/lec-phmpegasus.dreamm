@@ -5,6 +5,11 @@ desc[lec-phmpegasus]:
 
 name = PHM Pegasus
 icon = lec-phmpegasus.png
+developer = Lucasfilm Games
+publisher = Electronic Arts
+releasedate = 1987
+genres = adventure
+
 machine = pc
 osenv = dos
 mips = $(MIPS_286_10)
@@ -42,7 +47,7 @@ $(include cp-phmpegasus.inc)
 // English
 //
 game[pc-en]:
-    name = English
+    languages = en
     anchorfile = HFMAPC.SCN
     file[]: crc = 1e60eabf; size =      1175; name = CDATA.SCN
     file[]: crc = eb8b88d5; size =     69296; name = HF.EXE
@@ -86,9 +91,8 @@ end
 // Alternate version shipped on 1989 Vendex HeadStart LX-CD, the first PC (an 8088) to have a CD Drive
 // seems to be a proper recompile
 //
-game[pc-en-vendex]:
-    name = English (Vendex HeadStart)
-    imports = pc-en
+game[pc-en-vendex = pc-en]:
+    version = Vendex HeadStart
     file[]: crc = 8219e2b9; size =     69410; name = HF.EXE
 end
 

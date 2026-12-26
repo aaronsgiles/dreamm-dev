@@ -5,6 +5,11 @@ desc[lll-swmath]:
 
 name = Star Wars Math: Jabba’s Game Galaxy
 icon = lll-swmath.png
+developer = Lucas Learning
+publisher = Lucas Learning
+releasedate = 2000
+genres = kids
+
 machine = pc
 osenv = windows
 rootpath = C:\Program Files\Lucas Learning\Star Wars Math
@@ -43,7 +48,7 @@ end
 // English
 //
 game[pc-1.0-en]:
-    name = English
+    languages = en
     anchorfile = Star Wars Math.exe
     file[]: crc = f2e911c1; size =       120; name = DATA.TAG
     file[]: crc = 5d558e7e; size =      5871; name = data1.cab
@@ -66,9 +71,8 @@ end
 //
 // German
 //
-game[pc-1.0-de]:
-    name = German
-    imports = pc-1.0-en
+game[pc-1.0-de = pc-1.0-en]:
+    languages = de
     REGKEY = HKEY_LOCAL_MACHINE\Software\Lucas Learning\Star Wars Der Mathe Meister\1.0
     file[]: crc = 99d86d3a; size =       123; name = DATA.TAG
     file[]: crc = b060454f; size =       469; name = data1.cab
@@ -84,9 +88,8 @@ end
 //
 // Italian
 //
-game[pc-1.0-it]:
-    name = Italian
-    imports = pc-1.0-en
+game[pc-1.0-it = pc-1.0-en]:
+    languages = it
     REGKEY = HKEY_LOCAL_MACHINE\Software\Lucas Learning\La Forza nella Matematica\1.0
     file[]: crc = a4eb4fe4; size =       131; name = DATA.TAG
     file[]: crc = db00f399; size =       469; name = data1.cab

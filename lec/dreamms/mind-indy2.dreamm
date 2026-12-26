@@ -5,6 +5,11 @@ desc[mind-indy2]:
 
 name = Indiana Jones and the Temple of Doom
 icon = mind-indy2.png
+developer = Atari Games
+publisher = Atari Games
+releasedate = 1985
+genres = action
+
 machine = pc
 osenv = dos
 mips = $(MIPS_286_10)
@@ -40,7 +45,8 @@ $(include cp-indy2.inc)
 // English 1989-02-24
 //
 game[pc-en-890224]:
-    name = English 1989-02-24
+    version = 1989-02-24
+    languages = en
     anchorfile = INDY.EGA
     file[]: crc = 434a4730; size =     32000; name = INDY.EGA
     file[]: crc = 263f2535; size =    242231; name = INDY.EXE
@@ -50,7 +56,8 @@ end
 // English 1989-05-16
 //
 game[pc-en-890516]:
-    name = English 1989-05-16
+    version = 1989-05-16
+    languages = en
     anchorfile = INDY.CGA
     file[]: crc = 434a4730; size =     32000; name = INDY.CGA
     file[]: crc = 988cbd8d; size =     32000; name = INDY.EGA

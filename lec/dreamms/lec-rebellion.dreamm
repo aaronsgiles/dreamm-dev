@@ -6,6 +6,11 @@ desc[lec-rebellion]:
 SUBTITLE = Rebellion
 name = Star Wars: $(SUBTITLE)
 icon = lec-rebellion.png
+developer = Coolhand Interactive
+publisher = LucasArts Entertainment Company
+releasedate = 1998
+genres = adventure
+
 machine = pc
 osenv = windows
 INSTALLROOT = C:\Program Files\LucasArts\Star Wars Rebellion
@@ -50,7 +55,8 @@ end
 // English v1.0
 //
 game[pc-1.0-en]:
-    name = English v1.0
+    languages = en
+    version = 1.0
     anchorfile = REBDLOG.DLL
     file[]: crc = 2754fe34; size =   8328192; name = ALBRIEF.DLL
     file[]: crc = 2964be3a; size =  17189376; name = ALSPRITE.DLL
@@ -349,18 +355,16 @@ end
 //
 // English v1.01 (upgraded)
 //
-game[pc-1.01-en-up]:
-    name = English v1.01 (upgraded)
-    imports = pc-1.0-en
+game[pc-1.01-en-up = pc-1.0-en]:
+    version = 1.01
     file[]: crc = 5bf97cec; size =   2822656; name = REBEXE.EXE
 end
 
 //
 // English GOG
 //
-game[pc-1.01-en-gog]:
-    name = English v1.01 (GOG)
-    imports = pc-1.0-en
+game[pc-1.01-en-gog = pc-1.0-en]:
+    version = 1.01, GOG
     CDPATH = $(INSTALLROOT) // GOG requires files to be on a hard disk
     file[]: crc = 9a5b2d6e; size =   2822656; name = REBEXE.EXE
 end
@@ -369,9 +373,8 @@ end
 // Star Wars: Supremacy (UK)
 // English v1.01
 //
-game[pc-1.0-en-uk]:
-    name = English v1.0 (UK)
-    imports = pc-1.0-en
+game[pc-1.0-en-uk = pc-1.0-en]:
+    version = 1.0, UK
     SUBTITLE = Supremacy
     EXENAME = SUPREMACY
     file[]: crc = 619a037e; size =   8328192; name = ALBRIEF.DLL
@@ -398,18 +401,17 @@ end
 //
 // English v1.01 (upgraded)
 //
-game[pc-1.01-en-uk-up]:
-    name = English v1.01 (UK, upgraded)
-    imports = pc-1.0-en-uk
+game[pc-1.01-en-uk-up = pc-1.0-en-uk]:
+    version = 1.01, UK
     file[]: crc = a0c79aa1; size =   2822656; name = SUPREMACY.EXE
 end
 
 //
 // French v1.01
 //
-game[pc-1.01-fr]:
-    name = French v1.01
-    imports = pc-1.0-en
+game[pc-1.01-fr = pc-1.0-en]:
+    languages = fr
+    version = $(NULL)
     file[]: crc = af8c74db; size =   8104448; name = ALBRIEF.DLL
     file[]: crc = cbd1dbbd; size =  15927808; name = ALSPRITE.DLL
     file[]: crc = 3e58793c; size =   8436224; name = EMBRIEF.DLL
@@ -439,9 +441,9 @@ end
 //
 // German v1.01
 //
-game[pc-1.01-de]:
-    name = German v1.01
-    imports = pc-1.0-en
+game[pc-1.01-de = pc-1.0-en]:
+    languages = de
+    version = $(NULL)
     file[]: crc = 711745ff; size =   8354304; name = ALBRIEF.DLL
     file[]: crc = 3d170fee; size =  16061952; name = ALSPRITE.DLL
     file[]: crc = 7e29eb87; size =   8649216; name = EMBRIEF.DLL
@@ -490,9 +492,8 @@ end
 //
 // German GOG
 //
-game[pc-1.01-de-gog]:
-    name = German v1.01 (GOG)
-    imports = pc-1.01-de
+game[pc-1.01-de-gog = pc-1.01-de]:
+    version = GOG
     CDPATH = $(INSTALLROOT) // GOG requires files to be on a hard disk
     file[]: crc = 9a5b2d6e; size =   2822656; name = REBEXE.EXE
 end
@@ -500,9 +501,9 @@ end
 //
 // Italian v1.01
 //
-game[pc-1.01-it]:
-    name = Italian v1.01
-    imports = pc-1.0-en
+game[pc-1.01-it = pc-1.0-en]:
+    languages = it
+    version = $(NULL)
     file[]: crc = b85c9681; size =   8332288; name = ALBRIEF.DLL
     file[]: crc = 5eddd6ec; size =  17166848; name = ALSPRITE.DLL
     file[]: crc = 214a3185; size =   8613376; name = EMBRIEF.DLL
@@ -532,9 +533,9 @@ end
 //
 // Spanish v1.01
 //
-game[pc-1.01-es]:
-    name = Spanish v1.01
-    imports = pc-1.0-en
+game[pc-1.01-es = pc-1.0-en]:
+    languages = es
+    version = $(NULL)
     file[]: crc = c48c4bdd; size =   8203264; name = ALBRIEF.DLL
     file[]: crc = 09b6f456; size =  16450560; name = ALSPRITE.DLL
     file[]: crc = 8beb0b34; size =   8462336; name = EMBRIEF.DLL
@@ -564,9 +565,8 @@ end
 //
 // Spanish GOG
 //
-game[pc-1.01-es-gog]:
-    name = Spanish v1.01 (GOG)
-    imports = pc-1.01-es
+game[pc-1.01-es-gog = pc-1.01-es]:
+    version = GOG
     CDPATH = $(INSTALLROOT) // GOG requires files to be on a hard disk
     file[]: crc = 9a5b2d6e; size =   2822656; name = REBEXE.EXE
 end

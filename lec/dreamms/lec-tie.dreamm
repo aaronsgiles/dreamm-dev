@@ -5,6 +5,11 @@ desc[lec-tie]:
 
 name = Star Wars: TIE Fighter
 icon = lec-tie.png
+developer = LucasArts Entertainment Company
+publisher = LucasArts Entertainment Company
+releasedate = 1994
+genres = flightsim
+
 machine = pc
 osenv = dos
 mips = $(MIPS_486DX4_100)
@@ -287,7 +292,7 @@ $(include cp-xwing-tie.inc)
 // English
 //
 game[pc-en]:
-    name = English
+    languages = en
     anchorfile = TIE.EXE
     file[]: crc = 67e10a2e; size =     17096; name = AWEMID.MDR
     file[]: crc = 17b8ee23; size =      3428; name = AWEWAV.WDR
@@ -501,10 +506,9 @@ end
 //
 // installer for above on 5x1.4M floppies
 //
-installer[pc-en-install-5x1.4m]:
-    name = English 5×1.4M Floppy Installer A
-    imports = install-base
+installer[pc-en-install-5x1.4m = install-base]:
     installid = pc-en
+    version = 5×1.4M Floppy
     anchorfile = TIE.005
     file[]:                                   name = DETECT.EXE
     file[]: crc = 4b94f10e; size =    138269; name = INSTALL.EXE
@@ -519,19 +523,17 @@ end
 //
 // same as above but alternate installer EXE
 //
-installer[pc-en-install-5x1.4m-alt]:
-    name = English 5×1.4M Floppy Installer B
-    imports = pc-en-install-5x1.4m
+installer[pc-en-install-5x1.4m-alt = pc-en-install-5x1.4m]:
+    version = 5×1.4M Floppy, Alternate
     file[]: crc = e639ec48; size =    138683; name = INSTALL.EXE
 end
 
 //
 // installer for above on 6x1.2M floppies
 //
-installer[pc-en-install-6x1.2m]:
-    name = English 6×1.2M Floppy Installer
-    imports = install-base
+installer[pc-en-install-6x1.2m = install-base]:
     installid = pc-en
+    version = 6×1.2M Floppy
     anchorfile = TIE.006
     file[]:                                   name = DETECT.EXE
     file[]: crc = e639ec48; size =    138683; name = INSTALL.EXE
@@ -615,9 +617,8 @@ end
 //
 // installer for above
 //
-upgrader[pc-en-doe-install]:
+upgrader[pc-en-doe-install = install-base]:
     name = English Defender of the Empire Installer
-    imports = install-base
     AUTOINSTALL_SCRIPT = [[[$(CRLF)
         wait("int21", 0x07); keyboard_type("\r");
         wait("int21", 0x07); keyboard_type("\r");
@@ -642,7 +643,8 @@ end
 // English (GOG)
 //
 game[pc-en-gog]:
-    name = English (GOG)
+    languages = en
+    version = GOG
     anchorfile = TIE.EXE
     file[]: crc = 67e10a2e; size =     17096; name = AWEMID.MDR
     file[]: crc = 17b8ee23; size =      3428; name = AWEWAV.WDR
@@ -911,9 +913,9 @@ end
 //
 // English Collector’s CD
 //
-game[pc-en-cd]:
-    name = English Collector’s CD
-    imports = tiecd-astream, tiecd-devices, tiecd-common-en, tiecd-voices, tiecd-base
+game[pc-en-cd = tiecd-astream, tiecd-devices, tiecd-common-en, tiecd-voices, tiecd-base]:
+    languages = en
+    version = Collector’s CD
     anchorfile = TIE.EXE
     TIECDWARNING = true
     file[]: crc = 10bc7f23; size =     47642; name = BOOTTIE.EXE
@@ -945,9 +947,8 @@ end
 //
 // English Collector’s CD (re-release)
 //
-game[pc-en-cd-rr]:
-    name = English Collector’s CD (re-release)
-    imports = pc-en-cd
+game[pc-en-cd-rr = pc-en-cd]:
+    version = Collector’s CD, Rerelease
     TIECDWARNING = false
     file[]: crc = f3ca4d77; size =     56495; name = BOOTTIE.EXE
     file[]: crc = b554b6e9; size =     31568; name = TIE.EXE
@@ -968,9 +969,9 @@ end
 //
 // English Collector’s CD (GOG)
 //
-game[pc-en-cd-gog]:
-    name = English Collector’s CD (GOG)
-    imports = tiecd-astream, tiecd-common-en, tiecd-base
+game[pc-en-cd-gog = tiecd-astream, tiecd-common-en, tiecd-base]:
+    languages = en
+    version = Collector’s CD, GOG
     anchorfile = TIE.EXE
     TIECDWARNING = true
     file[]: crc = 52d13aeb; size = 623839776; name = game.gog
@@ -1004,9 +1005,8 @@ end
 //
 // English Steam release
 //
-game[pc-en-cd-steam]:
-    name = English Collector’s CD (Steam)
-    imports = pc-en-cd-gog
+game[pc-en-cd-steam = pc-en-cd-gog]:
+    version = Collector’s CD, Steam
     file[]: crc = 52d13aeb; size = 623839776; name = game.fil; replace = game.gog
     file[]: crc = bc629b7f; size =        70; name = game.ins
 end
@@ -1014,9 +1014,9 @@ end
 //
 // English TIE95
 //
-game[pc-en-tie95]:
-    name = English TIE95
-    imports = tie95-common, win32-base
+game[pc-en-tie95 = tie95-common, win32-base]:
+    languages = en
+    version = TIE95
     anchorfile = TIE95.EXE
     anchordepth = 1
     file[]: crc = df0d8794; size =   1071616; name = TIE95.EXE
@@ -1028,18 +1028,17 @@ end
 //
 // English TIE95 [alternate]
 //
-game[pc-en-tie95-alt]:
-    name = English TIE95 [alternate]
-    imports = pc-en-tie95
+game[pc-en-tie95-alt = pc-en-tie95]:
+    version = TIE95, alternate
     file[]: crc = 9d8cd49f; size =     10173; name = MISSION\B6M3GW.TIE
 end
 
 //
 // English TIE95 (GOG)
 //
-game[pc-en-tie95-gog]:
-    name = English TIE95 (GOG/Steam)
-    imports = tie95-common, win32-base
+game[pc-en-tie95-gog = tie95-common, win32-base]:
+    languages = en
+    version = TIE95, GOG/Steam
     anchorfile = TIE95.EXE
     file[]:                                   name = ddraw.dll
     file[]:                                   name = foption.cfg
@@ -1061,7 +1060,8 @@ end
 // German 1994-09-13
 //
 game[pc-de-940913]:
-    name = German 1994-09-13
+    languages = de
+    version = 1994-09-13
     anchorfile = TIE.EXE
     file[]: crc = 67e10a2e; size =     17096; name = AWEMID.MDR
     file[]: crc = 17b8ee23; size =      3428; name = AWEWAV.WDR
@@ -1275,11 +1275,10 @@ end
 //
 // installer for above on 1.4M floppies
 //
-installer[pc-de-940913-6x1.4m-install-alt]:
-    name = German 1994-09-13 6×1.4M Floppy Installer
-    imports = install-base
+installer[pc-de-940913-6x1.4m-install-alt = install-base]:
     YES = j
     installid = pc-de-940913
+    version = 6×1.4M Floppy
     anchorfile = TIE.006
     file[]:                                   name = DETECT.EXE
     file[]: crc = 44444c1c; size =    139669; name = INSTALL.EXE
@@ -1295,9 +1294,8 @@ end
 //
 // German 1994-09-15
 //
-game[pc-de-940915]:
-    name = German 1994-09-15
-    imports = pc-de-940913
+game[pc-de-940915 = pc-de-940913]:
+    version = 1994-09-15
     anchorfile = TIE.EXE
     file[]: crc = ea316f19; size =    322646; name = FLIGHT.OVL
     file[]: crc = b0412c47; size =    370477; name = TIE.EXE
@@ -1306,11 +1304,10 @@ end
 //
 // installer for above on 1.4M floppies
 //
-installer[pc-de-940915-6x1.4m-install]:
-    name = German 1994-09-15 6×1.4M Floppy Installer
-    imports = install-base
+installer[pc-de-940915-6x1.4m-install = install-base]:
     YES = j
     installid = pc-de-940915
+    version = 6×1.4M Floppy
     anchorfile = TIE.006
     file[]:                                   name = DETECT.EXE
     file[]: crc = 44444c1c; size =    139669; name = INSTALL.EXE
@@ -1394,9 +1391,8 @@ end
 //
 // installer for above
 //
-upgrader[pc-de-doe-install]:
+upgrader[pc-de-doe-install = install-base]:
     name = German Defender of the Empire Installer
-    imports = install-base
     upgradeids = pc-de-940913, pc-de-940915
     anchorfile = DOE.002
     AUTOINSTALL_SCRIPT = [[[$(CRLF)
@@ -1421,9 +1417,9 @@ end
 //
 // German Collector’s CD
 //
-game[pc-de-cd]:
-    name = German Collector’s CD
-    imports = tiecd-astream, tiecd-devices, tiecd-common-de, tiecd-voices, tiecd-base
+game[pc-de-cd = tiecd-astream, tiecd-devices, tiecd-common-de, tiecd-voices, tiecd-base]:
+    languages = de
+    version = Collector’s CD
     anchorfile = TIE.EXE
     file[]: crc = 58fa551b; size =     48378; name = BOOTTIE.EXE
     file[]: crc = 7304dbb4; size =     35136; name = CCD32.DAT
@@ -1459,9 +1455,9 @@ end
 //
 // German Collector’s CD (GOG)
 //
-game[pc-de-cd-gog]:
-    name = German Collector’s CD (GOG)
-    imports = tiecd-astream, tiecd-common-de, tiecd-base
+game[pc-de-cd-gog = tiecd-astream, tiecd-common-de, tiecd-base]:
+    languages = de
+    version = Collector’s CD, GOG
     anchorfile = TIE.EXE
     file[]: crc = 293bb609; size = 621560688; name = game.gog
     file[]: crc = 5c645c29; size =        70; name = game.ins
@@ -1492,7 +1488,7 @@ end
 // French
 //
 game[pc-fr]:
-    name = French
+    languages = fr
     anchorfile = TIE.EXE
     file[]: crc = a9806b73; size =     17096; name = AWEMID.MDR
     file[]: crc = 59a9b18b; size =      3436; name = AWEWAV.WDR
@@ -1710,9 +1706,9 @@ end
 //
 // French Collector’s CD
 //
-game[pc-fr-cd]:
-    name = French Collector’s CD
-    imports = tiecd-astream, tiecd-devices, tiecd-common-fr, tiecd-voices, tiecd-base
+game[pc-fr-cd = tiecd-astream, tiecd-devices, tiecd-common-fr, tiecd-voices, tiecd-base]:
+    languages = fr
+    version = Collector’s CD
     anchorfile = TIE.EXE
     file[]: crc = d219310e; size =     48362; name = BOOTTIE.EXE
     file[]: crc = a3dfe480; size =    256217; name = DETVESA.EXE
@@ -1755,7 +1751,7 @@ end
 //   Archive.org: Game Killer Cheats-Patch-Hints, https://archive.org/details/Game_Killer_Cheats-Patch-Hints_MS-DOS
 //
 demo[pc-demo-en]:
-    name = English Demo
+    languages = en
     rootpath = C:\TIEDEMO
     launch = $(rootpath)\__LAUNCH.BAT
     LAUNCH_BATCH = [[[$(CRLF)
@@ -1821,10 +1817,9 @@ end
 //
 // installer for above
 //
-installer[pc-demo-en-install-931205]:
-    name = English Demo 2×1.4M Floppy Installer (1993-12-05)
-    imports = install-base
+installer[pc-demo-en-install-931205 = install-base]:
     installid = pc-demo-en
+    version = 2×1.4M Floppy
     anchorfile = TIEDEMO.002
     AUTOINSTALL_SCRIPT = [[[$(CRLF)
         wait("int16", 0x00); keyboard_type("\r");
@@ -1850,9 +1845,8 @@ end
 //
 // alternate installer for above
 //
-installer[pc-demo-install-940102]:
-    name = English Demo 2×1.4M Floppy Installer (1994-01-02)
-    imports = pc-demo-en-install-931205
+installer[pc-demo-install-940102 = pc-demo-en-install-931205]:
+    version = 2×1.4M Floppy, 1994-01-02
     file[]: crc = 856656a5; size =   1264936; name = TIEDEMO.001; exactonly = true
     file[]: crc = 62252f4e; size =    457752; name = TIEDEMO.002; exactonly = true
 end
@@ -1860,9 +1854,8 @@ end
 //
 // another alternate installer for above
 //
-installer[pc-demo-install-940112]:
-    name = English Demo 2×1.4M Floppy Installer (1994-01-12)
-    imports = pc-demo-en-install-931205
+installer[pc-demo-install-940112 = pc-demo-en-install-931205]:
+    version = 2×1.4M Floppy, 1994-01-12
     file[]: crc = 3128b219; size =   1264936; name = TIEDEMO.001; exactonly = true
     file[]: crc = 4450aaf0; size =    291135; name = TIEDEMO.002; exactonly = true
 end
@@ -1871,9 +1864,8 @@ end
 // yet another alternate installer for above
 // from LEC FTP site
 //
-installer[pc-demo-install-940130]:
-    name = English Demo 2×1.4M Floppy Installer (1994-01-30)
-    imports = pc-demo-en-install-931205
+installer[pc-demo-install-940130 = pc-demo-en-install-931205]:
+    version = 2×1.4M Floppy, 1994-01-30
     file[]: crc = d6edd9a4; size =    135355; name = INSTALL.EXE
     file[]: crc = 7123952a; size =   1264424; name = TIEDEMO.001; exactonly = true
     file[]: crc = 327915cb; size =    291647; name = TIEDEMO.002; exactonly = true
@@ -1886,9 +1878,9 @@ end
 // Sources:
 //   Redump: Chrysler Plymouth Virtual Auto Plaza (USA)
 //
-demo[pc-demo-cd-en]:
-    name = English Collector’s CD Demo
-    imports = tiecd-base
+demo[pc-demo-cd-en = tiecd-base]:
+    languages = en
+    version = Collector’s CD
     anchorfile = DEMO.TFR
     file[]: crc = 10bc7f23; size =     47642; name = BOOTTIE.EXE
     file[]: crc = ca86f3ad; size =      3856; name = DEMO.TFR
@@ -2038,9 +2030,9 @@ end
 // Sources:
 //   Redump: LucasArts Super Sampler, The (USA)
 //
-demo[pc-nidemo-cd-en]:
-    name = English Collector’s CD Non-Interactive Demo
-    imports = tiecd-base
+demo[pc-nidemo-cd-en = tiecd-base]:
+    languages = en
+    version = Collector’s CD, Non-Interactive
     anchorfile = SHOT1.WRK
     anchordepth = 1
     file[]: crc = cb214447; size =    265420; name = DOS4GW.EXE // 1.97.2

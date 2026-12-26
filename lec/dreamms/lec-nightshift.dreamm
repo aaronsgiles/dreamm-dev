@@ -5,6 +5,11 @@ desc[lec-nightshift]:
 
 name = Night Shift
 icon = lec-nightshift.png
+developer = Attention to Detail Limited
+publisher = Lucasfilm Games
+releasedate = 1990
+genres = action
+
 machine = pc
 osenv = dos
 mips = $(MIPS_286_10)
@@ -52,7 +57,8 @@ $(include cp-nightshift.inc)
 // English v1.0
 //
 game[pc-1.0-en]:
-    name = English v1.0
+    languages = en
+    version = 1.0
     anchorfile = DELTA_27.CMP
     file[]: crc = abe505f8; size =    120948; name = IML.EXE
     file[]: crc = 5e6f4d82; size =     54831; name = BEAST_1.CMP
@@ -70,9 +76,8 @@ end
 //
 // English v1.1
 //
-game[pc-1.1-en]:
-    name = English v1.1
-    imports = pc-1.0-en
+game[pc-1.1-en = pc-1.0-en]:
+    version = 1.1
     ENABLE_MCGA = true
     file[]: crc = 0d8e43f1; size =    121076; name = IML.EXE
 end
@@ -82,9 +87,8 @@ end
 //
 // Sources needed
 //
-demo[pc-1.1-demo-en]:
-    name = English v1.1 Demo
-    imports = pc-1.1-en
+demo[pc-1.1-demo-en = pc-1.1-en]:
+    version = $(NULL)
     anchorfile = DELTA_19.CMP
     file[]: crc = d671d6c5; size =     65649; name = IML.EXE
     file[]: crc = de33e072; size =    161193; name = DISK_3.CMP

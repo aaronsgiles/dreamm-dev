@@ -5,6 +5,11 @@ desc[lec-grim]:
 
 name = Grim Fandango
 icon = lec-grim.png
+developer = LucasArts Entertainment Company
+publisher = LucasArts Entertainment Company
+releasedate = 1997
+genres = adventure
+
 machine = pc
 osenv = windows
 rootpath = C:\Program Files\LucasArts\Grim
@@ -119,7 +124,8 @@ end
 // Magic value 00092010
 //
 game[pc-1.0-en]:
-    name = English v1.0
+    languages = en
+    version = 1.0
     anchorfile = GRIMFANDANGO.EXE
     anchordepth = 1
     file[]: crc = 85971409; size =     81408; name = LOCAL\CHORE.DLL
@@ -175,9 +181,8 @@ end
 // English v1.01
 // (no magic value)
 //
-game[pc-1.01-en]:
-    name = English v1.01
-    imports = pc-1.0-en
+game[pc-1.01-en = pc-1.0-en]:
+    version = 1.01
     V1_WARNING = false
     file[]: crc = cd5c2205; size =  29197049; name = LOCAL\DATA000.LAB
     file[]: crc = 1067f31a; size =    362212; name = LOCAL\GRIM.TAB
@@ -215,9 +220,8 @@ end
 // English v1.01 (updated)
 // Magic value 00092774
 //
-game[pc-1.01-en-up]:
-    name = English v1.01 (updated)
-    imports = pc-1.0-en
+game[pc-1.01-en-up = pc-1.0-en]:
+    version = 1.01, Updated
     V1_WARNING = false
     anchorfile = patch05.bin
     file[]: crc = 1067f31a; size =    362212; name = LOCAL\GRIM.TAB
@@ -230,9 +234,8 @@ end
 // German v1.0
 // As copy protection; some files can be way longer.
 //
-game[pc-1.0-de]:
-    name = German v1.0
-    imports = pc-1.0-en
+game[pc-1.0-de = pc-1.0-en]:
+    languages = de
 
     file[]: crc = 76041894; size =     22410; name = LOCAL\CREDITS.LAB; truncate = true
     file[]: crc = 5ab33c17; size =    398592; name = LOCAL\GRIM.TAB
@@ -264,9 +267,8 @@ end
 // German v1.01 (updated)
 // (no magic value)
 //
-game[pc-1.01-de-up]:
-    name = German v1.01 (updated)
-    imports = pc-1.0-de
+game[pc-1.01-de-up = pc-1.0-de]:
+    version = 1.01, Updated
     V1_WARNING = false
     anchorfile = patch05.bin
     file[]: crc = b296ce2a; size =    398671; name = LOCAL\GRIM.TAB
@@ -278,9 +280,8 @@ end
 //
 // Italian v1.0
 //
-game[pc-1.0-it]:
-    name = Italian v1.0
-    imports = pc-1.0-en
+game[pc-1.0-it = pc-1.0-en]:
+    languages = it
     SECUROM_WARNING = true
     file[]: crc = 4f5f4dcb; size =     11970; name = LOCAL\CMS16.DLL
     file[]: crc = b4cc222d; size =     23040; name = LOCAL\CMS32_95.DLL
@@ -317,9 +318,8 @@ end
 //
 // Italian v1.01
 //
-game[pc-1.01-it]:
-    name = Italian v1.01
-    imports = pc-1.0-it
+game[pc-1.01-it = pc-1.0-it]:
+    version = 1.01
     V1_WARNING = false
     file[]: crc = d7bf790d; size =   1134592; name = LOCAL\GRIMFANDANGO.EXE
 
@@ -330,9 +330,8 @@ end
 // Italian v1.01 (updated)
 // (no magic value)
 //
-game[pc-1.01-it-up]:
-    name = Italian v1.01 (updated)
-    imports = pc-1.0-it
+game[pc-1.01-it-up = pc-1.0-it]:
+    version = 1.01, Updated
     V1_WARNING = false
     anchorfile = patch05.bin
     file[]: crc = 8bdfacad; size =     11988; name = LOCAL\CMS16.DLL
@@ -347,9 +346,8 @@ end
 //
 // French v1.0
 //
-game[pc-1.0-fr]:
-    name = French v1.0
-    imports = pc-1.0-en
+game[pc-1.0-fr = pc-1.0-en]:
+    languages = fr
     file[]: crc = d92289bd; size =     22827; name = LOCAL\CREDITS.LAB
     file[]: crc = d94ba5be; size =    385763; name = LOCAL\GRIM.TAB
     file[]: crc = 81ded46e; size =       608; name = LOCAL\LOCAL.LAB
@@ -373,9 +371,8 @@ end
 //
 // French v1.01 (updated)
 //
-game[pc-1.01-fr-up]:
-    name = French v1.01 (updated)
-    imports = pc-1.0-fr
+game[pc-1.01-fr-up = pc-1.0-fr]:
+    version = 1.01, Updated
     V1_WARNING = false
     anchorfile = patch05.bin
     file[]: crc = 061bc946; size =    386292; name = LOCAL\GRIM.TAB
@@ -387,9 +384,8 @@ end
 //
 // Spanish v1.0
 //
-game[pc-1.0-es]:
-    name = Spanish v1.0
-    imports = pc-1.0-en
+game[pc-1.0-es = pc-1.0-en]:
+    languages = es
     file[]: crc = 0593aa78; size =     20117; name = LOCAL\CREDITS.LAB
     file[]: crc = 6d522bb9; size =    372709; name = LOCAL\GRIM.TAB
     file[]: crc = 70174d89; size =   1010176; name = LOCAL\GrimFandango.exe
@@ -415,9 +411,8 @@ end
 //
 // Spanish v1.01 (updated)
 //
-game[pc-1.01-es-up]:
-    name = Spanish v1.01 (updated)
-    imports = pc-1.0-es
+game[pc-1.01-es-up = pc-1.0-es]:
+    version = 1.01, Updated
     V1_WARNING = false
     anchorfile = patch05.bin
     file[]: crc = 4bc41d56; size =    372020; name = LOCAL\GRIM.TAB
@@ -430,9 +425,8 @@ end
 // Portuguese (Brazil) v1.0
 // (no magic value)
 //
-game[pc-1.0-pt]:
-    name = Portuguese (Brazil) v1.0
-    imports = pc-1.0-en
+game[pc-1.0-pt = pc-1.0-en]:
+    languages = br
     file[]: crc = 5ad2763f; size =     21082; name = LOCAL\CREDITS.LAB
     file[]: crc = 7025b30b; size =    362808; name = LOCAL\GRIM.TAB
     file[]: crc = 70174d89; size =   1010176; name = LOCAL\GrimFandango.exe
@@ -458,9 +452,8 @@ end
 //
 // Portuguese (Brazil) v1.01 (updated)
 //
-game[pc-1.01-pt-up]:
-    name = Portuguese (Brazil) v1.01 (updated)
-    imports = pc-1.0-pt
+game[pc-1.01-pt-up = pc-1.0-pt]:
+    version = 1.01, Updated
     V1_WARNING = false
     anchorfile = patch05.bin
     file[]: crc = c4599c63; size =    362994; name = LOCAL\GRIM.TAB
@@ -476,7 +469,8 @@ end
 //   Redump: Grim Fandango (USA) (Demo)
 //
 demo[pc-demo-en]:
-    name = English Demo
+    languages = en
+    version = 1998-04-20
     anchorfile = grimdemo.exe
     CDBASED = 0
     EXENAME = grimdemo
@@ -506,9 +500,8 @@ end
 // Sources:
 //   Archive.org: PC Games.EXE (PC Games) (July-August 1998), https://archive.org/details/cdrom-pcgamesexe-1998-07
 //
-demo[pc-demo-en-pcgames]:
-    name = English Demo (PC Games 8/98)
-    imports = pc-demo-en
+demo[pc-demo-en-pcgames = pc-demo-en]:
+    version = 1998-04-20, PC Games 8/98
     file[]: crc = 83a7a993; size =    412672; name = GRIM.EXE; optional = true
     file[]: crc = 8472b9bc; size =   1264128; name = GRIMDEMO.EXE
 end
@@ -520,23 +513,21 @@ end
 // Sources:
 //   Archive.org: Grim Fandango Demo GameStar 1998-08, https://archive.org/details/grim-fandango-demo-game-star-1998-08
 //
-demo[pc-demo-en-gamestar]:
-    name = English Demo (GameStar 8/98)
-    imports = pc-demo-en
+demo[pc-demo-en-gamestar = pc-demo-en]:
+    version = 1998-04-20, GameStar 8/98
     file[]: crc = 480791da; size =    412672; name = GRIM.EXE; optional = true
     file[]: crc = f1dde312; size =   1264128; name = GRIMDEMO.EXE
 end
 
 //
-// English Demo (web version, released later)
+// English Demo (web version, released later) - 1998-07-20
 //
 // Sources needed
 //   Archive.org: Grim Fandango PC Demo EN FR DE IT ES, https://archive.org/details/grim-fandango-pc-demo-en-fr-de-it-es
 //
-demo[pc-demo-en-web]:
-    name = English Demo (Web Version)
+demo[pc-demo-en-web = pc-demo-en]:
+    version = 1998-07-20
     REGNAME = Fandango Web Demo
-    imports = pc-demo-en
     file[]: crc = 5d003643; size =  29489930; name = gfdemo01.lab; replace = GDEMO001.LAB
     file[]: crc = 0b395022; size =     25088; name = gffinish.exe; optional = true
     file[]: crc = ea1085bf; size =    421888; name = Grim.exe; optional = true
@@ -556,10 +547,9 @@ end
 // Sources needed
 //   Archive.org: Grim Fandango PC Demo EN FR DE IT ES, https://archive.org/details/grim-fandango-pc-demo-en-fr-de-it-es
 //
-demo[pc-demo-de]:
-    name = German Demo
+demo[pc-demo-de = pc-demo-en-web]:
+    languages = de
     REGNAME = Grim Fandango Demo
-    imports = pc-demo-en-web
     file[]: crc = 03d36d6b; size =  29533695; name = GFDEMO01.LAB
     file[]: crc = 56dcc8df; size =    418816; name = GRIM.EXE; optional = true
     file[]: crc = ebb2517e; size =   1264128; name = GRIMDEMO.EXE
@@ -575,10 +565,9 @@ end
 // Sources needed
 //   Archive.org: Grim Fandango PC Demo EN FR DE IT ES, https://archive.org/details/grim-fandango-pc-demo-en-fr-de-it-es
 //
-demo[pc-demo-fr]:
-    name = French Demo
+demo[pc-demo-fr = pc-demo-en-web]:
+    languages = fr
     REGNAME = Grim Fandango Demo
-    imports = pc-demo-en-web
     file[]: crc = 03d36d6b; size =  29533695; name = gfdemo01.lab
     file[]: crc = 56dcc8df; size =    418816; name = grim.exe; optional = true
     file[]: crc = ebb2517e; size =   1264128; name = grimdemo.exe
@@ -594,10 +583,9 @@ end
 // Sources needed
 //   Archive.org: Grim Fandango PC Demo EN FR DE IT ES, https://archive.org/details/grim-fandango-pc-demo-en-fr-de-it-es
 //
-demo[pc-demo-it]:
-    name = Italian Demo
+demo[pc-demo-it = pc-demo-en-web]:
+    languages = it
     REGNAME = Grim Fandango Demo
-    imports = pc-demo-en-web
     file[]: crc = 03d36d6b; size =  29533695; name = gfdemo01.lab
     file[]: crc = 56dcc8df; size =    418816; name = Grim.exe; optional = true
     file[]: crc = ebb2517e; size =   1264128; name = grimdemo.exe
@@ -613,10 +601,9 @@ end
 // Sources needed
 //   Archive.org: Grim Fandango PC Demo EN FR DE IT ES, https://archive.org/details/grim-fandango-pc-demo-en-fr-de-it-es
 //
-demo[pc-demo-es]:
-    name = Spanish Demo
+demo[pc-demo-es = pc-demo-en-web]:
+    languages = es
     REGNAME = Grim Fandango Demo
-    imports = pc-demo-en-web
     file[]: crc = 03d36d6b; size =  29533695; name = gfdemo01.lab
     file[]: crc = 56dcc8df; size =    418816; name = Grim.exe; optional = true
     file[]: crc = ebb2517e; size =   1264128; name = grimdemo.exe
@@ -632,10 +619,9 @@ end
 // Sources needed
 //   Archive.org: Grim Fandango Demo Portguese, https://archive.org/details/grim-fandango-demo-portuguese
 //
-demo[pc-demo-pt]:
-    name = Portuguese (Brazil) Demo
+demo[pc-demo-pt = pc-demo-en-web]:
+    languages = br
     REGNAME = Grim Fandango Demo
-    imports = pc-demo-en-web
     file[]: crc = 03d36d6b; size =  29533695; name = gfdemo01.lab
     file[]: crc = 56dcc8df; size =    418816; name = Grim.exe; optional = true
     file[]: crc = ebb2517e; size =   1264128; name = grimdemo.exe

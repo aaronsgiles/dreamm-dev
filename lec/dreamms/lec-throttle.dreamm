@@ -7,6 +7,11 @@ desc[lec-throttle]:
 
 name = Full Throttle
 icon = lec-throttle.png
+developer = LucasArts Entertainment Company
+publisher = LucasArts Entertainment Company
+releasedate = 1995
+genres = adventure
+
 machine = pc
 osenv = dos
 mips = $(MIPS_P75)
@@ -143,7 +148,8 @@ end
 // English 1995-04-30
 //
 game[pc-en-950430]:
-    name = English 1995-04-30
+    languages = en
+    version = 1995-04-30
     anchorfile = FT.LA0
     file[]: crc = 541f09bd; size =    491969; name = FT.EXE
     file[]: crc = e2c63024; size =     19697; name = FT.LA0
@@ -358,9 +364,8 @@ end
 //
 // English 1995-05-11
 //
-game[pc-en-950511]:
-    name = English 1995-05-11
-    imports = pc-en-950430
+game[pc-en-950511 = pc-en-950430]:
+    version = 1995-05-11
     file[]: crc = ac464377; size =     19697; name = FT.LA0
     file[]: crc = 91d52788; size = 156031866; name = FT.LA1
     file[]: crc = 8c3dc0e4; size =    834554; name = IMUSE.EXE
@@ -369,18 +374,17 @@ end
 //
 // English (Windows)
 //
-game[pc-en-win]:
-    name = English (Windows)
-    imports = pc-en-950511, win32-base
+game[pc-en-win = pc-en-950511, win32-base]:
+    version = Windows
     file[]: crc = 5a0b057e; size =    442368; name = Full Throttle.exe; replace = FT.EXE
 end
 
 //
 // French
 //
-game[pc-fr]:
-    name = French
-    imports = pc-en-950430
+game[pc-fr = pc-en-950430]:
+    languages = fr
+    version = $(NULL)
     file[]: crc = 02c6c3ee; size =    492549; name = FT.EXE
     file[]: crc = 8591fe6f; size =     19752; name = FT.LA0
     file[]: crc = c5e1202a; size = 155443669; name = FT.LA1
@@ -468,18 +472,17 @@ end
 //
 // French (Windows)
 //
-game[pc-fr-win]:
-    name = French (Windows)
-    imports = pc-fr, win32-base
+game[pc-fr-win = pc-fr, win32-base]:
+    version = Windows
     file[]: crc = c6db2fd7; size =    446464; name = Full Throttle.exe; replace = FT.EXE
 end
 
 //
 // German
 //
-game[pc-de]:
-    name = German
-    imports = pc-en-950430
+game[pc-de = pc-en-950430]:
+    languages = de
+    version = $(NULL)
     file[]: crc = 02c6c3ee; size =    492549; name = FT.EXE
     file[]: crc = f8d3d2b7; size =     19762; name = FT.LA0
     file[]: crc = 320b3880; size = 156085600; name = FT.LA1
@@ -567,18 +570,17 @@ end
 //
 // German (Windows)
 //
-game[pc-de-win]:
-    name = German (Windows)
-    imports = pc-de, win32-base
+game[pc-de-win = pc-de, win32-base]:
+    version = Windows
     file[]: crc = c6db2fd7; size =    446464; name = Full Throttle.exe; replace = FT.EXE
 end
 
 //
 // Italian
 //
-game[pc-it]:
-    name = Italian
-    imports = pc-en-950430
+game[pc-it = pc-en-950430]:
+    languages = it
+    version = $(NULL)
     file[]: crc = 02c6c3ee; size =    492549; name = FT.EXE
     file[]: crc = 4d08a3e4; size =     19707; name = FT.LA0
     file[]: crc = 2b60f157; size = 155672400; name = FT.LA1
@@ -667,18 +669,17 @@ end
 //
 // Italian (Windows)
 //
-game[pc-it-win]:
-    name = Italian (Windows)
-    imports = pc-it, win32-base
+game[pc-it-win = pc-it, win32-base]:
+    version = Windows
     file[]: crc = c6db2fd7; size =    446464; name = Full Throttle.exe; replace = FT.EXE
 end
 
 //
 // Spanish
 //
-game[pc-es]:
-    name = Spanish
-    imports = pc-en-950430
+game[pc-es = pc-en-950430]:
+    languages = es
+    version = $(NULL)
     file[]: crc = 02c6c3ee; size =    492549; name = FT.EXE
     file[]: crc = 73dffffb; size =     19727; name = FT.LA0
     file[]: crc = b7d7cd35; size = 156040097; name = FT.LA1
@@ -731,18 +732,17 @@ end
 //
 // Spanish (Windows)
 //
-game[pc-es-win]:
-    name = Spanish (Windows)
-    imports = pc-es, win32-base
+game[pc-es-win = pc-es, win32-base]:
+    version = Windows
     file[]: crc = ff829487; size =    446464; name = Full Throttle.exe; replace = FT.EXE
 end
 
 //
 // Portuguese (Brazil)
 //
-game[pc-pt]:
-    name = Portuguese (Brazil)
-    imports = pc-en-950430
+game[pc-pt = pc-en-950430]:
+    languages = br
+    version = $(NULL)
     file[]: crc = b52f3561; size =    491977; name = FT.EXE
     file[]: crc = 1958694d; size =     19727; name = FT.LA0
     file[]: crc = edb851cf; size = 156051956; name = FT.LA1
@@ -811,13 +811,14 @@ end
 //   Archive.org: Joystick French December 1996, Blue CD, https://archive.org/details/bluecd_202509
 //
 demo[pc-demo-imuse941216a-en]:
-    name = English Demo (iMUSE 1994-12-16A)
+    languages = en
+    version = 1994-12-16
     anchorfile = FT.000
     file[]: crc = 75c53971; size =    376089; name = FT.EXE
     file[]: crc = 95d35b4d; size =    254556; name = DOS4GW.EXE // 1.95
-    file[]: crc = fc6b4ed5; size =    425380; name = IMUSE.EXE  //  425380 1994-12-16 07:19:22 IMUSE.EXE
+    file[]: crc = fc6b4ed5; size =    425380; name = IMUSE.EXE  // 12/16/94 07:19:22 IMUSE.EXE
     file[]: crc = 5a4b7e9a; size =      7885; name = FT.000
-    file[]: crc = b93903c9; size =  50371781; name = FT.001
+    file[]: crc = b93903c9; size =  50371781; name = FT.001     // 12/13/94 12:09:38 FT.001
     file[]: crc = 0d237ff4; size =  15814987; name = MONSTER.SOU
     file[]: crc = a560ef10; size =    160544; name = DATA\BENBIKE.NUT
     file[]: crc = c7bd206f; size =    432530; name = DATA\BENCRSHE.SAN
@@ -911,10 +912,9 @@ end
 // Sources:
 //   Archive.org: Dark Forces Korean, https://archive.org/details/star-wars-dark-forces-korean
 //
-demo[pc-demo-imuse941216b-en]:
-    name = English Demo (iMUSE 1994-12-16B)
-    imports = pc-demo-imuse941216a-en
-    file[]: crc = 6200e19e; size =    425380; name = IMUSE.EXE         //  425380 1994-12-16 02:19:22 IMUSE.EXE
+demo[pc-demo-imuse941216b-en = pc-demo-imuse941216a-en]:
+    version = 1994-12-16, Patched iMUSE
+    file[]: crc = 6200e19e; size =    425380; name = IMUSE.EXE         //  12/16/94 02:19:22 IMUSE.EXE
 end
 
 //
@@ -927,9 +927,8 @@ end
 //   Redump: Star Wars - Dark Forces (USA) (Rerelease) (19980519)
 //   Redump: Star Wars - Dark Forces (USA) (Rev 1)
 //
-demo[pc-demo-imuse941216c-en]:
-    name = English Demo (iMUSE 1994-12-16C)
-    imports = pc-demo-imuse941216b-en
+demo[pc-demo-imuse941216c-en = pc-demo-imuse941216b-en]:
+    version = 1994-12-16, Patched iMUSE, Patched data
     file[]: crc = c9003b75; size =  50371781; name = FT.001
 end
 
@@ -941,9 +940,8 @@ end
 // Sources:
 //   Archive.org: PCGAMER Disc 5 April 1995, https://archive.org/details/full-throttle-demo-pcgamer-disc-5-april-1995
 //
-demo[pc-demo-imuse941216d-en]:
-    name = English Demo (iMUSE 1994-12-16D)
-    imports = pc-demo-imuse941216a-en
+demo[pc-demo-imuse941216d-en = pc-demo-imuse941216a-en]:
+    version = 1994-12-16, Renamed
     file[]: crc = fa2be6e6; size =  50371781; name = FT.001
     file[]: crc = f626d402; size =    345420; name = VIDEO\BIG_LIMO.NUT; replace = VIDEO\BIG-LIMO.NUT
     file[]: crc = d871ab91; size =  12136642; name = VIDEO\DEMO_PTA.SAN; replace = VIDEO\DEMO-PTA.SAN
@@ -965,9 +963,8 @@ end
 //   Redump: LucasArts Super Sampler, The (USA)
 //   Archive.org: Chrysler-Plymouth LucasArts Demo CD, https://archive.org/details/chrysler-plymouth-lucasarts-demodisc-1
 //
-demo[pc-demo-imuse950531-en]:
-    name = English Demo (iMUSE 1995-05-31)
-    imports = pc-demo-imuse941216a-en
+demo[pc-demo-imuse950531-en = pc-demo-imuse941216a-en]:
+    version = 1995-05-31
     file[]: crc = c0c219a9; size =    530349; name = IMUSE.EXE      //  530349 1995-05-31 17:11:26 IMUSE.EXE
     file[]: crc = c9003b75; size =  50371781; name = FT.001         // curse word cleanup
 end
@@ -979,9 +976,8 @@ end
 //   Redump: Dig, The - Super Sampler (USA).zip
 //   Archive.org: Chrysler-Plymouth LucasArts Demo CD, https://archive.org/details/chrysler-plymouth-lucasarts-demodisc-1
 //
-demo[pc-demo-imuse950601-en]:
-    name = English Demo (iMUSE 1995-06-01)
-    imports = pc-demo-imuse950531-en
+demo[pc-demo-imuse950601-en = pc-demo-imuse950531-en]:
+    version = 1995-06-01
     file[]: crc = 06ee185b; size =    515006; name = IMUSE.EXE      // 515006 1995-06-01 08:28:10 IMUSE.EXE
 end
 
@@ -991,9 +987,9 @@ end
 // Sources:
 //   Archive.org: LucasArts DEMO CD, https://archive.org/details/lucasarts-demo-cd
 //
-demo[pc-demo-imuse941216b-de]:
-    name = German Demo
-    imports = pc-demo-imuse950531-en
+demo[pc-demo-imuse941216b-de = pc-demo-imuse950531-en]:
+    languages = de
+    version = $(NULL)
     file[]: crc = 6200e19e; size =    425380; name = IMUSE.EXE         //  425380 1994-12-16 02:19:22 IMUSE.EXE
     file[]: crc = bd283af3; size =  12134308; name = VIDEO\DEMO-PTA.SAN
     file[]: crc = c68a5aae; size =   6013238; name = VIDEO\DEMO-PTB.SAN

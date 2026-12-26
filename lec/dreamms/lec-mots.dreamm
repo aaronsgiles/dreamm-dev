@@ -5,6 +5,11 @@ desc[lec-mots]:
 
 name = Star Wars: Jedi Knight: Mysteries of the Sith
 icon = lec-mots.png
+developer = LucasArts Entertainment Company
+publisher = LucasArts Entertainment Company
+releasedate = 1998
+genres = action
+
 machine = pc
 osenv = windows
 EXENAME = JKM
@@ -70,7 +75,7 @@ end
 // English version
 //
 game[pc-en]:
-    name = English
+    languages = en
     anchorfile = JKM.GOO
     anchordepth = 1
     file[]: crc = 38128a55; size =  1759744; name = JKM.EXE
@@ -128,9 +133,8 @@ end
 //
 // French version
 //
-game[pc-fr]:
-    name = French
-    imports = pc-en
+game[pc-fr = pc-en]:
+    languages = fr
     file[]: crc = 53918aa3; size = 36276301; name = EPISODE\JKM.GOO
     file[]: crc = 1a062882; size =  6680830; name = EPISODE\JKM_KFY.GOO
     file[]: crc = 29da5bf3; size = 14810562; name = EPISODE\JKM_MP.GOO
@@ -164,9 +168,8 @@ end
 //
 // Italian version
 //
-game[pc-it]:
-    name = Italian
-    imports = pc-en
+game[pc-it = pc-en]:
+    languages = it
     file[]: crc = da0c6648; size = 36273193; name = EPISODE\JKM.GOO
     file[]: crc = 63c6af69; size =  6680894; name = EPISODE\JKM_KFY.GOO
     file[]: crc = dd314e81; size = 14810613; name = EPISODE\JKM_MP.GOO
@@ -200,9 +203,8 @@ end
 //
 // Spanish version
 //
-game[pc-es]:
-    name = Spanish
-    imports = pc-en
+game[pc-es = pc-en]:
+    languages = es
     file[]: crc = 68508725; size = 36274775; name = EPISODE\JKM.GOO
     file[]: crc = 19efa742; size =  6680917; name = EPISODE\JKM_KFY.GOO
     file[]: crc = f86e78a8; size = 14810638; name = EPISODE\JKM_MP.GOO
@@ -236,9 +238,8 @@ end
 //
 // Portuguese version
 //
-game[pc-pt]:
-    name = Portuguese (Brazil)
-    imports = pc-en
+game[pc-pt = pc-en]:
+    languages = br
     file[]: crc = 297c50e1; size =  36274423; name = EPISODE\JKM.GOO
     file[]: crc = 30949c07; size =   6680888; name = EPISODE\JKM_KFY.GOO
     file[]: crc = 63573141; size =  14810610; name = EPISODE\JKM_MP.GOO
@@ -272,9 +273,8 @@ end
 //
 // English version from GOG
 //
-game[pc-gog-en]:
-    name = English (GOG/Steam)
-    imports = pc-en
+game[pc-gog-en = pc-en]:
+    version = GOG
     DISPMODE = 10 // for some reason the GOG versions enumerate modes differently
     file[]: crc = 66cd77b0; size =  1760256; name = JKM.EXE
     file[]: crc = 48c5abe8; size =   884320; name = JKMStart.exe; optional = true
@@ -320,17 +320,16 @@ end
 //
 // English version from Steam
 //
-game[pc-steam-en]:
-    name = English (Steam)
-    imports = pc-gog-en, steam-music
+game[pc-steam-en = pc-gog-en, steam-music]:
+    version = Steam
 end
 
 //
 // Spanish GOG version
 //
-game[pc-gog-es]:
-    name = Spanish (GOG)
-    imports = pc-gog-en
+game[pc-gog-es = pc-gog-en]:
+    languages = es
+    version = GOG
     file[]: crc = 68508725; size = 36274775; name = Episode\JKM.GOO
     file[]: crc = 19efa742; size =  6680917; name = Episode\JKM_KFY.GOO
     file[]: crc = f86e78a8; size = 14810638; name = Episode\JKM_MP.GOO
@@ -364,17 +363,16 @@ end
 //
 // Spanish Steam version
 //
-game[pc-steam-es]:
-    name = Spanish (Steam)
-    imports = pc-gog-es, steam-music
+game[pc-steam-es = pc-gog-es, steam-music]:
+    version = Steam
 end
 
 //
 // French GOG version
 //
-game[pc-gog-fr]:
-    name = French (GOG)
-    imports = pc-gog-en
+game[pc-gog-fr = pc-gog-en]:
+    languages = fr
+    version = GOG
     file[]: crc = 53918aa3; size = 36276301; name = Episode\JKM.GOO
     file[]: crc = 1a062882; size =  6680830; name = Episode\JKM_KFY.GOO
     file[]: crc = 29da5bf3; size = 14810562; name = Episode\JKM_MP.GOO
@@ -408,17 +406,16 @@ end
 //
 // French Steam version
 //
-game[pc-steam-fr]:
-    name = French (Steam)
-    imports = pc-gog-fr, steam-music
+game[pc-steam-fr = pc-gog-fr, steam-music]:
+    version = Steam
 end
 
 //
 // Italian GOG version
 //
-game[pc-gog-it]:
-    name = Italian (GOG)
-    imports = pc-gog-en
+game[pc-gog-it = pc-gog-en]:
+    languages = it
+    version = GOG
     file[]: crc = da0c6648; size = 36273193; name = Episode\JKM.GOO
     file[]: crc = 63c6af69; size =  6680894; name = Episode\JKM_KFY.GOO
     file[]: crc = dd314e81; size = 14810613; name = Episode\JKM_MP.GOO
@@ -452,9 +449,8 @@ end
 //
 // Italian Steam version
 //
-game[pc-steam-it]:
-    name = Italian (Steam)
-    imports = pc-gog-it, steam-music
+game[pc-steam-it = pc-gog-it, steam-music]:
+    version = Steam
 end
 
 //
@@ -465,7 +461,8 @@ end
 //   Redump: Star Wars - Jedi Knight - Mysteries of the Sith (USA) (Demo) (19980304)
 //
 demo[pc-en-demo]:
-    name = English Demo
+    languages = en
+    version = CD
     EXENAME = JKM_OEM
     EXEDIR = Mysteries of the Sith Demo
     anchorfile = JKM_OEM.EXE
@@ -508,9 +505,8 @@ end
 // Sources:
 //   Star Wars - Jedi Knight - Mysteries of the Sith (USA) (Demo) (19980806)
 //
-demo[pc-en-se]:
-    name = English Special Edition
-    imports = pc-en-demo
+demo[pc-en-se = pc-en-demo]:
+    version = Special Edition
     REGVER = SE
     file[]: crc = cd928fc3; size =  1759232; name = JKM_OEM.EXE // change regkey from OEM to SE
     file[]: crc = 83efde4b; size = 35072843; name = RESOURCE\JKMRES.GOO // change error message from OEM to SE
@@ -528,7 +524,8 @@ end
 ///  LucasArts FTP: Sithdemo.exe
 //
 demo[pc-en-demo-online]:
-    name = English Online Demo
+    languages = en
+    version = Online
     EXEDIR = Mysteries of the Sith Demo
     anchorfile = jkm.exe
     REGVER = Demo

@@ -5,6 +5,11 @@ desc[lec-indy4]:
 
 name = Indiana Jones and the Fate of Atlantis
 icon = lec-indy4.png
+developer = LucasArts Entertainment Company
+publisher = LucasArts Entertainment Company
+releasedate = 1992
+genres = adventure
+
 machine = pc
 osenv = dos
 mips = $(MIPS_386DX_33)
@@ -189,7 +194,8 @@ end
 // English v1.0 (SPUTM 5.2.20)
 //
 game[pc-1.0-sputm5.2.20-en]:
-    name = English v1.0 (SPUTM$(NBSP)5.2.20)
+    languages = en
+    version = SPUTM 5.2.20
     anchorfile = ATLANTIS.001
     file[]: crc = 0c2c9361; size =    112565; name = ATLANTIS.EXE
     file[]: crc = 89ac8949; size =     12030; name = ATLANTIS.000
@@ -203,10 +209,9 @@ end
 //
 // installer for above on 1.4M floppies
 //
-installer[pc-1.0-sputm5.2.20-en-5x1.4m-install]:
-    name = English v1.0 (SPUTM$(NBSP)5.2.20) (5×1.4M$(NBSP)Floppy) Installer
-    imports = install-base
+installer[pc-1.0-sputm5.2.20-en-5x1.4m-install = install-base]:
     installid = pc-1.0-sputm5.2.20-en
+    version = 5×1.4M Floppy
     file[]: crc = a8f84f6b; size =     34647; name = INSTALL.EXE
     file[]: crc = 25cc1887; size =   1419388; name = PCVIQA_A.ND4; exactonly = true
     file[]: crc = 79eff6dc; size =   1454088; name = PCVIQA_B.ND4; exactonly = true
@@ -218,10 +223,9 @@ end
 //
 // installer for above on 1.2M floppies
 //
-installer[pc-1.0-sputm5.2.20-en-6x1.2m-install]:
-    name = English v1.0 (SPUTM$(NBSP)5.2.20) (6×1.2M$(NBSP)Floppy) Installer
-    imports = install-base
+installer[pc-1.0-sputm5.2.20-en-6x1.2m-install = install-base]:
     installid = pc-1.0-sputm5.2.20-en
+    version = 6×1.2M Floppy
     file[]: crc = a8f84f6b; size =     34647; name = INSTALL.EXE
     file[]: crc = f169d790; size =   1178448; name = PCVIQA_A.ND4; exactonly = true
     file[]: crc = 04fa7771; size =   1213448; name = PCVIQA_B.ND4; exactonly = true
@@ -235,9 +239,8 @@ end
 // English v1.0 (SPUTM 5.2.21)
 // found on Tien Adventures Compilation CD IBM PC (Netherlands)
 //
-game[pc-1.0-sputm5.2.21-en]:
-    name = English (SPUTM$(NBSP)5.2.21)
-    imports = pc-1.0-sputm5.2.20-en
+game[pc-1.0-sputm5.2.21-en = pc-1.0-sputm5.2.20-en]:
+    version = SPUTM 5.2.21
     file[]: crc = 19c2791c; size =     70006; name = ATLANTIS.EXE
 end
 
@@ -245,9 +248,8 @@ end
 // English v1.0 (SPUTM 5.2.22)
 // found on LA Heroes compilation CD
 //
-game[pc-1.0-sputm5.2.22-en]:
-    name = English v1.0 (SPUTM$(NBSP)5.2.22)
-    imports = pc-1.0-sputm5.2.20-en
+game[pc-1.0-sputm5.2.22-en = pc-1.0-sputm5.2.20-en]:
+    version = SPUTM 5.2.22
     file[]: crc = c4b28457; size =    112759; name = ATLANTIS.EXE
     file[]: crc = 178fac5a; size =     20736; name = ADLIB.IMS
     file[]: crc = edc7f11f; size =     18976; name = ROLAND.IMS
@@ -259,7 +261,8 @@ end
 // English Talkie v1.0 (SPUTM 5.5.00)
 //
 game[pc-1.0-sputm5.5.00-en]:
-    name = English Talkie v1.0 (SPUTM$(NBSP)5.5.00)
+    languages = en
+    version = Talkie
     anchorfile = ATLANTIS.001
     VIDCONFIG = 0
     launch = $(rootpath)\$(EXENAME).EXE $(CMDLINE_AUDIO)
@@ -277,7 +280,8 @@ end
 // This is idential to above, but the EXE and data files are named 'FATE'
 //
 game[pc-1.0-sputm5.5.00-en-rr]:
-    name = English Talkie v1.0 (SPUTM$(NBSP)5.5.00) (rerelease)
+    languages = en
+    version = Talkie, Renamed
     anchorfile = FATE.001
     EXENAME = FATE
     VIDCONFIG = 0
@@ -295,9 +299,8 @@ end
 // English Talkie v1.0 (SPUTM 5.5.00) (UK)
 // same as above but different IMS files including one for soundblaster
 //
-game[pc-1.0-sputm5.5.00-en-uk]:
-    name = English Talkie v1.0 (SPUTM$(NBSP)5.5.00) (UK)
-    imports = pc-1.0-sputm5.5.00-en
+game[pc-1.0-sputm5.5.00-en-uk = pc-1.0-sputm5.5.00-en]:
+    version = Talkie, UK
     file[]: crc = de961111; size =     20736; name = ADLIB.IMS
     file[]: crc = edc7f11f; size =     18976; name = ROLAND.IMS
     file[]: crc = de961111; size =     20736; name = SOUNBLAS.IMS
@@ -307,9 +310,9 @@ end
 //
 // English FM Towns
 //
-game[fmtowns-en]:
-    name = English FM$(NBSP)Towns
-    imports = fmtowns-base
+game[fmtowns-en = fmtowns-base]:
+    languages = en
+    version = FM Towns
     anchorfile = INDY4.EXP
     anchordepth = 1
     drivetypes = FFHC............C
@@ -326,7 +329,7 @@ end
 // Found on Zehn Adventures CD
 //
 game[pc-1.0-sputm5.2.20-de]:
-    name = German v1.0 (SPUTM$(NBSP)5.2.20)
+    languages = de
     anchorfile = ATLANTIS.001
     file[]: crc = 0c2c9361; size =    112565; name = ATLANTIS.EXE
     file[]: crc = 22003c90; size =     12030; name = ATLANTIS.000
@@ -340,10 +343,9 @@ end
 //
 // installer for above on 1.4M floppies
 //
-installer[pc-1.0-sputm5.2.20-de-5x1.4m-install]:
-    name = German v1.0 (SPUTM$(NBSP)5.2.20) (5×1.4M$(NBSP)Floppy) Installer
-    imports = install-base
+installer[pc-1.0-sputm5.2.20-de-5x1.4m-install = install-base]:
     installid = pc-1.0-sputm5.2.20-de
+    version = 5×1.4M Floppy
     file[]: crc = 084f0e4b; size =     34677; name = INSTALL.EXE
     file[]: crc = c29f5bf9; size =   1422160; name = PCVIQA_A.ND4; exactonly = true
     file[]: crc = 01d1a996; size =   1457160; name = PCVIQA_B.ND4; exactonly = true
@@ -355,10 +357,9 @@ end
 //
 // installer for above on 1.2M floppies
 //
-installer[pc-1.0-sputm5.2.20-de-6x1.2m-install]:
-    name = German v1.0 (SPUTM$(NBSP)5.2.20) (6×1.2M$(NBSP)Floppy) Installer
-    imports = install-base
+installer[pc-1.0-sputm5.2.20-de-6x1.2m-install = install-base]:
     installid = pc-1.0-sputm5.2.20-de
+    version = 6×1.2M Floppy
     file[]: crc = 084f0e4b; size =     34677; name = INSTALL.EXE
     file[]: crc = 41c24ade; size =   1178448; name = PCVIQA_A.ND4; exactonly = true
     file[]: crc = ff556701; size =   1213448; name = PCVIQA_B.ND4; exactonly = true
@@ -372,7 +373,8 @@ end
 // French v2.0 (SPUTM 5.2.22)
 //
 game[pc-2.0-sputm5.2.22-fr]:
-    name = French v2.0 (SPUTM$(NBSP)5.2.22)
+    languages = fr
+    version = SPUTM 5.2.22
     anchorfile = ATLANTIS.001
     file[]: crc = c4b28457; size =    112759; name = ATLANTIS.EXE
     file[]: crc = e2837671; size =     12030; name = ATLANTIS.000
@@ -386,19 +388,17 @@ end
 //
 // French v2.0 (SPUTM 5.2.22) GOG/Steam
 //
-game[pc-2.0-sputm5.2.22-fr-gog]:
-    name = French v2.0 (GOG/Steam)
-    imports = pc-2.0-sputm5.2.22-fr
+game[pc-2.0-sputm5.2.22-fr-gog = pc-2.0-sputm5.2.22-fr]:
+    version = GOG/Steam
     file[]: crc = e2e5a39c; size =   9705940; name = ATLANTIS.001  // 3 minor byte diffs
 end
 
 //
 // installer for above on 1.4M floppies
 //
-installer[pc-2.0-sputm5.2.22-fr-5x1.4m-install]:
-    name = French v2.0 (SPUTM$(NBSP)5.2.22) (5×1.4M$(NBSP)Floppy) Installer
-    imports = install-base
+installer[pc-2.0-sputm5.2.22-fr-5x1.4m-install = install-base]:
     installid = pc-2.0-sputm5.2.22-fr
+    version = 5×1.4M Floppy
     file[]: crc = ba9cae89; size =     34768; name = INSTALL.EXE
     file[]: crc = 8ba3dfe1; size =   1422160; name = PCVIQA_A.ND4; exactonly = true
     file[]: crc = a0e3301b; size =   1457160; name = PCVIQA_B.ND4; exactonly = true
@@ -410,19 +410,17 @@ end
 //
 // French v2.0 (SPUTM 5.2.22X)
 //
-game[pc-2.0-sputm5.2.22x-fr]:
-    name = French v2.0 (SPUTM$(NBSP)5.2.22X)
-    imports = pc-2.0-sputm5.2.22-fr
+game[pc-2.0-sputm5.2.22x-fr = pc-2.0-sputm5.2.22-fr]:
+    version = SPUTM 5.2.22X
     file[]: crc = a0c7949b; size =    112763; name = ATLANTIS.EXE
 end
 
 //
 // installer for above on 1.4M floppies
 //
-installer[pc-2.0-sputm5.2.22x-fr-5x1.4m-install]:
-    name = French v2.0 (SPUTM$(NBSP)5.2.22x) (5×1.4M$(NBSP)Floppy) Installer
-    imports = install-base
+installer[pc-2.0-sputm5.2.22x-fr-5x1.4m-install = install-base]:
     installid = pc-2.0-sputm5.2.22x-fr
+    version = 5×1.4M Floppy
     file[]: crc = ba9cae89; size =     34768; name = INSTALL.EXE
     file[]: crc = 3415ad73; size =   1420388; name = PCVIQA_A.ND4; exactonly = true
     file[]: crc = 5b0259ea; size =   1454088; name = PCVIQA_B.ND4; exactonly = true
@@ -435,7 +433,8 @@ end
 // Italian v1.0 (SPUTM 5.2.20)
 //
 game[pc-1.0-sputm5.2.20-it]:
-    name = Italian v1.0 (SPUTM$(NBSP)5.2.20)
+    languages = it
+    version = SPUTM 5.2.20
     anchorfile = ATLANTIS.001
     file[]: crc = 0c2c9361; size =    112565; name = ATLANTIS.EXE
     file[]: crc = d33981b3; size =     12030; name = ATLANTIS.000
@@ -449,10 +448,9 @@ end
 //
 // installer for above on 1.4M floppies
 //
-installer[pc-1.0-sputm5.2.20-it-5x1.4m-install]:
-    name = Italian v1.0 (SPUTM$(NBSP)5.2.20) (5×1.4M$(NBSP)Floppy) Installer
-    imports = install-base
+installer[pc-1.0-sputm5.2.20-it-5x1.4m-install = install-base]:
     installid = pc-1.0-sputm5.2.20-it
+    version = 5×1.4M Floppy
     file[]: crc = e789f072; size =     34734; name = INSTALL.EXE
     file[]: crc = 267ab49f; size =   1419388; name = PCVIQA_A.ND4; exactonly = true
     file[]: crc = efc5c42d; size =   1454088; name = PCVIQA_B.ND4; exactonly = true
@@ -465,7 +463,8 @@ end
 // Italian v1.0 (SPUTM 5.2.23cd)
 //
 game[pc-1.0-sputm5.2.23cd-it]:
-    name = Italian v1.0 (SPUTM$(NBSP)5.2.23cd)
+    languages = it
+    version = SPUTM 5.2.23cd
     anchorfile = ATLANTIS.001
     file[]: crc = f4c3be16; size =     70785; name = ATLANTIS.EXE
     file[]: crc = d33981b3; size =     12030; name = ATLANTIS.000
@@ -480,7 +479,8 @@ end
 // Spanish v1.0 (SPUTM 5.2.20)
 //
 game[pc-1.0-sputm5.2.20-es]:
-    name = Spanish v1.0 (SPUTM$(NBSP)5.2.20)
+    languages = es
+    version = SPUTM 5.2.20
     anchorfile = ATLANTIS.001
     file[]: crc = 0c2c9361; size =    112565; name = ATLANTIS.EXE
     file[]: crc = 27270b36; size =     12030; name = ATLANTIS.000
@@ -494,19 +494,17 @@ end
 //
 // Spanish v1.0 (GOG)
 //
-game[pc-1.0-sputm5.2.20-es-gog]:
-    name = Spanish v1.0 (GOG)
-    imports = pc-1.0-sputm5.2.20-es
+game[pc-1.0-sputm5.2.20-es-gog = pc-1.0-sputm5.2.20-es]:
+    version = GOG
     file[]: crc = d767d695; size =   9677678; name = ATLANTIS.001
 end
 
 //
 // installer for above on 1.4M floppies
 //
-installer[pc-1.0-sputm5.2.20-es-5x1.4m-install]:
-    name = Spanish v1.0 (SPUTM$(NBSP)5.2.20) (5×1.4M$(NBSP)Floppy) Installer
-    imports = install-base
+installer[pc-1.0-sputm5.2.20-es-5x1.4m-install = install-base]:
     installid = pc-1.0-sputm5.2.20-es
+    version = 5×1.4M Floppy
     file[]: crc = 99d7b641; size =     34649; name = INSTALL.EXE
     file[]: crc = cf8c8582; size =   1419388; name = PCVIQA_A.ND4; exactonly = true
     file[]: crc = 2f47f818; size =   1454088; name = PCVIQA_B.ND4; exactonly = true
@@ -519,7 +517,8 @@ end
 // Spanish v1.0 (SPUTM 5.2.24cd)
 //
 game[pc-1.0-sputm5.2.24cd-es]:
-    name = Spanish v1.0 (SPUTM$(NBSP)5.2.24cd)
+    languages = es
+    version = SPUTM 5.2.24cd
     anchorfile = ATLANTIS.001
     file[]: crc = 28509718; size =    114189; name = ATLANTIS.EXE
     file[]: crc = 27270b36; size =     12030; name = ATLANTIS.000
@@ -534,9 +533,9 @@ end
 // Spanish Windows version
 // Included on the Spanish re-release with pc-1.0-sputm5.2.24cd-es
 //
-game[pc-1.0-es-win]:
-    name = Spanish v1.0 (Windows)
-    imports = win32-base
+game[pc-1.0-es-win = win32-base]:
+    languages = es
+    version = Windows
     anchorfile = Indiana Jones and the Fate of Atlantis.exe
     file[]: crc = b3e7ce61; size =  266240; name = Indiana Jones and the Fate of Atlantis.exe
     file[]: crc = 27270b36; size =   12030; name = ATLANTIS\ATLANTIS.000
@@ -546,9 +545,9 @@ end
 //
 // Japanese Talkie v1.0 (SPUTM 5.5.00J)
 //
-game[pc-1.0-sputm5.5.00j-jp]:
-    name = Japanese Talkie v1.0 (SPUTM$(NBSP)5.5.00J)
-    imports = pc-1.0-sputm5.5.00-en
+game[pc-1.0-sputm5.5.00j-jp = pc-1.0-sputm5.5.00-en]:
+    languages = jp
+    version = $(NULL)
     file[]: crc = 062c1802; size =     78412; name = ATLANTIS.EXE
     file[]: crc = 47724f6b; size =     11915; name = ATLANTIS.000
     file[]: crc = e0488878; size =   9976946; name = ATLANTIS.001
@@ -557,9 +556,9 @@ end
 //
 // Japanese FM Towns
 //
-game[fmtowns-jp]:
-    name = Japanese FM$(NBSP)Towns
-    imports = fmtowns-base
+game[fmtowns-jp = fmtowns-base]:
+    languages = jp
+    version = FM Towns
     anchorfile = INDY4.EXP
     anchordepth = 1
     drivetypes = FFHC............C
@@ -577,7 +576,8 @@ end
 // Sources needed
 //
 demo[pc-demo-911008]:
-    name = English Demo 1991-10-08
+    languages = en
+    version = 1991-10-08
     launch = $(rootpath)\INDYDEMO.BAT
     anchorfile = IDM.EXE
     NOSOUND = 1
@@ -604,7 +604,8 @@ end
 // Sources needed
 //
 demo[pc-demo-en-920410]:
-    name = English Demo 1992-04-10
+    languages = en
+    version = 1992-04-10
     EXENAME = PLAYFATE
     anchorfile = PLAYFATE.000
     file[]: crc = 3493bbb4; size =    112475; name = PLAYFATE.EXE
@@ -619,9 +620,7 @@ end
 //
 // installer for above
 //
-installer[pc-demo-en-920410-install]:
-    name = English Demo 1992-04-10 Installer
-    imports = install-base
+installer[pc-demo-en-920410-install = install-base]:
     installid = pc-demo-en-920410
     anchorfile = PLAFAT_A
     AUTOINSTALL_SCRIPT = [[[$(CRLF)
@@ -640,9 +639,9 @@ end
 //   Bestseller Games 02, https://archive.org/download/bestseller-games-02
 //   Archive.org: Game Killer Cheats-Patch-Hints, https://archive.org/details/Game_Killer_Cheats-Patch-Hints_MS-DOS
 //
-demo[pc-demo-en-920424]:
-    name = English Demo 1992-04-24
-    imports = pc-demo-en-920410
+demo[pc-demo-en-920424 = pc-demo-en-920410]:
+    languages = en
+    version = 1992-04-24
     file[]: crc = 0c2c9361; size =    112565; name = PLAYFATE.EXE
     file[]: crc = dbef6cd3; size =     12030; name = PLAYFATE.000
     file[]: crc = 044b3e6f; size =    929852; name = PLAYFATE.001
@@ -651,9 +650,7 @@ end
 //
 // installer for above
 //
-installer[pc-demo-en-920424-install]:
-    name = English Demo 1992-04-24 Installer
-    imports = install-base
+installer[pc-demo-en-920424-install = install-base]:
     installid = pc-demo-en-920424
     anchorfile = PLAFAT_A
     file[]: crc = 699b9afd; size =     34627; name = INSTALL.EXE
@@ -666,7 +663,8 @@ end
 // Sources needed
 //
 demo[pc-demo-en-920618]:
-    name = English Demo 1992-06-18
+    languages = en
+    version = 1992-06-18
     EXENAME = PLAYFATE
     anchorfile = PLAYFATE.000
     file[]: crc = 0c2c9361; size =    112565; name = PLAYFATE.EXE
@@ -681,9 +679,7 @@ end
 //
 // installer for above
 //
-installer[pc-demo-en-920618-install]:
-    name = English Demo 1992-06-18 Installer
-    imports = install-base
+installer[pc-demo-en-920618-install = install-base]:
     installid = pc-demo-en-920618
     anchorfile = PLAFAT_A
     AUTOINSTALL_SCRIPT = [[[$(CRLF)
@@ -728,7 +724,8 @@ end
 //   Archive.org: CD Powerplay (Europress) Disc 1 - Spring '94, https://archive.org/details/cdpowerplayeuropressdisc1spring94
 //
 demo[pc-demo-en-talkie]:
-    name = English Talkie Demo
+    languages = en
+    version = Talkie
     EXENAME = FATE
     VIDCONFIG = 0
     anchorfile = FATE.000
@@ -751,9 +748,8 @@ end
 // Sources:
 //   Redump: Indiana Jones and the Fate of Atlantis (Europe) (Rerelease)
 //
-demo[pc-demo-en-talkie-uk]:
-    name = English Talkie Demo (UK)
-    imports = pc-demo-en-talkie
+demo[pc-demo-en-talkie-uk = pc-demo-en-talkie]:
+    version = Talkie, UK
     file[]: crc = dd3b94c2; size =     76509; name = FATE.EXE
     file[]: crc = de961111; size =     20736; name = ADLIB.IMS
 end
@@ -765,7 +761,7 @@ end
 //   Redump: Star Wars - Dark Forces (Japan)
 //
 demo[pc-demo-jp-talkie]:
-    name = Japanese Talkie Demo
+    languages = jp
     anchorfile = ATLANTIS.001
     VIDCONFIG = 0
     file[]: crc = 4ed6febd; size =     78395; name = ATLANTIS.EXE
@@ -787,9 +783,9 @@ end
 // Sources:
 //   Redump: Monkey Island 2 - LeChuck's Revenge (Japan) (En,Ja)
 //
-demo[fmtowns-demo-jp]:
-    name = Japanese FM$(NBSP)Towns Demo
-    imports = fmtowns-base
+demo[fmtowns-demo-jp = fmtowns-base]:
+    languages = jp
+    version = FM Towns
     anchorfile = INDYDEMO.EXP
     anchordepth = 1
     drivetypes = FFHC............C

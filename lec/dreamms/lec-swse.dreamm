@@ -5,6 +5,11 @@ desc[lec-swse]:
 
 name = Star Wars: Screen Entertainment
 icon = lec-swse.png
+developer = LucasArts Entertainment Company
+publisher = LucasArts Entertainment Company
+releasedate = 1994
+genres = multimedia
+
 machine = pc
 osenv = windows 3.1
 winres = 640x480x32
@@ -263,7 +268,8 @@ end
 // English
 //
 game[pc-en-cd]:
-    name = English (CD)
+    languages = en
+    version = CD
     anchorfile = INTERMIS.EXE
     file[]: crc = c3ac5899; size =      7304; name = AD_SND.DLL
     file[]: crc = 4b9be68a; size =    107288; name = ANTSW.DLL
@@ -313,10 +319,8 @@ end
 //
 // installer for above
 //
-installer[pc-en-cd-install]:
-    name = English CD Installer
+installer[pc-en-cd-install = install-base]:
     installid = pc-en-cd
-    imports = install-base
     anchorfile = SWSE1.ARJ
     file[]: crc = 3787d4da; size =      5433; name = ANTHOOK.386
     file[]: crc = 47fb20ed; size =     22478; name = DIB.DR_
@@ -361,11 +365,10 @@ installer[pc-en-cd-install]:
 end
 
 //
-// English 5x1.4M floppy
+// English 5×1.4M Floppy
 //
-game[pc-en-floppy]:
-    name = English (Floppy)
-    imports = pc-en-cd
+game[pc-en-floppy = pc-en-cd]:
+    version = 5×1.4M Floppy
     file[]: crc = bb7a14de; size =    583680; name = BIOS.IMX       // 8/17/94, offset 0xc68 = 0xeb vs 0xef on CD version
     file[]: crc = a330b912; size =    173162; name = CANTINA.IMX    // 8/17/94, notable changes
     file[]: crc = d2e07962; size =    210944; name = HYPERSPC.IMX   // 8/17/94, offset 0x855 = 0x18 vs 0x1c on CD version
@@ -378,10 +381,8 @@ end
 //
 // installer for above
 //
-installer[pc-en-floppy-install]:
-    name = English 5×1.4M Floppy Installer
+installer[pc-en-floppy-install = pc-en-cd-install]:
     installid = pc-en-floppy
-    imports = pc-en-cd-install
     file[]: crc = 48348d61; size =    552050; name = SWSE1.ARJ; exactonly = true
     file[]: crc = f974525a; size =   1455650; name = SWSE2.ARJ; exactonly = true
     file[]: crc = 85398e87; size =   1455521; name = SWSE2.A01; exactonly = true
@@ -390,11 +391,10 @@ installer[pc-en-floppy-install]:
 end
 
 //
-// English 5x1.4M floppy
+// English 5×1.4M Floppy
 //
-game[pc-en-uk-floppy]:
-    name = English UK (Floppy)
-    imports = pc-en-floppy
+game[pc-en-uk-floppy = pc-en-floppy]:
+    version = UK, 5×1.4M Floppy
     file[]: crc = d07ee51c; size =    306688; name = ICLOCK.IMX     // 8/19/94, same as CD version
     file[]: crc = 4e1c1a4e; size =     19968; name = SWTEXT.IMX     // 8/17/94
     file[]: crc = 261664bd; size =    463360; name = TRENCH.IMX     // 8/19/94, same as CD version
@@ -404,10 +404,8 @@ end
 //
 // installer for above
 //
-installer[pc-en-uk-floppy-install]:
-    name = English UK 5×1.4M Floppy Installer
+installer[pc-en-uk-floppy-install = pc-en-floppy-install]:
     installid = pc-en-uk-floppy
-    imports = pc-en-floppy-install
     file[]: crc = 475b27b8; size =      3508; name = INSTALL.DAT
     file[]: crc = f4f2cefb; size =   1455526; name = SWSE2.A01
     file[]: crc = 1f2c0497; size =   1455856; name = SWSE2.A02
@@ -422,11 +420,10 @@ installer[pc-en-uk-floppy-install]:
 end
 
 //
-// German 5x1.4M floppy
+// German 5×1.4M Floppy
 //
-game[pc-de-floppy]:
-    name = German (Floppy)
-    imports = pc-en-floppy
+game[pc-de-floppy = pc-en-floppy]:
+    languages = de
     file[]: crc = c6a8d8b1; size =    809472; name = BATTLES.IMX
     file[]: crc = f0c0c8d4; size =    587776; name = BIOS.IMX
     file[]: crc = 79c2ec88; size =    369664; name = BLUPRINT.IMX
@@ -446,10 +443,8 @@ end
 //
 // installer for above
 //
-installer[pc-de-floppy-install]:
-    name = German 5×1.4M Floppy Installer
+installer[pc-de-floppy-install = pc-en-floppy-install]:
     installid = pc-de-floppy
-    imports = pc-en-floppy-install
     anchorfile = SWSE1.ARJ
     file[]: crc = 216db0b0; size =     75264; name = INSTALL.EXE
     file[]: crc = 9c5223f3; size =    552058; name = SWSE1.ARJ; exactonly = true
@@ -462,9 +457,8 @@ end
 //
 // Japanese (CD)
 //
-game[pc-jp-cd]:
-    name = Japanese (CD)
-    imports = pc-en-cd
+game[pc-jp-cd = pc-en-cd]:
+    languages = jp
     file[]: crc = eb988734; size =    583680; name = BIOS.IMX
     file[]: crc = c102b8a6; size =    369664; name = BLUPRINT.IMX
     file[]: crc = 8c374ce8; size =    173126; name = CANTINA.IMX
@@ -478,9 +472,7 @@ end
 //
 // installer for above
 //
-installer[pc-jp-cd-install]:
-    name = Japanese CD Installer
-    imports = pc-en-cd-install
+installer[pc-jp-cd-install = pc-en-cd-install]:
     installid = pc-jp-cd
     locale = ja-jp
     AUTOINSTALL_SCRIPT = [[[$(CRLF)

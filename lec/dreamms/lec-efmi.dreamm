@@ -5,6 +5,11 @@ desc[lec-efmi]:
 
 name = Escape from Monkey Island
 icon = lec-efmi.png
+developer = LucasArts Entertainment Company
+publisher = LucasArts Entertainment Company
+releasedate = 2000
+genres = adventure
+
 machine = pc
 osenv = windows
 rootpath = C:\Program Files\LucasArts\Monkey 4
@@ -595,11 +600,11 @@ end
 //
 // English 1.0
 //
-game[pc-1.0-en]:
-    name = English v1.0
+game[pc-1.0-en = textures]:
+    languages = en
+    version = 1.0
     anchorfile = Monkey4.exe
     anchordepth = 1
-    imports = textures
     file[]: crc = 6696be85; size =   286208; name = binkw32.dll
     file[]: crc = 1859c179; size =    41984; name = Chorus.flt
     file[]: crc = c6407bfd; size =  3684319; name = local.m4b
@@ -651,9 +656,8 @@ end
 //
 // English 1.1
 //
-game[pc-1.1-en]:
-    name = English v1.1
-    imports = pc-1.0-en
+game[pc-1.1-en = pc-1.0-en]:
+    version = 1.1
     V1_WARNING = false
     file[]: crc = f96d36a9; size =    41984; name = Chorus.flt
     file[]:                                  name = Monkey.exe; optional = true
@@ -699,9 +703,8 @@ end
 // - EXE modified to use HKCU instead of HKLM
 // - scripts modified to save relative to %USERPROFILE%
 //
-game[pc-1.1-en-amazon]:
-    name = English v1.1 (Amazon)
-    imports = pc-1.1-en
+game[pc-1.1-en-amazon = pc-1.1-en]:
+    version = 1.1, Amazon
     ROOTKEY = HKEY_CURRENT_USER
     file[]: crc = dcf63ba9; size =    883096; name = Monkey4.exe
     file[]: crc = a1cf5d03; size =    612193; name = patch.m4b
@@ -710,9 +713,8 @@ end
 //
 // English 1.2 (Europe only?)
 //
-game[pc-1.2-en]:
-    name = Europe v1.2
-    imports = pc-1.1-en
+game[pc-1.2-en = pc-1.1-en]:
+    version = Europe, 1.2
     file[]: crc = a2624601; size =   876544; name = Monkey4.exe
     file[]: crc = 368db057; size =   519696; name = patch.m4b
     file[]: crc = 3fbd8e31; size =        8; name = Textures\secrets.m4b
@@ -721,11 +723,11 @@ end
 //
 // German 1.0
 //
-game[pc-1.0-de]:
-    name = German v1.0
+game[pc-1.0-de = textures]:
+    languages = de
+    version = 1.0
     anchorfile = Monkey4.exe
     anchordepth = 1
-    imports = textures
     file[]: crc = 6696be85; size =   286208; name = binkw32.dll
     file[]: crc = 1859c179; size =    41984; name = Chorus.flt
     file[]: crc = eafc22bd; size =   703371; name = i9n.m4b
@@ -778,9 +780,8 @@ end
 //
 // German 1.1
 //
-game[pc-1.1-de]:
-    name = German v1.1
-    imports = pc-1.0-de
+game[pc-1.1-de = pc-1.0-de]:
+    version = 1.1
     V1_WARNING = false
     file[]: crc = f96d36a9; size =    41984; name = Chorus.flt
     file[]: crc = b19f23ba; size =  2545166; name = i9n.m4b
@@ -825,11 +826,11 @@ end
 //
 // Italian 1.0
 //
-game[pc-1.0-it]:
-    name = Italian v1.0
+game[pc-1.0-it = textures]:
+    languages = it
+    version = 1.0
     anchorfile = Monkey4.exe
     anchordepth = 1
-    imports = textures
     SECUROM_WARNING = true
     file[]: crc = 6696be85; size =   286208; name = binkw32.dll
     file[]: crc = 1859c179; size =    41984; name = Chorus.flt
@@ -883,9 +884,8 @@ end
 //
 // Italian 1.1
 //
-game[pc-1.1-it]:
-    name = Italian v1.1
-    imports = pc-1.0-it
+game[pc-1.1-it = pc-1.0-it]:
+    version = 1.1
     V1_WARNING = false
     file[]: crc = f96d36a9; size =    41984; name = Chorus.flt
     file[]: crc = 52c72c1c; size =   876544; name = Monkey4.exe
@@ -928,11 +928,11 @@ end
 //
 // Portuguese (Brazil) 1.0
 //
-game[pc-1.0-pt]:
-    name = Portuguese (Brazil) v1.0
+game[pc-1.0-pt = textures]:
+    languages = br
+    version = 1.0
     anchorfile = Monkey4.exe
     anchordepth = 1
-    imports = textures
     file[]: crc = 6696be85; size =   286208; name = binkw32.dll
     file[]: crc = 1859c179; size =    41984; name = Chorus.flt
     file[]: crc = a3ec8afc; size =   686712; name = i9n.m4b
@@ -1029,11 +1029,11 @@ end
 //
 // Spanish 1.0
 //
-game[pc-1.0-es]:
-    name = Spanish v1.0
+game[pc-1.0-es = textures]:
+    languages = es
+    version = 1.0
     anchorfile = Monkey4.exe
     anchordepth = 1
-    imports = textures
     file[]: crc = 6696be85; size =   286208; name = binkw32.dll
     file[]: crc = 1859c179; size =    41984; name = Chorus.flt
     file[]: crc = 7cc7750f; size =   660328; name = i9n.m4b
@@ -1103,9 +1103,8 @@ end
 //
 // Spanish 1.1
 //
-game[pc-1.1-es]:
-    name = Spanish v1.1
-    imports = pc-1.0-es
+game[pc-1.1-es = pc-1.0-es]:
+    version = 1.1
     V1_WARNING = false
     file[]: crc = f96d36a9; size =    41984; name = Chorus.flt
     file[]: crc = 52c72c1c; size =   876544; name = Monkey4.exe
@@ -1148,11 +1147,11 @@ end
 //
 // French 1.0
 //
-game[pc-1.0-fr]:
-    name = French v1.0
+game[pc-1.0-fr = textures]:
+    languages = fr
+    version = 1.0
     anchorfile = Monkey4.exe
     anchordepth = 1
-    imports = textures
     file[]: crc = 6696be85; size =   286208; name = binkw32.dll
     file[]: crc = 1859c179; size =    41984; name = Chorus.flt
     file[]: crc = 024c37e1; size =   700352; name = i9n.m4b
@@ -1222,9 +1221,8 @@ end
 //
 // French 1.1
 //
-game[pc-1.1-fr]:
-    name = French v1.1
-    imports = pc-1.0-fr
+game[pc-1.1-fr = pc-1.0-fr]:
+    version = 1.1
     V1_WARNING = false
     file[]: crc = f96d36a9; size =    41984; name = Chorus.flt
     file[]: crc = e21750a4; size =  2545829; name = i9n.m4b
@@ -1269,12 +1267,12 @@ end
 //
 // Simplified Chinese 1.2a
 //
-game[pc-1.2a-zh]:
-    name = Chinese (Simplified) v1.2a
+game[pc-1.2a-zh = textures]:
+    languages = zh
+    version = 1.2a
     anchorfile = Monkey4.exe
     anchordepth = 1
     V1_WARNING = false
-    imports = textures
     file[]: crc = 6696be85; size =    286208; name = binkw32.dll
     file[]: crc = 1859c179; size =     41984; name = Chorus.flt
     file[]: crc = 12bd738d; size =    891176; name = font.tga
@@ -1333,11 +1331,10 @@ end
 //
 // Traditional Chinese 1.2a
 //
-game[pc-1.2a-tw]:
-    name = Chinese (Traditional) v1.2a
+game[pc-1.2a-tw = pc-1.2a-zh]:
+    languages = tw
     anchorfile = Monkey4.exe
     anchordepth = 1
-    imports = pc-1.2a-zh
     file[]: crc = 22e7a13b; size =   1002710; name = font.tga
     file[]: crc = 4e8b788a; size =    220691; name = i9n.m4b
     file[]: crc = a7df2409; size =     28780; name = map.bin
@@ -1349,12 +1346,12 @@ end
 //
 // Korean
 //
-game[pc-1.2a-kr]:
-    name = Korean v1.2a
+game[pc-1.2a-kr = textures]:
+    languages = kr
+    version = 1.2a
     anchorfile = Monkey4.exe
     anchordepth = 1
     V1_WARNING = false
-    imports = textures
     file[]: crc = 6696be85; size =    286208; name = binkw32.dll
     file[]: crc = 1859c179; size =     41984; name = Chorus.flt
     file[]: crc = 39005676; size =     86060; name = ENG.tga
@@ -1412,13 +1409,14 @@ game[pc-1.2a-kr]:
 end
 
 //
-// English Demo (Version A)
+// English Demo (2000-08-31)
 //
 // Sources:
 //   Redump: Escape from Monkey Island (Europe) (Demo)
 //
 demo[pc-demo-en-a]:
-    name = English Demo (Version A)
+    languages = en
+    version = 2000-08-31
     REGVER = Demo
     anchorfile = Monkey4.exe
     anchordepth = 1
@@ -1443,7 +1441,7 @@ demo[pc-demo-en-a]:
 end
 
 //
-// English Demo (version B)
+// English Demo (2000-09-11)
 //
 // Sources:
 //   LucasArts FTP: MonkeyComplete.exe
@@ -1451,9 +1449,8 @@ end
 //   LucasArts FTP: MonkeyTypical.exe
 //   Archive.org, Escape from Monkey Island Demo FR DE ES, https://archive.org/download/escape-from-monkey-island-demo-fr-de-es
 //
-demo[pc-demo-en-b]:
-    name = English Demo (Version B)
-    imports = pc-demo-en-a
+demo[pc-demo-en-b = pc-demo-en-a]:
+    version = 2000-09-11
     file[]: crc = 2a65f515; size =    26951; name = i9n.lab; optional = true
     file[]: crc = 9803d8db; size =   155648; name = MnkyDemo.exe; optional = true
     file[]: crc = b14039ed; size =   888832; name = Monkey4.exe
@@ -1465,9 +1462,8 @@ end
 // Sources needed
 //   Archive.org, Escape from Monkey Island Demo FR DE ES, https://archive.org/download/escape-from-monkey-island-demo-fr-de-es
 //
-demo[pc-demo-fr]:
-    name = French Demo
-    imports = pc-demo-en-b
+demo[pc-demo-fr = pc-demo-en-b]:
+    languages = fr
     file[]: crc = 842ce284; size =  1718385; name = i9n.lab
     file[]: crc = 88a7e779; size =   155648; name = MnkyDemo.exe; optional = true
     file[]: crc = 82b82556; size =     2175; name = Movies\intro.sub
@@ -1479,9 +1475,8 @@ end
 // Sources needed
 //   Archive.org, Escape from Monkey Island Demo FR DE ES, https://archive.org/download/escape-from-monkey-island-demo-fr-de-es
 //
-demo[pc-demo-de]:
-    name = German Demo
-    imports = pc-demo-en-b
+demo[pc-demo-de = pc-demo-en-b]:
+    languages = de
     file[]: crc = 2cc33a13; size =  1749051; name = i9n.lab
     file[]: crc = bea84760; size =   155648; name = MnkyDemo.exe; optional = true
     file[]: crc = 82b82556; size =     2175; name = Movies\intro.sub
@@ -1493,9 +1488,8 @@ end
 // Sources:
 //   Archive.org:  The Games Machine CD - Volume 098, https://archive.org/details/cdrom-gamesmachinecd-volume-098
 //
-demo[pc-demo-it]:
-    name = Italian Demo
-    imports = pc-demo-en-b
+demo[pc-demo-it = pc-demo-en-b]:
+    languages = it
     file[]: crc = 8cd2250f; size =   1712044; name = i9n.lab
     file[]: crc = 88a7e779; size =    155648; name = MnkyDemo.exe; optional = true
     file[]: crc = 82b82556; size =      2175; name = Movies\intro.sub
@@ -1507,9 +1501,8 @@ end
 // Sources needed
 //   Archive.org, Escape from Monkey Island Demo FR DE ES, https://archive.org/download/escape-from-monkey-island-demo-fr-de-es
 //
-demo[pc-demo-es]:
-    name = Spanish Demo
-    imports = pc-demo-en-b
+demo[pc-demo-es = pc-demo-en-b]:
+    languages = es
     file[]: crc = 0022130e; size =  1740761; name = I9N.LAB
     file[]: crc = bea84760; size =   155648; name = MNKYDEMO.EXE; optional = true
     file[]: crc = 82b82556; size =     2175; name = Movies\intro.sub

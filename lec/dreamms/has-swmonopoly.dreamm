@@ -5,6 +5,11 @@ desc[has-swmonopoly]:
 
 name = Monopoly Star Wars
 icon = has-swmonopoly.png
+developer = Artech Studios
+publisher = Hasbro Interactive
+releasedate = 1997
+genres = strategy
+
 machine = pc
 osenv = windows
 audiohw = gmidi
@@ -52,7 +57,8 @@ end
 // Windows version
 //
 game[pc-world]:
-    name = World
+    languages = en,de,fr
+    // version =
     anchorfile = BOBAFETT.AI
     file[]: crc = 7c539b09; size =     45288; name = BOBAFETT.AI
     file[]: crc = e19890c3; size =     45288; name = CHEWBACC.AI
@@ -303,10 +309,9 @@ end
 //
 // Windows version (Japan)
 //
-game[pc-jp]:
-    name = Japanese
+game[pc-jp = pc-world]:
+    languages = jp
     locale = ja-jp
-    imports = pc-world
     JAPANESE = 1
     file[]: crc = dc4be7d3; size =  20670026; name = DATA_B08.DAT
     file[]: crc = 8dfc55b6; size =  63913404; name = DATA_B24.DAT
@@ -335,6 +340,7 @@ end
 //
 addon[1.03b]:
     name = 1.03b Update
+    version = 1.03b
     upgradeids = pc-world, pc-jp
     anchorfile = ENGLISH.A
     file[]: crc = 6d3b1db0; size =     54154; name = ENGLISH.A

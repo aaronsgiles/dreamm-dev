@@ -5,6 +5,11 @@ desc[lec-finest]:
 
 name = Their Finest Hour: Battle of Britain
 icon = lec-finest.png
+developer = Lucasfilm Games
+publisher = Lucasfilm Games
+releasedate = 1989
+genres = flightsim
+
 machine = pc
 osenv = dos
 mips = $(MIPS_286_10) // box says PC XT, AT, PS/2, TANDY
@@ -60,7 +65,8 @@ $(include cp-finest.inc)
 // English v1.0
 //
 game[pc-1.0-en]:
-    name = English v1.0
+    languages = en
+    version = 1.0
     anchorfile = AIRFX1S.PAC
     file[]: crc = 8deb528a; size =      1463; name = ADLIBSFX
     file[]: crc = 8c9e1655; size =      7264; name = AIR4.PAC
@@ -247,18 +253,16 @@ end
 //
 // English v1.1 (1990-07-24)
 //
-game[pc-1.1-900724-en]:
-    name = English v1.1 (1990-07-24)
-    imports = pc-1.0-en
+game[pc-1.1-900724-en = pc-1.0-en]:
+    version = 1.1, 1990-07-24
     file[]: crc = 37867878; size =    220249; name = BOB.EXE
 end
 
 //
 // English v1.1 (1993-08-26)
 //
-game[pc-1.1-930826-en]:
-    name = English v1.1 (1993-08-26)
-    imports = pc-1.1-900724-en
+game[pc-1.1-930826-en = pc-1.1-900724-en]:
+    version = 1.1, 1993-08-26
     file[]: crc = d816a79a; size =    220059; name = BOB.EXE
 end
 
@@ -315,7 +319,8 @@ end
 //   Archive.org: Demo Sampler: Fight for Victory, https://archive.org/details/003419-DemoSamplerFightForVictory
 //
 demo[pc-en-demo]:
-    name = English Non-Interactive Demo
+    languages = en
+    version = Non-Interactive
     anchorfile = DEMO.EXE
     launch = $(rootpath)\DEMO.EXE
     file[]: crc = 81dcca69; size =     97635; name = DEMO.EXE

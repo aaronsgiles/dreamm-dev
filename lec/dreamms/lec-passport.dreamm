@@ -5,6 +5,11 @@ desc[lec-passport]:
 
 name = Passport to Adventure
 icon = lec-passport.png
+developer = Lucasfilm Games
+publisher = Lucasfilm Games
+releasedate = 1990
+genres = adventure
+
 machine = pc
 osenv = dos
 mips = $(MIPS_286_10)
@@ -89,7 +94,7 @@ end
 // English
 //
 game[pc-en]:
-    name = English
+    languages = en
     anchorfile = SAMPLER.EXE
     file[]: crc = 9d9d5275; size =    7857; name = 000.LFL
     file[]: crc = bdce7f85; size =    2297; name = 901.LFL

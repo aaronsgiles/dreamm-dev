@@ -5,6 +5,11 @@ desc[lec-xwing]:
 
 name = Star Wars: X$(NBHY)Wing
 icon = lec-xwing.png
+developer = LucasArts Entertainment Company
+publisher = LucasArts Entertainment Company
+releasedate = 1993
+genres = adventure
+
 machine = pc
 osenv = dos
 mips = $(MIPS_486DX2_66)
@@ -274,7 +279,7 @@ $(include cp-xwing-tie.inc)
 // English
 //
 game[pc-en]:
-    name = English
+    languages = en
     anchorfile = XWING.EXE
     file[]: crc = d4781be5; size =     21880; name = ADLIB.IMS
     file[]: crc = d8288827; size =     26096; name = ADLIB_W.IMS
@@ -563,9 +568,8 @@ end
 //
 // installer for above on 1.4M floppies
 //
-installer[pc-en-5x1.4m-install]:
-    name = English 5×1.4M Floppy Installer
-    imports = install-base
+installer[pc-en-5x1.4m-install = install-base]:
+    version = 5×1.4M Floppy
     installid = pc-en
     anchorfile = XWING.005
     file[]: crc = bbe52e6d; size =    138041; name = INSTALL.EXE
@@ -581,9 +585,8 @@ end
 //
 // installer for above on 1.2M floppies
 //
-installer[pc-en-6x1.2m-install]:
-    name = English 6×1.2M Floppy Installer
-    imports = install-base
+installer[pc-en-6x1.2m-install = install-base]:
+    version = 6×1.2M Floppy
     installid = pc-en
     anchorfile = XWING.006
     file[]: crc = bbe52e6d; size =    138041; name = INSTALL.EXE
@@ -676,9 +679,8 @@ end
 //
 // installer for above (3.5" floppy)
 //
-upgrader[pc-en-imperial-install-v1.1-1x1.4m]:
+upgrader[pc-en-imperial-install-v1.1-1x1.4m = install-base-addon]:
     name = Imperial Pursuit v1.1 Installer (1×1.4M Floppy)
-    imports = install-base-addon
     upgradeids = pc-en+!ip-1.1a+!upgrade-de+!bwing-de
     anchorfile = TOD4.001
     file[]:                                   name = DETECT.EXE
@@ -692,9 +694,8 @@ end
 //
 // Imperial Pursuit expansion v1.1A
 //
-addon[ip-1.1a]:
+addon[ip-1.1a = ip-1.1]:
     name = English Imperial Pursuit v1.1A
-    imports = ip-1.1
     upgradeids = pc-en+!ip-1.1+!upgrade-de+!bwing-de
     file[]: crc = 99e6746c; size =    250282; name = FLIGHT.OVL
     file[]: crc = 8bd2c94f; size =    565824; name = FRONTEND.OVL
@@ -704,9 +705,8 @@ end
 //
 // installer for above (3.5" floppy)
 //
-upgrader[pc-en-imperial-install-v1.1a-1x1.4m]:
+upgrader[pc-en-imperial-install-v1.1a-1x1.4m = install-base-addon]:
     name = Imperial Pursuit v1.1A Installer (1×1.4M Floppy)
-    imports = install-base-addon
     upgradeids = pc-en+!ip-1.1+!upgrade-de+!bwing-de
     anchorfile = TOD4.001
     file[]:                                   name = DETECT.EXE
@@ -720,9 +720,8 @@ end
 //
 // installer for above (5.25" floppy)
 //
-upgrader[pc-en-imperial-install-v1.1a-2x1.2m]:
+upgrader[pc-en-imperial-install-v1.1a-2x1.2m = install-base-addon]:
     name = Imperial Pursuit v1.1A Installer (2×1.2M Floppy)
-    imports = install-base-addon
     upgradeids = pc-en+!ip-1.1+!upgrade-de+!bwing-de
     anchorfile = TOD4.002
     file[]:                                   name = DETECT.EXE
@@ -855,9 +854,8 @@ end
 //
 // installer for above
 //
-upgrader[pc-en-bwing-install]:
+upgrader[pc-en-bwing-install = install-base-addon]:
     name = B-Wing Installer
-    imports = install-base-addon
     upgradeids = pc-en+!upgrade-de+!bwing-de
     anchorfile = TOD5.001
     file[]:                                   name = DETECT.EXE
@@ -871,7 +869,8 @@ end
 // English (GOG)
 //
 game[pc-en-gog]:
-    name = English (GOG)
+    languages = en
+    version = GOG
     EXENAME = BWING.EXE
     anchorfile = XWING.EXE
     file[]: crc = d4781be5; size =     21880; name = ADLIB.IMS
@@ -1310,9 +1309,9 @@ end
 //
 // English Collector’s CD
 //
-game[pc-en-cd]:
-    name = English Collector’s CD
-    imports = xwingcd-base
+game[pc-en-cd = xwingcd-base]:
+    languages = en
+    version = Collector’s CD
     anchorfile = BWING.EXE
     file[]: crc = 7ae4e963; size =     17112; name = AWEMID.MDR
     file[]: crc = 17b8ee23; size =      3428; name = AWEWAV.WDR
@@ -3266,9 +3265,9 @@ end
 //
 // English Collector’s CD (GOG)
 //
-game[pc-en-cd-gog]:
-    name = English Collector’s CD (GOG)
-    imports = xwingcd-base
+game[pc-en-cd-gog = xwingcd-base]:
+    languages = en
+    version = Collector’s CD, GOG
     anchorfile = BWING.EXE
     file[]: crc = 7ae4e963; size =     17112; name = AWEMID.MDR
     file[]: crc = 17b8ee23; size =      3428; name = AWEWAV.WDR
@@ -3332,9 +3331,8 @@ end
 //
 // English Collector’s CD (Steam)
 //
-game[pc-en-cd-steam]:
-    name = English Collector’s CD (Steam)
-    imports = pc-en-cd-gog
+game[pc-en-cd-steam = pc-en-cd-gog]:
+    version = Collector’s CD, Steam
     file[]: crc = e10b8d3a; size =  89526528; name = game.fil; replace = game.gog
     file[]: crc = bc629b7f; size =        70; name = game.ins
 end
@@ -3342,11 +3340,11 @@ end
 //
 // English XWING95
 //
-game[pc-en-xwing95]:
-    name = English XWING95
+game[pc-en-xwing95 = xwing95-common, win32-base]:
+    languages = en
+    version = XWING95
     anchorfile = XWING95.EXE
     anchordepth = 1
-    imports = xwing95-common, win32-base
     file[]: crc = 330507f1; size =     95597; name = DEATHSTARTEXTURE.TEX
     file[]: crc = a8d22be2; size =     62976; name = ENUMVIDEO.EXE
     file[]: crc = 14558a2f; size =     21504; name = register.exe
@@ -3359,10 +3357,10 @@ end
 //
 // English XWING95 (GOG)
 //
-game[pc-en-xwing95-gog]:
-    name = English XWING95 (GOG/Steam)
+game[pc-en-xwing95-gog = xwing95-common, win32-base]:
+    languages = en
+    version = XWING95, GOG
     anchorfile = XWING95.EXE
-    imports = xwing95-common, win32-base
     file[]:                                   name = ddraw.dll
     file[]: crc = 330507f1; size =     95597; name = DEATHSTARTEXTURE.TEX
     file[]: crc = a8d22be2; size =     62976; name = ENUMVIDEO.EXE
@@ -3691,9 +3689,8 @@ end
 //
 // installer for above
 //
-//upgrader[pc-de-bwing-install]:
+//upgrader[pc-de-bwing-install = install-base-addon]:
 //    name = German B-Wing Installer
-//    imports = install-base-addon
 //    upgradeids = pc-en+upgrade-de, pc-en-cd
 //    anchorfile = BWING-2.EXE
 ////    launch = $(rootpath)\BWING-1.EXE C:\XWING -d -o && $(rootpath)\BWING-2.EXE C:\XWING -d -o
@@ -3712,7 +3709,8 @@ end
 // German (GOG)
 //
 game[pc-de-gog]:
-    name = German (GOG)
+    languages = de
+    version = GOG
     EXENAME = BWING.EXE
     anchorfile = XWING.EXE
     file[]: crc = d4781be5; size =     21880; name = ADLIB.IMS
@@ -4150,9 +4148,9 @@ end
 //
 // German Collector’s CD
 //
-game[pc-de-cd]:
-    name = German Collector’s CD
-    imports = xwingcd-base
+game[pc-de-cd = xwingcd-base]:
+    languages = de
+    version = Collector’s CD
     anchorfile = BWING.EXE
     file[]: crc = 7ae4e963; size =     17112; name = AWEMID.MDR
     file[]: crc = ef0ac4f9; size =      3428; name = AWEWAV.WDR
@@ -6091,9 +6089,8 @@ end
 //
 // German Collector’s CD (Rerelease)
 //
-game[pc-de-cd-rr]:
-    name = German Collector’s CD (Rerelease)
-    imports = pc-de-cd
+game[pc-de-cd-rr = pc-de-cd]:
+    version = Collector’s CD, Rerelease
     file[]: crc = a0c76ab8; size =    596372; name = BFRONT.OVL
     file[]: crc = fd8f267e; size =      4548; name = CLASSIC\MAX13.BRF
     file[]: crc = fb3d3699; size =      6924; name = CLASSIC\T5M02WX.BRF
@@ -6110,7 +6107,8 @@ end
 //   Archive.org: Game Killer Cheats-Patch-Hints, https://archive.org/details/Game_Killer_Cheats-Patch-Hints_MS-DOS
 //
 demo[pc-demo-en-slide]:
-    name = English Slideshow Demo
+    languages = en
+    version = Slideshow
     EXENAME = SLIDE.EXE
     anchorfile = SLIDE.EXE
     file[]: crc = 13d856f4; size =     36266; name = BRIEF.LBM
@@ -6150,7 +6148,8 @@ end
 //   Archive.org: CD Powerplay (Europress) Disc 1 - Spring '94, https://archive.org/details/cdpowerplayeuropressdisc1spring94
 //
 demo[pc-demo-en]:
-    name = English Demo (non-interactive)
+    languages = en
+    version = Non-Interactive
     EXENAME = XDEMO.EXE
     anchorfile = XDEMO.EXE
     file[]: crc = bd452bd8; size =     21688; name = ADLIB.IMS

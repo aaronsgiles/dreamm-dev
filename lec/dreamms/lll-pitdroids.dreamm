@@ -5,6 +5,11 @@ desc[lll-pitdroids]:
 
 name = Star Wars: Pit Droids
 icon = lll-pitdroids.png
+developer = Lucas Learning
+publisher = Lucas Learning
+releasedate = 1999
+genres = kids
+
 machine = pc
 osenv = windows
 rootpath = C:\Program Files\Lucas Learning\Star Wars Pit Droids
@@ -47,7 +52,8 @@ end
 // English
 //
 game[pc-1.0-en]:
-    name = English
+    languages = en
+    version = 1.0
     anchorfile = Pit Droids.exe
     file[]: crc = f88bc60e; size =       105; name = DATA.TAG
     file[]: crc = c337c840; size =      6472; name = data1.cab
@@ -560,9 +566,8 @@ end
 //
 // English re-release (Scholastic)
 //
-game[pc-1.0.1-en]:
-    name = English Rerelease
-    imports = pc-1.0-en
+game[pc-1.0.1-en = pc-1.0-en]:
+    version = 1.0.1
     file[]: crc = a522c776; size =       104; name = DATA.TAG
     file[]: crc = 28fd0297; size =      6406; name = data1.cab
     file[]: crc = 89e9fd0e; size =       334; name = layout.bin
@@ -572,9 +577,8 @@ end
 //
 // Europe release
 //
-game[pc-1.0-eu]:
-    name = English (EU)
-    imports = pc-1.0-en
+game[pc-1.0-eu = pc-1.0-en]:
+    version = 1.0, EU
     safedisc = f69d37e1
     file[]: crc = da09021f; size =    280311; name = Pit Droids.exe
     file[]: crc = 6b4da0f0; size =    761946; name = PIT DROIDS.ICD
@@ -587,7 +591,7 @@ end
 //   Archive.org: PC Games Best of Star Wars, https://archive.org/details/BestOfStarWars
 //
 demo[pc-en-demo]:
-    name = English Demo
+    languages = en
     anchorfile = Pit Droids Demo.exe
     EXENAME = Pit Droids Demo
     file[]: crc = f89d03be; size =    753664; name = Pit Droids Demo.exe
@@ -610,7 +614,8 @@ end
 //   Redump: Star Wars - Pit Droids (USA) (Demo)
 //
 demo[pc-en-megademo]:
-    name = English Mega Demo
+    languages = en
+    version = Mega Demo
     anchorfile = Pit Droids Mega Demo.exe
     EXENAME = Pit Droids Mega Demo
     file[]: crc = 9371862d; size =    745472; name = Pit Droids Mega Demo.exe
@@ -721,7 +726,7 @@ end
 //   Archive.org: [Gallimard Jeunesse] [Credit Mutuel] - Rayman [Edition Rouge], https://archive.org/details/gj-cm-r-red
 //
 demo[pc-fr-coverdemo]:
-    name = French Cover Demo
+    languages = fr
     anchorfile = Pit Droids Cover Demo.exe
     EXENAME = Pit Droids Cover Demo
     file[]: crc = 7ef00686; size =    745472; name = Pit Droids Cover Demo.exe
@@ -829,7 +834,7 @@ end
 // German
 //
 game[pc-1.0-de]:
-    name = German
+    languages = de
     anchorfile = Pit Droids.exe
     safedisc = 471708dc
     file[]: crc = d37b42b8; size =       116; name = DATA.TAG
@@ -1335,7 +1340,7 @@ end
 // French
 //
 game[pc-1.0-fr]:
-    name = French
+    languages = fr
     anchorfile = Pit Droids.exe
     REGNAME = Star Wars Droïdes Mécanos
     safedisc = 572d6de0
@@ -1847,7 +1852,7 @@ end
 // Italian
 //
 game[pc-1.0-it]:
-    name = Italian
+    languages = it
     anchorfile = Pit Droids.exe
     safedisc = e124a4f6
     file[]: crc = d37b42b8; size =       116; name = DATA.TAG

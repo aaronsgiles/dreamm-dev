@@ -5,6 +5,11 @@ desc[lll-anakin]:
 
 name = Star Wars: Anakin’s Speedway
 icon = lll-anakin.png
+developer = Lucas Learning
+publisher = Lucas Learning
+releasedate = 1999
+genres = kids
+
 machine = pc
 osenv = windows
 rootpath = C:\Program Files\Lucas Learning\Star Wars Anakin's Speedway
@@ -42,7 +47,7 @@ end
 // English
 //
 game[pc-1.0-en]:
-    name = English
+    languages = en
     anchorfile = Anakin's Speedway.exe
     file[]: crc = 05c0f8da; size =    536576; name = Anakin's Speedway.EXE
     file[]: crc = e0d1c2b1; size =       102; name = DATA.TAG

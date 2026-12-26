@@ -5,6 +5,11 @@ desc[lec-masterblazer]:
 
 name = Masterblazer
 icon = lec-masterblazer.png
+developer = Infernal Byte Systems
+publisher = LucasArts Entertainment Company
+releasedate = 1990
+genres = action
+
 machine = pc
 osenv = dos
 ramkb = 4096
@@ -47,7 +52,7 @@ $(include cp-masterblazer.inc)
 // English
 //
 game[pc-1.0-en]:
-    name = English
+    languages = en
     anchorfile = BALL_V.SPR
     file[]: crc = 5680d661; size =     25570; name = BALLV.EXE
     file[]: crc = 5d9e3146; size =      8664; name = BALL_V.SPR
@@ -187,9 +192,8 @@ end
 // English (Top Shots release)
 // This version has the copy protection removed
 //
-game[pc-1.0-en-topshots]:
-    name = English (Top Shots release)
-    imports = pc-1.0-en
+game[pc-1.0-en-topshots = pc-1.0-en]:
+    version = Top Shots
     file[]: crc = a35b1b4f; size =     42710; name = MASTER.EXE
     file[]: crc = cdff986e; size =       128; name = DISK.DAT
     file[]: crc = b2584267; size =       322; name = HIGHSCOR.BLZ; optional = true

@@ -5,6 +5,11 @@ desc[lec-xwa]:
 
 name = Star Wars: X$(NBHY)Wing Alliance
 icon = lec-xwa.png
+developer = Totally Games
+publisher = LucasArts Entertainment Company
+releasedate = 1999
+genres = flightsim
+
 machine = pc
 osenv = windows
 TRUE_ROOTPATH = C:\Program Files\LucasArts\XWingAlliance
@@ -1362,8 +1367,7 @@ end
 //
 // common files across all full releases
 //
-fragment[common-full]:
-    imports = common-demo
+fragment[common-full = common-demo]:
     file[]: crc = 8d076785; size =         1; name = DISK1.ID // single byte = 39
     file[]: crc = 00000000; size =         0; name = DISK2.ID
     file[]: crc = 19817a73; size =     46800; name = FRONTTXT.TXT
@@ -5744,11 +5748,11 @@ end
 //
 // English
 //
-game[pc-1.0-en]:
-    name = English v1.0
+game[pc-1.0-en = common-full, common-wav-en]:
+    languages = en
+    version = 1.0
     anchorfile = XWINGALLIANCE.EXE
     anchordepth = 1
-    imports = common-full, common-wav-en
     MAGIC = $(MAGIC10)
     file[]: crc = f8754494; size =    598016; name = ALLIANCE.EXE
     file[]: crc = 619b6b71; size =      6571; name = CREDITS.TXT
@@ -8000,9 +8004,8 @@ end
 //
 // English 2.0
 //
-game[pc-2.0-en]:
-    name = English v2.0
-    imports = pc-1.0-en
+game[pc-2.0-en = pc-1.0-en]:
+    version = 2.0
     MAGIC = $(MAGIC20)
     file[]: crc = 55e1a08f; size =     47200; name = FRONTTXT.TXT
     file[]: crc = bb5368ea; size =    295012; name = MISSIONS\1B0M3FW.TIE
@@ -8017,9 +8020,8 @@ end
 //
 // English 2.0.1
 //
-game[pc-2.0.1-en]:
-    name = English v2.0.1
-    imports = pc-2.0-en
+game[pc-2.0.1-en = pc-2.0-en]:
+    version = 2.0.1
     MAGIC = $(MAGIC201)
     file[]: crc = ef35350f; size =    333450; name = MISSIONS\1B0M7FW.TIE
     file[]: crc = 301fc390; size =    184425; name = STRINGS.TXT
@@ -8029,9 +8031,8 @@ end
 //
 // English 2.0.2
 //
-game[pc-2.0.2-en]:
-    name = English v2.0.2
-    imports = pc-2.0.1-en
+game[pc-2.0.2-en = pc-2.0.1-en]:
+    version = 2.0.2
     MAGIC = $(MAGIC202)
     file[]: crc = f7a69fd8; size =     47421; name = FRONTTXT.TXT
     file[]: crc = 3b96c755; size =    184426; name = STRINGS.TXT
@@ -8041,9 +8042,8 @@ end
 //
 // English GOG
 //
-game[pc-2.0.2-en-gog]:
-    name = English v2.0.2 (GOG)
-    imports = pc-2.0.2-en
+game[pc-2.0.2-en-gog = pc-2.0.2-en]:
+    version = 2.0.2, GOG
     file[]: crc = c27e0f72; size =    827392; name = Alliance.EXE
     file[]: crc = 8d4669c1; size =      2220; name = FRONTRES\COMBAT\SSCROLL~2.CBM
     file[]: crc = 8997435c; size =      2220; name = FRONTRES\COMBAT\SSCROLL~3.CBM
@@ -8138,11 +8138,11 @@ end
 //
 // German
 //
-game[pc-1.0-de]:
-    name = German v1.0
+game[pc-1.0-de = common-full]:
+    languages = de
+    version = 1.0
     anchorfile = XWINGALLIANCE.EXE
     anchordepth = 1
-    imports = common-full
     MAGIC = $(MAGIC10)
     file[]: crc = 62991b79; size =    921600; name = ALLIANCE.EXE
 //    file[]: crc = ae5bdfd4; size =    382976; name = CD.IDX // giant copy protection file; not required (I think!)
@@ -14670,9 +14670,8 @@ end
 //
 // German 2.0.1
 //
-game[pc-2.0.1-de]:
-    name = German v2.0.1
-    imports = pc-1.0-de
+game[pc-2.0.1-de = pc-1.0-de]:
+    version = 2.0.1
     MAGIC = $(MAGIC201)
     file[]: crc = 55e1a08f; size =     47200; name = FRONTTXT.TXT
     file[]: crc = bb5368ea; size =    295012; name = MISSIONS\1B0M3FW.TIE
@@ -14686,9 +14685,8 @@ end
 //
 // German 2.0.2
 //
-game[pc-2.0.2-de]:
-    name = German v2.0.2
-    imports = pc-2.0.1-de
+game[pc-2.0.2-de = pc-2.0.1-de]:
+    version = 2.0.2
     MAGIC = $(MAGIC202)
     file[]: crc = f7a69fd8; size =     47421; name = FRONTTXT.TXT
     file[]: crc = 3b96c755; size =    184426; name = STRINGS.TXT
@@ -14700,9 +14698,8 @@ end
 //
 // German 2.0.2 (GOG)
 //
-game[pc-2.0.2-de-gog]:
-    name = German v2.0.2 (GOG)
-    imports = pc-2.0.2-de
+game[pc-2.0.2-de-gog = pc-2.0.2-de]:
+    version = 2.0.2, GOG
     file[]: crc = 3d483d52; size =    843776; name = ALLIANCE.EXE
     file[]: crc = 93e75389; size =   2151936; name = XWINGALLIANCE.EXE
 end
@@ -14710,11 +14707,11 @@ end
 //
 // Italian
 //
-game[pc-1.0-it]:
-    name = Italian v1.0
+game[pc-1.0-it = common-full]:
+    languages = it
+    version = 1.0
     anchorfile = XWINGALLIANCE.EXE
     anchordepth = 1
-    imports = common-full
     MAGIC = $(MAGIC10)
     file[]: crc = 62991b79; size =    921600; name = ALLIANCE.EXE
     file[]: crc = b1ab4775; size =      7073; name = CREDITS.TXT
@@ -21260,9 +21257,8 @@ end
 //
 // Italian 2.0.2
 //
-game[pc-2.0.2-it]:
-    name = Italian v2.0.2
-    imports = pc-1.0-it
+game[pc-2.0.2-it = pc-1.0-it]:
+    version = 2.0.2
     MAGIC = $(MAGIC202)
     SECUROM_WARNING = true
     file[]: crc = f7a69fd8; size =     47421; name = FRONTTXT.TXT
@@ -21278,9 +21274,8 @@ end
 //
 // Italian 2.0.2 (GOG)
 //
-game[pc-2.0.2-it-gog]:
-    name = Italian v2.0.2 (GOG)
-    imports = pc-2.0.2-it
+game[pc-2.0.2-it-gog = pc-2.0.2-it]:
+    version = 2.0.2, GOG
     SECUROM_WARNING = false
     file[]: crc = 3d483d52; size =    843776; name = ALLIANCE.EXE
     file[]: crc = 13f7b057; size =    464150; name = MISSIONS\1B7M1W.TIE
@@ -21290,9 +21285,9 @@ end
 //
 // French
 //
-game[pc-1.0-fr]:
-    name = French v1.0
-    imports = pc-1.0-en
+game[pc-1.0-fr = pc-1.0-en]:
+    languages = fr
+    version = 1.0
     MAGIC = $(MAGIC10)
     file[]: crc = 62991b79; size =    921600; name = ALLIANCE.EXE
     file[]: crc = 02e0c80d; size =      7938; name = CREDITS.TXT
@@ -27735,9 +27730,8 @@ end
 //
 // French 2.0.1
 //
-game[pc-2.0.1-fr]:
-    name = French v2.0.1
-    imports = pc-1.0-fr
+game[pc-2.0.1-fr = pc-1.0-fr]:
+    version = 2.0.1
     MAGIC = $(MAGIC201)
     file[]: crc = 55e1a08f; size =     47200; name = FRONTTXT.TXT
     file[]: crc = bb5368ea; size =    295012; name = MISSIONS\1B0M3FW.TIE
@@ -27751,9 +27745,8 @@ end
 //
 // French 2.0.2
 //
-game[pc-2.0.2-fr]:
-    name = French v2.0.2
-    imports = pc-2.0.1-fr
+game[pc-2.0.2-fr = pc-2.0.1-fr]:
+    version = 2.0.2
     MAGIC = $(MAGIC202)
     file[]: crc = f7a69fd8; size =     47421; name = FRONTTXT.TXT
     file[]: crc = 3b96c755; size =    184426; name = STRINGS.TXT
@@ -27765,9 +27758,9 @@ end
 //
 // Spanish 1.0
 //
-game[pc-1.0-es]:
-    name = Spanish v1.0
-    imports = pc-1.0-en
+game[pc-1.0-es = pc-1.0-en]:
+    languages = es
+    version = 1.0
     MAGIC = $(MAGIC10)
     file[]: crc = 62991b79; size =    921600; name = ALLIANCE.EXE
     file[]: crc = 788f7c73; size =      9302; name = CREDITS.TXT
@@ -34209,9 +34202,8 @@ end
 //
 // Spanish 2.0.1
 //
-game[pc-2.0.1-es]:
-    name = Spanish v2.0.1
-    imports = pc-1.0-es
+game[pc-2.0.1-es = pc-1.0-es]:
+    version = 2.0.1
     MAGIC = $(MAGIC201)
     file[]: crc = 55e1a08f; size =     47200; name = FRONTTXT.TXT
     file[]: crc = bb5368ea; size =    295012; name = MISSIONS\1B0M3FW.TIE
@@ -34224,9 +34216,8 @@ end
 //
 // Spanish 2.0.2
 //
-game[pc-2.0.2-es]:
-    name = Spanish v2.0.2
-    imports = pc-2.0.1-es
+game[pc-2.0.2-es = pc-2.0.1-es]:
+    version = 2.0.2
     MAGIC = $(MAGIC202)
     file[]: crc = f7a69fd8; size =     47421; name = FRONTTXT.TXT
     file[]: crc = 3b96c755; size =    184426; name = STRINGS.TXT
@@ -34241,11 +34232,11 @@ end
 // Sources:
 //   Redump: Star Wars - X-Wing Alliance - Imperial Entanglements (USA)
 //
-demo[pc-en-ie]:
-    name = English Imperial Entanglements Demo
+demo[pc-en-ie = common-demo, common-wav-en]:
+    languages = en
+    version = Imperial Entanglements
     anchorfile = XWINGALLIANCE.EXE
     anchordepth = 1
-    imports = common-demo, common-wav-en
     file[]: crc = 8cf23204; size =    618496; name = ALLIANCE.EXE
     file[]: crc = 8d076785; size =         1; name = OEM.ID
     file[]: crc = 619b6b71; size =      6571; name = CREDITS.TXT
@@ -34316,7 +34307,8 @@ end
 //   Archive.org: PC Games Best of Star Wars, https://archive.org/details/BestOfStarWars
 //
 demo[pc-en-demo-19990318]:
-    name = English Demo (1999-03-18)
+    languages = en
+    version = 1999-03-18
     anchorfile = xwademo.exe
     launch = "$(rootpath)\xwademo.exe"
     file[]: crc = ed0d2ace; size =    602112; name = alliance.exe
@@ -34788,9 +34780,8 @@ end
 // Sources:
 //   Redump: PC Games Sonderheft 1-99 (Germany) (Best of Star Wars)
 //
-demo[pc-en-demo-19990324]:
-    name = English Demo (1999-03-24)
-    imports = pc-en-demo-19990318
+demo[pc-en-demo-19990324 = pc-en-demo-19990318]:
+    version = 1999-03-24
     file[]: crc = a39cba73; size =    602112; name = alliance.exe
 end
 

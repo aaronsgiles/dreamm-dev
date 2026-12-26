@@ -5,6 +5,11 @@ desc[lll-yoda]:
 
 name = Star Wars: Yoda’s Challenge Activity Center
 icon = lll-yoda.png
+developer = Lucas Learning
+publisher = Lucas Learning
+releasedate = 1999
+genres = kids
+
 machine = pc
 osenv = windows
 rootpath = C:\Program Files\Lucas Learning\Star Wars Yoda's Challenge
@@ -47,7 +52,7 @@ end
 // English
 //
 game[pc-1.0-en]:
-    name = English
+    languages = en
     anchorfile = Yoda's Challenge.exe
     file[]: crc = dbd5911c; size =    173878; name = Bbrd1.BMP
     file[]: crc = eea3092b; size =    173878; name = Bbrd2.BMP
@@ -73,9 +78,8 @@ end
 //
 // English (UK)
 //
-game[pc-1.0-uk]:
-    name = English (UK)
-    imports = pc-1.0-en
+game[pc-1.0-uk = pc-1.0-en]:
+    version = UK
     safedisc = 7a9706d9
     file[]: crc = 6b1b0981; size =    280311; name = YODA'S CHALLENGE.EXE
     file[]: crc = b40621d5; size =    823386; name = YODA'S CHALLENGE.ICD
@@ -90,7 +94,7 @@ end
 //   Redump: Star Wars - Yoda's Challenge Activity Center (USA) (Demo)
 //
 demo[pc-demo-en]:
-    name = English Demo
+    languages = en
     anchorfile = Yoda's Challenge Demo.exe
     EXENAME = Yoda's Challenge Demo
     file[]: crc = 74805ce2; size =       111; name = DATA.TAG
@@ -110,9 +114,8 @@ end
 //
 // German 1.0
 //
-game[pc-1.0-de]:
-    name = German
-    imports = pc-1.0-en
+game[pc-1.0-de = pc-1.0-en]:
+    languages = de
     REGKEY = HKEY_LOCAL_MACHINE\Software\Lucas Learning\Star Wars Yoda's Abenteuer\1.0
     safedisc = 74ba8955
     file[]: crc = 912cecc3; size =       122; name = DATA.TAG
@@ -135,9 +138,8 @@ end
 //
 // Italian 1.0
 //
-game[pc-1.0-it]:
-    name = Italian
-    imports = pc-1.0-en
+game[pc-1.0-it = pc-1.0-en]:
+    languages = it
     safedisc = 320a2d5e
     REGKEY = HKEY_LOCAL_MACHINE\Software\Lucas Learning\Star Wars - La Sfida di Yoda\1.0
     file[]: crc = 2131cd10; size =       122; name = DATA.TAG
@@ -156,9 +158,8 @@ game[pc-1.0-it]:
     file[]: crc = 922275e8; size =  20623715; name = Data\MainHD.dat
 end
 
-game[pc-1.0-it-rerelease]:
-    name = Italian, Rerelease
-    imports = pc-1.0-it
+game[pc-1.0-it-rerelease = pc-1.0-it]:
+    version = Rerelease
     file[]: crc = 8a49b68f; size =    823296; name = Yoda's Challenge.exe
     file[]: remove = YODA'S CHALLENGE.ICD
 end

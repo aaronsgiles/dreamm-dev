@@ -5,6 +5,11 @@ desc[lec-monkey2]:
 
 name = Monkey Island 2: LeChuck’s Revenge
 icon = lec-monkey2.png
+developer = Lucasfilm Games
+publisher = Lucasfilm Games
+releasedate = 1991
+genres = adventure
+
 machine = pc
 osenv = dos
 mips = $(MIPS_386DX_33)
@@ -182,7 +187,8 @@ $(include cp-monkey2.inc)
 // English (SPUTM 5.2.02)
 //
 game[pc-sputm5.2.02-en]:
-    name = English (SPUTM$(NBSP)5.2.02)
+    languages = en
+    version = SPUTM 5.2.02
     anchorfile = MONKEY2.000
     file[]: crc = e8c548b4; size =    110811; name = MONKEY2.EXE
     file[]: crc = c516b625; size =     11135; name = MONKEY2.000
@@ -196,10 +202,9 @@ end
 //
 // installer for above on 1.4M floppies
 //
-installer[pc-en-5x1.4m-install]:
-    name = English 5×1.4M Floppy Installer
-    imports = install-base
+installer[pc-en-5x1.4m-install = install-base]:
     installid = pc-sputm5.2.02-en
+    version = 5×1.4M Floppy
     anchorfile = PCV10__A.MI2
     file[]: crc = 2c2e0340; size =     23448; name = INSTALL.EXE
     file[]: crc = 28e784c3; size =   1426088; name = PCV10__A.MI2; exactonly = true
@@ -212,10 +217,9 @@ end
 //
 // installer for above on 1.2M floppies
 //
-installer[pc-en-6x1.2m-install]:
-    name = English 6×1.2M Floppy Installer
-    imports = install-base
+installer[pc-en-6x1.2m-install = install-base]:
     installid = pc-sputm5.2.02-en
+    version = 6×1.2M Floppy
     anchorfile = PCV10__F.MI2
     file[]: crc = 2c2e0340; size =     23448; name = INSTALL.EXE
     file[]: crc = 886c6312; size =   1185448; name = PCV10__A.MI2; exactonly = true
@@ -230,19 +234,17 @@ end
 // English (KIXX XL)
 // MONKEY2.EXE has been hand-edited to accept any copy protection answer
 //
-game[pc-sputm5.2.02-en-kixx]:
-    name = English (SPUTM$(NBSP)5.2.02) KIXX XL
-    imports = pc-sputm5.2.02-en
+game[pc-sputm5.2.02-en-kixx = pc-sputm5.2.02-en]:
+    version = KiXX XL
     file[]: crc = 0b23aa36; size =    110811; name = MONKEY2.EXE
 end
 
 //
 // installer for above
 //
-installer[pc-en-kixx-install]:
-    name = English KIXX XL 5×1.4M Floppy Installer
-    imports = install-base
+installer[pc-en-kixx-install = install-base]:
     installid = pc-sputm5.2.02-en-kixx
+    version = 5×1.4M Floppy
     rootpath = C:\MONKEY2
     anchorfile = M.1
     launch = $(rootpath)\_INSTALL.BAT
@@ -265,9 +267,8 @@ end
 // English (SPUTM 5.2.21)
 // found on Tien Adventures Compilation CD IBM PC (Netherlands)
 //
-game[pc-sputm5.2.21-en]:
-    name = English (SPUTM$(NBSP)5.2.21)
-    imports = pc-sputm5.2.02-en
+game[pc-sputm5.2.21-en = pc-sputm5.2.02-en]:
+    version = SPUTM 5.2.21
     file[]: crc = 19c2791c; size =     70006; name = MONKEY2.EXE
 end
 
@@ -275,9 +276,8 @@ end
 // English Monkey 1/2 Combo
 // No copy protection or difficulty selection.
 //
-game[pc-en-combo]:
-    name = English Monkey 1/2 Combo
-    imports = pc-sputm5.2.02-en
+game[pc-en-combo = pc-sputm5.2.02-en]:
+    version = Monkey 1/2 Combo
     file[]: crc = c568563e; size =    114195; name = MONKEY2.EXE
     file[]: crc = de961111; size =     20736; name = ADLIB.IMS
     file[]: crc = 3f89f7f5; size =     18976; name = ROLAND.IMS
@@ -288,9 +288,9 @@ end
 //
 // English FM Towns version
 //
-game[fmtowns-en]:
-    name = English FM$(NBSP)Towns
-    imports = fmtowns-base
+game[fmtowns-en = fmtowns-base]:
+    languages = en
+    version = FM Towns
     anchorfile = MONKEY2.EXP
     anchordepth = 1
     file[]: crc = 9155bb20; size =     71376; name = RUN386.EXE
@@ -303,7 +303,8 @@ end
 // English Ultimate Talkie Edition
 //
 game[pc-en-utalkie]:
-    name = English Ultimate Talkie Edition
+    languages = en
+    version = Ultimate Talkie
     UTALKIE = true
     mips = $(MIPS_386DX_33)
     ramkb = 4096
@@ -326,9 +327,9 @@ end
 // German
 // Found on Zehn Adventures CD
 //
-game[pc-de]:
-    name = German
-    imports = pc-sputm5.2.02-en
+game[pc-de = pc-sputm5.2.02-en]:
+    languages = de
+    version = $(NULL)
     file[]: crc = 49d92aaa; size =     11135; name = MONKEY2.000
     file[]: crc = 7aa75f6e; size =   9108377; name = MONKEY2.001
 end
@@ -336,10 +337,9 @@ end
 //
 // installer for above on 1.4M floppies
 //
-installer[pc-de-5x1.4m-install]:
-    name = German 5×1.4M Floppy Installer
-    imports = install-base
+installer[pc-de-5x1.4m-install = install-base]:
     installid = pc-de
+    version = 5×1.4M Floppy
     anchorfile = PCV10__A.MI2
     file[]: crc = e6dbf6e5; size =     23552; name = INSTALL.EXE
     file[]: crc = 67e11039; size =   1432136; name = PCV10__A.MI2; exactonly = true
@@ -352,10 +352,9 @@ end
 //
 // installer for above on 1.2M floppies
 //
-installer[pc-de-6x1.2m-install]:
-    name = German 6×1.2M Floppy Installer
-    imports = install-base
+installer[pc-de-6x1.2m-install = install-base]:
     installid = pc-de
+    version = 6×1.2M Floppy
     anchorfile = PCV10__F.MI2
     file[]: crc = e6dbf6e5; size =     23552; name = INSTALL.EXE
     file[]: crc = 0d798382; size =   1185448; name = PCV10__A.MI2; exactonly = true
@@ -369,9 +368,9 @@ end
 //
 // French
 //
-game[pc-fr]:
-    name = French
-    imports = pc-sputm5.2.02-en
+game[pc-fr = pc-sputm5.2.02-en]:
+    languages = fr
+    version = $(NULL)
     file[]: crc = 876218a1; size =     11135; name = MONKEY2.000
     file[]: crc = e93eba9f; size =   9115980; name = MONKEY2.001
     file[]: crc = 5e3d83ce; size =     20624; name = ADLIB.IMS
@@ -380,10 +379,9 @@ end
 //
 // installer for above on 1.4M floppies
 //
-installer[pc-fr-5x1.4m-install]:
-    name = French 5×1.4M Floppy Installer
-    imports = install-base
+installer[pc-fr-5x1.4m-install = install-base]:
     installid = pc-fr
+    version = 5×1.4M Floppy
     anchorfile = PCV10__A.MI2
     file[]: crc = ced9367c; size =     23640; name = INSTALL.EXE
     file[]: crc = 5f1ceb3d; size =   1432136; name = PCV10__A.MI2; exactonly = true
@@ -396,9 +394,8 @@ end
 //
 // French Monkey 1/2 Combo
 //
-game[pc-fr-combo]:
-    name = French Monkey 1/2 Combo
-    imports = pc-en-combo
+game[pc-fr-combo = pc-en-combo]:
+    languages = fr
     file[]: crc = 876218a1; size =     11135; name = MONKEY2.000
     file[]: crc = e93eba9f; size =   9115980; name = MONKEY2.001
 end
@@ -406,9 +403,9 @@ end
 //
 // Italian
 //
-game[pc-it]:
-    name = Italian
-    imports = pc-sputm5.2.02-en
+game[pc-it = pc-sputm5.2.02-en]:
+    languages = it
+    version = $(NULL)
     file[]: crc = 8b35e6f5; size =     11135; name = MONKEY2.000
     file[]: crc = efc016e9; size =   9097092; name = MONKEY2.001
 end
@@ -416,10 +413,9 @@ end
 //
 // installer for above on 1.4M floppies
 //
-installer[pc-it-5x1.4m-install]:
-    name = Italian 5×1.4M Floppy Installer
-    imports = install-base
+installer[pc-it-5x1.4m-install = install-base]:
     installid = pc-it
+    version = 5×1.4M Floppy
     anchorfile = PCV10__A.MI2
     file[]: crc = b9630a21; size =     23537; name = INSTALL.EXE
     file[]: crc = 986816a6; size =   1432136; name = PCV10__A.MI2; exactonly = true
@@ -433,9 +429,8 @@ end
 // Italian CD
 // No copy protection or difficulty selection.
 //
-game[pc-it-cd]:
-    name = Italian CD
-    imports = pc-en-combo
+game[pc-it-cd = pc-en-combo]:
+    languages = it
     file[]: crc = 209b46d9; size =     70770; name = MONKEY2.EXE
     file[]: crc = 619e0eb4; size =     11135; name = MONKEY2.000
     file[]: crc = 36103095; size =   9097053; name = MONKEY2.001
@@ -446,9 +441,9 @@ end
 //
 // Spanish
 //
-game[pc-es]:
-    name = Spanish
-    imports = pc-sputm5.2.02-en
+game[pc-es = pc-sputm5.2.02-en]:
+    languages = es
+    version = $(NULL)
     file[]: crc = b29dc431; size =     11135; name = MONKEY2.000
     file[]: crc = eb123ffe; size =   9093581; name = MONKEY2.001
 end
@@ -456,10 +451,9 @@ end
 //
 // installer for above on 1.4M floppies
 //
-installer[pc-es-5x1.4m-install]:
-    name = Spanish 5×1.4M Floppy Installer
-    imports = install-base
+installer[pc-es-5x1.4m-install = install-base]:
     installid = pc-es
+    version = 5×1.4M Floppy
     anchorfile = PCV10__A.MI2
     file[]: crc = 8f390e81; size =     23491; name = INSTALL.EXE
     file[]: crc = 23209ade; size =   1432136; name = PCV10__A.MI2; exactonly = true
@@ -472,10 +466,9 @@ end
 //
 // installer for above on 1.2M floppies
 //
-installer[pc-es-6x1.2m-install]:
-    name = Spanish 6×1.2M Floppy Installer
-    imports = install-base
+installer[pc-es-6x1.2m-install = install-base]:
     installid = pc-es
+    version = 6×1.2M Floppy
     anchorfile = PCV10__F.MI2
     file[]: crc = 8f390e81; size =     23491; name = INSTALL.EXE
     file[]: crc = aca838d1; size =   1185448; name = PCV10__A.MI2; exactonly = true
@@ -490,9 +483,8 @@ end
 // Spanish Monkey 1/2 Combo
 // No copy protection or difficulty selection.
 //
-game[pc-es-combo]:
-    name = Spanish Monkey 1/2 Combo
-    imports = pc-en-combo
+game[pc-es-combo = pc-en-combo]:
+    languages = es
     file[]: crc = b29dc431; size =     11135; name = MONKEY2.000
     file[]: crc = eb123ffe; size =   9093581; name = MONKEY2.001
 end
@@ -500,9 +492,9 @@ end
 //
 // Japanese FM Towns version
 //
-game[fmtowns-jp]:
-    name = Japanese FM$(NBSP)Towns
-    imports = fmtowns-base
+game[fmtowns-jp = fmtowns-base]:
+    languages = jp
+    version = FM Towns
     anchorfile = MONKEY2.EXP
     anchordepth = 1
     file[]: crc = 9155bb20; size =     71376; name = RUN386.EXE
@@ -517,7 +509,7 @@ end
 // Sources needed
 //
 demo[pc-demo-en]:
-    name = English Demo
+    languages = en
     EXENAME = MI2DEMO
     CMDLINE_AUDIO = $(NULL)
     anchorfile = mi2demo.000
@@ -535,7 +527,8 @@ end
 // Sources needed
 //
 demo[pc-demo-slide]:
-    name = English Demo Slideshow
+    languages = en
+    version = Slideshow
     launch = $(rootpath)\MI2-SHOW.EXE
     anchorfile = MI2-SHOW.EXE
     file[]: crc = 3012ab8b; size =    447519; name = MI2-SHOW.EXE
@@ -553,7 +546,8 @@ script[environment]:
 end
 
 demo[pc-talkie-proto]:
-    name = English Prototype Talkie
+    languages = en
+    version = Talkie Prototype
     anchorfile = SPUTM5C.EXE
     rootpath = C:\m2talkie
     launch = $(rootpath)\SPUTM5C.EXE p s 900

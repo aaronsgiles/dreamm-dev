@@ -5,6 +5,11 @@ desc[lec-racer]:
 
 name = Star Wars: Episode I Racer
 icon = lec-racer.png
+developer = LucasArts Entertainment Company
+publisher = LucasArts Entertainment Company
+releasedate = 1999
+genres = action
+
 machine = pc
 osenv = windows
 rootpath = C:\Program Files\LucasArts\RACER
@@ -75,7 +80,7 @@ end
 // English
 //
 game[pc-1.0-en]:
-    name = English
+    languages = en
     anchorfile = SWEP1RCR.EXE
     file[]: crc = b00859a8; size =    286720; name = a3dapi.dll
     file[]: crc = 85c4c34a; size =     75264; name = IFORCE2.dll
@@ -2680,9 +2685,8 @@ end
 //
 // English GOG version
 //
-game[pc-1.0-en-gog]:
-    name = English (GOG)
-    imports = pc-1.0-en
+game[pc-1.0-en-gog = pc-1.0-en]:
+    version = GOG
     CDPATH = $(rootpath)
     file[]: crc = f7eb1244; size =    872448; name = SWEP1RCR.EXE
 end
@@ -2700,9 +2704,8 @@ end
 //
 // German
 //
-game[pc-1.0-de]:
-    name = German
-    imports = pc-1.0-en
+game[pc-1.0-de = pc-1.0-en]:
+    languages = de
     file[]: crc = 24713bde; size =    914432; name = SWEP1RCR.EXE
     file[]: crc = 97c5a4a8; size =     42396; name = DATA\RACER.TAB
     file[]: crc = eb47cfe4; size =   6989707; name = DATA\ANIMS\GOLDIE.ZNM
@@ -3039,9 +3042,8 @@ end
 //
 // French
 //
-game[pc-1.0-fr]:
-    name = French
-    imports = pc-1.0-en
+game[pc-1.0-fr = pc-1.0-en]:
+    languages = fr
     file[]: crc = 24713bde; size =    914432; name = SWEP1RCR.EXE
     file[]: crc = 68e138b2; size =     43178; name = DATA\RACER.TAB
     file[]: crc = eb47cfe4; size =   6989707; name = DATA\ANIMS\GOLDIE.ZNM
@@ -3376,9 +3378,8 @@ end
 //
 // Italian
 //
-game[pc-1.0-it]:
-    name = Italian
-    imports = pc-1.0-en
+game[pc-1.0-it = pc-1.0-en]:
+    languages = it
     file[]: crc = 24713bde; size =    914432; name = SWEP1RCR.EXE
     file[]: crc = b94add87; size =     41808; name = data\racer.TAB
     file[]: crc = eb47cfe4; size =   6989707; name = data\anims\goldie.znm
@@ -3714,9 +3715,8 @@ end
 //
 // Spanish
 //
-game[pc-1.0-es]:
-    name = Spanish
-    imports = pc-1.0-en
+game[pc-1.0-es = pc-1.0-en]:
+    languages = es
     file[]: crc = 0c148012; size =    914432; name = SWEP1RCR.EXE
     file[]: crc = ab1ffcdf; size =     43003; name = DATA\RACER.TAB
     file[]: crc = eb47cfe4; size =   6989707; name = DATA\ANIMS\GOLDIE.ZNM
@@ -4078,9 +4078,8 @@ end
 //
 // Japanese
 //
-game[pc-1.0-jp]:
-    name = Japanese
-    imports = pc-1.0-en
+game[pc-1.0-jp = pc-1.0-en]:
+    languages = jp
     locale = ja-jp
     file[]: crc = 24b64f20; size =    909312; name = SWEP1RCR.EXE
     file[]: crc = 02776de4; size =    113382; name = RACERJ.LFI
@@ -4164,7 +4163,8 @@ end
 //   Archive.org: PC Games Best of Star Wars, https://archive.org/details/BestOfStarWars
 //
 demo[pc-en-demo-990604]:
-    name = English Demo (1999-06-04)
+    languages = en
+    version = 1999-06-04
     anchorfile = SWEP1RCR.EXE
     REGVER = demo
     file[]: crc = b00859a8; size =    286720; name = a3dapi.dll
@@ -4430,9 +4430,8 @@ end
 // Sources:
 //   Archive.org: PC Joker - 1999-08 CD2, https://archive.org/download/PCJoker19912001Archiv/1999/1999-09/PC%20Joker%20-%201999-08%20CD2.iso
 //
-demo[pc-en-demo-990604-pcjoker]:
-    name = English Demo (1999-06-04, PC Joker)
-    imports = pc-en-demo-990604
+demo[pc-en-demo-990604-pcjoker = pc-en-demo-990604]:
+    version = 1999-06-04, PC Joker
     file[]: crc = 856beb0e; size =    442368; name = Racer.exe
     file[]: crc = 530ccddf; size =    910336; name = SWEP1RCR.EXE
 end
@@ -4442,9 +4441,8 @@ end
 //
 // Sources needed
 //
-demo[pc-en-demo-990611]:
-    name = English CD Demo (1999-06-11)
-    imports = pc-en-demo-990604
+demo[pc-en-demo-990611 = pc-en-demo-990604]:
+    version = 1999-06-11
     REGVER = cd_demo
     file[]: crc = d2ab4b3d; size =    438272; name = Racer.exe
     file[]: crc = 168642d1; size =    910336; name = SWEP1RCR.EXE

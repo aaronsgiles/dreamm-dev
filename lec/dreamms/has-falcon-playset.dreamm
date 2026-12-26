@@ -1,0 +1,798 @@
+//
+// Generic launch template
+//
+desc[has-falcon-playset]:
+
+name = Star Wars: Millennium Falcon Playset
+icon = has-falcon-playset
+developer = Artech Studios
+publisher = Hasbro Interactive
+releasedate = 1998
+genres = kids
+
+machine = pc
+rootpath = D:\
+launch = $(rootpath)\PlaySet.exe
+osenv = windows 98
+audiohw = gmidi
+winres = 640x480x16
+fixdivover = true
+
+//
+// filesystem
+//
+mount[]: vpath = C:\; srcpath = $(ifsdeltapath); writable = true
+mount[]: vpath = D:\; srcpath = $(ifsinstallpath)
+
+//
+// scripts
+//
+script[init]:
+    code = [[[
+        drive_set_label("D", "SW_PLAYSET");
+
+        func fixdiv0()
+        {
+            echo("Hit");
+            if (cpu_ebx() == 0) cpu_set_ebx(1);
+        }
+        wincontext_set("PlaySet.exe");
+        cpu_install_hook(0x410ef0, fixdiv0);
+
+    ]]]
+end
+
+//
+//
+//
+game[playset]:
+    languages = en
+    anchorfile = PlaySet.exe
+    file[]: crc = d5952fb6; size =       110; name = DATA.TAG
+    file[]: crc = ba7ee667; size =      4557; name = lang.dat
+    file[]: crc = 53ab7c21; size =       334; name = layout.bin
+    file[]: crc = f9edc7a9; size =       417; name = os.dat
+    file[]: crc = 5a099460; size =   1117696; name = PlaySet.exe
+    file[]: crc = 7e7a1a6c; size =       766; name = playset.ico
+    file[]: crc = 00000000; size =         0; name = playset.ini
+    file[]:                                   name = Readme.txt
+    file[]: crc = 8c002204; size =     90056; name = Bitmaps\aCursor.bmp
+    file[]: crc = 11c410eb; size =    230454; name = Bitmaps\app.bmp
+    file[]: crc = 94855d10; size =     14840; name = Bitmaps\Arrows.bmp
+    file[]: crc = 76163a45; size =    257012; name = Bitmaps\BADSCAN.BMP
+    file[]: crc = 8c59c889; size =    216056; name = Bitmaps\cntrlpnl2.bmp
+    file[]: crc = 58dceeba; size =      8536; name = Bitmaps\cursor_blue.BMP
+    file[]: crc = f45aed98; size =    257012; name = Bitmaps\FULLSCAN.BMP
+    file[]: crc = 0ed90e1a; size =    230454; name = Bitmaps\kni.bmp
+    file[]: crc = 732535c6; size =    230454; name = Bitmaps\mas.bmp
+    file[]: crc = 35689123; size =    230456; name = Bitmaps\playsettop.BMP
+    file[]: crc = 9de639a5; size =      4923; name = inv_voices\HYPERIND.gpw
+    file[]: crc = b84b9a67; size =     11033; name = inv_voices\IN_DESC1.gpw
+    file[]: crc = 3b5b9cb8; size =     17143; name = inv_voices\IN_DESC2.gpw
+    file[]: crc = 5094a239; size =     11553; name = inv_voices\IN_DESC3.gpw
+    file[]: crc = a62553a2; size =     12930; name = inv_voices\In_empty.gpw
+    file[]: crc = 14a2880f; size =     50423; name = inv_voices\INITFILE.gpw
+    file[]: crc = 63388f3d; size =     17273; name = inv_voices\INV01.gpw
+    file[]: crc = 3e9a379d; size =     12008; name = inv_voices\Inv02x.gpw
+    file[]: crc = 9b2549fb; size =      9356; name = inv_voices\INV03.gpw
+    file[]: crc = 90b31805; size =     10006; name = inv_voices\INV04.gpw
+    file[]: crc = de1cd60c; size =      4793; name = inv_voices\NAVIND.gpw
+    file[]: crc = a461300c; size =     23513; name = inv_voices\PLANS01.gpw
+    file[]: crc = f06d495f; size =     27933; name = inv_voices\PLANS02.gpw
+    file[]: crc = 2c518e43; size =     27543; name = inv_voices\PLANS03.gpw
+    file[]: crc = bee02035; size =     25658; name = inv_voices\PLANS04.gpw
+    file[]: crc = b71fb2f6; size =     28128; name = inv_voices\PLANS05.gpw
+    file[]: crc = d8e68a6a; size =     25528; name = inv_voices\PLANS06.gpw
+    file[]: crc = a6f64a1b; size =     26893; name = inv_voices\PLANS07.gpw
+    file[]: crc = fc089183; size =     23903; name = inv_voices\PLANS08.gpw
+    file[]: crc = ec57a43e; size =     27673; name = inv_voices\PLANS09.gpw
+    file[]: crc = 89573418; size =     26438; name = inv_voices\PLANS10.gpw
+    file[]: crc = 0b1764fc; size =     24228; name = inv_voices\PLANS11.gpw
+    file[]: crc = 462fcafb; size =     23318; name = inv_voices\PLANS12.gpw
+    file[]: crc = d6e4da33; size =     28973; name = inv_voices\PLANS13.gpw
+    file[]: crc = 67addb07; size =     27218; name = inv_voices\PLANS14.gpw
+    file[]: crc = ccade8cd; size =     23708; name = inv_voices\PLANS15.gpw
+    file[]: crc = c550a501; size =     22798; name = inv_voices\PLANS16.gpw
+    file[]: crc = d45344a5; size =     26373; name = inv_voices\PLANS17.gpw
+    file[]: crc = 2f45b296; size =     25150; name = inv_voices\PLANS18.gpw
+    file[]: crc = 1955e484; size =     25138; name = inv_voices\PLANS19.gpw
+    file[]: crc = b0cbea2f; size =     25463; name = inv_voices\PLANS20.gpw
+    file[]: crc = ad5a3021; size =     26958; name = inv_voices\PLANS21.gpw
+    file[]: crc = 577fa388; size =     26450; name = inv_voices\PLANS22.gpw
+    file[]: crc = ec781dc0; size =     25983; name = inv_voices\Plans24.gpw
+    file[]: crc = 9ae56006; size =     69224; name = inventory\AT-AT.BMP
+    file[]: crc = d199d313; size =    230454; name = inventory\BKG.BMP
+    file[]: crc = c842ddc0; size =     69224; name = inventory\BLASTER.bmp
+    file[]: crc = 01fc50c9; size =      6636; name = inventory\bluebox.bmp
+    file[]: crc = 24155393; size =      6776; name = inventory\bluebox1.bmp
+    file[]: crc = 21505cd3; size =     69224; name = inventory\CARBON WORKERS.BMP
+    file[]: crc = 0be89d69; size =     69224; name = inventory\CLOUD CAR.BMP
+    file[]: crc = 352cc6fe; size =     69224; name = inventory\DEWBACK.BMP
+    file[]: crc = ad8ef275; size =     75680; name = inventory\frame.BMP
+    file[]: crc = 8ce0bb6e; size =     69224; name = inventory\GARBAGE CREATURE.BMP
+    file[]: crc = 1197d1d6; size =     69224; name = inventory\LIGHTSABER.BMP
+    file[]: crc = f7cca51c; size =     69224; name = inventory\PIG.BMP
+    file[]: crc = 4fa28596; size =     69224; name = inventory\plans1.bmp
+    file[]: crc = 38e7cfcb; size =     69224; name = inventory\plans2.bmp
+    file[]: crc = 433a2a3a; size =     69224; name = inventory\plans3.bmp
+    file[]: crc = 3898cabb; size =     69224; name = inventory\PROBE DROID.BMP
+    file[]: crc = 0c62ce0c; size =     69224; name = inventory\REMOTE.BMP
+    file[]: crc = 095c4de0; size =     69224; name = inventory\SALACIOUS CRUMB.BMP
+    file[]: crc = 9b2904ef; size =     69224; name = inventory\SAND SPEEDER.BMP
+    file[]: crc = 61bfe572; size =     69224; name = inventory\SLUG.BMP
+    file[]: crc = 7be13263; size =     69224; name = inventory\Speeder Bike.BMP
+    file[]: crc = 961e28c0; size =     69224; name = inventory\STORMTROOPER.BMP
+    file[]: crc = a8b16259; size =     69224; name = inventory\SUPER STAR DESTROYER.bmp
+    file[]: crc = e69290f3; size =     69224; name = inventory\TIE FIGHTER.BMP
+    file[]: crc = bd260e0f; size =     69224; name = inventory\VADER.bmp
+    file[]: crc = 050b5b43; size =     69224; name = inventory\WAMPA.BMP
+    file[]: crc = 4a716916; size =     69224; name = inventory\X-WING.bmp
+    file[]: crc = af2ea200; size =     69224; name = inventory\YODA.BMP
+    file[]: crc = 3add004c; size =    204860; name = Music\ASTEROID.gpw
+    file[]: crc = 9d2799fc; size =    322620; name = Music\Cantina.gpw
+    file[]: crc = 30df8b3e; size =    456764; name = Music\CARBONFR.gpw
+    file[]: crc = a1b25823; size =    308796; name = Music\Carkoon1.gpw
+    file[]: crc = 89c38e87; size =    480316; name = Music\Chase.gpw
+    file[]: crc = 2da58fc7; size =    478780; name = Music\dagobah.gpw
+    file[]: crc = d8b6d356; size =    439356; name = Music\DUEL1.gpw
+    file[]: crc = df6c5855; size =    355388; name = Music\GARBAGE.gpw
+    file[]: crc = f86bcbab; size =    460348; name = Music\HOTH.gpw
+    file[]: crc = 6614f2a5; size =    163012; name = Music\HYPER.gpw
+    file[]: crc = 3aff6dd3; size =    174122; name = Music\Hyperout.gpw
+    file[]: crc = fd750d8e; size =    505404; name = Music\JABBA2.gpw
+    file[]: crc = 893106d0; size =    169094; name = Music\jump.gpw
+    file[]: crc = 64657139; size =    543292; name = Music\LARS.gpw
+    file[]: crc = 88486b7e; size =    377916; name = Music\Probe.gpw
+    file[]: crc = 1f91a115; size =    380476; name = Music\REMOTE.gpw
+    file[]: crc = 342fc02b; size =    307772; name = Music\SHOOTOUT.gpw
+    file[]: crc = d8536a47; size =    737852; name = Music\SPACE1.gpw
+    file[]: crc = 82830328; size =    366652; name = Music\THRONE.gpw
+    file[]: crc = 18a00642; size =    878652; name = Music\Tiebattle.gpw
+    file[]: crc = 89cde904; size =    501308; name = Music\Trench2.gpw
+    file[]: crc = 2b53347c; size =    317500; name = Music\TUNNEL.gpw
+    file[]: crc = dffb9482; size =    385084; name = Music\WAMPA.gpw
+    file[]: crc = a6dd80ad; size =    446524; name = Music\yavin4.gpw
+    file[]: crc = fe003d75; size =     11033; name = nav_voices\NAV00.gpw
+    file[]: crc = 25bf21c1; size =     17858; name = nav_voices\NAV01.gpw
+    file[]: crc = 62d43ffe; size =     17793; name = nav_voices\NAV02.gpw
+    file[]: crc = ab84b46f; size =     10318; name = nav_voices\NAV03.gpw
+    file[]: crc = 43a661ac; size =     25658; name = nav_voices\NAV04.gpw
+    file[]: crc = d1072d65; size =     24033; name = nav_voices\NAV05.gpw
+    file[]: crc = 130d3258; size =     22993; name = nav_voices\NAV06.gpw
+    file[]: crc = 288b1b7a; size =      4273; name = nav_voices\NAV07.gpw
+    file[]: crc = 04107a16; size =      8108; name = nav_voices\NAV08.gpw
+    file[]: crc = 6d01e102; size =      6418; name = nav_voices\NAV09.gpw
+    file[]: crc = 82363bb0; size =      6158; name = nav_voices\NAV10.gpw
+    file[]: crc = 0162b61a; size =      7068; name = nav_voices\NAV11.gpw
+    file[]: crc = 1b4ec82f; size =      6678; name = nav_voices\NAV12.gpw
+    file[]: crc = 5198a59c; size =      4598; name = nav_voices\NAV13.gpw
+    file[]: crc = b155fe77; size =      6743; name = nav_voices\NAV14.gpw
+    file[]: crc = 392317f3; size =      6613; name = nav_voices\NAV15.gpw
+    file[]: crc = b28d4a71; size =      8368; name = nav_voices\NAV16.gpw
+    file[]: crc = 2125d5a5; size =      3830; name = nav_voices\NAV17.gpw
+    file[]: crc = 4e47be3f; size =      6938; name = nav_voices\NAV18.gpw
+    file[]: crc = f6afd5dd; size =      4793; name = nav_voices\NAV19.gpw
+    file[]: crc = c88c86d2; size =      8238; name = nav_voices\NAV20.gpw
+    file[]: crc = b38dff14; size =      8433; name = nav_voices\NAV21.gpw
+    file[]: crc = bf891b97; size =      6938; name = nav_voices\NAV22.gpw
+    file[]: crc = a2a4c113; size =      8563; name = nav_voices\NAV23.gpw
+    file[]: crc = 6cef1534; size =      7523; name = nav_voices\NAV24.gpw
+    file[]: crc = c1f17d6d; size =      5768; name = nav_voices\NAV25.gpw
+    file[]: crc = ef8fe427; size =      5846; name = nav_voices\NAV26.gpw
+    file[]: crc = f26f13df; size =      6223; name = nav_voices\NAV27.gpw
+    file[]: crc = 2ca5c3d4; size =      6873; name = nav_voices\NAV28.gpw
+    file[]: crc = 694be7d3; size =      5313; name = nav_voices\NAV29.gpw
+    file[]: crc = a6166e86; size =      6938; name = nav_voices\NAV30.gpw
+    file[]: crc = 05645b12; size =      6808; name = nav_voices\NAV31.gpw
+    file[]: crc = e8b18dcc; size =      8108; name = nav_voices\NAV32.gpw
+    file[]: crc = 3ab1689c; size =      4338; name = nav_voices\NAV33.gpw
+    file[]: crc = d2be40fe; size =      6548; name = nav_voices\NAV34.gpw
+    file[]: crc = e925436c; size =     12606; name = nav_voices\NAVMOVE.gpw
+    file[]: crc = af50c4cb; size =      7340; name = nav_voices\NAVPLIN.gpw
+    file[]: crc = 75e49d39; size =     11890; name = nav_voices\NAVPLOUT.gpw
+    file[]: crc = c6793486; size =      4952; name = navbmps\bespin_115-155.BMP
+    file[]: crc = c14f3db8; size =     15104; name = navbmps\BESPIN_BORDER.BMP
+    file[]: crc = 4e8c843d; size =     11888; name = navbmps\Carbon Freezing Chamber.BMP
+    file[]: crc = 04a9ea9e; size =     11888; name = navbmps\Carbon Freezing Chamber1.BMP
+    file[]: crc = a6d6a014; size =     14192; name = navbmps\carbonfreezingchamber_45-62.bmp
+    file[]: crc = ec30b478; size =     11888; name = navbmps\Cloud Car Battle.bmp
+    file[]: crc = 55a10dfa; size =     11888; name = navbmps\Cloud Car Battle1.bmp
+    file[]: crc = ba355f8d; size =     11888; name = navbmps\Cloud City Rescue.bmp
+    file[]: crc = 2e9c5c87; size =     11888; name = navbmps\Cloud City Rescue1.bmp
+    file[]: crc = eec6acd2; size =     11888; name = navbmps\Cloud City Shoot-Out.bmp
+    file[]: crc = bdd0d3b3; size =     11888; name = navbmps\Cloud City Shoot-Out1.bmp
+    file[]: crc = c07eb632; size =      7076; name = navbmps\cloudcarbattle_88-62.bmp
+    file[]: crc = e12345db; size =     11608; name = navbmps\cloudcityshoutout_66-62.bmp
+    file[]: crc = 90b443ce; size =     21924; name = navbmps\Copy of HOTH_BORDER.BMP
+    file[]: crc = 20e554b0; size =     10012; name = navbmps\coudcity_rescue_78-62 .bmp
+    file[]: crc = 358bb0b0; size =      8408; name = navbmps\daethstar_81-139.bmp
+    file[]: crc = 24293a23; size =      6752; name = navbmps\dagobah_94_142.bmp
+    file[]: crc = 759844e2; size =     31304; name = navbmps\DAGOBAH_BORDER.BMP
+    file[]: crc = 84f4b3ea; size =     22232; name = navbmps\DEATHSTAR_BORDER.BMP
+    file[]: crc = e7fb27e2; size =     18272; name = navbmps\Dentention Block.bmp
+    file[]: crc = d6c4f415; size =     18272; name = navbmps\Dentention Block1.bmp
+    file[]: crc = 3eedf21c; size =      6836; name = navbmps\detentionBlock_88_58.bmp
+    file[]: crc = bc710a38; size =      5936; name = navbmps\dunesea_96_63.bmp
+    file[]: crc = 59957b30; size =      4808; name = navbmps\endor_118-145.bmp
+    file[]: crc = 759844e2; size =     31304; name = navbmps\ENDOR_BORDER.BMP
+    file[]: crc = 1102d63f; size =     17996; name = navbmps\Frozen Plains.bmp
+    file[]: crc = d51efae8; size =     17996; name = navbmps\Frozen Plains1.bmp
+    file[]: crc = ab46d92a; size =      5816; name = navbmps\frozen_plains_102-60.bmp
+    file[]: crc = 98bd0d68; size =     18272; name = navbmps\Garbage Depot.bmp
+    file[]: crc = 6326e397; size =     18272; name = navbmps\Garbage Depot1.bmp
+    file[]: crc = e846b2a7; size =      9100; name = navbmps\garbagechute_89-57.bmp
+    file[]: crc = 9bda9d63; size =      3656; name = navbmps\hoth_127-144.bmp
+    file[]: crc = 90b443ce; size =     21924; name = navbmps\HOTH_BORDER.BMP
+    file[]: crc = 4f1dd08b; size =      1956; name = navbmps\INSIGNIA.bmp
+    file[]: crc = c50358fa; size =     11080; name = navbmps\Jabba's Palace.bmp
+    file[]: crc = 878f70ad; size =     11080; name = navbmps\Jabba's Palace1.bmp
+    file[]: crc = 7cfaa76d; size =      6416; name = navbmps\jabba's palace_95-63.bmp
+    file[]: crc = 88d7458b; size =     11080; name = navbmps\Lar's Homestead.bmp
+    file[]: crc = 980b9c9c; size =     11080; name = navbmps\Lar's Homestead1.bmp
+    file[]: crc = 4aac0f28; size =      7196; name = navbmps\larhomestead_81_63.bmp
+    file[]: crc = c1dc92f7; size =      7196; name = navbmps\larhomesteadNEW_81_63.bmp
+    file[]: crc = b09421d8; size =     11888; name = navbmps\Lightsaber Duel.bmp
+    file[]: crc = d3185bc8; size =     11888; name = navbmps\Lightsaber Duel1.bmp
+    file[]: crc = 8906e229; size =      8492; name = navbmps\lightsaber_duel_87-62.bmp
+    file[]: crc = a0deb307; size =     11080; name = navbmps\Mos Eisely Cantina.bmp
+    file[]: crc = 4f44b165; size =     11080; name = navbmps\Mos Eisely Cantina1.bmp
+    file[]: crc = 31b8068f; size =     10468; name = navbmps\moseisleycantina_71-63.bmp
+    file[]: crc = eb7de8b2; size =     17996; name = navbmps\North Ridge.bmp
+    file[]: crc = 8e3babd1; size =     17996; name = navbmps\North Ridge1.bmp
+    file[]: crc = 938213b3; size =      6440; name = navbmps\northridge_105-60.bmp
+    file[]: crc = 732e1565; size =     11080; name = navbmps\Pit of Carkoon.bmp
+    file[]: crc = 840bc3df; size =     11080; name = navbmps\Pit of Carkoon1.bmp
+    file[]: crc = d8d24b6d; size =      6356; name = navbmps\pitofcarkoon_94_63.bmp
+    file[]: crc = c021cec6; size =     27576; name = navbmps\Rebel.bmp
+    file[]: crc = 83cd4939; size =     27576; name = navbmps\Rebel1.bmp
+    file[]: crc = 7d1db793; size =      7076; name = navbmps\rebel_command_83-63.bmp
+    file[]: crc = 4fca96cc; size =     22230; name = navbmps\RED_BORDER.BMP
+    file[]: crc = 99510901; size =     27576; name = navbmps\Remote Practice.bmp
+    file[]: crc = 6b3cc667; size =     27576; name = navbmps\Remote Practice1.bmp
+    file[]: crc = d4ee41e2; size =      7076; name = navbmps\remote_practice_80-63.bmp
+    file[]: crc = c08cc81d; size =     26576; name = navbmps\SpaceBattle.bmp
+    file[]: crc = 27735698; size =     26576; name = navbmps\SpaceBattle1.bmp
+    file[]: crc = 490d9b53; size =      6744; name = navbmps\spacebattle_102-65.bmp
+    file[]: crc = 38f76033; size =      6680; name = navbmps\TAT00INE_100-144.BMP
+    file[]: crc = 07ec6ed2; size =     14216; name = navbmps\TATOOINE_BORDER.BMP
+    file[]: crc = e03fd085; size =     11080; name = navbmps\The Dune Sea.bmp
+    file[]: crc = eb73c42d; size =     11080; name = navbmps\The Dune Sea1.bmp
+    file[]: crc = 388fe814; size =     18272; name = navbmps\Throne Room.bmp
+    file[]: crc = ed2db4f0; size =     18272; name = navbmps\Throne Room1.bmp
+    file[]: crc = 1e60f655; size =      5756; name = navbmps\throneroom_97-58.bmp
+    file[]: crc = 4aa7f467; size =     18270; name = navbmps\Trench Run.bmp
+    file[]: crc = 128a18a7; size =     18270; name = navbmps\Trench Run1.bmp
+    file[]: crc = 00cb1601; size =     18270; name = navbmps\Trench Run2.bmp
+    file[]: crc = 13c70c69; size =      4916; name = navbmps\trenchrun_105-58.bmp
+    file[]: crc = 93f0139d; size =     17996; name = navbmps\Wampa Cave.bmp
+    file[]: crc = 668cf2ec; size =     17996; name = navbmps\Wampa Cave1.bmp
+    file[]: crc = ca020306; size =      6972; name = navbmps\wampacave_98-60.BMP
+    file[]: crc = a9ba9f1f; size =     22230; name = navbmps\WHITE_BORDER.BMP
+    file[]: crc = db666735; size =      5744; name = navbmps\yavin-4_114-155.bmp
+    file[]: crc = db666735; size =      5744; name = navbmps\yavin-iv_114-155.bmp
+    file[]: crc = 3b47e17d; size =     32392; name = navbmps\YAVIN4_BORDER.BMP
+    file[]: crc = 2491cfb4; size =     26576; name = navbmps\Yoda's Swamp.BMP
+    file[]: crc = 3e01be1a; size =     26576; name = navbmps\Yoda's Swamp1.BMP
+    file[]: crc = a0f32f69; size =      7960; name = navbmps\yodaswamp_91-63.bmp
+    file[]: crc = 686768b7; size =   1546624; name = PlaySet\commander\01done.avi
+    file[]: crc = c2c4a650; size =   1729742; name = PlaySet\commander\02done.avi
+    file[]: crc = 14749f96; size =   3382496; name = PlaySet\commander\03done.avi
+    file[]: crc = 793cb13d; size =   1730860; name = PlaySet\commander\04done.avi
+    file[]: crc = 82c3f974; size =    767432; name = PlaySet\commander\05_bespin_done.avi
+    file[]: crc = 61da51f1; size =    608220; name = PlaySet\commander\05_dagobah_done.avi
+    file[]: crc = bc777371; size =    614076; name = PlaySet\commander\05_deathstar_done.avi
+    file[]: crc = 2200c5a7; size =    585372; name = PlaySet\commander\05_endor_done.avi
+    file[]: crc = e0a875be; size =    781678; name = PlaySet\commander\05_hoth_done.avi
+    file[]: crc = dad42d22; size =    563414; name = PlaySet\commander\05_tatooine_done.avi
+    file[]: crc = 42564c58; size =    765244; name = PlaySet\commander\05_yavin4_done.avi
+    file[]: crc = 93537ff0; size =   1128758; name = PlaySet\commander\06done.avi
+    file[]: crc = 268a7f53; size =   1225916; name = PlaySet\commander\07done.avi
+    file[]: crc = a8292f29; size =   1480972; name = PlaySet\commander\08done.avi
+    file[]: crc = 0cef87e1; size =    824792; name = PlaySet\commander\09done.avi
+    file[]: crc = e3091a47; size =    745018; name = PlaySet\commander\10done.avi
+    file[]: crc = e3541994; size =    632894; name = PlaySet\commander\11done.avi
+    file[]: crc = c2ebc4aa; size =    607010; name = PlaySet\commander\12done.avi
+    file[]: crc = 91e4fd68; size =    714424; name = PlaySet\commander\13done.avi
+    file[]: crc = cc599540; size =    702440; name = PlaySet\commander\14done.avi
+    file[]: crc = 9a3c5a55; size =    601648; name = PlaySet\commander\15done.avi
+    file[]: crc = a073443d; size =    638812; name = PlaySet\commander\16done.avi
+    file[]: crc = 32f3aaa4; size =    839428; name = PlaySet\commander\17done.avi
+    file[]: crc = b1406eb1; size =    794956; name = PlaySet\commander\18done.avi
+    file[]: crc = f8238662; size =    711858; name = PlaySet\commander\19done.avi
+    file[]: crc = 1b89b98d; size =    706808; name = PlaySet\commander\20done.avi
+    file[]: crc = 5cf674b3; size =    762280; name = PlaySet\commander\21done.avi
+    file[]: crc = 643d22c3; size =    808316; name = PlaySet\commander\22done.avi
+    file[]: crc = 279c6905; size =    741232; name = PlaySet\commander\23done.avi
+    file[]: crc = e47e1d5e; size =    743204; name = PlaySet\commander\24done.avi
+    file[]: crc = 8e03cb5a; size =    755234; name = PlaySet\commander\25done.avi
+    file[]: crc = cd1e6672; size =    862144; name = PlaySet\commander\26done.avi
+    file[]: crc = a1f33655; size =    805588; name = PlaySet\commander\27done.avi
+    file[]: crc = f4773bc5; size =    817964; name = PlaySet\commander\28done.avi
+    file[]: crc = c0afa681; size =    660036; name = PlaySet\commander\29done.avi
+    file[]: crc = e561a0af; size =    847608; name = PlaySet\commander\30done.avi
+    file[]: crc = c6b56627; size =    727896; name = PlaySet\commander\31done.avi
+    file[]: crc = cc714390; size =    717032; name = PlaySet\commander\32done.avi
+    file[]: crc = e1b89bd4; size =    780496; name = PlaySet\commander\33done.avi
+    file[]: crc = ebe8759e; size =    858580; name = PlaySet\commander\34done.avi
+    file[]: crc = a07d9aa4; size =    730932; name = PlaySet\commander\35done.avi
+    file[]: crc = 404781c1; size =    638148; name = PlaySet\commander\36done.avi
+    file[]: crc = 14aea716; size =    957388; name = PlaySet\commander\37done.avi
+    file[]: crc = 31e681f6; size =   1280498; name = PlaySet\commander\38done.avi
+    file[]: crc = 06f46547; size =   1256484; name = PlaySet\commander\39done.avi
+    file[]: crc = bfa38490; size =   1456806; name = PlaySet\commander\40done.avi
+    file[]: crc = bc1683b7; size =    842130; name = PlaySet\commander\41done.avi
+    file[]: crc = 92582a38; size =   1059120; name = PlaySet\commander\42done.avi
+    file[]: crc = 83966d05; size =   1074468; name = PlaySet\commander\43done.avi
+    file[]: crc = 127004af; size =   1094948; name = PlaySet\commander\44done.avi
+    file[]: crc = e0a32330; size =   1021794; name = PlaySet\commander\45done.avi
+    file[]: crc = bcd182c5; size =    563826; name = PlaySet\commander\46done.avi
+    file[]: crc = dc7874ee; size =    765220; name = PlaySet\commander\47done.avi
+    file[]: crc = 15412eeb; size =   1157664; name = PlaySet\commander\48done.avi
+    file[]: crc = 075531c1; size =    919186; name = PlaySet\commander\49done.avi
+    file[]: crc = 9ff80077; size =    569346; name = PlaySet\commander\50done.avi
+    file[]: crc = bfc0ac4c; size =    762752; name = PlaySet\commander\51done.avi
+    file[]: crc = 709abd8d; size =   1073440; name = PlaySet\commander\52done.avi
+    file[]: crc = 734bc122; size =    852090; name = PlaySet\commander\53done.avi
+    file[]: crc = d2365acc; size =   1970270; name = PlaySet\commander\54done.avi
+    file[]: crc = debf68c4; size =   1158502; name = PlaySet\commander\55done.avi
+    file[]: crc = 746bce6f; size =    775812; name = PlaySet\commander\56done.avi
+    file[]: crc = 80f68be7; size =   1250400; name = PlaySet\commander\57done.avi
+    file[]: crc = 134a4cca; size =   1168664; name = PlaySet\commander\58done.avi
+    file[]: crc = 575a5e25; size =   1303970; name = PlaySet\commander\59done.avi
+    file[]: crc = 3b6ad0f6; size =    634566; name = PlaySet\commander\60done.avi
+    file[]: crc = 0c89afda; size =   1097080; name = PlaySet\commander\61done.avi
+    file[]: crc = 0fa2c470; size =  15805810; name = PlaySet\commander\app.avi
+    file[]: crc = 0e490a33; size =  14127998; name = PlaySet\commander\kni.avi
+    file[]: crc = 09058d08; size =  14966830; name = PlaySet\commander\mas.avi
+    file[]: crc = 306845b3; size =   1612098; name = PlaySet\intro_exit\ASTROID IN.avi
+    file[]: crc = 0b2821c5; size =   2513714; name = PlaySet\intro_exit\ASTROID OUT.avi
+    file[]: crc = 40ebc7b7; size =   1833762; name = PlaySet\intro_exit\CLOUD CITY FLY IN.avi
+    file[]: crc = 9babe4ec; size =   2386642; name = PlaySet\intro_exit\CLOUD CITY FLY OUT.avi
+    file[]: crc = a23db1a3; size =   1396164; name = PlaySet\intro_exit\cloud city out.avi
+    file[]: crc = 52878f2c; size =   2173746; name = PlaySet\intro_exit\CLOUD CITY SHOOT IN.avi
+    file[]: crc = fefbc90b; size =   1962690; name = PlaySet\intro_exit\CLOUD CITY SHOOT OUT.avi
+    file[]: crc = 5999bf63; size =   2036162; name = PlaySet\intro_exit\DETENTION IN.avi
+    file[]: crc = ff8d664e; size =   2226610; name = PlaySet\intro_exit\DETENTION OUT.avi
+    file[]: crc = f865eba0; size =   1235284; name = PlaySet\intro_exit\garbage out.avi
+    file[]: crc = cd913d37; size =   2153186; name = PlaySet\intro_exit\HOTH IN.avi
+    file[]: crc = 6c3172a0; size =   1579116; name = PlaySet\intro_exit\hoth out.avi
+    file[]: crc = 89eb5856; size =   1917602; name = PlaySet\intro_exit\PROBE DROID IN.avi
+    file[]: crc = ca54dc5d; size =   1222274; name = PlaySet\intro_exit\PROBE DROID OUT.avi
+    file[]: crc = a2b10bb2; size =   1637074; name = PlaySet\intro_exit\sand speeder out.avi
+    file[]: crc = 410fa138; size =   2706242; name = PlaySet\intro_exit\TIE FIGHTERS IN.avi
+    file[]: crc = 5e3db3a2; size =   2039314; name = PlaySet\intro_exit\TIE FIGHTERS OUT.avi
+    file[]: crc = 3b787b6a; size =   3080754; name = PlaySet\intro_exit\TRENCH IN.avi
+    file[]: crc = d4fec3d0; size =   3091276; name = PlaySet\intro_exit\TRENCH OUT.avi
+    file[]: crc = e3b08553; size =   2347842; name = PlaySet\intro_exit\TUNNEL IN.avi
+    file[]: crc = f668513b; size =   1057016; name = PlaySet\intro_exit\TUNNEL OUT.avi
+    file[]: crc = 0b4889b2; size =  12355294; name = PlaySet\Short\Astroids.avi
+    file[]: crc = 07110872; size =  16072986; name = PlaySet\Short\CANTINA.avi
+    file[]: crc = 71590ad2; size =   3846636; name = PlaySet\Short\CarbonV.avi
+    file[]: crc = 55600bfa; size =  17233788; name = PlaySet\Short\Carkoon.avi
+    file[]: crc = e3bd5278; size =  11324980; name = PlaySet\Short\CFREEZE.avi
+    file[]: crc = a239eb14; size =   4903460; name = PlaySet\Short\chase6.avi
+    file[]: crc = d28d73d2; size =  10351496; name = PlaySet\Short\clfin.avi
+    file[]: crc = 9d52f706; size =  11533362; name = PlaySet\Short\Dagobah.avi
+    file[]: crc = c50e1e93; size =  24338134; name = PlaySet\Short\dethstar shootout2.avi
+    file[]: crc = bc372250; size =  19894192; name = PlaySet\Short\ENDOR.avi
+    file[]: crc = 2e106873; size =  15649752; name = PlaySet\Short\ESCAPE.avi
+    file[]: crc = 9324615e; size =    933724; name = PlaySet\Short\falcon_turn_colored.avi
+    file[]: crc = 9c93421d; size =    734300; name = PlaySet\Short\falcon_turn_colored_flip.avi
+    file[]: crc = 0dd6b7ca; size =   4946306; name = PlaySet\Short\Floating.avi
+    file[]: crc = 3df579de; size =   8773988; name = PlaySet\Short\Garbage.avi
+    file[]: crc = 0627ce46; size =  18756650; name = PlaySet\Short\HOTHFIN.avi
+    file[]: crc = 136f0672; size =   1846826; name = PlaySet\Short\hyperx.avi
+    file[]: crc = 611fa6e3; size =  25875110; name = PlaySet\Short\introb.avi
+    file[]: crc = ce53e3de; size =  25686818; name = PlaySet\Short\jabba.avi
+    file[]: crc = f4bff8b1; size =   8432546; name = PlaySet\Short\Lars.avi
+    file[]: crc = 89ba4576; size =   1895618; name = PlaySet\Short\logos.avi
+    file[]: crc = 1a0bc502; size =  13353984; name = PlaySet\Short\nav.avi
+    file[]: crc = 09605cf0; size =   6503080; name = PlaySet\Short\probe.avi
+    file[]: crc = 2e8fe391; size =    799480; name = PlaySet\Short\R2FinalOut.avi
+    file[]: crc = 72579c0f; size =    284832; name = PlaySet\Short\R2FinalOut2.avi
+    file[]: crc = 3cc4b670; size =  16479846; name = PlaySet\Short\Remote.avi
+    file[]: crc = 3cca3f86; size =      3687; name = PlaySet\Short\test.ppj
+    file[]: crc = 6a80144a; size =  14392052; name = PlaySet\Short\Throne.avi
+    file[]: crc = 1c141453; size =   9342002; name = PlaySet\Short\TieFight.avi
+    file[]: crc = e674d042; size =  18523624; name = PlaySet\Short\trooper2.avi
+    file[]: crc = c34cc6a3; size =  29253392; name = PlaySet\Short\tunnel.avi
+    file[]: crc = 02db6dc8; size =  11470826; name = PlaySet\Short\wampa.avi
+    file[]: crc = 033b60b2; size =  15451556; name = PlaySet\Short\XTRF.avi
+    file[]: crc = bc4e3f52; size =  13133410; name = PlaySet\Short\yavin4battle.avi
+    file[]: crc = 5ce64152; size =     15264; name = uap\flare2.uap
+    file[]: crc = 10ff02ca; size =     11920; name = uap\laser.uap
+    file[]: crc = 09999980; size =     21564; name = uap\laser2.uap
+    file[]: crc = 9abd2bee; size =     62036; name = uap\LIGHTC01.uap
+    file[]: crc = 11921558; size =     61964; name = uap\LIGHTC02.uap
+    file[]: crc = 4ff381b0; size =     62012; name = uap\LIGHTC03.uap
+    file[]: crc = a7b9beca; size =     61964; name = uap\LIGHTC04.uap
+    file[]: crc = 86364882; size =     61996; name = uap\LIGHTC05.uap
+    file[]: crc = 0921f3a4; size =     61996; name = uap\LIGHTC06.uap
+    file[]: crc = 03495ff5; size =     62004; name = uap\LIGHTC07.uap
+    file[]: crc = dfe0dc8c; size =     62020; name = uap\LIGHTC08.uap
+    file[]: crc = b2b6948e; size =     62012; name = uap\LIGHTC09.uap
+    file[]: crc = 27cdc9c6; size =     61972; name = uap\LIGHTC10.uap
+    file[]: crc = 82370e2e; size =     62544; name = uap\LPRE10.uap
+    file[]: crc = a65f6940; size =     62544; name = uap\LPRE11.uap
+    file[]: crc = 122ba661; size =     62544; name = uap\LPRE12.uap
+    file[]: crc = 4a8d49a9; size =     62544; name = uap\LPRE13.uap
+    file[]: crc = e64aca3b; size =     62544; name = uap\LPRE14.uap
+    file[]: crc = 8f8169b0; size =     62544; name = uap\LPRE15.uap
+    file[]: crc = ea46b14b; size =     62544; name = uap\LPRE16.uap
+    file[]: crc = dddb3b14; size =     62544; name = uap\LPRE17.uap
+    file[]: crc = f01876e6; size =     62544; name = uap\LPRE18.uap
+    file[]: crc = c0df2328; size =     62544; name = uap\LPRE19.uap
+    file[]: crc = 976ac3b2; size =     53264; name = uap\test16.uap
+    file[]: crc = 8069ad9a; size =     13438; name = Voices\3porj08.gpw
+    file[]: crc = cc071815; size =     23058; name = Voices\C3POAS01.gpw
+    file[]: crc = 93b3003e; size =      7080; name = Voices\C3POAS02.gpw
+    file[]: crc = 2f383a7e; size =      6223; name = Voices\C3POAS03.gpw
+    file[]: crc = 5688d183; size =      3363; name = Voices\C3POAS04.gpw
+    file[]: crc = 8d171c0d; size =      4598; name = Voices\C3poas05.gpw
+    file[]: crc = 4dc8f434; size =     14490; name = Voices\C3POAS06.gpw
+    file[]: crc = 8372d8ba; size =      3753; name = Voices\C3POAS07.gpw
+    file[]: crc = af0d8f32; size =      3050; name = Voices\C3pocb013.gpw
+    file[]: crc = 9298e81a; size =     15206; name = Voices\C3pocb030.gpw
+    file[]: crc = 1a246326; size =      8108; name = Voices\C3pocb067.gpw
+    file[]: crc = 20a36f12; size =     12476; name = Voices\C3pocb074.gpw
+    file[]: crc = b9ef8316; size =      8186; name = Voices\C3pocb076.gpw
+    file[]: crc = c17cfc2d; size =      4870; name = Voices\C3pocb087.gpw
+    file[]: crc = b6321a54; size =      4338; name = Voices\C3POCC01.gpw
+    file[]: crc = 8e46c0c7; size =     11618; name = Voices\C3POCC02.gpw
+    file[]: crc = 0a664506; size =      5053; name = Voices\C3POCC03.gpw
+    file[]: crc = 67981a61; size =     13060; name = Voices\C3POCC04.gpw
+    file[]: crc = 0333a5fc; size =     12008; name = Voices\C3POCC05.gpw
+    file[]: crc = 15b5fb71; size =      8108; name = Voices\C3POCC06.gpw
+    file[]: crc = df2bbe1d; size =     18248; name = Voices\C3pocf01.gpw
+    file[]: crc = 78237454; size =      4273; name = Voices\C3pocf02.gpw
+    file[]: crc = 1a246326; size =      8108; name = Voices\C3pocf03.gpw
+    file[]: crc = 5cc19db6; size =      5313; name = Voices\C3pocf04.gpw
+    file[]: crc = c340d755; size =     12463; name = Voices\C3pocf05.gpw
+    file[]: crc = 5d767604; size =      4143; name = Voices\C3pocf06.gpw
+    file[]: crc = b5c61ffb; size =      4676; name = Voices\C3poct01.gpw
+    file[]: crc = 2ffb9d53; size =      5650; name = Voices\C3poct02.gpw
+    file[]: crc = 0ca89006; size =      4936; name = Voices\C3poct03.gpw
+    file[]: crc = e3320ecd; size =      4858; name = Voices\C3POCT04.gpw
+    file[]: crc = a5eba2ff; size =     10903; name = Voices\C3POCT05.gpw
+    file[]: crc = fe17424f; size =      8186; name = Voices\C3poda01.gpw
+    file[]: crc = cc725a49; size =     13256; name = Voices\C3poda02.gpw
+    file[]: crc = 0a957a0a; size =      4480; name = Voices\C3poda03.gpw
+    file[]: crc = f4f5045a; size =      8173; name = Voices\C3poda04.gpw
+    file[]: crc = 9e708c48; size =      6950; name = Voices\C3poda05.gpw
+    file[]: crc = 38f26ae6; size =     11630; name = Voices\C3PODB01.gpw
+    file[]: crc = 9d9d3c71; size =      6040; name = Voices\C3podb02.gpw
+    file[]: crc = e09f556f; size =     11630; name = Voices\C3podb03.gpw
+    file[]: crc = 7c8b9842; size =      6496; name = Voices\C3podb04.gpw
+    file[]: crc = 1d092568; size =      4220; name = Voices\C3podb05.gpw
+    file[]: crc = 02602210; size =      5573; name = Voices\C3pods027.gpw
+    file[]: crc = 4987634b; size =     17013; name = Voices\C3pods045.gpw
+    file[]: crc = b0654a51; size =      6353; name = Voices\C3pods052.gpw
+    file[]: crc = 69d5ccc4; size =      4468; name = Voices\C3pods064.gpw
+    file[]: crc = 1a246326; size =      8108; name = Voices\C3pods068.gpw
+    file[]: crc = 320c74ed; size =      7406; name = Voices\C3poen01.gpw
+    file[]: crc = cc3b8633; size =      4350; name = Voices\C3poen02.gpw
+    file[]: crc = 53e7fc8a; size =      6236; name = Voices\C3poen03.gpw
+    file[]: crc = 41ce29ab; size =      6366; name = Voices\C3poen04.gpw
+    file[]: crc = 94f12e6b; size =      7328; name = Voices\C3poen05.gpw
+    file[]: crc = c8acab36; size =      8173; name = Voices\C3pofp066.gpw
+    file[]: crc = 5d813354; size =     12463; name = Voices\C3pofp074.gpw
+    file[]: crc = ae7985f1; size =      8173; name = Voices\C3POFP08.gpw
+    file[]: crc = 587a614d; size =      4858; name = Voices\C3pofp087.gpw
+    file[]: crc = 97605c60; size =      3298; name = Voices\C3POGC02.gpw
+    file[]: crc = 02602210; size =      5573; name = Voices\C3pogc027.gpw
+    file[]: crc = b0654a51; size =      6353; name = Voices\C3pogc052.gpw
+    file[]: crc = 0b5498d7; size =      6223; name = Voices\C3pogc06.gpw
+    file[]: crc = 8d801590; size =      4468; name = Voices\C3pogc064.gpw
+    file[]: crc = 1a246326; size =      8108; name = Voices\C3pogc068.gpw
+    file[]: crc = cbc4e839; size =     18260; name = Voices\C3poj101.gpw
+    file[]: crc = 294a0e33; size =      6106; name = Voices\C3poj102.gpw
+    file[]: crc = 92f7f0a5; size =      8186; name = Voices\C3poj103.gpw
+    file[]: crc = 6a8b3469; size =      4286; name = Voices\c3poj201.gpw
+    file[]: crc = f2fe353f; size =      8120; name = Voices\C3poj202.gpw
+    file[]: crc = 91d869d8; size =      8368; name = Voices\C3POJ203.gpw
+    file[]: crc = 81c4b109; size =      8238; name = Voices\C3POLA01.gpw
+    file[]: crc = 68416114; size =      7653; name = Voices\C3POLA02.gpw
+    file[]: crc = 3d92c76b; size =      6873; name = Voices\C3POLA03.gpw
+    file[]: crc = 71eacfe5; size =     25138; name = Voices\C3pold046.gpw
+    file[]: crc = 8d801590; size =      4468; name = Voices\C3pold064.gpw
+    file[]: crc = 1a246326; size =      8108; name = Voices\C3pold068.gpw
+    file[]: crc = c340d755; size =     12463; name = Voices\C3pold074.gpw
+    file[]: crc = 5ef23dbc; size =      7133; name = Voices\C3pold078.gpw
+    file[]: crc = a1e34564; size =      3038; name = Voices\C3ponr013.gpw
+    file[]: crc = 2162c5b9; size =      5573; name = Voices\C3ponr027.gpw
+    file[]: crc = 31271a8a; size =     15193; name = Voices\C3ponr030.gpw
+    file[]: crc = b0654a51; size =      6353; name = Voices\C3ponr052.gpw
+    file[]: crc = 8d801590; size =      4468; name = Voices\C3ponr064.gpw
+    file[]: crc = 260807a9; size =      4858; name = Voices\C3ponr087.gpw
+    file[]: crc = 04a8d621; size =     21368; name = Voices\C3POP101.gpw
+    file[]: crc = 5d767604; size =      4143; name = Voices\C3POP102.gpw
+    file[]: crc = 511ae1ba; size =     14946; name = Voices\C3pop103.gpw
+    file[]: crc = 6fbca115; size =      3818; name = Voices\C3POP201.gpw
+    file[]: crc = b0654a51; size =      6353; name = Voices\C3POP202.gpw
+    file[]: crc = dfc6f440; size =     16948; name = Voices\C3POP203.gpw
+    file[]: crc = 4342ac60; size =      9550; name = Voices\C3porp038.gpw
+    file[]: crc = 6db92b9f; size =     18326; name = Voices\C3porp046.gpw
+    file[]: crc = 747dfaeb; size =     11228; name = Voices\C3porp053.gpw
+    file[]: crc = e3340f6b; size =     13893; name = Voices\C3porp059.gpw
+    file[]: crc = 63481791; size =      4338; name = Voices\C3porp060.gpw
+    file[]: crc = 260807a9; size =      4858; name = Voices\C3porp087.gpw
+    file[]: crc = af0d8f32; size =      3050; name = Voices\C3poru013.gpw
+    file[]: crc = af3b2095; size =     15206; name = Voices\C3poru030.gpw
+    file[]: crc = 0268aaed; size =     19690; name = Voices\C3poru045.gpw
+    file[]: crc = 58fd16e2; size =      7146; name = Voices\C3PORU05.gpw
+    file[]: crc = b0654a51; size =      6353; name = Voices\C3poru052.gpw
+    file[]: crc = ee60bd78; size =      8120; name = Voices\C3poru068.gpw
+    file[]: crc = ff1cd17e; size =     11228; name = Voices\C3posp01.gpw
+    file[]: crc = 0422f773; size =      2843; name = Voices\C3posp02.gpw
+    file[]: crc = e969d4db; size =     14478; name = Voices\C3posp03.gpw
+    file[]: crc = e605d404; size =      4273; name = Voices\C3posp04.gpw
+    file[]: crc = 15f58bc5; size =      4663; name = Voices\C3posp05.gpw
+    file[]: crc = eb18988c; size =      6483; name = Voices\C3posp06.gpw
+    file[]: crc = 9fe1cbb5; size =     13503; name = Voices\C3posp07.gpw
+    file[]: crc = 03a8b02d; size =     13048; name = Voices\C3posp08.gpw
+    file[]: crc = 9fc8a52e; size =     11566; name = Voices\C3posp09.gpw
+    file[]: crc = 7278b795; size =      5053; name = Voices\C3POSP10.gpw
+    file[]: crc = 02602210; size =      5573; name = Voices\C3potr027.gpw
+    file[]: crc = e86cc58f; size =     25138; name = Voices\C3potr046.gpw
+    file[]: crc = b0654a51; size =      6353; name = Voices\C3potr052.gpw
+    file[]: crc = b54f143f; size =      4480; name = Voices\C3potr064.gpw
+    file[]: crc = 1a246326; size =      8108; name = Voices\C3potr068.gpw
+    file[]: crc = e72734f0; size =      5703; name = Voices\C3POWO01.gpw
+    file[]: crc = 5d7fccdd; size =     13438; name = Voices\C3POWO02.gpw
+    file[]: crc = 7ddca58f; size =      8173; name = Voices\C3POWO03.gpw
+    file[]: crc = d224c6ce; size =      4858; name = Voices\C3POWO04.gpw
+    file[]: crc = ddfb3f76; size =      7133; name = Voices\C3POWO05.gpw
+    file[]: crc = e63dfb86; size =     11943; name = Voices\C3POWO06.gpw
+    file[]: crc = 226ebd03; size =      6560; name = Voices\C3poya01.gpw
+    file[]: crc = a24e3cfe; size =     16298; name = Voices\C3poya02.gpw
+    file[]: crc = 707354c6; size =     10916; name = Voices\C3poya03.gpw
+    file[]: crc = 7d533d8d; size =      4663; name = Voices\C3poya04.gpw
+    file[]: crc = 5d62017b; size =      6353; name = Voices\C3poya05.gpw
+    file[]: crc = 89af1f50; size =      5378; name = Voices\CHEW01.gpw
+    file[]: crc = 7a681ede; size =      4078; name = Voices\Chew02.gpw
+    file[]: crc = 091b730d; size =      4663; name = Voices\Chew03.gpw
+    file[]: crc = f2410ca8; size =      5053; name = Voices\CHEW1.gpw
+    file[]: crc = 50bdd424; size =      5248; name = Voices\CHEW2.gpw
+    file[]: crc = 48bfc7ed; size =    234892; name = Voices\END_EXIT.gpw
+    file[]: crc = 61ef8784; size =    172612; name = Voices\END_REST.gpw
+    file[]: crc = 3801b56f; size =     14283; name = Voices\EXIT.gpw
+    file[]: crc = 10f6c01c; size =     26906; name = Voices\EXIT2.gpw
+    file[]: crc = abee69c3; size =      9148; name = Voices\EXPL_MY1.gpw
+    file[]: crc = b2ff796a; size =      9408; name = Voices\EXPL_MY2.gpw
+    file[]: crc = 2e53ff83; size =     51260; name = Voices\EXPLO01c.gpw
+    file[]: crc = d5222527; size =      4468; name = Voices\EXPLOD05.gpw
+    file[]: crc = a8b950cb; size =      3038; name = Voices\EXPLOD06.gpw
+    file[]: crc = b4606518; size =      7913; name = Voices\HAN01.gpw
+    file[]: crc = be6b9342; size =      6418; name = Voices\Han02.gpw
+    file[]: crc = d4b87da1; size =      9668; name = Voices\HAN03.gpw
+    file[]: crc = bab5107c; size =      6093; name = Voices\HANAS01.gpw
+    file[]: crc = b1233c2f; size =      8368; name = Voices\HANAS02.gpw
+    file[]: crc = b75d06e1; size =      5833; name = Voices\HANAS03.gpw
+    file[]: crc = 92a6a5ae; size =     13243; name = Voices\HANAS04.gpw
+    file[]: crc = c86bad4f; size =      9603; name = Voices\HANAS05.gpw
+    file[]: crc = 6541cece; size =      7600; name = Voices\HANAS06.gpw
+    file[]: crc = 504e4ff6; size =      9668; name = Voices\HANAS07.gpw
+    file[]: crc = c96c9dde; size =      5703; name = Voices\HANCB014.gpw
+    file[]: crc = 31bcd374; size =      5053; name = Voices\HANCB023.gpw
+    file[]: crc = 2e7797ee; size =      9160; name = Voices\HANCB038.gpw
+    file[]: crc = 30e7a1eb; size =      8433; name = Voices\HANCB065.gpw
+    file[]: crc = 6927efa0; size =      7068; name = Voices\HANCB092.gpw
+    file[]: crc = dc03de4f; size =     16038; name = Voices\HANCC01.gpw
+    file[]: crc = 2d09a7a4; size =      6678; name = Voices\HANCC02.gpw
+    file[]: crc = 7176ff73; size =      5910; name = Voices\HANCC03.gpw
+    file[]: crc = 3ca6b0f0; size =      7068; name = Voices\HANCC04.gpw
+    file[]: crc = 09f12a3f; size =      9226; name = Voices\HANCC05.gpw
+    file[]: crc = e732b9d7; size =     15323; name = Voices\Hancf01.gpw
+    file[]: crc = 26a96a23; size =      6353; name = Voices\Hancf02.gpw
+    file[]: crc = 0ddb0d4b; size =      4858; name = Voices\Hancf03.gpw
+    file[]: crc = 0fa11f61; size =      4468; name = Voices\Hancf04.gpw
+    file[]: crc = ad7fc75a; size =      7133; name = Voices\Hancf05.gpw
+    file[]: crc = 7ce00d01; size =      7653; name = Voices\Hanct01.gpw
+    file[]: crc = f47ad5c0; size =      5768; name = Voices\Hanct02.gpw
+    file[]: crc = 80ce88f2; size =      9160; name = Voices\Hanct03.gpw
+    file[]: crc = 358c6f76; size =      5183; name = Voices\HANCT04.gpw
+    file[]: crc = 789ebbec; size =      4143; name = Voices\HANCT05.gpw
+    file[]: crc = 4d478fe0; size =     19483; name = Voices\Handa01.gpw
+    file[]: crc = eef26d1b; size =     13243; name = Voices\Handa02.gpw
+    file[]: crc = a5321b16; size =     19223; name = Voices\Handa03.gpw
+    file[]: crc = a3a5b276; size =      4728; name = Voices\Handa04.gpw
+    file[]: crc = e1755969; size =      9148; name = Voices\Handa05.gpw
+    file[]: crc = e07a4824; size =      6756; name = Voices\Handb01.gpw
+    file[]: crc = cfa6ea6c; size =      4286; name = Voices\Handb02.gpw
+    file[]: crc = 8b648aff; size =     11878; name = Voices\Handb03.gpw
+    file[]: crc = 7ba992f1; size =     10656; name = Voices\Handb04.gpw
+    file[]: crc = d9fda625; size =      9680; name = Voices\Handb05.gpw
+    file[]: crc = d86a1a50; size =      9148; name = Voices\HANDS038.gpw
+    file[]: crc = 02a5e56b; size =      8888; name = Voices\HANDS047.gpw
+    file[]: crc = 48db4ab1; size =      9148; name = Voices\HANDS052.gpw
+    file[]: crc = 5feaba90; size =      7133; name = Voices\HANDS070.gpw
+    file[]: crc = 48db4ab1; size =      9148; name = Voices\Hanen01.gpw
+    file[]: crc = 83a6ba44; size =      6756; name = Voices\Hanen02.gpw
+    file[]: crc = a51fd42c; size =      6690; name = Voices\Hanen03.gpw
+    file[]: crc = d6917d68; size =      5066; name = Voices\Hanen04.gpw
+    file[]: crc = 69ccba30; size =      5910; name = Voices\Hanen05.gpw
+    file[]: crc = 29a82d5b; size =      8043; name = Voices\Hanfp006.gpw
+    file[]: crc = 674a649d; size =      6093; name = Voices\Hanfp0107.gpw
+    file[]: crc = 8950b893; size =      7588; name = Voices\HANFP040.gpw
+    file[]: crc = f756d491; size =      5378; name = Voices\HANFP059.gpw
+    file[]: crc = e32da492; size =      6158; name = Voices\HANFP075.gpw
+    file[]: crc = 5b00e6a6; size =     11240; name = Voices\Hanj101.gpw
+    file[]: crc = 253340a1; size =      4740; name = Voices\Hanj102.gpw
+    file[]: crc = c60205e7; size =      7146; name = Voices\Hanj103.gpw
+    file[]: crc = 0677c634; size =      5196; name = Voices\HANJ201.gpw
+    file[]: crc = 22161f9e; size =      3636; name = Voices\HANJ202.gpw
+    file[]: crc = 34228c35; size =      6820; name = Voices\HANJ203.gpw
+    file[]: crc = db085da4; size =      6106; name = Voices\HANLA01.gpw
+    file[]: crc = 80ce88f2; size =      9160; name = Voices\Hanla02.gpw
+    file[]: crc = 24216207; size =      3363; name = Voices\HANLA03.gpw
+    file[]: crc = 2e7797ee; size =      9160; name = Voices\HANLD038.gpw
+    file[]: crc = 0d9866f9; size =      5443; name = Voices\HANLD044.gpw
+    file[]: crc = 02a5e56b; size =      8888; name = Voices\HANLD047.gpw
+    file[]: crc = c690fbd2; size =     23850; name = Voices\HANLD084.gpw
+    file[]: crc = 3354d35c; size =      9993; name = Voices\HANLD090.gpw
+    file[]: crc = 80ce88f2; size =      9160; name = Voices\HANNR038.gpw
+    file[]: crc = 0ddb0d4b; size =      4858; name = Voices\HANNR068.gpw
+    file[]: crc = ad7fc75a; size =      7133; name = Voices\HANNR070.gpw
+    file[]: crc = 6927efa0; size =      7068; name = Voices\HANNR092.gpw
+    file[]: crc = 46ce3dfe; size =     11163; name = Voices\HANNR094.gpw
+    file[]: crc = 0ddb0d4b; size =      4858; name = Voices\HANP101.gpw
+    file[]: crc = 0fa11f61; size =      4468; name = Voices\HANP102.gpw
+    file[]: crc = 80ce88f2; size =      9160; name = Voices\HANP103.gpw
+    file[]: crc = 5feaba90; size =      7133; name = Voices\HANP201.gpw
+    file[]: crc = 284b1274; size =      3233; name = Voices\HANP203.gpw
+    file[]: crc = 05013fbb; size =      4143; name = Voices\HANRP018.gpw
+    file[]: crc = eef26d1b; size =     13243; name = Voices\HANRP020.gpw
+    file[]: crc = 8460a87d; size =      6678; name = Voices\HANRP021.gpw
+    file[]: crc = 6c753336; size =     21758; name = Voices\HANRP022.gpw
+    file[]: crc = 03816b03; size =     10513; name = Voices\HANRP099.gpw
+    file[]: crc = c96c9dde; size =      5703; name = Voices\HANRU014.gpw
+    file[]: crc = 7f4ad784; size =     22343; name = Voices\HANRU049.gpw
+    file[]: crc = ef198aec; size =      6873; name = Voices\HANRU050.gpw
+    file[]: crc = 48db4ab1; size =      9148; name = Voices\HANRU052.gpw
+    file[]: crc = b5952193; size =      8888; name = Voices\HANRU090.gpw
+    file[]: crc = 2ae8bd89; size =     15908; name = Voices\HANSP01.gpw
+    file[]: crc = 1e0d5930; size =      7978; name = Voices\HANSP02.gpw
+    file[]: crc = f47ad5c0; size =      5768; name = Voices\HANSP03.gpw
+    file[]: crc = 62bbadb3; size =      9603; name = Voices\HANSP04.gpw
+    file[]: crc = b0125be3; size =     11358; name = Voices\HANSP05.gpw
+    file[]: crc = a2292547; size =     10188; name = Voices\HANSP06.gpw
+    file[]: crc = c047c70d; size =      2453; name = Voices\HANSP07.gpw
+    file[]: crc = 9904ba73; size =     15778; name = Voices\HANSP08.gpw
+    file[]: crc = 02c0cbc4; size =      5638; name = Voices\HANSP09.gpw
+    file[]: crc = 4f554c0b; size =     10058; name = Voices\HANSP10.gpw
+    file[]: crc = 7e695b00; size =      4988; name = Voices\HANSP11.gpw
+    file[]: crc = 8d7eee7a; size =     11683; name = Voices\HANSP12.gpw
+    file[]: crc = 9caf4018; size =     19236; name = Voices\HANTR022.gpw
+    file[]: crc = 9c057aad; size =      9160; name = Voices\HANTR038.gpw
+    file[]: crc = 34429ed4; size =      8900; name = Voices\HANTR047.gpw
+    file[]: crc = 2e4c1a6e; size =      5910; name = Voices\HANTR072.gpw
+    file[]: crc = 3725ac01; size =      9083; name = Voices\HANTR095.gpw
+    file[]: crc = 8fefec3a; size =     15336; name = Voices\HANWO01.gpw
+    file[]: crc = 68e4000c; size =      7146; name = Voices\HANWO02.gpw
+    file[]: crc = 0ddb0d4b; size =      4858; name = Voices\HANWO03.gpw
+    file[]: crc = 623bf23e; size =      5313; name = Voices\HANWO04.gpw
+    file[]: crc = 2b2de62d; size =     12410; name = Voices\HANWO05.gpw
+    file[]: crc = b5810a77; size =      7600; name = Voices\Hanya01.gpw
+    file[]: crc = 8269f367; size =     10656; name = Voices\Hanya02.gpw
+    file[]: crc = 2da9e8a5; size =      3440; name = Voices\Hanya03.gpw
+    file[]: crc = 7e977587; size =     16050; name = Voices\Hanya04.gpw
+    file[]: crc = 98cec157; size =      3440; name = Voices\Hanya05.gpw
+    file[]: crc = 088f4a36; size =      4143; name = Voices\HYPERBTN.gpw
+    file[]: crc = f6183027; size =     40023; name = Voices\IN_ATAT.gpw
+    file[]: crc = a1962e0f; size =     50943; name = Voices\IN_BLAST.gpw
+    file[]: crc = 8c57eddb; size =     31118; name = Voices\In_cella.gpw
+    file[]: crc = 8dba850e; size =    268824; name = Voices\In_chute.gpw
+    file[]: crc = 99d7254b; size =     43533; name = Voices\IN_CLCAR.gpw
+    file[]: crc = dbf2c53d; size =     40738; name = Voices\In_descr1.gpw
+    file[]: crc = 284cd644; size =     28713; name = Voices\IN_DEWBA.gpw
+    file[]: crc = 33cb72c5; size =     38138; name = Voices\IN_GAMOR.gpw
+    file[]: crc = 4c4d0555; size =     28258; name = Voices\IN_PROBE.gpw
+    file[]: crc = 563f6f8b; size =     34758; name = Voices\IN_REMOT.gpw
+    file[]: crc = db820361; size =     22213; name = Voices\IN_SABER.gpw
+    file[]: crc = 855bfb41; size =     52243; name = Voices\IN_SBIKE.gpw
+    file[]: crc = d0432c2e; size =     25333; name = Voices\IN_SNOOT.gpw
+    file[]: crc = a7ec6417; size =    370988; name = Voices\In_spedr.gpw
+    file[]: crc = fdb6856c; size =     61408; name = Voices\IN_SSDES.gpw
+    file[]: crc = 40ce5c10; size =     18313; name = Voices\IN_STORM.gpw
+    file[]: crc = 8f7fcfde; size =    339070; name = Voices\IN_TIE.gpw
+    file[]: crc = 019e1f8a; size =     27348; name = Voices\IN_UGNAU.gpw
+    file[]: crc = 5bada51f; size =     32418; name = Voices\IN_VADER.gpw
+    file[]: crc = 57c4409b; size =     27608; name = Voices\IN_WAMPA.gpw
+    file[]: crc = 4d6bcc69; size =     36968; name = Voices\In_xwing.gpw
+    file[]: crc = d2869b81; size =     45028; name = Voices\IN_YODA.gpw
+    file[]: crc = 63388f3d; size =     17273; name = Voices\INV01.gpw
+    file[]: crc = 3e9a379d; size =     12008; name = Voices\Inv02x.gpw
+    file[]: crc = 9b2549fb; size =      9356; name = Voices\INV03.gpw
+    file[]: crc = 56df16e9; size =     10006; name = Voices\INV04.gpw
+    file[]: crc = 8392a66a; size =      9692; name = Voices\Invbtn.gpw
+    file[]: crc = 0698f63d; size =      2596; name = Voices\LASER09.gpw
+    file[]: crc = c6de5c81; size =      5520; name = Voices\Laser1.gpw
+    file[]: crc = c6de5c81; size =      5520; name = Voices\Laser2.gpw
+    file[]: crc = c6de5c81; size =      5520; name = Voices\Laser3.gpw
+    file[]: crc = ef982419; size =      7666; name = Voices\LEAVE.gpw
+    file[]: crc = 91a59b8d; size =      7523; name = Voices\LUKECC01.gpw
+    file[]: crc = aa5b747c; size =      6288; name = Voices\LUKECC02.gpw
+    file[]: crc = cd3db1a6; size =     15648; name = Voices\LUKECC03.gpw
+    file[]: crc = 5583e66e; size =      6288; name = Voices\LUKECC04.gpw
+    file[]: crc = 63a8ff92; size =      4533; name = Voices\LUKECC05.gpw
+    file[]: crc = 70e6c213; size =      3298; name = Voices\LUKECC06.gpw
+    file[]: crc = 8acd5907; size =      3636; name = Voices\Lukecf01.gpw
+    file[]: crc = 88238a94; size =     11046; name = Voices\Lukecf02.gpw
+    file[]: crc = f340d5a9; size =      6288; name = Voices\Lukecf03.gpw
+    file[]: crc = 282e7972; size =      4598; name = Voices\Lukecf04.gpw
+    file[]: crc = c9ea2b75; size =      6496; name = Voices\Lukecf05.gpw
+    file[]: crc = 86bbed22; size =      5768; name = Voices\Lukecf06.gpw
+    file[]: crc = b4984ec7; size =      5586; name = Voices\Lukect01.gpw
+    file[]: crc = fe6d57ee; size =      3883; name = Voices\Lukect02.gpw
+    file[]: crc = 6a670075; size =      5183; name = Voices\LUKECT03.gpw
+    file[]: crc = 69566106; size =     15648; name = Voices\Lukect04.gpw
+    file[]: crc = aa8ccd7a; size =      4793; name = Voices\LUKECT05.gpw
+    file[]: crc = bc2baf5c; size =      5638; name = Voices\Lukeda01.gpw
+    file[]: crc = cccc3296; size =      9993; name = Voices\Lukeda02.gpw
+    file[]: crc = b6473665; size =      8628; name = Voices\Lukeda03.gpw
+    file[]: crc = 07ec7b0c; size =     11358; name = Voices\Lukeda04.gpw
+    file[]: crc = c69943c3; size =      8693; name = Voices\Lukeda05.gpw
+    file[]: crc = ea00e7f6; size =      5768; name = Voices\Lukeda06.gpw
+    file[]: crc = 3df529de; size =     12788; name = Voices\Lukeda07.gpw
+    file[]: crc = 0fb35fd4; size =      2973; name = Voices\Lukeen01.gpw
+    file[]: crc = 207a24b1; size =      5768; name = Voices\Lukeen02.gpw
+    file[]: crc = 4ade5d58; size =      5833; name = Voices\Lukeen03.gpw
+    file[]: crc = f70c17a3; size =      7653; name = Voices\Lukeen04.gpw
+    file[]: crc = c0f68676; size =      6678; name = Voices\Lukeen05.gpw
+    file[]: crc = 514646e7; size =      7926; name = Voices\LUKEJ101.gpw
+    file[]: crc = 662338eb; size =     11760; name = Voices\LUKEJ102.gpw
+    file[]: crc = ba7a39f2; size =     11890; name = Voices\LUKEJ103.gpw
+    file[]: crc = 66170194; size =      7080; name = Voices\LUKEJ201.gpw
+    file[]: crc = 8945387f; size =      5780; name = Voices\LUKEJ202.gpw
+    file[]: crc = 9321c5b4; size =      6366; name = Voices\LUKELA01.gpw
+    file[]: crc = 98bd1721; size =     18520; name = Voices\LUKELA02.gpw
+    file[]: crc = d30beaea; size =      7588; name = Voices\LUKELA03.gpw
+    file[]: crc = d12e8a18; size =      7133; name = Voices\LUKEP101.gpw
+    file[]: crc = ba7a39f2; size =     11890; name = Voices\LUKEP102.gpw
+    file[]: crc = dcbeb29e; size =      5963; name = Voices\LUKEP103.gpw
+    file[]: crc = f245a561; size =      6093; name = Voices\Lukep201.gpw
+    file[]: crc = 262ff642; size =      5833; name = Voices\LUKEP202.gpw
+    file[]: crc = b9bda7f9; size =      4143; name = Voices\LUKESP01.gpw
+    file[]: crc = caab5bb8; size =      4858; name = Voices\LUKESP02.gpw
+    file[]: crc = 95d811c9; size =      5586; name = Voices\LUKESP03.gpw
+    file[]: crc = bfd6d5e9; size =      6418; name = Voices\LUKESP04.gpw
+    file[]: crc = e43b0d58; size =      9603; name = Voices\LUKESP05.gpw
+    file[]: crc = 0fb35fd4; size =      2973; name = Voices\Lukesp06.gpw
+    file[]: crc = 554c73c8; size =      3493; name = Voices\LUKESP07.gpw
+    file[]: crc = 64044a8f; size =      6483; name = Voices\LUKESP08.gpw
+    file[]: crc = 8df241dc; size =      4533; name = Voices\LUKESP09.gpw
+    file[]: crc = b8c70ca6; size =      2583; name = Voices\LUKESP10.gpw
+    file[]: crc = 426663e5; size =      5768; name = Voices\LUKEWO01.gpw
+    file[]: crc = 2c3904e4; size =     11683; name = Voices\LUKEWO02.gpw
+    file[]: crc = 880a4d30; size =      6483; name = Voices\LUKEWO03.gpw
+    file[]: crc = 2bd78439; size =     11033; name = Voices\LUKEWO04.gpw
+    file[]: crc = f245a561; size =      6093; name = Voices\LUKEWO05.gpw
+    file[]: crc = d7d9883c; size =      5248; name = Voices\Lukeya01.gpw
+    file[]: crc = 65bc4860; size =      4793; name = Voices\Lukeya02.gpw
+    file[]: crc = 0ae49a5e; size =      7458; name = Voices\Lukeya03.gpw
+    file[]: crc = 6b54124d; size =      9993; name = Voices\Lukeya04.gpw
+    file[]: crc = e720bd03; size =      8368; name = Voices\Lukeya05.gpw
+    file[]: crc = 1f3e69ae; size =      5768; name = Voices\LUKEYA06.gpw
+    file[]: crc = 15c39a0e; size =      1478; name = Voices\Navbtn.gpw
+    file[]: crc = 2a5952b5; size =     58288; name = Voices\NAVDESCR.gpw
+    file[]: crc = f7ec3be3; size =     10578; name = Voices\PLANSPT1.gpw
+    file[]: crc = edfa9d58; size =     11358; name = Voices\PLANSPT2.gpw
+    file[]: crc = 0692f79e; size =     11488; name = Voices\PLANSPT3.gpw
+    file[]: crc = f74271b9; size =      7263; name = Voices\R2D201.gpw
+    file[]: crc = d1b6c747; size =      8173; name = Voices\R2D202.gpw
+    file[]: crc = 381ce5dc; size =      7263; name = Voices\R2D203.gpw
+    file[]: crc = 62b10696; size =      1998; name = Voices\Sthit01.gpw
+    file[]: crc = 6dd414fc; size =      3688; name = Voices\STHIT02.gpw
+    file[]: crc = 01db1acb; size =      3623; name = Voices\STHIT03.gpw
+    file[]: crc = 87586f61; size =      2518; name = Voices\STHIT04.gpw
+    file[]: crc = 5926080d; size =      4013; name = Voices\STHIT05.gpw
+    file[]: crc = 496f8da4; size =      3168; name = Voices\STHIT06.gpw
+    file[]: crc = 6d80c71a; size =      3103; name = Voices\STHIT07.gpw
+    file[]: crc = 5e577e4a; size =      3233; name = Voices\Sthit08.gpw
+    file[]: crc = a0c73abc; size =      2258; name = Voices\STHIT09.gpw
+    file[]: crc = 8724e32d; size =      3038; name = Voices\Sthit10.gpw
+    file[]: crc = ef2a7227; size =      2388; name = Voices\Sthit11.gpw
+    file[]: crc = 9d8f39f1; size =      4598; name = Voices\STHIT12.gpw
+end
+
+end

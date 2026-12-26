@@ -5,6 +5,11 @@ desc[lec-behindmagic]:
 
 name = Star Wars: Behind the Magic
 icon = lec-behindmagic.png
+developer = LucasArts Entertainment Company
+publisher = LucasArts Entertainment Company
+releasedate = 1998
+genres = multimedia
+
 machine = pc
 osenv = windows
 rootpath = C:\Program Files\LucasArts\BTM
@@ -55,7 +60,7 @@ end
 // English
 //
 game[pc-en]:
-    name = English
+    languages = en
     anchorfile = BTM.EXE
     anchordepth = 1
     file[]: crc = 2f421dc1; size =    802816; name = BTM.EXE
@@ -69,7 +74,7 @@ end
 // German
 //
 game[pc-de]:
-    name = German
+    languages = de
     anchorfile = BTM.EXE
     anchordepth = 1
     file[]: crc = 1df36271; size =    824320; name = BTM.EXE
@@ -83,7 +88,7 @@ end
 // French
 //
 game[pc-fr]:
-    name = French
+    languages = fr
     anchorfile = BTM.EXE
     anchordepth = 1
     file[]: crc = 1df36271; size =    824320; name = BTM.EXE
@@ -103,7 +108,8 @@ end
 //   Archive.org: PC Gamer Issue 66 - Star Wars, https://archive.org/details/pc-gamer-issue-66-star-wars
 //
 demo[pc-demo-en]:
-    name = English Vehicles Special Edition Demo
+    languages = en
+    version = Special Vehicles Edition
     anchorfile = btm.exe
     file[]: crc = 79cdc114; size =    758272; name = btm.exe
     file[]: crc = 2e2c9458; size = 216313125; name = bundle.000; exactonly = true
@@ -116,7 +122,8 @@ end
 //   Archive.org: Behind the Magic Demo Pepsi Essential Guide to Star Wars Episode I CD-ROM, https://archive.org/details/pepsi-btm-episode-i
 //
 demo[pc-demo-en-pepsi]:
-    name = English Preview Version (Pepsi promo)
+    languages = en
+    version = Pepsi promo
     anchorfile = episodei.exe
     anchordepth = 1
     launch = "$(rootpath)\episodei.exe"
@@ -131,7 +138,8 @@ end
 //   Redump: PC Games Sonderheft 1-99 (Germany) (Best of Star Wars)
 //
 demo[pc-demo-de]:
-    name = German Vehicles Special Edition Demo
+    languages = de
+    version = Special Vehicles Edition
     anchorfile = BTM.EXE
     file[]: crc = 70ef88b9; size =    826880; name = BTM.EXE
     file[]: crc = 614d4b33; size = 339339317; name = BUNDLE.000; exactonly = true
@@ -145,7 +153,8 @@ end
 //   Archive.org: BTM_DEMO_FR, https://archive.org/details/btm-demo-fr
 //
 demo[pc-demo-fr]:
-    name = French Vehicles Special Edition Demo
+    languages = fr
+    version = Special Vehicles Edition
     anchorfile = BTM.EXE
     file[]: crc = 70ef88b9; size =    826880; name = BTM.EXE
     file[]: crc = 5209b856; size = 336819238; name = BUNDLE.000; exactonly = true

@@ -5,6 +5,11 @@ desc[lll-gungan]:
 
 name = Star Wars: Episode I The Gungan Frontier
 icon = lll-gungan.png
+developer = Lucas Learning
+publisher = Lucas Learning
+releasedate = 1999
+genres = kids
+
 machine = pc
 osenv = windows
 rootpath = C:\Program Files\Lucas Learning\Star Wars The Gungan Frontier
@@ -61,7 +66,7 @@ end
 // English
 //
 game[pc-1.0-en]:
-    name = English
+    languages = en
     anchorfile = Gungan Frontier.exe
     file[]: crc = 0a25474f; size =    207188; name = Bbrd1.BMP
     file[]: crc = 3b3ace34; size =    207188; name = Bbrd2.BMP
@@ -98,9 +103,8 @@ end
 //
 // German
 //
-game[pc-1.0-de]:
-    name = German
-    imports = pc-1.0-en
+game[pc-1.0-de = pc-1.0-en]:
+    languages = de
     safedisc = 68f9f145
     file[]: crc = d1baf3f4; size =    239491; name = GUNGAN FRONTIER.EXE
     file[]: crc = 8d646abd; size =   1097728; name = GUNGAN FRONTIER.icd
@@ -118,9 +122,8 @@ end
 //
 // Dutch
 //
-game[pc-1.0-nl]:
-    name = Dutch
-    imports = pc-1.0-en
+game[pc-1.0-nl = pc-1.0-en]:
+    languages = nl
     safedisc = 8d07e111
     file[]: crc = 253c3495; size =    280311; name = GUNGAN FRONTIER.EXE
     file[]: crc = 103b8a1f; size =   1097773; name = GUNGAN FRONTIER.ICD
@@ -138,9 +141,8 @@ end
 //
 // French
 //
-game[pc-1.0-fr]:
-    name = French
-    imports = pc-1.0-en
+game[pc-1.0-fr = pc-1.0-en]:
+    languages = fr
     safedisc = 7df929c5
     file[]: crc = d3a0b2ca; size =    280383; name = GUNGAN FRONTIER.EXE
     file[]: crc = 5bbe56bd; size =   1097773; name = GUNGAN FRONTIER.ICD
@@ -158,9 +160,8 @@ end
 //
 // Italian
 //
-game[pc-1.0-it]:
-    name = Italian
-    imports = pc-1.0-en
+game[pc-1.0-it = pc-1.0-en]:
+    languages = it
     safedisc = bf3320fe
     file[]: crc = 483929d3; size =    280308; name = GUNGAN FRONTIER.EXE
     file[]: crc = 6453ca85; size =   1097773; name = GUNGAN FRONTIER.ICD
@@ -183,7 +184,7 @@ end
 //   Archive.org: PC Games Best of Star Wars, https://archive.org/details/BestOfStarWars
 //
 demo[pc-en-demo]:
-    name = English Demo
+    languages = en
     anchorfile = Gungan Frontier.exe
     file[]: crc = 7af6990b; size =   1101824; name = Gungan Frontier.exe
     file[]:                                   name = Readme.txt

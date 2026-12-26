@@ -5,6 +5,11 @@ desc[pai-starwarped]:
 
 name = Star Warped
 icon = pai-starwarped.png
+developer = Luminare Multimedia
+publisher = Parroty Interactive
+releasedate = 1997
+genres = multimedia
+
 machine = pc
 osenv = windows
 ROOTPATH16 = C:\STARWARP
@@ -54,7 +59,7 @@ end
 // English
 //
 game[pc-1.0-en]:
-    name = English
+    languages = en
     anchorfile = StarW32.exe
     // installed to rootpath
 //    file[]: crc = b509ed71; size =    205824; name = BrSetup.exe

@@ -5,6 +5,11 @@ desc[lec-bensgame]:
 
 name = Ben’s Game
 icon = lec-bensgame.png
+developer = LucasArts Entertainment Company
+publisher = LucasArts Entertainment Company
+releasedate = 2003
+genres = kids
+
 machine = pc
 osenv = windows
 rootpath = C:\BensGame
@@ -19,10 +24,11 @@ mount[]: vpath = $(rootpath);  srcpath = $(ifsinstallpath)
 mount[]: vpath = D:\REBELLION; srcpath = $(ifsinstallpath)
 
 //
-// English v1.0
+// English
 //
 game[pc-1.0-en]:
-    name = English v1.0
+    languages = en, nl, fr, de, gr, it, jp, ru, es
+    // version =
     anchorfile = BensGame (Windows).exe
     file[]: crc = 3c7d513d; size =   1085440; name = BensGame (Windows).exe
     file[]: crc = 6f51b191; size =   4668864; name = data.tsu

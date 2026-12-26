@@ -5,6 +5,11 @@ desc[lll-jarjar]:
 
 name = Star Wars: Jar$(NBSP)Jar’s Journey
 icon = lll-jarjar.png
+developer = Lucas Learning
+publisher = Lucas Learning
+releasedate = 1999
+genres = kids
+
 machine = pc
 osenv = windows
 rootpath = C:\Program Files\Lucas Learning\Star Wars Jar Jar's Journey
@@ -50,7 +55,7 @@ end
 // English
 //
 game[pc-1.0-en]:
-    name = English
+    languages = en
     anchorfile = swe.exe
     anchordepth = 1
     file[]: crc = 725583c2; size = 522510254; name = BUNDLE.000; exactonly = true
@@ -68,9 +73,8 @@ end
 //
 // German
 //
-game[pc-1.0-de]:
-    name = German
-    imports = pc-1.0-en
+game[pc-1.0-de = pc-1.0-en]:
+    languages = de
     file[]: crc = 806a4e53; size = 530462664; name = BUNDLE.000; exactonly = true
     file[]: crc = 42d06a74; size =     32280; name = Install_Data\LINSTALL.BMP
     file[]: crc = 42d06a74; size =     32280; name = Install_Data\LINST_TM.BMP

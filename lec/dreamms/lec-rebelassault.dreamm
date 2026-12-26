@@ -5,6 +5,11 @@ desc[lec-rebelassault]:
 
 name = Star Wars: Rebel Assault
 icon = lec-rebel.png
+developer = LucasArts Entertainment Company
+publisher = LucasArts Entertainment Company
+releasedate = 1993
+genres = action
+
 machine = pc
 osenv = dos
 mips = $(MIPS_486SX_25)
@@ -42,7 +47,8 @@ idle[]: match = 833d(4)00|7416|803d(4)00|750d|e8(2)ffff|85db|74e5|ffd3|ebe1     
 // English v1.0
 //
 game[pc-1.0-en]:
-    name = English v1.0
+    languages = en
+    version = 1.0
     anchorfile = ASSAULT.EXE
     file[]: crc = ca0b5a31; size =    214435; name = ASSAULT.EXE
     file[]: crc = 901d4fc5; size =     42201; name = DEMO.EXE; optional = true
@@ -456,9 +462,8 @@ end
 //
 // English v1.4
 //
-game[pc-1.4-en]:
-    name = English v1.4
-    imports = pc-1.0-en
+game[pc-1.4-en = pc-1.0-en]:
+    version = 1.4
     file[]: crc = 27cbd079; size =    212383; name = ASSAULT.EXE
     file[]: crc = 6e464f67; size =    132830; name = REBEL.EXE; optional = true
     file[]: crc = a1e8277f; size =      4923; name = FONT\SDTCT.EXE
@@ -467,9 +472,8 @@ end
 //
 // English v1.7
 //
-game[pc-1.7-en]:
-    name = English v1.7
-    imports = pc-1.4-en
+game[pc-1.7-en = pc-1.4-en]:
+    version = 1.7
     file[]: crc = 479f79e1; size =    212915; name = ASSAULT.EXE
     file[]: crc = 715a9584; size =    132782; name = REBEL.EXE; optional = true
     file[]:                                   name = DOS4GW.EXE // 1.92 or 1.95.2
@@ -479,9 +483,9 @@ end
 //
 // German v1.7
 //
-game[pc-1.7-de]:
-    name = German v1.7
-    imports = pc-1.7-en
+game[pc-1.7-de = pc-1.7-en]:
+    languages = de
+    version = $(NULL)
     file[]: crc = 7f04e880; size =    213115; name = ASSAULT.EXE
     file[]: crc = 32376422; size =    231179; name = DOS4GW.EXE // 1.8
     file[]: crc = 07de45f2; size =    132774; name = REBEL.EXE; optional = true
@@ -658,9 +662,8 @@ end
 //    REBEL.EXE has 'bootdisk' changed to 'bootdisr', which doesn't matter since BOOTDISK.EXE isn't included
 //    unknown tweak to L9CUT6A.ANM
 //
-game[pc-1.7-de-swc]:
-    name = German v1.7 (Star Wars Collection)
-    imports = pc-1.7-de
+game[pc-1.7-de-swc = pc-1.7-de]:
+    version = Star Wars Collection
     file[]: crc = 731dd31b; size =    132774; name = REBEL.EXE; optional = true
     file[]: crc = a2a90e84; size =    529172; name = LVL9\L9CUT6A.ANM
 end
@@ -668,9 +671,9 @@ end
 //
 // French v1.7
 //
-game[pc-1.7-fr]:
-    name = French v1.7
-    imports = pc-1.7-en
+game[pc-1.7-fr = pc-1.7-en]:
+    languages = fr
+    version = $(NULL)
     file[]: crc = 75e9cab2; size =    213171; name = ASSAULT.EXE
     file[]: crc = 32376422; size =    231179; name = DOS4GW.EXE // 1.8
     file[]: crc = 2fe71ddf; size =    132933; name = REBEL.EXE; optional = true
@@ -847,9 +850,8 @@ end
 //
 // French v1.7 (MacOS GOG)
 //
-game[pc-1.7-fr-macgog]:
-    name = French v1.7 (MacOS GOG)
-    imports = pc-1.7-fr
+game[pc-1.7-fr-macgog = pc-1.7-fr]:
+    version = MacOS GOG
     file[]: crc = f877c86e; size =      4222; name = SYS\DISPLAY.NUT
     file[]: crc = e9ff523a; size =     22012; name = SYS\TALKFONT.NUT
     file[]: crc = d9038e86; size =     19134; name = SYS\TECHFONT.NUT
@@ -866,7 +868,8 @@ end
 //   Redump: Star Wars - Rebel Assault - Special Edition (USA) (1995-06-08)
 //
 demo[pc-se-en]:
-    name = English Special Edition
+    languages = en
+    version = Special Edition
     anchorfile = ASSAULT.EXE
     file[]: crc = 964fc5e9; size =    217559; name = ASSAULT.EXE
     file[]:                                   name = BOOTDISK.EXE; optional = true
@@ -984,9 +987,8 @@ end
 //   Redump: Star Wars - Rebel Assault - Super Sampler (USA) (Alt)
 //   Redump: Star Wars - Rebel Assault - Super Sampler (USA)
 //
-demo[pc-ss-en]:
-    name = English Super Sampler
-    imports = pc-se-en
+demo[pc-ss-en = pc-se-en]:
+    version = Super Sampler
     file[]: crc = c468d474; size =    217559; name = ASSAULT.EXE
 end
 
@@ -1010,7 +1012,8 @@ end
 //   Archive.org: Game Killer Cheats-Patch-Hints, https://archive.org/details/Game_Killer_Cheats-Patch-Hints_MS-DOS
 //
 demo[pc-demo-930526-en]:
-    name = English Demo, 1993-05-26 (V0.67) (non-interactive)
+    languages = en
+    version = Non-Interactive, 1993-05-26
     EXENAME = REBEL
     anchorfile = REBEL.EXE
     file[]: crc = 32376422; size =    231179; name = DOS4GW.EXE // 1.8
@@ -1043,9 +1046,8 @@ end
 // Sources:
 //   Archive.org: PC Player Sonderhaft 94-02, https://archive.org/download/pcplayerarchiv93-01/Sonderheft/CD-Player%201994-02.ISO
 //
-demo[pc-demo-930526-updated-en]:
-    name = English Demo, 1993-05-26 (V0.67, updated) (non-interactive)
-    imports = pc-demo-930526-en
+demo[pc-demo-930526-updated-en = pc-demo-930526-en]:
+    version = Non-Interactive, 1993-10-20
     mips = $(MIPS_486DX_33)
     file[]: crc = 19183e0c; size =    741198; name = OPEN\O1CALIB.ANM
     file[]: crc = e5c1d703; size =      1456; name = OPEN\O1CALIB.CHK
@@ -1070,7 +1072,8 @@ end
 // Making this a fragment for now.
 //
 fragment[pc-demo-940106-en]:
-    name = English PC-CDROM Demo (V1.4), 1994-01-06 (non-interactive)
+    languages = en
+    version = Non-Interactive, 1994-01-06
     EXENAME = ASSAULT
     anchorfile = ASSAULT.EXE
     file[]: crc = 27cbd079; size =    212383; name = ASSAULT.EXE
@@ -1118,9 +1121,8 @@ end
 //
 // Sources needed
 //
-demo[pc-demo-940217-en]:
-    name = English CDROM Demo, 1994-02-17
-    imports = pc-demo-940106-en
+demo[pc-demo-940217-en = pc-demo-940106-en]:
+    version = 1994-02-17, CD-ROM
     file[]: crc = 0c5e1e87; size =    212951; name = ASSAULT.EXE
     file[]: crc = 89cb0903; size =   1248026; name = LVL2\L2DEATH.ANM
     file[]: crc = 981e078f; size =      2448; name = LVL2\L2DEATH.CHK
@@ -1167,9 +1169,8 @@ end
 //   Redump: Sam & Max Hit the Road (USA)
 //   Archive.org: Los Clásicos de LucasArts, https://archive.org/details/los-clasicos-de-lucas-arts
 //
-demo[pc-demo-940314-en]:
-    name = English CDROM Demo, 1994-03-14 (non-interactive)
-    imports = pc-demo-940106-en
+demo[pc-demo-940314-en = pc-demo-940106-en]:
+    version = Non-Interactive, 1994-03-14, CD-ROM
     file[]: crc = 6bd40cdb; size =    218075; name = ASSAULT.EXE
     file[]: crc = c8a07b40; size =     40504; name = OPEN\O1DEMO.ANM
     file[]: crc = 34d7841f; size =        88; name = OPEN\O1DEMO.CHK
@@ -1182,9 +1183,8 @@ end
 // Sources:
 //   Redump: Sam & Max Hit the Road (Italy) (Rerelease)
 //
-demo[pc-demo-940314-intl]:
-    name = English CDROM Demo, 1994-03-14 International (non-interactive)
-    imports = pc-demo-940314-en
+demo[pc-demo-940314-intl = pc-demo-940314-en]:
+    version = Non-Interactive, 1994-03-14
     file[]: crc = 3b750e06; size =    254196; name = DOS4GW.EXE // 1.95.2
     file[]: crc = 7e435a83; size =      3283; name = FONT\HELVETIC.BMF
     file[]: crc = 027fae2b; size =      2111; name = FONT\MONACO.BMF
@@ -1202,7 +1202,8 @@ end
 //   Redump: Monkey Island 2 - LeChuck's Revenge (Germany)
 //
 demo[pc-demo-940413-en]:
-    name = English CDROM Demo, 1994-04-13
+    languages = en
+    version = 1994-04-13, CD-ROM
     EXENAME = REBEL
     anchorfile = REBEL.EXE
     file[]: crc = 32376422; size =    231179; name = DOS4GW.EXE // 1.8
@@ -1297,9 +1298,8 @@ end
 // Sources:
 //   Archive.org: TOPSHOTS Deluxe on CD - Traders, https://archive.org/details/traders-game
 //
-demo[pc-demo-940413-en-traders]:
-    name = English CDROM Demo, 1994-04-13 (Top Shots Traders)
-    imports = pc-demo-940413-en
+demo[pc-demo-940413-en-traders = pc-demo-940413-en]:
+    version = 1994-04-13, CD-ROM, Top Shots Traders
     file[]: crc = b2c1a52f; size =  13173694; name = LVL6\L6PLAY.ANM
     file[]: crc = d7392906; size =  24701084; name = LVL8\L8PLAY.ANM
     file[]: crc = 0e063e4d; size =   8511696; name = LVL8\L8PLAY3.ANM

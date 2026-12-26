@@ -5,6 +5,11 @@ desc[lec-phantom]:
 
 name = Star Wars: Episode I The Phantom Menace
 icon = lec-phantom.png
+developer = Big Ape Productions
+publisher = LucasArts Entertainment Company
+releasedate = 1999
+genres = action
+
 machine = pc
 osenv = windows
 rootpath = C:\Program Files\LucasArts\The Phantom Menace
@@ -63,7 +68,7 @@ end
 // English
 //
 game[pc-1.0-en]:
-    name = English
+    languages = en
     anchorfile = LOCALIZE.LAB
     anchordepth = 1
     file[]: crc = 8d3163e1; size =    172032; name = BINKW32.DLL
@@ -299,9 +304,8 @@ end
 //
 // German
 //
-game[pc-1.0-de]:
-    name = German
-    imports = pc-1.0-en
+game[pc-1.0-de = pc-1.0-en]:
+    languages = de
     file[]: crc = a014d318; size =    933682; name = GOBS\LOCALIZE.LAB
 //    file[]: crc = 8d0eb993; size =  35977645; name = GOBS\MENACE.DAT
     file[]: crc = 3cc8c88c; size = 131641909; name = GOBS\VOICE.LAB
@@ -317,9 +321,8 @@ end
 //
 // French
 //
-game[pc-1.0-fr]:
-    name = French
-    imports = pc-1.0-en
+game[pc-1.0-fr = pc-1.0-en]:
+    languages = fr
     file[]: crc = ef7f4e33; size =    958335; name = GOBS\LOCALIZE.LAB
 //    file[]: crc = 45083a47; size =  44601644; name = GOBS\MENACE.DAT
     file[]: crc = 0d3c8d13; size = 114966420; name = GOBS\VOICE.LAB
@@ -335,9 +338,8 @@ end
 //
 // Italian
 //
-game[pc-1.0-it]:
-    name = Italian
-    imports = pc-1.0-en
+game[pc-1.0-it = pc-1.0-en]:
+    languages = it
     SECUROM_WARNING = true
     file[]: crc = 3dbcfb47; size =    566489; name = WMAIN.EXE   // secu-rom protected
     file[]: crc = d67ba1fc; size =    957772; name = GOBS\LOCALIZE.LAB
@@ -355,9 +357,8 @@ end
 //
 // Italian (Re-release without SecuROM)
 //
-game[pc-1.0-it-rr]:
-    name = Italian (Re-release)
-    imports = pc-1.0-it
+game[pc-1.0-it-rr = pc-1.0-it]:
+    version = Rerelease
     SECUROM_WARNING = false
     file[]: crc = ec41d479; size =    829952; name = WMAIN.EXE
 end
@@ -365,9 +366,8 @@ end
 //
 // Spanish
 //
-game[pc-1.0-es]:
-    name = Spanish
-    imports = pc-1.0-en
+game[pc-1.0-es = pc-1.0-en]:
+    languages = es
     file[]: crc = c240f2ed; size =    902330; name = GOBS\LOCALIZE.LAB
     file[]: crc = 15e2162d; size = 105515856; name = GOBS\VOICE.LAB
     file[]: crc = 50f09142; size =       230; name = JCG\OJOY0.JCG
@@ -382,9 +382,8 @@ end
 //
 // Japanese
 //
-game[pc-1.0-jp]:
-    name = Japanese
-    imports = pc-1.0-en
+game[pc-1.0-jp = pc-1.0-en]:
+    languages = jp
     locale = ja-jp
     file[]: crc = 6bbf6863; size =    651692; name = SS0.BIK
     file[]: crc = e3240ce1; size =   2498428; name = SS1.BIK
@@ -426,9 +425,8 @@ end
 // Sources:
 //   Redump: Star Wars - Episode I - The Phantom Menace - Naboo Missions (USA)
 //
-demo[pc-naboo-en]:
-    name = English Naboo Missions
-    imports = pc-1.0-en
+demo[pc-naboo-en = pc-1.0-en]:
+    version = Naboo Missions
     REGVER = oem
     file[]: crc = 4f5226f2; size =    829952; name = wmain.exe
     file[]: remove = LEVEL\ASSAULT.B3D
@@ -459,9 +457,8 @@ end
 // Sources:
 //   Archive.org: Pepsi Phantom Menace Demo, https://archive.org/details/sw-tpm-demo_202412
 //
-demo[pc-demo-en]:
-    name = English Demo
-    imports = pc-naboo-en
+demo[pc-demo-en = pc-naboo-en]:
+    version = Pepsi Promo
     REGVER = cd_demo
     file[]: crc = b6499cff; size =    829952; name = wmain.exe
     file[]: remove = LEVEL\GUNGA.B3D
@@ -475,7 +472,7 @@ end
 //   Archive.org: PC Games Best of Star Wars, https://archive.org/details/BestOfStarWars
 //
 demo[pc-demo-web-en]:
-    name = English Webdemo
+    languages = en
     anchorfile = TPM.EXE
     file[]: crc = 2e2bb067; size =  36576137; name = big.lab
     file[]: crc = 8d3163e1; size =    172032; name = BINKW32.DLL
@@ -534,9 +531,8 @@ end
 // Source:
 //   Archive.org: Hits 99, https://archive.org/details/hits-99
 //
-demo[pc-demo-web-fr]:
-    name = French Webdemo
-    imports = pc-demo-web-en
+demo[pc-demo-web-fr = pc-demo-web-en]:
+    languages = fr
     file[]: crc = 937cc814; size =    230456; name = Launcher.BMP; optional = true
     file[]: crc = 88e40c35; size =        48; name = launcher.ini
     file[]: crc = d59f8f2a; size =     17152; name = launcher.tab
@@ -552,9 +548,8 @@ end
 // Sources:
 //   Redump: PC Games Sonderheft 1-99 (Germany) (Best of Star Wars)
 //
-demo[pc-demo-web-de]:
-    name = German Webdemo
-    imports = pc-demo-web-en
+demo[pc-demo-web-de = pc-demo-web-en]:
+    languages = de
     file[]: crc = 6b976081; size =        51; name = launcher.ini
     file[]: crc = e37b4067; size =     17844; name = launcher.tab
     file[]: crc = a014d318; size =    933682; name = localize.lab

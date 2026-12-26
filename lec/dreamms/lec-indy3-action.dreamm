@@ -5,6 +5,11 @@ desc[lec-indy3-action]:
 
 name = Indiana Jones and the Last Crusade: The Action Game
 icon = lec-indy3-action.png
+developer = Tiertex Ltd.
+publisher = Lucasfilm Games
+releasedate = 1989
+genres = action
+
 machine = pc
 osenv = dos
 mips = $(MIPS_286_10)
@@ -50,7 +55,8 @@ end
 // English v1.0 1989-09-25 11:35am
 //
 game[pc-1.0-en]:
-    name = English v1.0
+    languages = en
+    version = 1.0
     anchorfile = INDYMASK.RLC
     file[]: crc = cab7d4db; size = 11055; name = BOYINDY.RLC
     file[]: crc = fb40c962; size = 26354; name = BOYINDY.RLE
@@ -114,18 +120,16 @@ end
 // English v1.1 1989-09-25 6:30pm
 // identified as 1.1 in the readme
 //
-game[pc-1.1-en]:
-    name = English Prerelease 1989-09-25 6:30pm
-    imports = pc-1.0-en
+game[pc-1.1-en = pc-1.0-en]:
+    version = Prerelease, 1989-09-25 6:30pm
     file[]: crc = ec51079d; size = 48893; name = INDY.COM
 end
 
 //
 // English v1.0 (UK)
 //
-game[pc-1.0-uk]:
-    name = English v1.0 (UK)
-    imports = pc-1.0-en
+game[pc-1.0-uk = pc-1.0-en]:
+    version = 1.0, UK
     file[]: crc = 096c3aea; size = 48896; name = INDY.COM
 end
 
@@ -133,9 +137,8 @@ end
 // English v1.0 (KiXX release)
 // this has the protection NOPped out but we have two dumps from two sources that confirm it's legit
 //
-game[pc-1.0-uk-kixx]:
-    name = English v1.0 (UK KiXX release)
-    imports = pc-1.0-uk
+game[pc-1.0-uk-kixx = pc-1.0-uk]:
+    version = 1.0, UK, KiXX
     file[]: crc = fb239165; size = 48896; name = INDY.COM
 end
 

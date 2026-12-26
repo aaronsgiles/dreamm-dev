@@ -5,12 +5,18 @@ desc[lec-indydesk]:
 
 name = Indiana Jones and His Desktop Adventures
 icon = lec-indydesk.png
+developer = LucasArts Entertainment Company
+publisher = LucasArts Entertainment Company
+releasedate = 1996
+genres = adventure
+
 machine = pc
 osenv = windows 3.1
 rootpath = C:\INDYDESK
 launch = "$(rootpath)\deskadv.exe"
 filter = lucasarts, puzzle, indy
 wincrop = true
+audiohw = gmidi
 
 //
 // filesystem
@@ -19,18 +25,20 @@ mount[]: vpath = C:\;         srcpath = $(ifsdeltapath); writable = true
 mount[]: vpath = $(rootpath); srcpath = $(ifsinstallpath)
 
 //
-// sound configuration
+// OS configuration
 //
-config[sound]:
-    title = Sound Configuration
-    option[gmidi]: name = $(GMIDI_NAME); audiohw = gmidi
+config[ostype]:
+    title = OS Version
+    option[win31]: name = Windows 3.1; osenv = windows 3.1
+    option[win9x]: name = Windows 9x; osenv = windows 98
 end
 
 //
 // English 1996-03-01
 //
 game[pc-en-960301]:
-    name = English 1996-03-01
+    languages = en
+    version = 1996-03-01
     anchorfile = deskadv.exe
     file[]: crc = 95284bc7; size =    264208; name = DESKADV.EXe
     file[]: crc = 41b33a02; size =     93151; name = DESKADV.HLp; optional = true
@@ -69,18 +77,17 @@ end
 //
 // English 1996-04-18
 //
-game[pc-en-960418]:
-    name = English 1996-04-18
-    imports = pc-en-960301
+game[pc-en-960418 = pc-en-960301]:
+    version = 1996-04-18
     file[]: crc = 5d35d1a6; size =   2361906; name = DESKTOP.DAw
 end
 
 //
 // French
 //
-game[pc-fr]:
-    name = French
-    imports = pc-en-960301
+game[pc-fr = pc-en-960301]:
+    languages = fr
+    version = $(NULL)
     file[]: crc = e5063086; size =    264992; name = deskadv.exe
     file[]: crc = fbd7ca89; size =     99983; name = deskadv.hlp; optional = true
     file[]: crc = 7f3a4f0a; size =   2376905; name = desktop.daw
@@ -89,9 +96,9 @@ end
 //
 // German
 //
-game[pc-de]:
-    name = German
-    imports = pc-en-960301
+game[pc-de = pc-en-960301]:
+    languages = de
+    version = $(NULL)
     file[]: crc = 44f14247; size =    264336; name = DESKADV.EXe
     file[]: crc = 3640edb3; size =     93505; name = DESKADV.HLp; optional = true
     file[]: crc = 1610ae38; size =   2379427; name = DESKTOP.DAw
@@ -100,9 +107,9 @@ end
 //
 // Spanish
 //
-game[pc-es]:
-    name = Spanish
-    imports = pc-en-960301
+game[pc-es = pc-en-960301]:
+    languages = es
+    version = $(NULL)
     file[]: crc = ec2fc4ce; size =    264800; name = deskadv.exe
     file[]: crc = 9e114378; size =     92412; name = deskadv.hlp; optional = true
     file[]: crc = 440d355e; size =   2360215; name = desktop.daw
@@ -112,9 +119,9 @@ end
 //
 // Italian
 //
-game[pc-it]:
-    name = Italian
-    imports = pc-en-960301
+game[pc-it = pc-en-960301]:
+    languages = it
+    version = $(NULL)
     file[]: crc = 5d15c5c8; size =    264752; name = deskadv.exe
     file[]: crc = 2b064246; size =     93132; name = deskadv.hlp; optional = true
     file[]: crc = 2b4f28b2; size =   2366977; name = desktop.daw
@@ -123,10 +130,10 @@ end
 //
 // Chinese (Traditional)
 //
-game[pc-tw]:
-    name = Chinese (Traditional)
+game[pc-tw = pc-en-960301]:
+    languages = tw
+    version = $(NULL)
     locale = zh-tw
-    imports = pc-en-960301
     file[]: crc = 078c8e36; size =    263712; name = DESKADV.EXE
     file[]: crc = 9ac12577; size =   2342380; name = DESKTOP.DAW
 end
@@ -134,10 +141,10 @@ end
 //
 // Japanese
 //
-game[pc-jp]:
-    name = Japanese
+game[pc-jp = pc-en-960301]:
+    languages = jp
+    version = $(NULL)
     locale = ja-jp
-    imports = pc-en-960301
     file[]: crc = 21b755d4; size =    264256; name = DESKADV.EXE
     file[]: crc = 39544cd1; size =   2367891; name = DESKTOP.DAW
 end
@@ -150,9 +157,7 @@ end
 //   Archive.org: CD Magazine Temmuz 1996, https://archive.org/details/cd-magazine-temmuz-1996
 //   LucasArts FTP: Indyprev.zip
 //
-demo[pc-demo-en]:
-    name = English Demo
-    imports = pc-en-960301
+demo[pc-demo-en = pc-en-960301]:
     file[]: crc = 0f7b4dc6; size =    254016; name = DESKADV.EXe
     file[]: crc = 2eb0a55d; size =     92456; name = DESKADV.HLp; optional = true
     file[]: crc = cfb8a2b4; size =   2004744; name = DESKTOP.DAw

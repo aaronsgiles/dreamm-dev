@@ -5,6 +5,11 @@ desc[lec-yoda]:
 
 name = Yoda Stories
 icon = lec-yoda.png
+developer = LucasArts Entertainment Company
+publisher = LucasArts Entertainment Company
+releasedate = 1997
+genres = puzzle
+
 machine = pc
 osenv = windows
 rootpath = C:\Program Files\LucasArts\Yoda
@@ -113,10 +118,10 @@ end
 // English 1997-02-14
 // Site for detailed info = https://github.com/LeonisX/yoda-stories-translation-tool/blob/main/documents/summary.md
 //
-game[pc-en-970214]:
-    name = English 1997-02-14
+game[pc-en-970214 = sfx]:
+    languages = en
+    version = 1997-02-14
     anchorfile = yodesk.exe
-    imports = sfx
     file[]: crc = 822229fa; size =      1159; name = Yodesk.cnt
     file[]: crc = 1a8764fb; size =   4601994; name = yodesk.dta
     file[]: crc = 7e7250c9; size =    454656; name = Yodesk.exe
@@ -129,9 +134,8 @@ end
 // English 1997-02-18
 // This is version 1.1 according to site above
 //
-game[pc-en-970218]:
-    name = English 1997-02-18
-    imports = pc-en-970214
+game[pc-en-970218 = pc-en-970214]:
+    version = 1997-02-18
     file[]: crc = b4e9d59f; size =    454656; name = Yodesk.exe
     file[]: crc = b0fe9c2a; size =   4602236; name = yodesk.dta
 end
@@ -140,9 +144,8 @@ end
 // English 1997-02-18 (Behind the Magic version)
 // This is version 1.2 according to site above
 //
-game[pc-en-970218-btm]:
-    name = English 1997-02-18 (Behind the Magic version)
-    imports = pc-en-970218
+game[pc-en-970218-btm = pc-en-970218]:
+    version = 1997-02-18, Behind the Magic
     file[]: crc = 1ff48fc6; size =      1203; name = Yodesk.cnt
     file[]: crc = 6b79555b; size =   4603252; name = yodesk.dta
     file[]: crc = d5629eb3; size =     55722; name = Yodesk.hlp
@@ -151,10 +154,9 @@ end
 //
 // French
 //
-game[pc-fr]:
-    name = French
+game[pc-fr = sfx]:
+    languages = fr
     anchorfile = yodesk.exe
-    imports = sfx
     file[]: crc = 65600d67; size =      1210; name = Yodesk.cnt
     file[]: crc = 1d3b09fc; size =   4642599; name = yodesk.dta
     file[]: crc = 7cab4a78; size =    458240; name = Yodesk.exe
@@ -166,10 +168,9 @@ end
 //
 // German
 //
-game[pc-de]:
-    name = German
+game[pc-de = sfx]:
+    languages = de
     anchorfile = yodesk.exe
-    imports = sfx
     file[]: crc = 47bc474c; size =      1127; name = Yodesk.cnt
     file[]: crc = e7db255d; size =   4626222; name = yodesk.dta
     file[]: crc = 3ad6ef74; size =    455680; name = Yodesk.exe
@@ -181,10 +182,9 @@ end
 //
 // Italian
 //
-game[pc-it]:
-    name = Italian
+game[pc-it = sfx]:
+    languages = it
     anchorfile = yodesk.exe
-    imports = sfx
     file[]: crc = 2405bca4; size =      1308; name = Yodesk.cnt
     file[]: crc = e196f1be; size =   4624421; name = yodesk.dta
     file[]: crc = 50a8c77e; size =    455680; name = Yodesk.exe
@@ -196,10 +196,9 @@ end
 //
 // Spanish
 //
-game[pc-es]:
-    name = Spanish
+game[pc-es = sfx]:
+    languages = es
     anchorfile = yodesk.exe
-    imports = sfx
     file[]: crc = 4ef34f84; size =      1376; name = Yodesk.cnt
     file[]: crc = a0ce2095; size =   4621935; name = yodesk.dta
     file[]: crc = 82cfc2e8; size =    456704; name = Yodesk.exe
@@ -211,10 +210,9 @@ end
 //
 // Portuguese (Brazil)
 //
-game[pc-pt]:
-    name = Portuguese (Brazil)
+game[pc-pt = sfx]:
+    languages = br
     anchorfile = yodesk.exe
-    imports = sfx
     file[]: crc = 08a023bf; size =      1325; name = Yodesk.cnt
     file[]: crc = 2180282a; size =   4639150; name = yodesk.dta
     file[]: crc = ac18d97b; size =    456704; name = Yodesk.exe
@@ -226,11 +224,10 @@ end
 //
 // Japanese
 //
-game[pc-jp]:
-    name = Japanese
+game[pc-jp = sfx]:
+    languages = jp
     anchorfile = yodesk.exe
     locale = ja-jp
-    imports = sfx
     file[]: crc = 5ac79b1a; size =      1300; name = Yodesk.cnt
     file[]: crc = fe515426; size =   4609633; name = yodesk.dta
     file[]: crc = c2bca5b5; size =    448512; name = Yodesk.exe
@@ -250,10 +247,9 @@ end
 //   Archive.org: PC Gamer Issue 66 - Star Wars, https://archive.org/details/pc-gamer-issue-66-star-wars
 //   Archive.org: PC Games Best of Star Wars, https://archive.org/details/BestOfStarWars
 //
-demo[pc-demo-en]:
-    name = English Demo
+demo[pc-demo-en = sfx]:
+    languages = en
     anchorfile = yodademo.exe
-    imports = sfx
     EXENAME = yodademo.exe
     file[]: crc = 4ad26d59; size =       800; name = YodaDemo.cnt
     file[]: crc = f9543f00; size =   4587113; name = YodaDemo.dta

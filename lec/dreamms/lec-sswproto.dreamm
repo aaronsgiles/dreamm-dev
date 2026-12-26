@@ -5,6 +5,11 @@ desc[lec-sswproto]:
 
 name = Super Star$(NBSP)Wars
 icon = lec-sswproto.png
+developer = Sculptured Software
+publisher = Lucasfilm Games
+releasedate = 1995
+genres = action
+
 machine = pc
 osenv = dos
 mips = $(MIPS_486DX2_50)
@@ -58,7 +63,8 @@ end
 // English
 //
 game[pc-en]:
-    name = English Prototype
+    languages = en
+    version = Prototype
     anchorfile = SSW.EXE
     file[]: crc = d6cf48bf; size =   5753317; name = RESOURCE.001
     file[]: crc = cdaad63c; size =     15062; name = RESOURCE.DIR

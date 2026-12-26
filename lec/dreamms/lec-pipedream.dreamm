@@ -6,6 +6,11 @@ desc[lec-pipedream]:
 SUFFIX = Dream
 name = Pipe $(SUFFIX)
 icon = lec-pipedream.png
+developer = The Assembly Line
+publisher = Lucasfilm Games
+releasedate = 1997
+genres = adventure
+
 machine = pc
 osenv = dos
 mips = $(MIPS_286_10)
@@ -80,7 +85,8 @@ $(include cp-pipedream.inc)
 // English 1989-09-25 version
 //
 game[pc-en-890925]:
-    name = English (1989-09-25)
+    languages = en
+    version = 1989-09-25
     anchorfile = PIPE.WAR
     EGABROKEN = 1
     file[]: crc = 0559be0c; size = 11869; name = ARTSET1.ART
@@ -121,9 +127,8 @@ end
 //
 // English 1989-10-30 version
 //
-game[pc-en-891030]:
-    name = English (1989-10-30)
-    imports = pc-en-890925
+game[pc-en-891030 = pc-en-890925]:
+    version = 1989-10-30
     EGABROKEN = 0
     file[]: crc = e97a66b4; size = 25892; name = EGATITLE.PIC
     file[]: crc = 67e5b06f; size = 93395; name = PIPE.EXE
@@ -132,9 +137,8 @@ end
 //
 // English (UK) 1990-02-02 version (from Pipe Dream/Volfied CD)
 //
-game[pc-en-900202]:
-    name = English (UK, CD release) (1990-02-02)
-    imports = pc-en-890925
+game[pc-en-900202 = pc-en-890925]:
+    version = 1990-02-02, UK, CD release
     EGABROKEN = 0
     SUFFIX = Mania
     file[]: crc = a2066957; size = 26196; name = EGATITLE.PIC
@@ -145,9 +149,8 @@ end
 //
 // English (UK) 1990-02-06 version
 //
-game[pc-en-900206]:
-    name = English (UK) (1990-02-06)
-    imports = pc-en-900202
+game[pc-en-900206 = pc-en-900202]:
+    version = 1990-02-06, UK
     SUFFIX = Mania
     file[]: crc = 238dd717; size = 99791; name = PIPE.EXE
 end
@@ -157,10 +160,8 @@ end
 //
 // Sources needed
 //
-demo[pc-en-demo]:
-    name = English Demo
+demo[pc-en-demo = pc-en-890925]:
     EXENAME = PIPEDEMO
-    imports = pc-en-890925
     EGABROKEN = 0
     file[]: crc = 8ac02ee7; size = 98495; name = PIPEDEMO.EXE; replace = PIPE.EXE
 end
@@ -168,10 +169,11 @@ end
 //
 // English Windows version
 //
-game[pc-en-win]:
-    name = English (Windows)
+game[pc-en-win = win32-base]:
+    publisher = Microsoft
+    languages = en
+    version = Windows
     anchorfile = PIPE.EXE
-    imports = win32-base
     file[]: crc = d025aeba; size =    124960; name = PIPE.EXE
     file[]: crc = c3eecb46; size =     21418; name = PIPE.HLP
     file[]: crc = 96240342; size =     19200; name = WEPUTIL.DLL
@@ -180,12 +182,10 @@ end
 //
 // installer for above (Windows Entertainment Pack 2)
 //
-installer[pc-en-win-wep2-installer]:
-    name = English (Windows) Installer (Windows Entertainment Pack 2)
+installer[pc-en-win-wep2-installer = win32-install-base]:
     anchorfile = PIPE.EX$
     anchordepth = 1
     installid = pc-en-win
-    imports = win32-install-base
     AUTOINSTALL_SCRIPT = [[[$(CRLF)
         wait("wintitle", "Setup");
         wait("wintitle", "Setup"); sleep(250); wincontrol_click(1);
@@ -242,12 +242,13 @@ end
 //
 // English (UK) Windows version
 //
-game[pc-uk-win]:
-    name = English (UK, Windows)
+game[pc-uk-win = win32-base]:
+    publisher = Microsoft
+    languages = en
+    version = Windows, UK
     anchorfile = MANIA.EXE
     SUFFIX = Mania
     EXENAME = MANIA
-    imports = win32-base
     file[]: crc = a5d984af; size =    124384; name = MANIA.EXE
     file[]: crc = 788f19c0; size =     21376; name = MANIA.HLP
     file[]: crc = 96240342; size =     19200; name = WEPUTIL.DLL
@@ -256,12 +257,10 @@ end
 //
 // installer for above
 //
-installer[pc-uk-win-installer]:
-    name = English (UK, Windows) Installer (Windows Entertainment Pack 2)
+installer[pc-uk-win-installer = pc-en-win-wep2-installer]:
     anchorfile = MANIA.EX$
     anchordepth = 1
     installid = pc-uk-win
-    imports = pc-en-win-wep2-installer
     file[]: crc = 241ba8fa; size =      3209; name = SETUP.INF
     file[]: crc = cc8e0d67; size =     57488; name = BIN\MANIA.EX$; replace = BIN\PIPE.EX$
     file[]: crc = 2a9f1fa9; size =     10407; name = BIN\MANIA.HL$; replace = BIN\PIPE.HL$

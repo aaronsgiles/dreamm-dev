@@ -5,6 +5,11 @@ desc[lec-zak]:
 
 name = Zak McKracken and the Alien Mindbenders
 icon = lec-zak.png
+developer = LucasArts Entertainment Company
+publisher = LucasArts Entertainment Company
+releasedate = 1988
+genres = adventure
+
 machine = pc
 osenv = dos
 mips = $(MIPS_286_10)
@@ -173,7 +178,8 @@ $(include cp-maniac-zak.inc)
 // English Original v1.0
 //
 game[pc-orig-1.0-en]:
-    name = English Original v1.0
+    languages = en
+    version = Original, 1.0
     anchorfile = 58.LFL
     file[]: crc = b61bd705; size =     74965; name = ZAK.EXE
     file[]: crc = 5b5cae2c; size =      1896; name = 00.LFL
@@ -240,9 +246,8 @@ end
 //
 // English Original v1.01
 //
-game[pc-orig-1.01-en]:
-    name = English Original v1.01
-    imports = pc-orig-1.0-en
+game[pc-orig-1.01-en = pc-orig-1.0-en]:
+    version = Original, 1.01
     file[]: crc = 67477099; size =     75021; name = ZAK.EXE
     file[]: crc = 1ab8492b; size =      1896; name = 00.LFL
     file[]: crc = 5abf3efa; size =     13493; name = 01.LFL
@@ -266,10 +271,11 @@ game[pc-orig-1.01-en]:
 end
 
 //
-// English Enhanced (2x720k Floppy)
+// English Enhanced (2×720k Floppy)
 //
 game[pc-enh-en-2x720k]:
-    name = English Enhanced (2×720k Floppy)
+    languages = en
+    version = Enhanced, 2×720k Floppy
     ENHANCED = true
     anchorfile = 58.LFL
     file[]: crc = 2fc7c624; size =     72195; name = ZAK.EXE
@@ -335,20 +341,19 @@ game[pc-enh-en-2x720k]:
 end
 
 //
-// English Enhanced (3x360k Floppy)
+// English Enhanced (3×360k Floppy)
 //
-game[pc-enh-en-3x360k]:
-    name = English Enhanced (3×360k Floppy)
-    imports = pc-enh-en-2x720k
+game[pc-enh-en-3x360k = pc-enh-en-2x720k]:
+    version = Enhanced, 3×360k Floppy
     file[]: crc = e93ede5a; size =      1916; name = 00.LFL
 end
 
 //
 // English FM Towns
 //
-game[fmtowns-en]:
-    name = English FM$(NBSP)Towns
-    imports = fmtowns-base
+game[fmtowns-en = fmtowns-base]:
+    languages = en
+    version = FM Towns
     anchorfile = ZAK.EXP
     anchordepth = 1
     file[]: crc = 9155bb20; size =     71376; name = RUN386.EXE
@@ -421,9 +426,8 @@ end
 //
 // GOG/Steam FM-Towns version
 //
-game[fmtowns-en-gog]:
-    name = English FM$(NBSP)Towns (GOG/Steam)
-    imports = fmtowns-en
+game[fmtowns-en-gog = fmtowns-en]:
+    version = FM Towns, GOG/Steam
     anchorfile = 58.LFL
     file[]: crc = ae6b1015; size =    595199; name = ~MP3MUSIC\Track-2.mp3; replace = CDDA.SOU
     file[]: crc = 0d4ba537; size =   3888299; name = ~MP3MUSIC\Track-3.mp3
@@ -449,10 +453,11 @@ game[fmtowns-en-gog]:
 end
 
 //
-// German Enhanced (2x720k Floppy)
+// German Enhanced (2×720k Floppy)
 //
 game[pc-enh-de-2x720k]:
-    name = German Enhanced (2×720k Floppy)
+    languages = de
+    version = 2×720k Floppy
     ENHANCED = true
     anchorfile = 58.LFL
     file[]: crc = d66fbf6a; size =     72163; name = ZAK.EXE
@@ -518,11 +523,10 @@ game[pc-enh-de-2x720k]:
 end
 
 //
-// German Enhanced (3x360k Floppy)
+// German Enhanced (3×360k Floppy)
 //
-game[pc-enh-de-3x360k]:
-    name = German Enhanced (3×360k Floppy)
-    imports = pc-enh-de-2x720k
+game[pc-enh-de-3x360k = pc-enh-de-2x720k]:
+    version = 3×360k Floppy
     file[]: crc = 9f1f2904; size =      1916; name = 00.LFL
 end
 
@@ -530,8 +534,8 @@ end
 // installer for above
 //
 installer[pc-enh-de-2x360k-install]:
-    name = German Topshots Installer
     installid = pc-enh-de-2x720k
+    version = Topshots
     mips = $(MIPS_MAX)
     anchorfile = PZAK.EXE
     launch = $(rootpath)\PZAK.EXE
@@ -539,20 +543,20 @@ installer[pc-enh-de-2x360k-install]:
 end
 
 //
-// German Enhanced (2x720k Floppy) [alternate]
+// German Enhanced (2×720k Floppy) [alternate]
 // EXE is same as floppy version except SAVEGAME is changed to SAVE-ZAK
 //
-game[pc-enh-de-2x720k-alt]:
-    name = German Enhanced (2×720k Floppy) [alternate]
-    imports = pc-enh-de-2x720k
+game[pc-enh-de-2x720k-alt = pc-enh-de-2x720k]:
+    version = 2×720k Floppy, Alternate
     file[]: crc = 9f40793e; size =     72163; name = ZAK.EXE
 end
 
 //
-// Italian Enhanced (2x720k Floppy)
+// Italian Enhanced (2×720k Floppy)
 //
 game[pc-enh-it-2x720k]:
-    name = Italian Enhanced (2×720k Floppy)
+    languages = it
+    version = 2×720k Floppy
     ENHANCED = true
     anchorfile = 58.LFL
     file[]: crc = dd63c7f5; size =     71747; name = ZAK.EXE
@@ -618,10 +622,11 @@ game[pc-enh-it-2x720k]:
 end
 
 //
-// French Enhanced (2x720k Floppy)
+// French Enhanced (2×720k Floppy)
 //
 game[pc-enh-fr-2x720k]:
-    name = French Enhanced (2×720k Floppy)
+    languages = fr
+    version = 2×720k Floppy
     ENHANCED = true
     anchorfile = 58.LFL
     file[]: crc = fdf1b7a8; size =     72227; name = ZAK.EXE
@@ -687,11 +692,10 @@ game[pc-enh-fr-2x720k]:
 end
 
 //
-// French Enhanced (3x360k Floppy)
+// French Enhanced (3×360k Floppy)
 //
-game[pc-enh-fr-3x360k]:
-    name = French Enhanced (3×360k Floppy)
-    imports = pc-enh-fr-2x720k
+game[pc-enh-fr-3x360k = pc-enh-fr-2x720k]:
+    version = 3×360k Floppy
     file[]: crc = c9a78044; size =     72227; name = ZAK.EXE
     file[]: crc = c749ac1b; size =      1916; name = 00.LFL
 end
@@ -699,9 +703,9 @@ end
 //
 // Japanese FM Towns v1.0
 //
-game[fmtowns-1.0-jp]:
-    name = Japanese FM$(NBSP)Towns
-    imports = fmtowns-base
+game[fmtowns-1.0-jp = fmtowns-base]:
+    languages = jp
+    version = FM Towns, 1.0
     anchorfile = ZAK.EXP
     anchordepth = 1
     file[]: crc = 9155bb20; size =     71376; name = RUN386.EXE
@@ -774,9 +778,8 @@ end
 //
 // Japanese FM Towns v1.01
 //
-game[fmtowns-1.01-jp]:
-    name = Japanese FM$(NBSP)Towns v1.01
-    imports = fmtowns-1.0-jp
+game[fmtowns-1.01-jp = fmtowns-1.0-jp]:
+    version = FM Towns, 1.01
     file[]: crc = b5951977; size =    203075; name = ZAK.EXP
     file[]: crc = 0e961431; size =      7520; name = 00.LFL
     file[]: crc = 55a4718e; size =    108493; name = 02.LFL
@@ -793,7 +796,7 @@ end
 //   Archive.org: https://archive.org/details/zak-mc-kracken-and-the-alien-mindbenders-demo-1988-lucasfilm-games-llc-adventure
 //
 demo[pc-enh-en-demo]:
-    name = English Enhanced Demo
+    languages = en
     EXENAME = ZAKDEMO
     ENHANCED = true
     anchorfile = ZAKDEMO.EXE

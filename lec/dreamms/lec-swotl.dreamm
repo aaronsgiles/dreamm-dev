@@ -5,6 +5,11 @@ desc[lec-swotl]:
 
 name = Secret Weapons of the Luftwaffe
 icon = lec-swotl.png
+developer = Lucasfilm Games
+publisher = LucasArts Entertainment Company
+releasedate = 1991
+genres = flightsim
+
 machine = pc
 osenv = dos
 mips = $(MIPS_386DX_33)
@@ -115,7 +120,8 @@ $(include cp-swotl.inc)
 // English v1.0
 //
 game[pc-1.0-en]:
-    name = English v1.0
+    languages = en
+    version = 1.0
     anchorfile = SWOTL.OBS
     file[]: crc = 5aa719b2; size =         7; name = 514.DEM; optional = true
     file[]: crc = 29494a8d; size =     64384; name = DATA.OVL
@@ -492,9 +498,8 @@ end
 //
 // English v1.01 (1991-08-22 8:09AM)
 //
-game[pc-1.01-0809-en]:
-    name = English v1.01 (1991-08-22 8:09AM)
-    imports = pc-1.0-en
+game[pc-1.01-0809-en = pc-1.0-en]:
+    version = 1.01, 1991-08-22 8:09a
     file[]: crc = d3c8d87e; size =     64384; name = DATA.OVL
     file[]: crc = 94b2af8b; size =     55564; name = SWOTL.EXE
     file[]: crc = 33743057; size =    102864; name = FLIGHT.OVL
@@ -507,18 +512,16 @@ end
 // English v1.01 (1991-08-22 11:40AM)
 // the packed EXE is quite different, but when uncompressed has 1 bit difference from above
 //
-game[pc-1.01-1140-en]:
-    name = English v1.01 (1991-08-22 11:40AM)
-    imports = pc-1.01-0809-en
+game[pc-1.01-1140-en = pc-1.01-0809-en]:
+    version = 1.01, 1991-08-22 11:40a
     file[]: crc = bfeb6f00; size =     55564; name = SWOTL.EXE
 end
 
 //
 // English v1.02 (1991-08-28 8:38PM)
 //
-game[pc-1.02-2038-en]:
-    name = English v1.02 (1991-08-28 8:38PM)
-    imports = pc-1.01-0809-en
+game[pc-1.02-2038-en = pc-1.01-0809-en]:
+    version = 1.02, 1991-08-28 8:38p
     file[]: crc = e7c24dfd; size =     43360; name = CAMPAIGN.OVL
     file[]: crc = f22a1b0f; size =     64384; name = DATA.OVL
     file[]: crc = c011cdf5; size =    102864; name = FLIGHT.OVL
@@ -538,18 +541,16 @@ end
 // English v1.02 alternate (1991-08-28 9:44PM)
 // 1 bit difference in uncompressed EXE vs 1.02, but this comes from Digitoxin so I trust it
 //
-game[pc-1.02-2144-en]:
-    name = English v1.02 (1991-08-28 9:44PM)
-    imports = pc-1.02-2038-en
+game[pc-1.02-2144-en = pc-1.02-2038-en]:
+    version = 1.02, 1991-08-28 9:44p
     file[]: crc = db98b7f2; size =     55616; name = SWOTL.EXE
 end
 
 //
 // English v2.1
 //
-game[pc-2.1-en]:
-    name = English v2.1
-    imports = pc-1.02-2038-en
+game[pc-2.1-en = pc-1.02-2038-en]:
+    version = 2.1
     file[]: crc = f8a1b79e; size =     43776; name = CAMPAIGN.OVL
     file[]: crc = 3b44b6aa; size =     64912; name = DATA.OVL
     file[]: crc = 485c8503; size =    103472; name = FLIGHT.OVL
@@ -583,9 +584,8 @@ end
 // This just has typo fixes in the missions, plus the SPECS.SPC file references
 // all the add-ons; otherwise, it is the same as the 720k floppy version above
 //
-game[pc-2.1a-en]:
-    name = English v2.1a
-    imports = pc-2.1-en
+game[pc-2.1a-en = pc-2.1-en]:
+    version = 2.1a
     file[]: crc = e20644c2; size =       234; name = AC\SPECS.SPC
     file[]: crc = d908d392; size =      1421; name = MIS\BERL-GO.TXT
     file[]: crc = e0a789d4; size =      1227; name = MIS\BONN-GO.TXT
@@ -595,9 +595,8 @@ end
 //
 // English v2.2
 //
-game[pc-2.2-en]:
-    name = English v2.2
-    imports = pc-2.1-en
+game[pc-2.2-en = pc-2.1-en]:
+    version = 2.2
     file[]: crc = 254465f2; size =     43776; name = CAMPAIGN.OVL
     file[]: crc = 75fe8243; size =     64896; name = DATA.OVL
     file[]: crc = da6ca2cd; size =    103472; name = FLIGHT.OVL
@@ -616,9 +615,8 @@ end
 //
 // English v2.2 with missions
 //
-game[pc-2.2-en-missions]:
-    name = English v2.2 with Missions
-    imports = pc-2.2-en
+game[pc-2.2-en-missions = pc-2.2-en]:
+    version = 2.2, with Missions
     file[]: crc = c0c9dd2a; size =       915; name = 162VS17.MIS
     file[]: crc = 40a9cd31; size =      1033; name = 162VS17.TXT
     file[]: crc = 6fdc5801; size =       915; name = 162VS47.MIS
@@ -796,10 +794,8 @@ end
 //
 // installer for the above
 //
-installer[pc-2.2-topshots-install]:
-    name = English v2.2 Topshots Installer
+installer[pc-2.2-topshots-install = install-base]:
     installid = pc-2.2-en-missions
-    imports = install-base
     anchorfile = 0002.EXE
     file[]: crc = 74d0c8a2; size =    551808; name = 0001.EXE; exactonly = true
     file[]: crc = 2968bb98; size =   1294603; name = 0002.EXE; exactonly = true
@@ -810,11 +806,10 @@ end
 // English v2.2CD with missions
 // This has many renamed files, mostly changing - to _ for some reason
 //
-game[pc-2.2cd-en-missions]:
-    name = English v2.2CD with Missions
+game[pc-2.2cd-en-missions = pc-2.2-en-missions]:
+    version = 2.2CD, with Missions
     rootpath = D:\LUCAS\SWOTL
     anchorfile = CDGAMES.PAC
-    imports = pc-2.2-en-missions
     file[]: crc = 5aa719b2; size =         7; name = 514.DEM; optional = true
     file[]: crc = 1ef90999; size =     43776; name = CAMPAIGN.OVL
     file[]: crc = 2826490e; size =     65232; name = DATA.OVL
@@ -1081,9 +1076,8 @@ end
 //
 // Italian version (only mission briefings have been translated)
 //
-game[pc-1.01-it]:
-    name = Italian v1.01
-    imports = pc-1.01-0809-en
+game[pc-1.01-it = pc-1.01-0809-en]:
+    languages = it
     file[]: crc = 94b2af8b; size =     55564; name = SWOTL.EXE
     file[]: crc = aa439869; size =      1024; name = MIS\B-17T1.TXT
     file[]: crc = 05d1944d; size =      1586; name = MIS\B-17T2.TXT
@@ -1168,9 +1162,8 @@ end
 //
 // Italian v2.2CD with missions
 //
-game[pc-2.2cd-it-missions]:
-    name = Italian v2.2CD with Missions
-    imports = pc-2.2cd-en-missions
+game[pc-2.2cd-it-missions = pc-2.2cd-en-missions]:
+    languages = it
     file[]: crc = 04697354; size =      1009; name = CM\162VS17.TXT
     file[]: crc = 7076f6a2; size =      1054; name = CM\162VS47.TXT
     file[]: crc = 3ab67133; size =      1412; name = CM\162VS51B.TXT
@@ -1324,9 +1317,8 @@ end
 //
 // P-38 Lightning addon (1992-01-03, later release)
 //
-addon[p38-920103]:
+addon[p38-920103 = p38-911112]:
     name = P-38 Lightning (1992-01-03)
-    imports = p38-911112
     file[]: crc = f8a1b79e; size =     43776; name = CAMPAIGN.OVL
     file[]: crc = 3b44b6aa; size =     64912; name = DATA.OVL
     file[]: crc = 485c8503; size =    103472; name = FLIGHT.OVL
@@ -1848,7 +1840,7 @@ end
 //   Archive.org: Game Killer Cheats-Patch-Hints, https://archive.org/details/Game_Killer_Cheats-Patch-Hints_MS-DOS
 //
 demo[pc-en-demo]:
-    name = English Demo
+    languages = en
     anchorfile = DEMO.MIS
     file[]: crc = ef719b93; size =      1710; name = SMALL.FNT
     file[]: crc = dce62c75; size =      1025; name = TINY.FNT

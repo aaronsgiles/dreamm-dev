@@ -5,6 +5,11 @@ desc[lec-demos-fmtowns]:
 
 name = FM$(NBSP)Towns Multi$(NBHY)Game Demos
 icon = lec-demos-fmtowns.png
+developer = LucasArts Entertainment Company
+publisher = Fujitsu Limited
+releasedate = 1990
+genres = adventure
+
 machine = fmtowns
 osenv = fmtowns
 mips = $(MIPS_FMTOWNS)
@@ -38,7 +43,8 @@ warning[slow]: text = Be patient, I take a little while to start up!
 //   Redump: Zak McKracken and the Alien Mindbenders (Japan) (En,Ja) (Rev A)
 //
 demo[indy3-loom]:
-    name = Indy Last Crusade + Loom
+    languages = en
+    version = Indy Last Crusade + Loom
     EXENAME = INDYLOOM
     anchorfile = INDYLOOM.EXP
     anchordepth = 1
@@ -71,7 +77,8 @@ end
 //   Redump: Loom (Japan)
 //
 demo[indy3-zak]:
-    name = Indy Last Crusade + Zak McKracken
+    languages = en
+    version = Indy Last Crusade + Zak McKracken
     EXENAME = INDYZAK
     anchorfile = INDYZAK.EXP
     anchordepth = 1
@@ -103,7 +110,8 @@ end
 //   Redump: Indiana Jones and the Last Crusade (Japan) (En,Ja)
 //
 demo[zak-loom]:
-    name = Zak McKracken + Loom
+    languages = en
+    version = Zak McKracken + Loom
     EXENAME = ZAKLOOM
     anchorfile = ZAKLOOM.EXP
     anchordepth = 1

@@ -5,6 +5,11 @@ desc[lec-indy3]:
 
 name = Indiana Jones and the Last Crusade
 icon = lec-indy3.png
+developer = Lucasfilm Games
+publisher = Lucasfilm Games
+releasedate = 1989
+genres = adventure
+
 machine = pc
 osenv = dos
 mips = $(MIPS_386SX_20)
@@ -173,11 +178,11 @@ end
 $(include cp-indy3.inc)
 
 //
-// English EGA v1.0 (3x720k Floppy)
+// English EGA v1.0 (3×720k Floppy)
 //
-game[pc-ega-1.0-en-3x720k]:
-    name = English EGA v1.0 (3×720k$(NBSP)Floppy)
-    imports = ega-base
+game[pc-ega-1.0-en-3x720k = ega-base]:
+    languages = en
+    version = EGA, 1.0, 3×720k Floppy
     file[]: crc = 98064e4e; size =   93737; name = INDY3.EXE
     file[]: crc = c1b817ff; size =    5361; name = 00.LFL
     file[]: crc = 9a50ad3b; size =   44270; name = 01.LFL
@@ -275,18 +280,17 @@ end
 //
 // English EGA v1.0 (6×360k Floppy)
 //
-game[pc-ega-1.0-en-6x360k]:
-    name = English EGA v1.0 (6×360k$(NBSP)Floppy)
-    imports = pc-ega-1.0-en-3x720k
+game[pc-ega-1.0-en-6x360k = pc-ega-1.0-en-3x720k]:
+    version = EGA, 1.0, 6×360k Floppy
     file[]: crc = daa62a5c; size =    5361; name = 00.LFL
 end
 
 //
-// English EGA v1.3 (3x720k Floppy)
+// English EGA v1.3 (3×720k Floppy)
 //
-game[pc-ega-1.3-en-3x720k]:
-    name = English EGA v1.3 (3×720k$(NBSP)Floppy)
-    imports = ega-base
+game[pc-ega-1.3-en-3x720k = ega-base]:
+    languages = en
+    version = EGA, 1.3, 3×720k Floppy
     file[]: crc = 9a919739; size =   93769; name = INDY3.EXE
     file[]: crc = e5266ff6; size =    5361; name = 00.LFL
     file[]: crc = 8bdd50ea; size =   44276; name = 01.LFL
@@ -382,11 +386,10 @@ game[pc-ega-1.3-en-3x720k]:
 end
 
 //
-// English EGA v1.3 (6x360k Floppy)
+// English EGA v1.3 (6×360k Floppy)
 //
-game[pc-ega-1.3-en-6x360k]:
-    name = English EGA v1.3 (6×360k$(NBSP)Floppy)
-    imports = pc-ega-1.3-en-3x720k
+game[pc-ega-1.3-en-6x360k = pc-ega-1.3-en-3x720k]:
+    version = EGA, 1.3, 6×360k Floppy
     file[]: crc = 3d389296; size =    5361; name = 00.LFL
 end
 
@@ -407,11 +410,11 @@ addon[cms]:
 end
 
 //
-// English EGA v1.4 (3x720k Floppy)
+// English EGA v1.4 (3×720k Floppy)
 //
-game[pc-ega-1.4-en-3x720k]:
-    name = English EGA v1.4 (3×720k$(NBSP)Floppy)
-    imports = ega-base
+game[pc-ega-1.4-en-3x720k = ega-base]:
+    languages = en
+    version = EGA, 1.4, 3×720k Floppy
     CMSPATCH = true
     file[]: crc = b7fc6ba2; size =  100367; name = INDY3.EXE
     file[]: crc = 52d23ef3; size =    5361; name = 00.LFL
@@ -508,20 +511,19 @@ game[pc-ega-1.4-en-3x720k]:
 end
 
 //
-// English EGA v1.4 (6x360k Floppy)
+// English EGA v1.4 (6×360k Floppy)
 //
-game[pc-ega-1.4-en-6x360k]:
-    name = English EGA v1.4 (6×360k$(NBSP)Floppy)
-    imports = pc-ega-1.4-en-3x720k
+game[pc-ega-1.4-en-6x360k = pc-ega-1.4-en-3x720k]:
+    version = EGA, 1.4, 6×360k Floppy
     file[]: crc = 8accc393; size =    5361; name = 00.LFL
 end
 
 //
-// English VGA v2.0 (SPUTM 3.0.18) (4x1.2M Floppy)
+// English VGA v2.0 (SPUTM 3.0.18) (4×1.2M Floppy)
 //
-game[pc-vga-2.0-sputm3.0.18-en-4x1.2m]:
-    name = English VGA v2.0 (SPUTM$(NBSP)3.0.18) (4×1.2M$(NBSP)Floppy)
-    imports = vga-base
+game[pc-vga-2.0-sputm3.0.18-en-4x1.2m = vga-base]:
+    languages = en
+    version = VGA, SPUTM 3.0.18, 4×1.2M Floppy
     file[]: crc = 395dfdee; size =  117708; name = INDY256.EXE
     file[]: crc = 4f179478; size =    6295; name = 00.LFL
     file[]: crc = ddebc13c; size =   93138; name = 01.LFL
@@ -616,38 +618,33 @@ game[pc-vga-2.0-sputm3.0.18-en-4x1.2m]:
 end
 
 //
-// English VGA v2.0 (SPUTM 3.0.19) (4x1.2M Floppy)
+// English VGA v2.0 (SPUTM 3.0.19) (4×1.2M Floppy)
 //
-game[pc-vga-2.0-sputm3.0.19-en-4x1.2m]:
-    name = English VGA v2.0 (SPUTM$(NBSP)3.0.19) (4×1.2M$(NBSP)Floppy)
-    imports = pc-vga-2.0-sputm3.0.18-en-4x1.2m
+game[pc-vga-2.0-sputm3.0.19-en-4x1.2m = pc-vga-2.0-sputm3.0.18-en-4x1.2m]:
+    version = VGA, SPUTM 3.0.19, 4×1.2M Floppy
     file[]: crc = 0a8e0762; size =  117708; name = INDY256.EXE
 end
 
 //
-// English VGA v2.0 (SPUTM 3.0.20) (4x1.2M Floppy)
+// English VGA v2.0 (SPUTM 3.0.20) (4×1.2M Floppy)
 //
-game[pc-vga-2.0-sputm3.0.20-en-4x1.2m]:
-    name = English VGA v2.0 (SPUTM$(NBSP)3.0.20) (4×1.2M$(NBSP)Floppy)
-    imports = pc-vga-2.0-sputm3.0.18-en-4x1.2m
+game[pc-vga-2.0-sputm3.0.20-en-4x1.2m = pc-vga-2.0-sputm3.0.18-en-4x1.2m]:
+    version = VGA, SPUTM 3.0.20, 4×1.2M Floppy
     file[]: crc = 1a2a454e; size =  117788; name = INDY256.EXE   // Filetime 1990-08-30 12:26PM
 end
 
 //
-// English VGA v2.0 (SPUTM 3.0.22) (3x1.4M Floppy)
+// English VGA v2.0 (SPUTM 3.0.22) (3×1.4M Floppy)
 //
-game[pc-vga-2.0-sputm3.0.22-en-3x1.4m]:
-    name = English VGA v2.0 (SPUTM$(NBSP)3.0.22) (3×1.4M$(NBSP)Floppy)
-    imports = pc-vga-2.0-sputm3.0.18-en-4x1.2m
+game[pc-vga-2.0-sputm3.0.22-en-3x1.4m = pc-vga-2.0-sputm3.0.18-en-4x1.2m]:
+    version = VGA, SPUTM 3.0.22, 3×1.4M Floppy
     file[]: crc = 1ac6dbb9; size =  117852; name = INDY256.EXE   // 2.0 1990-05-03
 end
 
 //
 // installer for above
 //
-installer[pc-vga-2.0-sputm3.0.22-en-3x1.4m-install]:
-    name = English VGA v2.0 (SPUTM$(NBSP)3.0.22) (3×1.4M$(NBSP)Floppy) Installer
-    imports = install-base
+installer[pc-vga-2.0-sputm3.0.22-en-3x1.4m-install = install-base]:
     installid = pc-vga-2.0-sputm3.0.22-en-3x1.4m
     anchorfile = INDY256A.ND3
     AUTOINSTALL_SCRIPT = [[[$(CRLF)
@@ -665,9 +662,8 @@ end
 //
 // English VGA v2.0 (SPUTM 3.0.22) (Classic Adventures)
 //
-game[pc-vga-2.0-sputm3.0.22-en-classic]:
-    name = English VGA v2.0 (SPUTM$(NBSP)3.0.22) (Classic Adventures)
-    imports = pc-vga-2.0-sputm3.0.18-en-4x1.2m
+game[pc-vga-2.0-sputm3.0.22-en-classic = pc-vga-2.0-sputm3.0.18-en-4x1.2m]:
+    version = VGA, SPUTM 3.0.22, Classic Adventures
     // Compressed with LZEXE; identical to CD version; except 'C:/INDY3' is changed to 'SAVEGAME'
     file[]: crc = 62c20356; size =   61200; name = INDY256.EXE
 end
@@ -675,9 +671,8 @@ end
 //
 // English VGA v2.0 (SPUTM 3.0.22) (CD)
 //
-game[pc-vga-2.0-sputm3.0.22-en-cd]:
-    name = English VGA v2.0 (SPUTM$(NBSP)3.0.22) (CD)
-    imports = pc-vga-2.0-sputm3.0.18-en-4x1.2m
+game[pc-vga-2.0-sputm3.0.22-en-cd = pc-vga-2.0-sputm3.0.18-en-4x1.2m]:
+    version = VGA, SPUTM 3.0.22, CD
     EXENAME = INDY3
     // Same as Classic Adventures; except 'SAVEGAME' is changed to 'C:/INDY3'; plus 14.LFL is modified to remove references to ordering hint books
     file[]: crc = b7c39f58; size =  117852; name = INDY3.EXE; replace = INDY256.EXE    // Filetime 1997-06-12 7:51AM
@@ -685,20 +680,19 @@ game[pc-vga-2.0-sputm3.0.22-en-cd]:
 end
 
 //
-// English VGA v2.0 (SPUTM 3.0.23) (4x1.2M Floppy)
+// English VGA v2.0 (SPUTM 3.0.23) (4×1.2M Floppy)
 //
-game[pc-vga-2.0-sputm3.0.23-4x1.2m]:
-    name = English VGA v2.0 (SPUTM$(NBSP)3.0.23) (4×1.2M$(NBSP)Floppy)
-    imports = pc-vga-2.0-sputm3.0.18-en-4x1.2m
+game[pc-vga-2.0-sputm3.0.23-4x1.2m = pc-vga-2.0-sputm3.0.18-en-4x1.2m]:
+    version = VGA, SPUTM 3.0.23, 4×1.2M Floppy
     file[]: crc = ffcca624; size =  117852; name = INDY256.EXE
 end
 
 //
 // English FM Towns version 1.5.13
 //
-game[fmtowns-1.5.13-en]:
-    name = English FM$(NBSP)Towns v1.5.13
-    imports = fmtowns-base
+game[fmtowns-1.5.13-en = fmtowns-base]:
+    languages = en
+    version = FM Towns, 1.5.13
     anchorfile = INDY3.EXP
     anchordepth = 1
     EARLY_WARNING = true
@@ -800,9 +794,8 @@ end
 //
 // English FM Towns version 1.5.19
 //
-game[fmtowns-1.5.19-en]:
-    name = English FM$(NBSP)Towns v1.5.19
-    imports = fmtowns-1.5.13-en
+game[fmtowns-1.5.19-en = fmtowns-1.5.13-en]:
+    version = FM Towns, 1.5.19
     EARLY_WARNING = false
     file[]: crc = ff435998; size =  198912; name = INDY3.EXP
     file[]: crc = 213b947c; size =    7552; name = 00.LFL
@@ -836,11 +829,11 @@ game[fmtowns-1.5.19-en]:
 end
 
 //
-// German EGA v1.4 (3x720k Floppy)
+// German EGA v1.4 (3×720k Floppy)
 //
-game[pc-ega-1.4-de-3x720k]:
-    name = German EGA v1.4 (3×720k$(NBSP)Floppy)
-    imports = ega-base
+game[pc-ega-1.4-de-3x720k = ega-base]:
+    languages = de
+    version = EGA, 1.4, 3×720k Floppy
     file[]: crc = 9f4075c1; size =   93769; name = INDY3.EXE
     file[]: crc = 990347d7; size =    5361; name = 00.LFL
     file[]: crc = 835e60de; size =   43937; name = 01.LFL
@@ -936,20 +929,19 @@ game[pc-ega-1.4-de-3x720k]:
 end
 
 //
-// German EGA v1.4 (6x360k Floppy)
+// German EGA v1.4 (6×360k Floppy)
 //
-game[pc-ega-1.4-de-6x360k]:
-    name = German EGA v1.4 (6×360k$(NBSP)Floppy)
-    imports = pc-ega-1.4-de-3x720k
+game[pc-ega-1.4-de-6x360k = pc-ega-1.4-de-3x720k]:
+    version = EGA, 1.4, 6×360k Floppy
     file[]: crc = 411dbab7; size =    5361; name = 00.LFL
 end
 
 //
 // German VGA v1.02
 //
-game[pc-vga-1.02-de]:
-    name = German VGA v1.02
-    imports = vga-base
+game[pc-vga-1.02-de = vga-base]:
+    languages = de
+    version = VGA, 1.02
     EXENAME = INDYVGA
     file[]: crc = ffcca624; size =  117852; name = INDYVGA.EXE
     file[]: crc = 3b27c4ec; size =    6295; name = 00.LFL
@@ -1048,19 +1040,18 @@ end
 // German VGA v2.0 (Classic Adventures)
 // Found in LucasArts Classic Adventures (Germany)
 //
-game[pc-vga-2.0-de-classic]:
-    name = German v2.0 (Classic Adventures)
-    imports = pc-vga-1.02-de
+game[pc-vga-2.0-de-classic = pc-vga-1.02-de]:
+    version = VGA, 2.0, Classic Adventures
     file[]: crc = 788c47c0; size =  117852; name = INDYVGA.EXE
     file[]: crc = 14be32f9; size =   32999; name = 14.LFL
 end
 
 //
-// Italian EGA v1.4 (6x360k Floppy)
+// Italian EGA v1.4 (6×360k Floppy)
 //
-game[pc-ega-1.4-it-6x360k]:
-    name = Italian EGA v1.4 (6×360k$(NBSP)Floppy)
-    imports = ega-base
+game[pc-ega-1.4-it-6x360k = ega-base]:
+    languages = it
+    version = EGA, 1.4, 6×360k Floppy
     file[]: crc = 9f4075c1; size =   93769; name = indy3.exe
     file[]: crc = 4571c90d; size =    5361; name = 00.LFL
     file[]: crc = ff432522; size =   43838; name = 01.LFL
@@ -1156,11 +1147,10 @@ game[pc-ega-1.4-it-6x360k]:
 end
 
 //
-// Italian EGA v1.5 (3x720k Floppy)
+// Italian EGA v1.5 (3×720k Floppy)
 //
-game[pc-ega-1.5-it-3x720k]:
-    name = Italian EGA v1.5 (3×720k$(NBSP)Floppy)
-    imports = pc-ega-1.4-it-6x360k
+game[pc-ega-1.5-it-3x720k = pc-ega-1.4-it-6x360k]:
+    version = EGA, 1.5, 3×720k Floppy
     file[]: crc = e36c2738; size =    5361; name = 00.LFL
     file[]: crc = 29cacdb4; size =   31283; name = 08.LFL
     file[]: crc = 2ca0f999; size =   17405; name = 17.LFL
@@ -1173,11 +1163,11 @@ game[pc-ega-1.5-it-3x720k]:
 end
 
 //
-// Spanish EGA v1.4 (6x360k Floppy)
+// Spanish EGA v1.4 (6×360k Floppy)
 //
-game[pc-ega-1.4-es-6x360k]:
-    name = Spanish EGA v1.4 (6×360k$(NBSP)Floppy)
-    imports = ega-base
+game[pc-ega-1.4-es-6x360k = ega-base]:
+    languages = es
+    version = EGA, 1.4, 6×360k Floppy
     file[]: crc = 9f4075c1; size =   93769; name = INDY3.EXE
     file[]: crc = fca55967; size =    5361; name = 00.LFL
     file[]: crc = dcab368b; size =   43877; name = 01.LFL
@@ -1273,11 +1263,10 @@ game[pc-ega-1.4-es-6x360k]:
 end
 
 //
-// Spanish EGA v1.4b (3x720k Floppy)
+// Spanish EGA v1.4b (3×720k Floppy)
 //
-game[pc-ega-1.4b-es-3x720k]:
-    name = Spanish EGA v1.4b (3×720k$(NBSP)Floppy)
-    imports = pc-ega-1.4-es-6x360k
+game[pc-ega-1.4b-es-3x720k = pc-ega-1.4-es-6x360k]:
+    version = EGA, 1.4b, 3×720k Floppy
     file[]: crc = 02d54864; size =    5361; name = 00.LFL
     file[]: crc = bb357302; size =    6139; name = 27.LFL
     file[]: crc = 14c5d880; size =   15951; name = 35.LFL
@@ -1288,20 +1277,19 @@ game[pc-ega-1.4b-es-3x720k]:
 end
 
 //
-// Spanish EGA v1.4b (6x360k Floppy)
+// Spanish EGA v1.4b (6×360k Floppy)
 //
-game[pc-ega-1.4b-es-6x360k]:
-    name = Spanish EGA v1.4b (6×360k$(NBSP)Floppy)
-    imports = pc-ega-1.4b-es-3x720k
+game[pc-ega-1.4b-es-6x360k = pc-ega-1.4b-es-3x720k]:
+    version = EGA, 1.4b, 6×360k Floppy
     file[]: crc = dacbb504; size =    5361; name = 00.LFL
 end
 
 //
-// Spanish VGA v2.0 (4x1.2M Floppy)
+// Spanish VGA v2.0 (4×1.2M Floppy)
 //
-game[pc-vga-2.0-es-4x1.2m]:
-    name = Spanish v2.0 (4×1.2M$(NBSP)Floppy)
-    imports = vga-base
+game[pc-vga-2.0-es-4x1.2m = vga-base]:
+    languages = es
+    version = VGA, 2.0, 4×1.2M Floppy
     EXENAME = INDY3
     file[]: crc = ce5efc1d; size =   63554; name = INDY3.EXE
     file[]: crc = 4f179478; size =    6295; name = 00.LFL
@@ -1397,11 +1385,11 @@ game[pc-vga-2.0-es-4x1.2m]:
 end
 
 //
-// French EGA v1.3 (3x720k Floppy)
+// French EGA v1.3 (3×720k Floppy)
 //
-game[pc-ega-1.3-fr-3x720k]:
-    name = French EGA v1.3 (3×720k$(NBSP)Floppy)
-    imports = ega-base
+game[pc-ega-1.3-fr-3x720k = ega-base]:
+    languages = fr
+    version = EGA, 1.3, 3×720k Floppy
     file[]: crc = 9a919739; size =   93769; name = INDY3.EXE
     file[]: crc = 0bd14926; size =    5361; name = 00.LFL
     file[]: crc = 65ea90f9; size =   44350; name = 01.LFL
@@ -1497,29 +1485,27 @@ game[pc-ega-1.3-fr-3x720k]:
 end
 
 //
-// French EGA v1.3 (6x360k Floppy)
+// French EGA v1.3 (6×360k Floppy)
 //
-game[pc-ega-1.3-fr-6x360k]:
-    name = French EGA v1.3 (6×360k$(NBSP)Floppy)
-    imports = pc-ega-1.3-fr-3x720k
+game[pc-ega-1.3-fr-6x360k = pc-ega-1.3-fr-3x720k]:
+    version = EGA, 1.3, 6×360k Floppy
     file[]: crc = ea5f3e03; size =    5361; name = 00.LFL
 end
 
 //
 // French EGA v1.3 (CD)
 //
-game[pc-ega-1.3-fr-cd]:
-    name = French EGA v1.3 (CD)
-    imports = pc-ega-1.3-fr-3x720k
+game[pc-ega-1.3-fr-cd = pc-ega-1.3-fr-3x720k]:
+    version = EGA, 1.3, CD
     file[]: crc = a1dc61b1; size =   98969; name = INDY3.EXE   // Full recompile of the EXE
 end
 
 //
 // Japanese FM Towns version 1.5.13
 //
-game[fmtowns-1.5.13-jp]:
-    name = Japanese FM$(NBSP)Towns v1.5.13
-    imports = fmtowns-base
+game[fmtowns-1.5.13-jp = fmtowns-base]:
+    languages = jp
+    version = FM Towns, 1.5.13
     anchorfile = INDY3.EXP
     anchordepth = 1
     EARLY_WARNING = true
@@ -1621,9 +1607,8 @@ end
 //
 // Japanese FM Towns version 1.5.19
 //
-game[fmtowns-1.5.19-jp]:
-    name = Japanese FM$(NBSP)Towns v1.5.19
-    imports = fmtowns-1.5.13-jp
+game[fmtowns-1.5.19-jp = fmtowns-1.5.13-jp]:
+    version = FM Towns, 1.5.19
     EARLY_WARNING = false
     file[]: crc = ff435998; size =  198912; name = INDY3.EXP
     file[]: crc = 013c30d3; size =    7552; name = 00.LFL
@@ -1698,7 +1683,8 @@ end
 // Sources needed
 //
 demo[pc-ega-demo-en]:
-    name = English EGA Demo
+    languages = en
+    version = EGA
     EXENAME = INDY
     anchorfile = 84.lfl
     file[]: crc = 98064e4e; size =   93737; name = indy.exe
@@ -1724,9 +1710,8 @@ end
 //
 // Sources needed
 //
-demo[pc-ega-demo-cms-en]:
-    name = English EGA Demo with CMS
-    imports = pc-ega-demo-en
+demo[pc-ega-demo-cms-en = pc-ega-demo-en]:
+    version = EGA with CMS
     CMSPATCH = true
     file[]: crc = 319340b3; size =    101923; name = INDY.EXE
 end
@@ -1738,7 +1723,8 @@ end
 //   Archive.org: https://archive.org/details/indy-paradise-vga
 //
 demo[pc-demo-en-paradise]:
-    name = Paradise VGA Demo
+    languages = en
+    version = VGA, Paradise
     EXENAME = DEMO
     PARADISE = true
     CMDLINE_VIDEO = $(NULL)

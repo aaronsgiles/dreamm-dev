@@ -3,8 +3,13 @@
 //
 desc[lec-roguesq]:
 
-name = Star Wars: Rogue Squadron
+name = Star Wars: Rogue Squadron 3D
 icon = lec-roguesq.png
+developer = Factor 5
+publisher = LucasArts Entertainment Company
+releasedate = 1998
+genres = adventure
+
 machine = pc
 osenv = windows
 rootpath = C:\Program Files\LucasArts\ROGUE
@@ -74,7 +79,8 @@ end
 // English v1.0
 //
 game[pc-1.0-en]:
-    name = English v1.0
+    languages = en
+    version = 1.0
     anchorfile = ROGUE SQUADRON.EXE
     anchordepth = 1
     MAGIC = $(MAGIC10)
@@ -92,9 +98,8 @@ end
 //
 // English v1.0.1 (updated)
 //
-game[pc-1.0.1-en]:
-    name = English v1.0.1
-    imports = pc-1.0-en
+game[pc-1.0.1-en = pc-1.0-en]:
+    version = 1.0.1
     MAGIC = $(MAGIC101)
     file[]: crc = 024495c7; size =   2489856; name = ROGUE SQUADRON.EXE
 end
@@ -102,9 +107,8 @@ end
 //
 // English v1.2 (99-07-15)
 //
-game[pc-1.2-990715-en]:
-    name = English v1.2 (99-07-15)
-    imports = pc-1.0-en
+game[pc-1.2-990715-en = pc-1.0-en]:
+    version = 1.2, 1999-07-15
     MAGIC = $(MAGIC101)
     file[]: crc = 3a1a711b; size =    525546; name = BUNDLE.002; exactonly = true
     file[]: crc = e3cadcfc; size =   2492928; name = ROGUE SQUADRON.EXE
@@ -115,9 +119,8 @@ end
 //
 // English v1.2 (99-07-26)
 //
-game[pc-1.2-990726-en]:
-    name = English v1.2 (99-07-26)
-    imports = pc-1.2-990715-en
+game[pc-1.2-990726-en = pc-1.2-990715-en]:
+    version = 1.2, 1999-07-26
     MAGIC = $(MAGIC12)
     file[]: crc = 5e476e80; size =   2492928; name = ROGUE SQUADRON.EXE
 end
@@ -125,18 +128,16 @@ end
 //
 // English GOG version
 //
-game[pc-1.2-en-gog]:
-    name = English v1.2 (GOG)
-    imports = pc-1.2-990715-en
+game[pc-1.2-en-gog = pc-1.2-990715-en]:
+    version = 1.2, GOG
     file[]: crc = 0e796a69; size =   2492928; name = ROGUE SQUADRON.EXE
 end
 
 //
 // English Amazon version
 //
-game[pc-1.2-en-amazon]:
-    name = English v1.2 (Amazon)
-    imports = pc-1.2-990715-en
+game[pc-1.2-en-amazon = pc-1.2-990715-en]:
+    version = 1.2, Amazon
     REGROOT = HKEY_CURRENT_USER
     file[]: crc = 8c06b506; size =   2511112; name = ROGUE SQUADRON.EXE
 end
@@ -144,9 +145,8 @@ end
 //
 // German v1.0
 //
-game[pc-1.0-de]:
-    name = German v1.0
-    imports = pc-1.0-en
+game[pc-1.0-de = pc-1.0-en]:
+    languages = de
     file[]: crc = 359b3a16; size =     96834; name = BUNDLE.001; exactonly = true
     file[]: crc = 0620ac70; size =   2422272; name = ROGUE SQUADRON.EXE
     file[]: crc = a9cb9a89; size =  20599775; name = DATA\BUNDLE.001; exactonly = true
@@ -158,9 +158,8 @@ end
 //
 // German v1.2 (99-07-15)
 //
-game[pc-1.2-990715-de]:
-    name = German v1.2 (99-07-15)
-    imports = pc-1.0-de
+game[pc-1.2-990715-de = pc-1.0-de]:
+    version = 1.2, 1999-07-15
     file[]: crc = dbbc566a; size =    531651; name = BUNDLE.002; exactonly = true
     file[]: crc = e3cadcfc; size =   2492928; name = ROGUE SQUADRON.EXE
     file[]: crc = 836bcaba; size =  31670192; name = DATA\OUT\DATA.DAT
@@ -170,27 +169,24 @@ end
 //
 // German v1.2 (99-07-26)
 //
-game[pc-1.2-990726-de]:
-    name = German v1.2 (99-07-26)
-    imports = pc-1.2-990715-de
+game[pc-1.2-990726-de = pc-1.2-990715-de]:
+    version = 1.2, 1999-07-26
     file[]: crc = 5e476e80; size =   2492928; name = ROGUE SQUADRON.EXE
 end
 
 //
 // German GOG version
 //
-game[pc-1.2-de-gog]:
-    name = German v1.2 (GOG/Steam)
-    imports = pc-1.2-990715-de
+game[pc-1.2-de-gog = pc-1.2-990715-de]:
+    version = GOG/Steam
     file[]: crc = 0e796a69; size =   2492928; name = ROGUE SQUADRON.EXE
 end
 
 //
 // French v1.0
 //
-game[pc-1.0-fr]:
-    name = French v1.0
-    imports = pc-1.0-en
+game[pc-1.0-fr = pc-1.0-en]:
+    languages = fr
     file[]: crc = f533add7; size =     96834; name = BUNDLE.001; exactonly = true
     file[]: crc = 705df735; size =   2533888; name = ROGUE SQUADRON.EXE
     file[]: crc = 0b1bff45; size =  20599407; name = DATA\BUNDLE.001; exactonly = true
@@ -202,9 +198,8 @@ end
 //
 // French v1.2 (99-07-15)
 //
-game[pc-1.2-990715-fr]:
-    name = French v1.2 (99-07-15)
-    imports = pc-1.0-fr
+game[pc-1.2-990715-fr = pc-1.0-fr]:
+    version = 1.2, 1999-07-15
     file[]: crc = dbbc566a; size =    531651; name = Bundle.002; exactonly = true
     file[]: crc = e3cadcfc; size =   2492928; name = ROGUE SQUADRON.EXE
     file[]: crc = 836bcaba; size =  31670192; name = DATA\OUT\DATA.DAT
@@ -214,18 +209,16 @@ end
 //
 // French v1.2 (99-07-26)
 //
-game[pc-1.2-990726-fr]:
-    name = French v1.2 (99-07-26)
-    imports = pc-1.2-990715-fr
+game[pc-1.2-990726-fr = pc-1.2-990715-fr]:
+    version = 1.2, 1999-07-26
     file[]: crc = 5e476e80; size =   2492928; name = ROGUE SQUADRON.EXE
 end
 
 //
 // French GOG version
 //
-game[pc-1.2-fr-gog]:
-    name = French v1.2 (GOG/Steam)
-    imports = pc-1.2-990715-fr
+game[pc-1.2-fr-gog = pc-1.2-990715-fr]:
+    version = 1.2, GOG/Steam
     file[]: crc = 0e796a69; size =   2492928; name = ROGUE SQUADRON.EXE
     file[]: crc = f533add7; size =     96834; name = BUNDLE.001; exactonly = true
     file[]: crc = 1cb8a069; size =      6149; name = BUNDLE.003; exactonly = true
@@ -235,9 +228,8 @@ end
 //
 // Italian v1.0
 //
-game[pc-1.0-it]:
-    name = Italian v1.0
-    imports = pc-1.0-en
+game[pc-1.0-it = pc-1.0-en]:
+    languages = it
     SECUROM_WARNING = true
     file[]: crc = ad5ac98c; size =  12976445; name = BUNDLE.000; exactonly = true
     file[]: crc = 24bb66b3; size =     96834; name = BUNDLE.001; exactonly = true
@@ -251,9 +243,8 @@ end
 //
 // Italian v1.2 (99-07-15)
 //
-game[pc-1.2-990715-it]:
-    name = Italian v1.2 (99-07-15)
-    imports = pc-1.0-it
+game[pc-1.2-990715-it = pc-1.0-it]:
+    version = 1.2, 1999-07-15
     file[]: crc = dbbc566a; size =    531651; name = BUNDLE.002; exactonly = true
     file[]: crc = e4c74aaa; size =   2713919; name = ROGUE SQUADRON.EXE
     file[]: crc = 836bcaba; size =  31670192; name = DATA\OUT\DATA.DAT
@@ -263,18 +254,16 @@ end
 //
 // Italian v1.2 (99-07-26)
 //
-game[pc-1.2-990726-it]:
-    name = Italian v1.2 (99-07-26)
-    imports = pc-1.2-990715-it
+game[pc-1.2-990726-it = pc-1.2-990715-it]:
+    version = 1.2, 1999-07-26
     file[]: crc = 764b92e1; size =   2717503; name = ROGUE SQUADRON.EXE
 end
 
 //
 // Italian GOG version
 //
-game[pc-1.2-it-gog]:
-    name = Italian v1.2 (GOG/Steam)
-    imports = pc-1.2-990715-it
+game[pc-1.2-it-gog = pc-1.2-990715-it]:
+    version = 1.2, GOG/Steam
     SECUROM_WARNING = false
     file[]: crc = 0e796a69; size =   2492928; name = ROGUE SQUADRON.EXE
 end
@@ -282,9 +271,8 @@ end
 //
 // Spanish
 //
-game[pc-1.0-es]:
-    name = Spanish v1.0
-    imports = pc-1.0-en
+game[pc-1.0-es = pc-1.0-en]:
+    languages = es
     anchorfile = LNGM.DAT
     anchordepth = 1
     file[]: crc = a0125ce1; size =     96834; name = BUNDLE.001; exactonly = true
@@ -300,9 +288,8 @@ end
 //
 // Spanish v1.2
 //
-game[pc-1.2-es]:
-    name = Spanish v1.2
-    imports = pc-1.0-es
+game[pc-1.2-es = pc-1.0-es]:
+    version = 1.2
     file[]: crc = dbbc566a; size =    531651; name = BUNDLE.002; exactonly = true
     file[]: crc = e127c614; size =     57140; name = LNGM.DAT
     file[]: crc = 5e476e80; size =   2492928; name = ROGUE SQUADRON.EXE
@@ -313,9 +300,8 @@ end
 //
 // Spanish GOG version
 //
-game[pc-1.2-es-gog]:
-    name = Spanish v1.2 (GOG/Steam)
-    imports = pc-1.2-es
+game[pc-1.2-es-gog = pc-1.2-es]:
+    version = 1.2, GOG/Steam
     anchorfile = ROGUE SQUADRON.EXE
     anchordepth = 1
     file[]: crc = 0e796a69; size =   2492928; name = ROGUE SQUADRON.EXE
@@ -416,9 +402,8 @@ end
 // Sources:
 //   Redump: Star Wars - Rogue Squadron 3D - Elite Missions (USA)
 //
-demo[pc-elite-en]:
-    name = English Elite Missions Demo
-    imports = pc-1.0-en
+demo[pc-elite-en = pc-1.0-en]:
+    version = Elite Missions
     anchorfile = ROGUE SQUADRON ELITE.EXE
     REGVER = oem
     EXENAME = ROGUE SQUADRON ELITE
@@ -441,7 +426,7 @@ end
 //   Archive.org: PC Games Best of Star Wars, https://archive.org/details/BestOfStarWars
 //
 demo[pc-demo-en]:
-    name = Web Demo
+    languages = en
     anchorfile = Rogue Squadron Demo.exe
     REGVER = demo
     EXENAME = Rogue Squadron Demo
