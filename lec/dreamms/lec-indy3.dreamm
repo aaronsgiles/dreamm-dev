@@ -5,8 +5,7 @@ desc[lec-indy3]:
 
 name = Indiana Jones and the Last Crusade
 icon = lec-indy3.png
-developer = Lucasfilm Games
-publisher = Lucasfilm Games
+companies = Lucasfilm Games
 releasedate = 1989
 genres = adventure
 

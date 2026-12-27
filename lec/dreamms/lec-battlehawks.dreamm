@@ -5,8 +5,7 @@ desc[lec-battlehawks]:
 
 name = Battlehawks: 1942
 icon = lec-battlehawks.png
-developer = Lucasfilm Games
-publisher = Lucasfilm Games
+companies = Lucasfilm Games
 releasedate = 1988
 genres = flightsim
 

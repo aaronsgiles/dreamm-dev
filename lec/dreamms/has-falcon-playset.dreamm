@@ -5,8 +5,7 @@ desc[has-falcon-playset]:
 
 name = Star Wars: Millennium Falcon Playset
 icon = has-falcon-playset
-developer = Artech Studios
-publisher = Hasbro Interactive
+companies = Artech Studios, Hasbro Interactive
 releasedate = 1998
 genres = kids
 

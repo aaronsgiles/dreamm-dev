@@ -5,8 +5,7 @@ desc[lec-thedig]:
 
 name = The Dig
 icon = lec-thedig.png
-developer = LucasArts Entertainment Company
-publisher = LucasArts Entertainment Company
+companies = LucasArts Entertainment Company
 releasedate = 1995
 genres = adventure
 

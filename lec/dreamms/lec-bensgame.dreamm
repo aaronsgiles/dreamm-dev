@@ -5,8 +5,7 @@ desc[lec-bensgame]:
 
 name = Ben’s Game
 icon = lec-bensgame.png
-developer = LucasArts Entertainment Company
-publisher = LucasArts Entertainment Company
+companies = LucasArts Entertainment Company
 releasedate = 2003
 genres = kids
 

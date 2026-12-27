@@ -5,8 +5,7 @@ desc[lec-demos-fmtowns]:
 
 name = FM$(NBSP)Towns Multi$(NBHY)Game Demos
 icon = lec-demos-fmtowns.png
-developer = LucasArts Entertainment Company
-publisher = Fujitsu Limited
+companies = LucasArts Entertainment Company, Fujitsu Limited
 releasedate = 1990
 genres = adventure
 

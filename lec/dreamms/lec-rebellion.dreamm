@@ -6,8 +6,7 @@ desc[lec-rebellion]:
 SUBTITLE = Rebellion
 name = Star Wars: $(SUBTITLE)
 icon = lec-rebellion.png
-developer = Coolhand Interactive
-publisher = LucasArts Entertainment Company
+companies = Coolhand Interactive, LucasArts Entertainment Company
 releasedate = 1998
 genres = adventure
 

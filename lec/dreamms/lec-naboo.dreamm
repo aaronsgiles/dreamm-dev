@@ -5,8 +5,7 @@ desc[lec-naboo]:
 
 name = Star Wars Episode$(NBSP)I: Battle for Naboo
 icon = lec-naboo.png
-developer = Factor 5
-publisher = LucasArts Entertainment Company
+companies = Factor 5, LucasArts Entertainment Company
 releasedate = 2000
 genres = adventure
 

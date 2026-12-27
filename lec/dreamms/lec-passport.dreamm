@@ -5,8 +5,7 @@ desc[lec-passport]:
 
 name = Passport to Adventure
 icon = lec-passport.png
-developer = Lucasfilm Games
-publisher = Lucasfilm Games
+companies = Lucasfilm Games
 releasedate = 1990
 genres = adventure
 

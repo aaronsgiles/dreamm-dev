@@ -5,8 +5,7 @@ desc[lec-ep1insider]:
 
 name = Star Wars: Episode$(NBSP)I Insider’s Guide
 icon = lec-ep1insider.png
-developer = LucasArts Entertainment Company
-publisher = LucasArts Entertainment Company
+companies = LucasArts Entertainment Company
 releasedate = 1999
 genres = multimedia
 

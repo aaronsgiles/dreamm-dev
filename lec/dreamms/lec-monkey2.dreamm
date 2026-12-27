@@ -5,8 +5,7 @@ desc[lec-monkey2]:
 
 name = Monkey Island 2: LeChuck’s Revenge
 icon = lec-monkey2.png
-developer = Lucasfilm Games
-publisher = Lucasfilm Games
+companies = Lucasfilm Games
 releasedate = 1991
 genres = adventure
 

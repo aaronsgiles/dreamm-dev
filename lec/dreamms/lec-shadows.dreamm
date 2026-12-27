@@ -5,8 +5,7 @@ desc[lec-shadows]:
 
 name = Star Wars: Shadows of the Empire
 icon = lec-shadows.png
-developer = LucasArts Entertainment Company
-publisher = LucasArts Entertainment Company
+companies = LucasArts Entertainment Company
 releasedate = 1996
 genres = action
 

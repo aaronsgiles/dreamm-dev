@@ -5,8 +5,7 @@ desc[lll-swmath]:
 
 name = Star Wars Math: Jabba’s Game Galaxy
 icon = lll-swmath.png
-developer = Lucas Learning
-publisher = Lucas Learning
+companies = Lucas Learning
 releasedate = 2000
 genres = kids
 

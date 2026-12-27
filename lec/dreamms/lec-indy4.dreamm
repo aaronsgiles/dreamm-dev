@@ -5,8 +5,7 @@ desc[lec-indy4]:
 
 name = Indiana Jones and the Fate of Atlantis
 icon = lec-indy4.png
-developer = LucasArts Entertainment Company
-publisher = LucasArts Entertainment Company
+companies = LucasArts Entertainment Company
 releasedate = 1992
 genres = adventure
 

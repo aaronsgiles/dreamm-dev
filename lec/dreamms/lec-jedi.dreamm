@@ -5,8 +5,7 @@ desc[lec-jedi]:
 
 name = Star Wars: Jedi Knight
 icon = lec-jedi.png
-developer = LucasArts Entertainment Company
-publisher = LucasArts Entertainment Company
+companies = LucasArts Entertainment Company
 releasedate = 1997
 genres = action
 

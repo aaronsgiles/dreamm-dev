@@ -5,8 +5,7 @@ desc[lec-indy3-action]:
 
 name = Indiana Jones and the Last Crusade: The Action Game
 icon = lec-indy3-action.png
-developer = Tiertex Ltd.
-publisher = Lucasfilm Games
+companies = Tiertex Ltd., Lucasfilm Games
 releasedate = 1989
 genres = action
 

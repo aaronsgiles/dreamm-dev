@@ -5,8 +5,7 @@ desc[mind-willow]:
 
 name = Willow
 icon = mind-willow.png
-developer = Mindscape
-publisher = Mindscape
+companies = Mindscape
 releasedate = 1989
 genres = kids
 

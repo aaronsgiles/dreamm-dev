@@ -6,8 +6,7 @@ desc[lec-pipedream]:
 SUFFIX = Dream
 name = Pipe $(SUFFIX)
 icon = lec-pipedream.png
-developer = The Assembly Line
-publisher = Lucasfilm Games
+companies = The Assembly Line, Lucasfilm Games
 releasedate = 1997
 genres = adventure
 
@@ -170,7 +169,7 @@ end
 // English Windows version
 //
 game[pc-en-win = win32-base]:
-    publisher = Microsoft
+    companies = The Assembly Line, Microsoft
     languages = en
     version = Windows
     anchorfile = PIPE.EXE
@@ -243,7 +242,7 @@ end
 // English (UK) Windows version
 //
 game[pc-uk-win = win32-base]:
-    publisher = Microsoft
+    companies = The Assembly Line, Microsoft
     languages = en
     version = Windows, UK
     anchorfile = MANIA.EXE

@@ -5,8 +5,7 @@ desc[lec-forcecom]:
 
 name = Star Wars: Force Commander
 icon = lec-forcecom.png
-developer = Ronin Entertainment
-publisher = LucasArts Entertainment Company
+companies = Ronin Entertainment, LucasArts Entertainment Company
 releasedate = 2000
 genres = strategy
 

@@ -5,8 +5,7 @@ desc[lec-efmi]:
 
 name = Escape from Monkey Island
 icon = lec-efmi.png
-developer = LucasArts Entertainment Company
-publisher = LucasArts Entertainment Company
+companies = LucasArts Entertainment Company
 releasedate = 2000
 genres = adventure
 

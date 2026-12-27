@@ -5,8 +5,7 @@ desc[lll-droidworks]:
 
 name = Star Wars: DroidWorks
 icon = lll-droidworks.png
-developer = Lucas Learning
-publisher = Lucas Learning
+companies = Lucas Learning
 releasedate = 1998
 genres = kids
 

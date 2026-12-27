@@ -5,8 +5,7 @@ desc[lec-grim]:
 
 name = Grim Fandango
 icon = lec-grim.png
-developer = LucasArts Entertainment Company
-publisher = LucasArts Entertainment Company
+companies = LucasArts Entertainment Company
 releasedate = 1997
 genres = adventure
 

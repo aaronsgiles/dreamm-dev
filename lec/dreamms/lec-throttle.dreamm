@@ -7,8 +7,7 @@ desc[lec-throttle]:
 
 name = Full Throttle
 icon = lec-throttle.png
-developer = LucasArts Entertainment Company
-publisher = LucasArts Entertainment Company
+companies = LucasArts Entertainment Company
 releasedate = 1995
 genres = adventure
 

@@ -5,8 +5,7 @@ desc[lll-yoda]:
 
 name = Star Wars: Yoda’s Challenge Activity Center
 icon = lll-yoda.png
-developer = Lucas Learning
-publisher = Lucas Learning
+companies = Lucas Learning
 releasedate = 1999
 genres = kids
 

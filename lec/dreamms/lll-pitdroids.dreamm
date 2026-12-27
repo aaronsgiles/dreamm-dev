@@ -5,8 +5,7 @@ desc[lll-pitdroids]:
 
 name = Star Wars: Pit Droids
 icon = lll-pitdroids.png
-developer = Lucas Learning
-publisher = Lucas Learning
+companies = Lucas Learning
 releasedate = 1999
 genres = kids
 

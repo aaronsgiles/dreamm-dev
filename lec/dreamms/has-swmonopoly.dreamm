@@ -5,8 +5,7 @@ desc[has-swmonopoly]:
 
 name = Monopoly Star Wars
 icon = has-swmonopoly.png
-developer = Artech Studios
-publisher = Hasbro Interactive
+companies = Artech Studios, Hasbro Interactive
 releasedate = 1997
 genres = strategy
 

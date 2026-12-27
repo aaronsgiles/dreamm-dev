@@ -5,8 +5,7 @@ desc[lec-phmpegasus]:
 
 name = PHM Pegasus
 icon = lec-phmpegasus.png
-developer = Lucasfilm Games
-publisher = Electronic Arts
+companies = Lucasfilm Games, Electronic Arts
 releasedate = 1987
 genres = adventure
 

@@ -5,8 +5,7 @@ desc[lll-gungan]:
 
 name = Star Wars: Episode I The Gungan Frontier
 icon = lll-gungan.png
-developer = Lucas Learning
-publisher = Lucas Learning
+companies = Lucas Learning
 releasedate = 1999
 genres = kids
 

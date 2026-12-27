@@ -5,8 +5,7 @@ desc[lec-samnmax]:
 
 name = Sam & Max Hit the Road
 icon = lec-samnmax.png
-developer = LucasArts Entertainment Company
-publisher = LucasArts Entertainment Company
+companies = LucasArts Entertainment Company
 releasedate = 1993
 genres = adventure
 

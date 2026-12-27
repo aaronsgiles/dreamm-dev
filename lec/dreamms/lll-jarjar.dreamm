@@ -5,8 +5,7 @@ desc[lll-jarjar]:
 
 name = Star Wars: Jar$(NBSP)Jar’s Journey
 icon = lll-jarjar.png
-developer = Lucas Learning
-publisher = Lucas Learning
+companies = Lucas Learning
 releasedate = 1999
 genres = kids
 

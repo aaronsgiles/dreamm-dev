@@ -5,8 +5,7 @@ desc[lec-masterblazer]:
 
 name = Masterblazer
 icon = lec-masterblazer.png
-developer = Infernal Byte Systems
-publisher = LucasArts Entertainment Company
+companies = Infernal Byte Systems, LucasArts Entertainment Company
 releasedate = 1990
 genres = action
 

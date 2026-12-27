@@ -5,8 +5,7 @@ desc[lec-dott]:
 
 name = Day of the Tentacle
 icon = lec-dott.png
-developer = LucasArts Entertainment Company
-publisher = LucasArts Entertainment Company
+companies = LucasArts Entertainment Company
 releasedate = 1999
 genres = adventure
 

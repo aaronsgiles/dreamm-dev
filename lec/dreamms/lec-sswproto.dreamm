@@ -5,8 +5,7 @@ desc[lec-sswproto]:
 
 name = Super Star$(NBSP)Wars
 icon = lec-sswproto.png
-developer = Sculptured Software
-publisher = Lucasfilm Games
+companies = Sculptured Software, Lucasfilm Games
 releasedate = 1995
 genres = action
 

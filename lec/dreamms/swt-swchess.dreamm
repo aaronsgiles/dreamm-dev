@@ -5,8 +5,7 @@ desc[swt-swchess]:
 
 name = Star Wars Chess
 icon = swt-swchess.png
-developer = The Software Toolworks
-publisher = The Software Toolworks
+companies = The Software Toolworks
 releasedate = 1993
 genres = strategy
 

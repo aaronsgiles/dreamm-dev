@@ -5,8 +5,7 @@ desc[lec-maniac]:
 
 name = Maniac Mansion
 icon = lec-maniac.png
-developer = Lucasfilm Games
-publisher = Lucasfilm Games
+companies = Lucasfilm Games
 releasedate = 1987
 genres = adventure
 

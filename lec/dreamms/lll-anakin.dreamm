@@ -5,8 +5,7 @@ desc[lll-anakin]:
 
 name = Star Wars: Anakin’s Speedway
 icon = lll-anakin.png
-developer = Lucas Learning
-publisher = Lucas Learning
+companies = Lucas Learning
 releasedate = 1999
 genres = kids
 

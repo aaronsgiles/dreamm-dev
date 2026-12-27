@@ -5,8 +5,7 @@ desc[lll-elac]:
 
 name = Star Wars: Early Learning Activity Center
 icon = lll-elac.png
-developer = Lucas Learning
-publisher = Lucas Learning
+companies = Lucas Learning
 releasedate = 2000
 genres = kids
 

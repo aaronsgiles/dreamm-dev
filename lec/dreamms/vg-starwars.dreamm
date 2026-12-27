@@ -5,8 +5,7 @@ desc[vg-starwars]:
 
 name = Star Wars
 icon = vg-starwars.png
-developer = Vector Grafix
-publisher = Brøderbund
+companies = Vector Grafix, Brøderbund
 releasedate = 1989
 genres = action
 
@@ -61,7 +60,7 @@ end
 game[domark]:
     languages = en
     version = UK
-    publisher = Domark
+    companies = Vector Grafix, Domark
     anchorfile = STARWARS.EXE
     file[]: crc = 2c2378ae; size =     99365; name = STARWARS.EXE
 end

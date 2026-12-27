@@ -5,8 +5,7 @@ desc[lec-xvt]:
 
 name = Star Wars: X$(NBHY)Wing vs. TIE Fighter
 icon = lec-xvt.png
-developer = Totally Games
-publisher = LucasArts Entertainment Company
+companies = Totally Games, LucasArts Entertainment Company
 releasedate = 1997
 genres = flightsim
 

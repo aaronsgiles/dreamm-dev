@@ -5,8 +5,7 @@ desc[lec-somi]:
 
 name = The Secret of Monkey Island
 icon = lec-somi.png
-developer = Lucasfilm Games
-publisher = Lucasfilm Games
+companies = Lucasfilm Games
 releasedate = 1992
 genres = adventure
 

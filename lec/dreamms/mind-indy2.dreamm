@@ -5,8 +5,7 @@ desc[mind-indy2]:
 
 name = Indiana Jones and the Temple of Doom
 icon = mind-indy2.png
-developer = Atari Games
-publisher = Atari Games
+companies = Atari Games
 releasedate = 1985
 genres = action
 

@@ -5,8 +5,7 @@ desc[lec-swotl]:
 
 name = Secret Weapons of the Luftwaffe
 icon = lec-swotl.png
-developer = Lucasfilm Games
-publisher = LucasArts Entertainment Company
+companies = Lucasfilm Games
 releasedate = 1991
 genres = flightsim
 

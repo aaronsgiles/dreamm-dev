@@ -5,8 +5,7 @@ desc[lec-xwing]:
 
 name = Star Wars: X$(NBHY)Wing
 icon = lec-xwing.png
-developer = LucasArts Entertainment Company
-publisher = LucasArts Entertainment Company
+companies = LucasArts Entertainment Company
 releasedate = 1993
 genres = adventure
 
