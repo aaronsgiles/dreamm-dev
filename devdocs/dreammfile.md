@@ -89,7 +89,7 @@ videohw = $(VIDEO)
 The same syntax for variable substitution also allows you to insert arbitrary Unicode characters.
 Use the form `$(:u<xxxx>)` where `<xxxx>` is the hexadecimal representation of the character you want to insert.
 
-Variable substitution is performed &ldquo;just in time&rdquo; when needed at runtime.
+Variable substitution is performed “just in time” when needed at runtime.
 This means that modifications to properties can happen at a later time and still be effective.
 This will be an important feature later when it comes to options and conditional behaviors.
 For example:
@@ -351,45 +351,79 @@ When starting a game in DREAMM, all the properties are assembled into a final pr
 * Properties from the selected __[option](#option-objects)__ objects in each __config__ are applied.
 
 This final set of properties is then queried by the game to control certain parameters of execution.
-The list below describes each property, its potential values, and what it controls.
+
+The supported properties can be broken into several categories:
+
+* [Required System Properties](#required-system-properties)
+* [Optional System Properties](#optional-system-properties)
+* [Descriptive System Properties](#descriptive-system-properties)
+* [DOS-Specific Properties](#dos-specific-properties)
+* [Windows-Specific Properties](#windows-specific-properties)
+
+#### Required System Properties
+
+These properties are required for all systems.
 
 |Property|Meaning|
 |:--:|------------------------|
-|__altkeys__|Optional for all systems. Specifies which Alt keys are used by the game, to prevent DREAMM from using them.  Use `*` to indicate the `F12` key. For example, `altkeys=at1*` tells DREAMM to disable its internal `Alt-A`, `Alt-T`, and `Alt-1` shortcuts, as well as the `F12` key. |
-|__drivetypes__|Optional for all systems. Specifies what type of drive is associated with each drive letter. See the [drivetypes](#drivetypes) full description below for details. |
-|__fastmovs__|Optional for all systems. Specifies whether to optimize `REP MOVS` operations. This is useful for reducing CPU requirements on some games, but can produce compatibility issues.|
-|__fixdivover__|Optional for all systems.  Specifies whether to detect and attempt to fix divide overflow errors. It is not uncommon for older DOS games to hit these when running on systems much faster than they were designed for. |
-|__launch__|Required for all systems. Specifies the full command line to execute, including any parameters. Typically this uses the `$(rootpath)` variable as the path. Windows-based games should always use quotes around the path to the executable.|
-|__machine__|Required for all systems. Specifies the type of machine to emulate. Supported values are __pc__, __tandy__, or __fmtowns__.|
-|__mips__|Required for all systems. Specifies the emulated CPU speed in millions of instructions per second. This value can be fractional.     Rather than putting raw values here, you should use one of the [built-in](#cpu-speed-strings) variables, as these line up with the options presented in the Advanced Configuration menu. Any values of 60 or below automatically put DREAMM into &ldquo;fixed execution mode&rdquo;, which creates more consistent timing. Values above 60 will run in &ldquo;timed execution mode&rdquo;, which has more variability but can run at higher speeds.|
-|__nothrottle__|Optional for all systems. Specifies the number of emulated seconds to run without throttling (synchronizing to real time) at startup. This can be used with games that have a long startup time to help reduce the wait. |
-|__osenv__|Required for all systems. Specifies the operating system to emulate. Supported values are __dos__, __windows__, or __fmtowns__. The name can be followed by a space and then a version number. For __dos__, the version should be in the form `<major>`.`<minor>`. For __windows__, the version should be `<major>`.`<minor>`.`<build>`; or you can use one of the following shortcuts: __95__, __98__, __98SE__, __Me__, __NT3.1__, __NT3.5__, __NT3.51__, __NT4__, __2000__, __XP__.|
-|__rootpath__|Required for all systems. Specifies the path within the virtual filesystem that will be the &ldquo;current directory&rdquo; when launching the game.|
+|__launch__|Specifies the full command line to execute, including any parameters. Typically this uses the `$(rootpath)` variable as the path. Windows-based games should always use quotes around the path to the executable.|
+|__machine__|Specifies the type of machine to emulate. Supported values are __pc__, __tandy__, or __fmtowns__.|
+|__mips__|Specifies the emulated CPU speed in millions of instructions per second. This value can be fractional. Rather than putting raw values here, you should use one of the [built-in](#cpu-speed-strings) variables, as these line up with the options presented in the Advanced Configuration menu. Any values of 60 or below automatically put DREAMM into “fixed execution mode”, which creates more consistent timing. Values above 60 will run in “timed execution mode”, which has more variability but can run at higher speeds.|
+|__osenv__|Specifies the operating system to emulate. Supported values are __dos__, __windows__, or __fmtowns__. The name can be followed by a space and then a version number. For __dos__, the version should be in the form `<major>`.`<minor>`. For __windows__, the version should be `<major>`.`<minor>`.`<build>`; or you can use one of the following shortcuts: __95__, __98__, __98SE__, __Me__, __NT3.1__, __NT3.5__, __NT3.51__, __NT4__, __2000__, __XP__.|
+|__rootpath__|Specifies the path within the virtual filesystem that will be the “current directory” when launching the game.|
 
- These properties only apply to __dos__ systems:
+#### Optional System Properties
+
+These properties are optional for all systems.
 
 |Property|Meaning|
 |:--:|------------------------|
-|__audiohw__|Optional for __dos__ systems. Specifies the audio hardware installed on the system. Supported values are: __speaker__, __cms__, __adlib__, __sb16__, __mt32__, or __gmidi__. Multiple systems can be installed at once by combining with a `+` separator. For example `mt32+sb16`. To enable Tandy/PCjr audio use `machine=tandy`.|
-|__dosfiles__|Optional for __dos__ systems. This value is the equivalent of the `CONFIG.SYS` __FILES__ option, and specifies the maximum number of simultaneous open files each DOS program can have. The default value is 20.|
-|__dosmem__|Optional for __dos__ systems. Specifies one or more comma-separated memory configuration options for DOS machines. Possible values include: __noems__ to disable the EMS driver, even if more than 1MB of RAM is configured; or __noxms__ to disable the XMS driver, even if more than 1MB of RAM is configured.|
-|__gameport__|Optional for __dos__ systems. Specifies one or more comma-separated option overrides for the emulated gameport. Possible values include: __timed__ to force emulated timing (this is the default when running in &ldquo;fixed execution mode&rdquo;; see __mips__ above); __counted__ to just return values based on the number of times the gameport is read; __swapped__ to swap joystick 1 and 2, for games that only talk to joystick 2; __extended__ to replace joystick 2 with additional axes and buttons from joystick 1.|
-|__ramkb__|Required for __dos__ and __fmtowns__ systems. Specifies the amount of RAM the emulated system has, in kilobytes. If this value is 1024 or less, DREAMM disables EMS/XMS in DOS programs.|
-|__videohw__|Required for __dos__ systems. Specifies the video hardware installed on the system. Supported values are: __hercules__, __cga__, __ega__, __vga__, or __svga__. To represent Tandy/PCjr video modes, use `machine=tandy` and specify __cga__ here.|
+|__altkeys__|Specifies which Alt keys are used by the game, to prevent DREAMM from using them.  Use `*` to indicate the `F12` key. For example, `altkeys=at1*` tells DREAMM to disable its internal `Alt-A`, `Alt-T`, and `Alt-1` shortcuts, as well as the `F12` key. |
+|__drivetypes__|Specifies what type of drive is associated with each drive letter. See the [drivetypes](#drivetypes) full description below for details. |
+|__fastmovs__|Specifies whether to optimize `REP MOVS` operations. This is useful for reducing CPU requirements on some games, but can produce compatibility issues.|
+|__fixdivover__| Specifies whether to detect and attempt to fix divide overflow errors. It is not uncommon for older DOS games to hit these when running on systems much faster than they were designed for.|
+|__nothrottle__|Specifies the number of emulated seconds to run without throttling (synchronizing to real time) at startup. This can be used with games that have a long startup time to help reduce the wait. If you specify a very large number, the game will run unthrottled all the time; this can be useful for installers and upgraders.|
 
-These properties only apply to __windows__ systems:
+#### Descriptive System Properties
+
+These properties apply to games that are packaged into dreammpacks for external use.
+They are not strictly required in other cases, but if you plan to eventually share your .dreamms, it is worth including them.
 
 |Property|Meaning|
 |:--:|------------------------|
-|__audiohw__|Optional for __windows__ systems. If present, the only supported option on Windows is __gmidi__, which enables the Windows MIDI system.|
-|__locale__|Optional for __windows__ systems. Specifies the system locale when launching a game. Only these locales are currently supported: __en-US__, __de-DE__, __fr-FR__, __es-ES_tradnl__, __it-IT__, __ja-JP__, __zh-CN__, __zh-TW__, __ko-KR__.|
-|__maxfps__|Optional for __windows__ systems. Specifies the maximum frame rate for emulated video modes. By default, video modes run at typical refresh rates; however, for some games it may be beneficial to limit this to improve compatibility or reduce CPU load.
-|__safedisc__|Optional for __windows__ systems. Specifies the SafeDisc encryption key needed for the given game. To make SafeDisc games work, use an external utility to determine the key, and specify it as a property. Then be sure to include the .EXE and .ICD files in the file manifest.|
-|__wincrop__|Optional for __windows__ systems. Specifies whether or not to crop the desktop to the size of the topmost window by default. This can be used to achieve a more focused effect on games which do not take up the full screen.|
-|__winres__|Optional for __windows__ systems. Specifies the desktop resolution at startup, in form of `<width>`x`<height>`x`<depth>`. Valid depths are: __8__, __16__, or __32__. If `<depth>` is not specified, it is assumed to be 32. The dimensions specified must match one of the supported video modes: __640x480__, __800x600__, __1024x768__, __1280x960__, __1280x1024__, or __1600x1200__.|
+|__companies__|Specifies a comma-separated list of companies involved in developing and/or publishing the game. List the most important company first. Company names included should match up with existing examples where possible, and should be stripped of any “Corporation”, “Limited”, “LLC”, “GmbH”, etc suffixes.|
+|__genres__|Specifies a comma-separated list of applicable genres. See the [genres](#genres) full description below for a list of supported genres.|
+|__languages__|Specifies a comma-separated list of languages supported by the game. See the [languages](#languages) full description below for a list of supported languages.|
+|__releasedate__|Specifies the initial release date of the game, in `YYYY[-MM[-DD]]` format. Do not add separate release dates for each variant, even if later versions were added. If the release date is important to differentiate versions, include the date in the **version** property instead. The purpose of this field is for frontend filtering.|
+|__version__|Specifies a comma-separated list of version identifiers. Do not use parentheses or brackets in the version number, and do not prefix version numbers with a **v**. This version information, combined with the **languages** field, is used to auto-generate a variant name when no **name** is explicitly specified.|
 
+#### DOS-Specific Properties
 
-### drivetypes
+These properties only apply to __dos__ systems.
+
+|Property|Meaning|
+|:--:|------------------------|
+|__audiohw__|Optional. Specifies the audio hardware installed on the system. Supported values are: __speaker__, __cms__, __adlib__, __sb16__, __mt32__, or __gmidi__. Multiple systems can be installed at once by combining with a `+` separator. For example `mt32+sb16`. To enable Tandy/PCjr audio use `machine=tandy`.|
+|__dosfiles__|Optional. This value is the equivalent of the `CONFIG.SYS` __FILES__ option, and specifies the maximum number of simultaneous open files each DOS program can have. The default value is 20.|
+|__dosmem__|Optional. Specifies one or more comma-separated memory configuration options for DOS machines. Possible values include: __noems__ to disable the EMS driver, even if more than 1MB of RAM is configured; or __noxms__ to disable the XMS driver, even if more than 1MB of RAM is configured.|
+|__gameport__|Optional. Specifies one or more comma-separated option overrides for the emulated gameport. Possible values include: __timed__ to force emulated timing (this is the default when running in “fixed execution mode”; see __mips__ above); __counted__ to just return values based on the number of times the gameport is read; __swapped__ to swap joystick 1 and 2, for games that only talk to joystick 2; __extended__ to replace joystick 2 with additional axes and buttons from joystick 1.|
+|__ramkb__|Required. Specifies the amount of RAM the emulated system has, in kilobytes. If this value is 1024 or less, DREAMM disables EMS/XMS in DOS programs.|
+|__videohw__|Required. Specifies the video hardware installed on the system. Supported values are: __hercules__, __cga__, __ega__, __vga__, or __svga__. To represent Tandy/PCjr video modes, use `machine=tandy` and specify __cga__ here.|
+
+#### Windows-Specific Properties
+
+These properties only apply to __windows__ systems.
+
+|Property|Meaning|
+|:--:|------------------------|
+|__audiohw__|Optional. If present, the only supported option on Windows is __gmidi__, which enables the Windows MIDI system.|
+|__locale__|Optional. Specifies the system locale when launching a game. Only these locales are currently supported: __en-US__, __de-DE__, __fr-FR__, __es-ES_tradnl__, __it-IT__, __ja-JP__, __zh-CN__, __zh-TW__, __ko-KR__.|
+|__maxfps__|Optional. Specifies the maximum frame rate for emulated video modes. By default, video modes run at typical refresh rates; however, for some games it may be beneficial to limit this to improve compatibility or reduce CPU load.
+|__safedisc__|Optional. Specifies the SafeDisc encryption key needed for the given game. To make SafeDisc games work, use an external utility to determine the key, and specify it as a property. Then be sure to include the .EXE and .ICD files in the file manifest.|
+|__wincrop__|Optional. Specifies whether or not to crop the desktop to the size of the topmost window by default. This can be used to achieve a more focused effect on games which do not take up the full screen.|
+|__winres__|Optional. Specifies the desktop resolution at startup, in form of `<width>`x`<height>`x`<depth>`. Valid depths are: __8__, __16__, or __32__. If `<depth>` is not specified, it is assumed to be 32. The dimensions specified must match one of the supported video modes: __640x480__, __800x600__, __1024x768__, __1280x960__, __1280x1024__, or __1600x1200__.|
+
+#### drivetypes
 
 The __drivetypes__ property specifies one letter per drive indicating the drive type, either __F__ for a floppy drive, __H__ for a hard disk, __C__ for a CD-ROM drive, or any other character to indicate unmapped.
 
@@ -402,6 +436,53 @@ After each drive letter, you can optionally include further details in brackets:
 * You can specify the amount of __free space__ on the disk by following the capacity or geometry with a `/` and a number, specified either as a size just like capacity above, or as a percentange. For example `H[500MB/80%]` describes a 500MB hard disk with 80% (400MB) free space remaining, while `F[80:2:18/100k]` describes a 1.44MB floppy with 100k free space.
   </li>
  </ul>
+
+#### languages
+
+The __languages__ property specifies one or more languages that the game supports.
+Here is a list of languages that DREAMM knows about:
+
+|id|Language|
+|:-:|-----------|
+|__br__|Portuguese (Brazil)|
+|__de__|German|
+|__dk__|Danish|
+|__en__|English|
+|__es__|Spanish|
+|__fi__|Finnish|
+|__fr__|French|
+|__gr__|Greek|
+|__hr__|Croatian|
+|__it__|Italian|
+|__iw__|Hebrew|
+|__jp__|Japanese|
+|__kr__|Korean|
+|__nl__|Dutch|
+|__no__|Norwegian|
+|__pt__|Portuguese|
+|__ru__|Russian|
+|__sv__|Swedish|
+|__tw__|Chinese (Traditional)|
+|__zh__|Chinese (Simplified)|
+
+#### genres
+
+The __genres__ property specifies one or more genres that apply to the game.
+These are deliberately broad.
+Here are the currently-specified genres:
+
+|id|Genre|
+|:-:|-----------|
+|__action__|Action games|
+|__adventure__|Adventure games|
+|__flightsim__|Flight simulators|
+|__fps__|First-person shooter|
+|__kids__|Games targeted at younger folks|
+|__multimedia__|Multimedia presentations|
+|__puzzle__|Puzzle games|
+|__simulation__|Simulation games|
+|__sports__|Sports games|
+|__strategy__|Strategy games|
 
 
 ## Object Descriptions
@@ -450,12 +531,12 @@ In addition to the properties described below, __desc__ objects can hold a numbe
 
 ### Variant Objects
 
-Variant objects are actually not called &ldquo;variant&rdquo; in the file.
+Variant objects are actually not called “variant” in the file.
 Rather, __variant__ is an umbrella definition for the following object types: __game__, __demo__, __installer__, __upgrader__, __addon__, and __fragment__.
 Below is a description of each type:
 
 * __game__ &mdash; this is the most common variant type, designed to represent a full game. __game__ variants can be paired with one or more __addon__ variants, and can be upgraded with __upgrader__ variants.
-* __demo__ &mdash; demos are essentially equivalent to __game__s, but are labelled separately to help DREAMM sort out more &ldquo;important&rdquo; items from a user interface perspective.
+* __demo__ &mdash; demos are essentially equivalent to __game__s, but are labelled separately to help DREAMM sort out more “important” items from a user interface perspective.
 * __installer__ &mdash; installers are a mechanism to install __game__s or __demo__s. These are called out separately because DREAMM wants to search for them, but does not expect them to be long-term residents in its game list. Installers should have an __installid__ property to describe the id of the variant it will install.
 * __upgrader__ &mdash; upgraders are similar to installers, except that they are applied to an existing installation to install a fix or add new features (like an add-on pack). Instead of an __installid__ property, upgraders must have an __upgradeids__ property that describes which variants can be upgraded.
 * __addon__ &mdash; addons are collections of files applied on top of a __game__ or __demo__. Games/demos can have multiple addons applied. If an addon just consists of loose files (for example, if a patch is shipped as a replacement EXE file), then addons can be applied directly. Otherwise, it is typical for an __upgrader__ to apply the patch and then for it to be detected as an addon when the final results are examined.
@@ -502,7 +583,7 @@ For the specific case of enumerating files, DREAMM will continue scanning over a
 For write operations &mdash; creating a new file, creating directories, renaming files, deleting files &mdash; DREAMM will also scan top-to-bottom, but will only consider writable mounts.
 For the specific case of opening an existing file in read-write mode, if that file is first found on a non-writable mount, DREAMM will perform a copy-on-write operation to the first matching writable mount.
 
-In general, writable mounts should be listed at the top. Consider these to be &ldquo;catch-all&rdquo; locations for any modifications, allowing the other mounts below it to maintain their integrity.
+In general, writable mounts should be listed at the top. Consider these to be “catch-all” locations for any modifications, allowing the other mounts below it to maintain their integrity.
 
 Here is an example set of mounts:
 
@@ -578,7 +659,7 @@ The following properties are defined for config objects:
 |Property|Meaning|
 |:--:|------------------------|
 |__condition__|Optional. Specifies the condition under which to this config is to be shown. See [Conditional Objects](#conditional-objects) for more detail.
-|__title__|Required. The user-friendly name of the configuration option. This is used as the title of the option when displayed to the user in the frontend (though if the title ends with &ldquo;Configuration&rdquo;, that word is automatically removed in some cases for brevity).
+|__title__|Required. The user-friendly name of the configuration option. This is used as the title of the option when displayed to the user in the frontend (though if the title ends with “Configuration”, that word is automatically removed in some cases for brevity).
 |__script__|Optional (and experimental!) If provided, specifies a set of [DREAMMScript](dreammscript.html) functions that populate and respond to selections in a more customizable fashion. The `populate` function is called to generate the set of options to display. See the `lec-xwa.dreamm` for the only existing example of how this works. Since this is experimental, it may change in the future.
 
 
@@ -616,7 +697,7 @@ The following properties are defined for configutil objects:
 |__condition__|Optional. Specifies the condition under which to this configutil is to be shown. See [Conditional Objects](#conditional-objects) for more detail.
 |__launch__|Required. The command to execute when the user selects this option.
 |__message__|Optional. An optional message to display to the user when launching the configuration utility program.
-|__name__|Required. The user-friendly name of the configuration option. This is used as the title of the option when displayed to the user in the frontend (though if the title ends with &ldquo;Configuration&rdquo;, that word is automatically removed in some cases for brevity).
+|__name__|Required. The user-friendly name of the configuration option. This is used as the title of the option when displayed to the user in the frontend (though if the title ends with “Configuration”, that word is automatically removed in some cases for brevity).
 |_other properties_|Optional. Any other user-specified properties here are valid, and are stored. These can be [System Properties](#system-properties) or user-defined properties (in ALL_CAPS), and will override any such properties defined in the containing __[desc](desc-objects)__ object, any active __[variant](#variant-objects)__ objects, and any active __[mount](#mount-objects)__ objects.
 
 
