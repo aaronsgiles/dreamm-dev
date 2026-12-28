@@ -556,7 +556,7 @@ end
 // This is applied as a separate patch on top of the single-player demo
 //
 addon[mpdemo-1.0]:
-    name = Multi-Player 1.0 Addon
+    name = 1.0 Multi-Player
     anchorfile = Pkbobgsm.nut
     upgradeids = pc-1.0-spdemo-en
     file[]: crc = 8c48f296; size =     41472; name = LECDP3.dll
@@ -620,7 +620,7 @@ end
 // This is applied as a separate patch on top of the single-player demo
 //
 addon[mpdemo-1.1]:
-    name = Multi-Player 1.1 Addon
+    name = 1.1 Multi-Player
     anchorfile = Pkbobgsm.nut
     upgradeids = pc-1.1-spdemo-en
     file[]: crc = e6ace024; size =     47104; name = lecdp3.dll
@@ -689,7 +689,7 @@ end
 // English v1.1 upgrade
 //
 addon[1.1]:
-    name = v1.1 update
+    name = 1.1 Update
     upgradeids = pc-1.0-en
     anchorfile = lecwsock.dll
     file[]: crc = 3d5d8ba2; size =      1246; name = KEYTABLE.LST
@@ -715,7 +715,7 @@ end
 // Handful of Missions upgrade
 //
 addon[handful-en]:
-    name = Handful of Missions (English)
+    name = English Handful of Missions
     upgradeids = pc-1.0-en+1.1
     anchorfile = lecgl23.dll
     file[]: crc = 8806c444; size =     35328; name = LECDDRAW.DLL
@@ -733,7 +733,7 @@ end
 // Handful of Missions upgrade (German)
 //
 addon[handful-de]:
-    name = Handful of Missions (German)
+    name = German Handful of Missions
     upgradeids = pc-1.1.1-de
     anchorfile = LECGL23.DLL
     file[]: crc = 6ae5439c; size =     47104; name = LECaur3d.dll; optional = true
@@ -779,7 +779,7 @@ end
 // Generic 2.0.1 update
 //
 addon[2.0.1]:
-    name = v2.0.1 update
+    name = 2.0.1 Update
     anchorfile = olwin.exe
     upgradeids = [[[,
         handful-en // any upgraded version with handful

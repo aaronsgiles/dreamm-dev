@@ -958,7 +958,7 @@ end
 // Joystick fix patch
 //
 addon[joyfix]:
-    name = Joystick fix
+    name = Joystick Fix
     upgradeids = pc-en-cd, pc-en-cd-gog, pc-en-cd-steam
     anchorfile = Z_TIE__.EXE
     TIECDWARNING = false

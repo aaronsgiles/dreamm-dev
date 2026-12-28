@@ -396,7 +396,7 @@ end
 // CMS patch
 //
 addon[cms]:
-    name = CMS patch
+    name = CMS Update
     anchorfile = INDY3.EXE
     CMSPATCH = true
     upgradeids = [[[,

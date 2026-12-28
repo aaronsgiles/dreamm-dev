@@ -684,7 +684,7 @@ end
 // English 1.1 via updater
 //
 addon[1.1-en]:
-    name = English v1.1 update
+    name = 1.1 English Update
     upgradeids = pc-1.0-en
     V1_WARNING = false
     anchorfile = patch.m4b
@@ -808,7 +808,7 @@ end
 // German 1.1 via updater
 //
 addon[1.1-de]:
-    name = German v1.1 update
+    name = 1.1 German Update
     anchorfile = patch.m4b
     upgradeids = pc-1.0-de
     V1_WARNING = false
@@ -911,7 +911,7 @@ end
 // Italian 1.1 via updater
 //
 addon[1.1-it]:
-    name = Italian v1.1 update
+    name = 1.1 Italian Update
     upgradeids = pc-1.0-it
     anchorfile = patch.m4b
     V1_WARNING = false
@@ -1012,7 +1012,7 @@ end
 // Portuguese (Brazil) 1.1 via updater
 //
 addon[1.1-pt]:
-    name = Portuguese (Brazil) v1.1 update
+    name = v1.1 Portuguese (Brazil) Update
     upgradeids = pc-1.0-pt
     anchorfile = patch.m4b
     V1_WARNING = false
@@ -1130,7 +1130,7 @@ end
 // Spanish 1.1 via updater
 //
 addon[1.1-es]:
-    name = Spanish v1.1 update
+    name = 1.1 Spanish Update
     anchorfile = patch.m4b
     upgradeids = pc-1.0-es
     V1_WARNING = false
@@ -1249,7 +1249,7 @@ end
 // French 1.1 via updater
 //
 addon[1.1-fr]:
-    name = French v1.1 update
+    name = 1.1 French Update
     anchorfile = patch.m4b
     upgradeids = pc-1.0-fr
     V1_WARNING = false

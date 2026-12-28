@@ -255,7 +255,7 @@ end
 // Roland upgrade for 1.5
 //
 addon[roland]:
-    name = Roland Upgrade
+    name = Roland Update
     upgradeids = pc-1.5-en
     anchorfile = TENTACLE.002
     file[]: crc = 39186422; size =     19360; name = GMIDI.IMS

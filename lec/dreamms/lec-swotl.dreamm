@@ -1223,7 +1223,7 @@ end
 // P-38 Lightning addon (1991-11-12, initial release)
 //
 addon[p38-911112]:
-    name = P-38 Lightning (1991-11-12)
+    name = P-38 Lightning, 1991-11-12
     upgradeids = [[[,
         pc-1.0-en
         pc-1.01-0809-en
@@ -1317,7 +1317,7 @@ end
 // P-38 Lightning addon (1992-01-03, later release)
 //
 addon[p38-920103 = p38-911112]:
-    name = P-38 Lightning (1992-01-03)
+    name = P-38 Lightning, 1992-01-03
     file[]: crc = f8a1b79e; size =     43776; name = CAMPAIGN.OVL
     file[]: crc = 3b44b6aa; size =     64912; name = DATA.OVL
     file[]: crc = 485c8503; size =    103472; name = FLIGHT.OVL

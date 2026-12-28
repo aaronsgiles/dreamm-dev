@@ -221,7 +221,7 @@ $(include cp-somi.inc)
 // Roland upgrade add-on
 //
 addon[roland]:
-    name = Roland Upgrade
+    name = Roland Update
     anchorfile = DISK09.LEC
     upgradeids = [[[,
         pc-ega-sputm4.0.62-en-4x720k

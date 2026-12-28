@@ -1,7 +1,7 @@
 //
 // LucasArts Collection
 //
-desc[lec-collections]:
+desc[lec-multi-install]:
 
 name = LucasArts Collection
 icon = lec-collections
@@ -49,7 +49,8 @@ CA_INSTALL_SCRIPT = [[[$(CRLF)
 ]]]
 
 installer[pc-ca-en-7x1.4m]:
-    name = Classic Adventures English (7×1.4M Floppy) Installer
+    languages = en
+    version = Classic Adventures, 7×1.4M Floppy
     anchorfile = LOOM___A.XXX
     AUTOINSTALL_SCRIPT = $(CA_INSTALL_SCRIPT)
     file[]: crc = b53dcbab; size =   24762; name = INSTALL.EXE
@@ -70,7 +71,8 @@ end
 // 5.25" floppy version (8 disks)
 //
 installer[pc-ca-en-8x1.2m]:
-    name = Classic Adventures English (8×1.2M Floppy) Installer
+    languages = en
+    version = Classic Adventures, 8×1.2M Floppy
     anchorfile = MONKEY_H.XXX
     AUTOINSTALL_SCRIPT = $(CA_INSTALL_SCRIPT)
     file[]: crc = b53dcbab; size =   24762; name = INSTALL.EXE
@@ -92,7 +94,8 @@ end
 // LucasArts Air Combat Classics
 //
 installer[pc-acc-en-3x1.4m]:
-    name = Air Combat Classics (3×1.4M Floppy) Installer
+    languages = en
+    version = Air Combat Classics
     anchorfile = CLASSICS.001
     rootpath = C:\
     AUTOINSTALL_SCRIPT = [[[

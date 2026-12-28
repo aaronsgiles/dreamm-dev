@@ -360,7 +360,7 @@ end
 // English 1.1 upgrade
 //
 addon[1.1]:
-    name = v1.1 Upgrade
+    name = 1.1 Update
     anchorfile = SHADOWFF.DLL
     upgradeids = pc-en
     file[]: crc = 3fff6250; size =     39424; name = SDATA\SHADOWFF.DLL

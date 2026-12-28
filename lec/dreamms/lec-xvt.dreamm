@@ -5855,7 +5855,7 @@ end
 // 3dfx upgrader
 //
 addon[3dfx]:
-    name = 3Dfx upgrade
+    name = 3Dfx Update
     anchorfile = XWINGTIE.EXE
     upgradeids = pc-en, pc-de, pc-it
     file[]: crc = bb0c1df4; size =      3543; name = FRONTRES\TOP.LST
@@ -5889,7 +5889,7 @@ end
 // English - Balance of Power
 //
 addon[bop-en = common-bop]:
-    name = Balance of Power English
+    name = English Balance of Power
     anchorfile = IMPTXT.SMK
     anchordepth = 1
     upgradeids = pc-en
@@ -6075,7 +6075,7 @@ end
 // German - Balance of Power
 //
 addon[bop-de = common-bop]:
-    name = Balance of Power German
+    name = German Balance of Power
     anchorfile = IMPTXT.SMK
     anchordepth = 1
     upgradeids = pc-de
@@ -6262,7 +6262,7 @@ end
 // Italian - Balance of Power
 //
 addon[bop-fr = common-bop]:
-    name = Balance of Power French
+    name = French Balance of Power
     anchorfile = IMPTXT.SMK
     anchordepth = 1
     upgradeids = pc-fr
@@ -6448,7 +6448,7 @@ end
 // Italian - Balance of Power
 //
 addon[bop-it = common-bop]:
-    name = Balance of Power Italian
+    name = Italian Balance of Power
     anchorfile = IMPTXT.SMK
     anchordepth = 1
     upgradeids = pc-it
@@ -6634,7 +6634,7 @@ end
 // Spanish - Balance of Power
 //
 addon[bop-es = common-bop]:
-    name = Balance of Power Spanish
+    name = Spanish Balance of Power
     anchorfile = IMPTXT.SMK
     anchordepth = 1
     upgradeids = pc-es

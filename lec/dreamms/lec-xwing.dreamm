@@ -603,7 +603,7 @@ end
 // Imperial Pursuit expansion v1.1
 //
 addon[ip-1.1]:
-    name = English Imperial Pursuit v1.1
+    name = English Imperial Pursuit, 1.1
     upgradeids = pc-en+!ip-1.1a+!upgrade-de+!bwing-de
     anchorfile = TOUR4.XID
     file[]: crc = c04f2399; size =    250266; name = FLIGHT.OVL
@@ -694,7 +694,7 @@ end
 // Imperial Pursuit expansion v1.1A
 //
 addon[ip-1.1a = ip-1.1]:
-    name = English Imperial Pursuit v1.1A
+    name = English Imperial Pursuit, 1.1A
     upgradeids = pc-en+!ip-1.1+!upgrade-de+!bwing-de
     file[]: crc = 99e6746c; size =    250282; name = FLIGHT.OVL
     file[]: crc = 8bd2c94f; size =    565824; name = FRONTEND.OVL
