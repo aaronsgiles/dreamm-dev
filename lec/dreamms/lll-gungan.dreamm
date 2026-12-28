@@ -7,7 +7,7 @@ name = Star Wars: Episode I The Gungan Frontier
 icon = lll-gungan.png
 companies = Lucas Learning
 releasedate = 1999
-genres = kids
+genres = kids, simulation
 
 machine = pc
 osenv = windows

@@ -7,7 +7,7 @@ name = Star Wars: X$(NBHY)Wing
 icon = lec-xwing.png
 companies = LucasArts Entertainment Company
 releasedate = 1993
-genres = adventure
+genres = flightsim
 
 machine = pc
 osenv = dos

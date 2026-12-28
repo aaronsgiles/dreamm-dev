@@ -7,7 +7,7 @@ name = Star Wars: Pit Droids
 icon = lll-pitdroids.png
 companies = Lucas Learning
 releasedate = 1999
-genres = kids
+genres = kids, puzzle
 
 machine = pc
 osenv = windows

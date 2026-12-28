@@ -7,7 +7,7 @@ name = Star Wars: Millennium Falcon Playset
 icon = has-falcon-playset.png
 companies = Artech Studios, Hasbro Interactive
 releasedate = 1998
-genres = kids
+genres = kids, action
 
 machine = pc
 rootpath = D:\

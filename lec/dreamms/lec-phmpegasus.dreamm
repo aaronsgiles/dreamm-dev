@@ -7,7 +7,7 @@ name = PHM Pegasus
 icon = lec-phmpegasus.png
 companies = Lucasfilm Games, Electronic Arts
 releasedate = 1987
-genres = adventure
+genres = strategy
 
 machine = pc
 osenv = dos

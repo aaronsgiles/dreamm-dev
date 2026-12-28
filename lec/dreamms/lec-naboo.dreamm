@@ -7,7 +7,7 @@ name = Star Wars Episode$(NBSP)I: Battle for Naboo
 icon = lec-naboo.png
 companies = Factor 5, LucasArts Entertainment Company
 releasedate = 2000
-genres = adventure
+genres = action
 
 machine = pc
 osenv = windows

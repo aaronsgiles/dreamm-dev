@@ -7,7 +7,7 @@ name = Star Wars: Dark Forces
 icon = lec-darkforces.png
 companies = LucasArts Entertainment Company
 releasedate = 1995
-genres = shooter
+genres = fps
 
 machine = pc
 osenv = dos

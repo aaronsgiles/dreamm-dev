@@ -7,7 +7,7 @@ name = Indiana Jones and His Desktop Adventures
 icon = lec-indydesk.png
 companies = LucasArts Entertainment Company
 releasedate = 1996
-genres = adventure
+genres = puzzle
 
 machine = pc
 osenv = windows 3.1

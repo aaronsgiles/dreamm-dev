@@ -5,6 +5,10 @@ desc[lec-loom]:
 
 name = Loom
 icon = lec-loom.png
+companies = Lucasfilm Games
+releasedate = 1990
+genres = adventure
+
 machine = pc
 osenv = dos
 mips = $(MIPS_386SX_20)

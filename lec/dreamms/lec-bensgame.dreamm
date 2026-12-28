@@ -7,7 +7,7 @@ name = Ben’s Game
 icon = lec-bensgame.png
 companies = LucasArts Entertainment Company
 releasedate = 2003
-genres = kids
+genres = kids, action
 
 machine = pc
 osenv = windows

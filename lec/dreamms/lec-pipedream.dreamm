@@ -7,8 +7,8 @@ SUFFIX = Dream
 name = Pipe $(SUFFIX)
 icon = lec-pipedream.png
 companies = The Assembly Line, Lucasfilm Games
-releasedate = 1997
-genres = adventure
+releasedate = 1989
+genres = action
 
 machine = pc
 osenv = dos

@@ -7,7 +7,7 @@ name = Willow
 icon = mind-willow.png
 companies = Mindscape
 releasedate = 1989
-genres = kids
+genres = action
 
 machine = pc
 osenv = dos

@@ -7,7 +7,7 @@ name = Indiana Jones and the Infernal Machine
 icon = lec-infernal.png
 companies = LucasArts Entertainment Company
 releasedate = 1999
-genres = action
+genres = fps
 
 machine = pc
 osenv = windows

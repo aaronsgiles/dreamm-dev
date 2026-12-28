@@ -7,7 +7,7 @@ name = Indiana Jones and the Fate of Atlantis: The Action Game
 icon = lec-indy4-action.png
 companies = Attention to Detail, LucasArts Entertainment Company
 releasedate = 1992
-genres = adventure
+genres = action
 
 machine = pc
 osenv = dos
