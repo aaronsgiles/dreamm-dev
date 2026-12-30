@@ -69,12 +69,12 @@ DREAMM’s goal is to bring high-quality, period-accurate emulation of DOS, Wind
 
 Because DREAMM’s special sauce is the user-friendly aspect of its vision, it’s worth setting more specific goals for this aspect:
 
-* **Ease of installation**: installing a supported game should be as easy as drag & drop
+* __Ease of installation__: installing a supported game should be as easy as drag & drop
     * all known official versions of games and demos across all languages should be detected and supported
     * all known official updaters should be detected and supported
     * modern re-releases from GOG, Steam, and Amazon should be detected and supported
     * game installers should either by bypassed or automated to do the right thing
-* **Ease of use**: games should be playable immediately after install with little friction
+* __Ease of use__: games should be playable immediately after install with little friction
     * any command-line or external configuration should be mapped to DREAMM’s user interface
     * all supported video/sound configurations should be available, even if originally selected at install time
     * manual-based copy protection should be automatically detected and solved
@@ -82,21 +82,21 @@ Because DREAMM’s special sauce is the user-friendly aspect of its vision, it�
 
 ### DREAMM Limitations
 
- As I described in my old [California Extreme](https://www.youtube.com/watch?v=Mvg4ewYMsPU) talk about how not to burn out on a project, it’s also important to know what your project is *not* about.
+ As I described in my old [California Extreme](https://www.youtube.com/watch?v=Mvg4ewYMsPU) talk about how not to burn out on a project, it’s also important to know what your project is _not_ about.
 
  To this end, here are a list of self-imposed limits on what DREAMM will not support.
 
-* **Operating systems**: only games that were designed to run on these systems will be supported
+* __Operating systems__: only games that were designed to run on these systems will be supported
     * IBM PC Booters
     * PC/MS-DOS (any version)
     * 16-bit Windows 3.x
     * 32-bit Windows 95/98/Me or Windows NT/2000
     * FM-Towns
-* **Hardware and OS requirements**: only games that meet the following criteria will be supported
+* __Hardware and OS requirements__: only games that meet the following criteria will be supported
     * games must support running on a single CPU
     * games must run well on Pentium 2 hardware or lower
     * Windows games must not require DirectX 8 or later
-* **Official releases**: only official releases will be supported
+* __Official releases__: only official releases will be supported
     * cracked versions are not supported (unless they were sold by the original company)
     * later community enhancements or tweaks are explicitly out of scope (with rare exceptions)
     * no graphical enhancements (like higher resolutions or 16:9 support)
@@ -152,11 +152,11 @@ DREAMM always looks for these files in the `dreammifs` directory next to the app
 
 Below is a description of what’s contained within each top-level directory:
 
-* **dreammpack**: This is just the contents of DREAMM’s internal DREAMMPack, with all the Lucas-related games. If you are developing your own DREAMMPacks it might be useful to extract these and examine them to see how things work.
-* **shader**: This directory contains both GLSL and HLSL versions of the shaders that DREAMM uses for rendering to the screen in OpenGL and Direct3D modes, respectively.
-* **sounds**: This directory holds sound effects used during floppy emulation.
-* **ui**: This directory holds fonts and images used in DREAMM’s user interface.
-* **windows**: This directory holds DLL stubs and fonts referenced by Windows programs. It is mapped to `C:\WINDOWS` when running Windows programs.
+* __dreammpack__: This is just the contents of DREAMM’s internal DREAMMPack, with all the Lucas-related games. If you are developing your own DREAMMPacks it might be useful to extract these and examine them to see how things work.
+* __shader__: This directory contains both GLSL and HLSL versions of the shaders that DREAMM uses for rendering to the screen in OpenGL and Direct3D modes, respectively.
+* __sounds__: This directory holds sound effects used during floppy emulation.
+* __ui__: This directory holds fonts and images used in DREAMM’s user interface.
+* __windows__: This directory holds DLL stubs and fonts referenced by Windows programs. It is mapped to `C:\WINDOWS` when running Windows programs.
 
 
 ### How game IDs are used
@@ -168,9 +168,9 @@ A game ID is generally written as:
 <descid>:<variantid>[+<addonid>...]
 ```
 
-where **descid** is the object ID of the enclosing **desc** object, **variantid** is the object ID of the primary game/demo/installer/updater **variant** object, and the optional **addonid**s are the object IDs of any **addon** variants that have been applied to the game.
+where __descid__ is the object ID of the enclosing __desc__ object, __variantid__ is the object ID of the primary game/demo/installer/updater __variant__ object, and the optional __addonid__s are the object IDs of any __addon__ variants that have been applied to the game.
 
-A colon is typically used to separate the **descid** from the **variantid**, and plus symbols are used between the **variantid** and each **addonid**.
+A colon is typically used to separate the __descid__ from the __variantid__, and plus symbols are used between the __variantid__ and each __addonid__.
 
 In the installation and game delta directories, DREAMM switches the colon for a directory separator, but otherwise stores the data where you would expect:
 
@@ -194,30 +194,30 @@ Here is the process explained in detail:
         * Add the timestamp of the file to a running timestamp checksum
         * Load file into memory
         * Find all `$(include *)` instances, load and insert contents
-        * Parse the combined result; for each **desc** object found:
+        * Parse the combined result; for each __desc__ object found:
             * Parse variants and other objects
-            * Finalize variants; for each **variant** (game/demo/installer/upgrader/addon/fragment) object:
-                * Process the **imports** property; if found, process each import in reverse order:
+            * Finalize variants; for each __variant__ (game/demo/installer/upgrader/addon/fragment) object:
+                * Process the __imports__ property; if found, process each import in reverse order:
                     * Recursively finalize the import if it hasn’t already been
                     * For each file defined by the imported variant:
-                        * If the file doesn’t exist in our list, add it to the list for this **variant**
+                        * If the file doesn’t exist in our list, add it to the list for this __variant__
                     * For each property defined by the imported variant:
-                        * If the property isn’t already defined, import it into the properties for this **variant**
-                * For each property defined by the **desc** object:
-                    * If the property isn’t already defined, import it into the properties for this **variant**
+                        * If the property isn’t already defined, import it into the properties for this __variant__
+                * For each property defined by the __desc__ object:
+                    * If the property isn’t already defined, import it into the properties for this __variant__
                 * Validate the final result
 * If the running timestamp checksum doesn’t match the value at the top of the `.fastanchors.txt` file:
     * Generate a new `.fastanchors.txt` file
-    * For each **variant** in each loaded .dreamm file in each loaded DREAMMPack:
-        * Find the **anchorfile** property and separate the filename portion
+    * For each __variant__ in each loaded .dreamm file in each loaded DREAMMPack:
+        * Find the __anchorfile__ property and separate the filename portion
         * Add the filename to a list, with the name of the .dreamm file
     * Write a new `.fastanchors.txt` file, containing filenames and the list of .dreamm files that use it as an anchor
-* Build master list of games, using the **icon** property to group games
+* Build master list of games, using the __icon__ property to group games
 
-> **Note:** The purpose of the `.fastanchors.txt` file is to avoid loading all DREAMMPacks and .dreamm files when DREAMM is launched.
+> __Note:__ The purpose of the `.fastanchors.txt` file is to avoid loading all DREAMMPacks and .dreamm files when DREAMM is launched.
 > At startup, DREAMM normally scans the executable directory to see if it contains a game to auto-launch.
 > (If you specify the `-run` command it scans that directory instead.)
-> This directory is quickly scanned for a match against the `.fastanchors.txt` list, and then only .dreamm files whose **anchorfile**s are present in the directory are considered.
+> This directory is quickly scanned for a match against the `.fastanchors.txt` list, and then only .dreamm files whose __anchorfile__s are present in the directory are considered.
 
 
 ### How a game’s environment is built
@@ -227,27 +227,27 @@ This environment is an assemblage of all the game’s properties, combined with 
 
 Here’s a detailed look at the exact steps used to build the game’s environment:
 
-1. Begin with the properties for the **variant**
-    * Note that these have already been combined at DREAMMPack load time with those from its **import**s and from the containing **desc**
-1. For each **addon** that is part of the current game:
+1. Begin with the properties for the __variant__
+    * Note that these have already been combined at DREAMMPack load time with those from its __import__s and from the containing __desc__
+1. For each __addon__ that is part of the current game:
     * Apply and override properties from the addon
 1. Apply and override properties specified on the command line
 1. Determine values for `ifsinstallpath`, `ifsdeltapath`, and `ifsupgradepath` variables
 1. Create an empty virtual filesystem for the game
-1. For each **mount** that passes its condition:
-    * Create a new virtual filesystem from **srcpath**; if error, either fail or ignore based on **optional**
-    * Mount the new filesystem into game’s filesystem at **vpath**
-    * Apply and override properties from the **mount**
-1. For each **config** that passes its condition: (done after mounts so that `file_exists()` conditions can work)
-    * Determine which **option**s pass their condition
+1. For each __mount__ that passes its condition:
+    * Create a new virtual filesystem from __srcpath__; if error, either fail or ignore based on __optional__
+    * Mount the new filesystem into game’s filesystem at __vpath__
+    * Apply and override properties from the __mount__
+1. For each __config__ that passes its condition: (done after mounts so that `file_exists()` conditions can work)
+    * Determine which __option__s pass their condition
     * Find the user-selected option, or revert to highest priority default if not valid
-    * Apply and override properties from the **option**
-1. If the **audiohw** property contains mt32 or gmidi, synthesize an option for selecting output
+    * Apply and override properties from the __option__
+1. If the __audiohw__ property contains mt32 or gmidi, synthesize an option for selecting output
 1. Create the advanced options for mips and fps overrides
 1. Find the user-selected values for mips and fps overrides, and apply if present
-1. Resolve final **osenv**
-1. Resolve final **videohw**
-1. Resolve final **audiohw**
+1. Resolve final __osenv__
+1. Resolve final __videohw__
+1. Resolve final __audiohw__
 1. Select first disc (if multiple)
 
 
@@ -260,17 +260,17 @@ If you’ve read the sections above, you’ll have noted that properties are bui
 This section combines the two into a single conceptual model to help understand how the final set is built.
 Properties farther down the list overwrite/override any properties defined earlier:
 
-1. Start with the properties defined in the **desc** object
-1. If the base **variant** (game/demo/installer/upgrader) has an **import** property, then for each import in left-to-right order:
+1. Start with the properties defined in the __desc__ object
+1. If the base __variant__ (game/demo/installer/upgrader) has an __import__ property, then for each import in left-to-right order:
     * Compute the properties of that variant and apply those properties
-1. Apply the properties defined in the base **variant** object
-1. If the game has **addon**s, the for each addon:
-    * Compute the properties of that **addon** and apply those properties
+1. Apply the properties defined in the base __variant__ object
+1. If the game has __addon__s, the for each addon:
+    * Compute the properties of that __addon__ and apply those properties
 1. Apply any properties specified on the command line
-1. For each **mount** that passes its condition:
-    * Apply the properties from the **mount**
-1. For each **config** that passes its condition:
-    * Apply the properties from the selected **option**
+1. For each __mount__ that passes its condition:
+    * Apply the properties from the __mount__
+1. For each __config__ that passes its condition:
+    * Apply the properties from the selected __option__
 
 
 ### How file scanning works
@@ -278,11 +278,11 @@ Properties farther down the list overwrite/override any properties defined earli
 When files or folders are dragged onto the DREAMM Game Manager window for installation, DREAMM tries its best to match then against all the games and variations described in the loaded DREAMMPacks.
 This process is fairly complex and has some nuances that are important to understand if you’re struggling to get your games to detect, so here is a detailed explanation of the process.
 
-* First, the items are sorted into three different categories: **directories**, **archives**, and **loose files**.
-* Next, each item in the **directories** category is scanned individually.
-* If nothing is found, then all the items in the **archives** category are scanned together as a unit.
-* If nothing is found, then all the **loose files** are scanned together as a unit.
-* If nothing is found, then all the **directories** are scanned together as a unit.
+* First, the items are sorted into three different categories: __directories__, __archives__, and __loose files__.
+* Next, each item in the __directories__ category is scanned individually.
+* If nothing is found, then all the items in the __archives__ category are scanned together as a unit.
+* If nothing is found, then all the __loose files__ are scanned together as a unit.
+* If nothing is found, then all the __directories__ are scanned together as a unit.
 
 The term “scanned together as a unit” is important here.
 When multiple items are “scanned together as a unit”, that means that they are (conceptually) put together in the same directory and scanned as if they all coexisted together.
@@ -290,26 +290,26 @@ This combining also preserves multiple files with the same name but different co
 
 Next up is the actual scanning process:
 
-* First, a complete **file list** of everything in the directory/archive is built.
+* First, a complete __file list__ of everything in the directory/archive is built.
     * If a known archive format is found, it is (conceptually) expanded into an `.expanded` directory next to the archive
-* Then, if we haven’t yet done so, create an **expanded variant list** (EVL):
-    * For each **variant** defined in each loaded .dreamm file within each loaded DREAMMPack:
-        * If the **variant** is a game, demo, installer, or upgrader, add it to the EVL
-        * For **game** variants, find any **addon** variants that can be applied and:
+* Then, if we haven’t yet done so, create an __expanded variant list__ (EVL):
+    * For each __variant__ defined in each loaded .dreamm file within each loaded DREAMMPack:
+        * If the __variant__ is a game, demo, installer, or upgrader, add it to the EVL
+        * For __game__ variants, find any __addon__ variants that can be applied and:
             * Create a new entry in the EVL representing that pairing of game + addon
-            * Recursively find any other **addon** variants that can be applied and add them
-* Next, for each entry in the **expanded variant list**:
+            * Recursively find any other __addon__ variants that can be applied and add them
+* Next, for each entry in the __expanded variant list__:
     * If the file list for this EVL entry consists of a single file:
-        * Check for a CRC match against files in the **file list**
+        * Check for a CRC match against files in the __file list__
         * If found, add the EVL to the list of matches and move on
-        * If not found, and the EVL entry is an **installer** or **upgrader**, then consider it not found and move on
+        * If not found, and the EVL entry is an __installer__ or __upgrader__, then consider it not found and move on
         * Otherwise, continue searching below
-    * See if the EVL’s **anchorfile** is present in the **file list**; if not, move on
+    * See if the EVL’s __anchorfile__ is present in the __file list__; if not, move on
     * Scan the directory where the anchorfile was found for all the other files needed
-        * Files are identified either by a name match, or by a CRC match for **exactonly** entries
-    * If not all required files were found, and the variant has a non-zero **anchordepth**:
+        * Files are identified either by a name match, or by a CRC match for __exactonly__ entries
+    * If not all required files were found, and the variant has a non-zero __anchordepth__:
         * Scan the directory above where the anchorfile was found
-        * If not found, repeat up to **anchordepth** times, moving up the directory one level each time
+        * If not found, repeat up to __anchordepth__ times, moving up the directory one level each time
     * If not all required files were found at this point, move on
     * Otherwise, add the EVL entry and the directory to a list of possibilities
 * For each directory where a possibility was found:
@@ -322,7 +322,7 @@ Next up is the actual scanning process:
 
 ### How game installers are run
 
-When scanning for files, if all the files for an **installer** variant are found, it is treated as an installer that can install a supported game.
+When scanning for files, if all the files for an __installer__ variant are found, it is treated as an installer that can install a supported game.
 In this case, DREAMM runs the installer as part of the scanning process.
 
 Running an installer is pretty much the same as running a game: properties are accumulated, mounts are created, scripts are compiled and run, etc. just like the full game, unless they are conditionalized with `!is_installer()`.
@@ -336,9 +336,9 @@ Then the installer is run.
 Presumably, the installer accepts configuration (ideally this is automated) and writes a bunch of files, which are redirected to the temporary `~installdata` folder.
 
 When the installer exits, DREAMM then performs a [file scan](#how-file-scanning-works) looking for game matches.
-This works just like a normal scan, except that DREAMM internally acts as if the game has an **anchordepth** set to 10, so that once an **anchorfile** is found, DREAMM scans the entire filesystem looking for files.
+This works just like a normal scan, except that DREAMM internally acts as if the game has an __anchordepth__ set to 10, so that once an __anchorfile__ is found, DREAMM scans the entire filesystem looking for files.
 
-> **Note:** Because of the way DREAMM scans the resulting directory, if the game requires CD audio tracks or raw floppy/CD sectors, you must include the appropriate `file[]` object in both the installer and the final game. This causes DREAMM to extract the audio when setting up the installer, and then it will find the resulting `CDDA.SOU` when doing the final scan.
+> __Note:__ Because of the way DREAMM scans the resulting directory, if the game requires CD audio tracks or raw floppy/CD sectors, you must include the appropriate `file[]` object in both the installer and the final game. This causes DREAMM to extract the audio when setting up the installer, and then it will find the resulting `CDDA.SOU` when doing the final scan.
 
 
 ### How raw disk access is handled
@@ -354,7 +354,7 @@ If the game attempts to directly read sectors from a floppy or CD-ROM drive (gen
 For floppy disks, if a game attempts to read a sector directly via the floppy controller or INT 13h, DREAMM will first attempt to load a file named `<drive>:\FTRACK<TT>SIDE<S>.~RAW~`, where `<drive>` represents the drive letter of the floppy, `<TT>` represents a 2-digit track number (usually 0-39 or 0-79), and `<S>` represents the side, either 0 or 1.
 If that file exists (and is [in the correct format](#floppy-track-files)), DREAMM will attempt to extract the requested sector from it and return the result.
 
-If the above file is not found, then DREAMM searches all **mount**s that have a **vpath** pointing to the drive in question to see if one of them is a floppy disk image.
+If the above file is not found, then DREAMM searches all __mount__s that have a __vpath__ pointing to the drive in question to see if one of them is a floppy disk image.
 If one is found, then the track and sector are loaded from the floppy image.
 
 If neither a file nor a disk image is found, then DREAMM will synthesize an empty floppy track, formatted with 18 512-byte sectors filled with the standard “empty” fill byte of 0xF6.
@@ -368,7 +368,7 @@ Typically, this will go to the delta path, keeping any changes separate from the
 For CD-ROMs, if the game attempts to read a sector directly via the MSCDEX driver, DREAMM will first attempt to load a file named `<drive>:\CDSECTOR<NNNNNN>.~RAW~`, where `<drive>` represents the drive letter of the CD-ROM and `<NNNNNN>` is the 6-digit LBA sector number requested.
 If that file exists, DREAMM reads 2048 bytes from it and returns the data.
 
-If the above file is not found, then DREAMM searches all **mount**s that have a **vpath** pointing to the drive in question to see if one of them is a CD-ROM image.
+If the above file is not found, then DREAMM searches all __mount__s that have a __vpath__ pointing to the drive in question to see if one of them is a CD-ROM image.
 If one is found, then the sector is loaded from the CD-ROM image and returned.
 
 If neither a file nor a disk image is found, then DREAMM will return an error to the read request.
@@ -379,7 +379,7 @@ If neither a file nor a disk image is found, then DREAMM will return an error to
 Again, since DREAMM is filesystem-based, CD-ROM audio needs to be handled as yet another special case.
 In this case, DREAMM is quite flexible in the ways it can simulate and manifest audio tracks.
 
-> **Note:** Since games that play CD audio generally need to read the TOC (table of contents) of the CD, DREAMM is set up to synthesize a TOC based on the audio tracks available.
+> __Note:__ Since games that play CD audio generally need to read the TOC (table of contents) of the CD, DREAMM is set up to synthesize a TOC based on the audio tracks available.
 > The rules for synthesizing the TOC are explained at the end of this section.
 
 #### Finding the audio
@@ -389,7 +389,7 @@ When the first audio request or TOC request comes in, DREAMM looks around for au
 * If a file named `<drive>:\CDDA.SOU` is found in the [appropriate format](#cdda.sou), audio comes from that.
 * If a folder named `<drive>:\~OGGMUSIC` is found, it is searched for .ogg-encoded audio tracks.
 * If a folder named `<drive>:\~MP3MUSIC` is found, it is searched for MP3-encoded audio tracks.
-* If any **mount** that maps to *drive* is found whose **vpath** points to a CD-ROM image, the audio tracks can be read from there.
+* If any __mount__ that maps to _drive_ is found whose __vpath__ points to a CD-ROM image, the audio tracks can be read from there.
 * If nothing is found, then the CD is treated as having just a single data track with no audio.
 
 For the OGG/MP3-based options, tracks can be named pretty much anything as long as they have the track numbers embedded in the filename at the same position consistently.
@@ -416,7 +416,7 @@ Here is an example TOC.TXT:
 
 ### How Windows system calls are handled
 
-When a Windows binary is loaded, all referenced DLLs are also searched for and loaded at the same time (along with all *their* dependencies, etc.).
+When a Windows binary is loaded, all referenced DLLs are also searched for and loaded at the same time (along with all _their_ dependencies, etc.).
 For system DLLs that DREAMM emulates, what is loaded is actually a custom stub DLL, stored in DREAMM's [internal file system](#dreamms-internal-filesystem).
 
 These stub DLLs are designed to contain all the APIs that the equivalent system DLL has on Windows.
@@ -455,11 +455,11 @@ It looks something like this:
           3D: tris 14(15), lines 0, draw 101%/101%, 7fps [74ms×2]
 ```
 
-The top line will tell you about the current video mode: the name of the video card (CGA/VGA/etc) or Win32 in the case of Windows, followed by the configured video mode `*height*×*width*×*depth* @ *refresh-rate*Hz`.
+The top line will tell you about the current video mode: the name of the video card (CGA/VGA/etc) or Win32 in the case of Windows, followed by the configured video mode `<height>×<width>×<depth> @ <refreshrate>Hz`.
 Follwing that will be an fps number, which is the number of times the video frame information was updated in the past second. The final time in brackets is the total CPU time spent copying data from video memory into intermediate buffers.
 
  The second line is all about how the video is presented to you.
-It shows the target resolution as `*height*×*width* (*scale-factor*×)`, followed by the type of renderer (direct3d, opengl, sdl), followed by the screen effect (none, epx, or crt), followed by the VSYNC setting (sync or nosync), followed by the number of frames that were shown in the past second. The final time in brackets is the CPU time spent building textures and sending rendering commands to your graphics card.
+It shows the target resolution as `<height>×<width> (<scale-factor>×)`, followed by the type of renderer (direct3d, opengl, sdl), followed by the screen effect (none, epx, or crt), followed by the VSYNC setting (sync or nosync), followed by the number of frames that were shown in the past second. The final time in brackets is the CPU time spent building textures and sending rendering commands to your graphics card.
 
 The third line only shows up in Windows games that are actively using Direct3D.
 It shows the number of triangle primitives sent, plus, in parentheses, the final number of triangles produced after clipping, followed by the number of line primitives sent.
@@ -528,7 +528,7 @@ Following that is one line per active process, showing the number of live thread
 ### Logging
 
 DREAMM internally contains a lot of logging, which is grouped into various categories by name.
-Each message sent to the log is categorized as either **important**, **basic**, or **verbose**.
+Each message sent to the log is categorized as either __important__, __basic__, or __verbose__.
 By default, all logging is turned off in officially released builds of DREAMM.
 
 To enable logging, use the `-log` command line option, or the `log` command in the debugger.
@@ -553,57 +553,57 @@ dreamm -log dos,dos.cdrom+
 dreamm -log dos*+
 ```
 
-> **Note:** logs can be quite verbose, so it is highly recommended that you redirect logging to a file.
+> __Note:__ logs can be quite verbose, so it is highly recommended that you redirect logging to a file.
 
 Here is a list of logs currently used in DREAMM:
 
-* **audio.adlib** — AdLib emulation
-* **audio.cdda** — CD audio (CD/DA) emulation
-* **audio.cms** — CMS emulation
-* **audio.digital** — digital audio emulation
-* **audio.midi** — MIDI emulation
-* **audio.midi.gen** — MIDI output generation
-* **audio.rf5c68** — RF5C68 digital audio emulation
-* **audio.sb16** — SoundBlaster 16 emulation
-* **audio.speaker** — PC speaker emulation
-* **audio.sys** — general audio system
-* **audio.tandy** — Tandy audio emulation
-* **bios** — BIOS calls and behavior
-* **custom** — custom CPU instructions
-* **dma** — DMA controller emulation
-* **dos** — DOS system calls
-* **dos.async** — DOS asynchronous file I/O
-* **dos.cdrom** — MSCDEX calls
-* **dos.himem** — EMS or XMS calls
-* **dos.memory** — DOS memory manager
-* **dos.mouse** — DOS mouse handling
-* **floppy** — floppy controller
-* **fmtowns** — FM-Towns system calls
-* **gameport** — joystick port
-* **keyboard** — keyboard controller
-* **lowmem** — log accesses to low memory
-* **pic** — interrupt controller
-* **pit** — system timer
-* **ppi** — I/O ports (for keyboard and other system functions)
-* **rtc** — real-time clock/CMOS
-* **script** — scripting output and errors
-* **serial** — serial port
-* **stdout** — any text printed to stdout gets sent here
-* **timers** — internal timers
-* **video** — video system
-* **video.bios** — video BIOS calls
-* **video.crtc** — video CRT controller
-* **video.dac** — palette DAC
-* **video.vga.attr** — VGA attribute controller
-* **video.vga.crtc** — VGA CRT controller
-* **video.vga.gc** — VGA graphics controller
-* **video.vga.read** — VGA frame buffer reads
-* **video.vga.seq** — VGA sequencer
-* **video.vga.write** — VGA frame buffer writes
-* **windows** — Windows API calls
-* **windows.msg** — Windows messages (in Spy++ format)
-* **windows.sound** — Windows sound-related logs
-* **windows.unexpected** — unexpected results from Windows that might help point to problems
+* __audio.adlib__ — AdLib emulation
+* __audio.cdda__ — CD audio (CD/DA) emulation
+* __audio.cms__ — CMS emulation
+* __audio.digital__ — digital audio emulation
+* __audio.midi__ — MIDI emulation
+* __audio.midi.gen__ — MIDI output generation
+* __audio.rf5c68__ — RF5C68 digital audio emulation
+* __audio.sb16__ — SoundBlaster 16 emulation
+* __audio.speaker__ — PC speaker emulation
+* __audio.sys__ — general audio system
+* __audio.tandy__ — Tandy audio emulation
+* __bios__ — BIOS calls and behavior
+* __custom__ — custom CPU instructions
+* __dma__ — DMA controller emulation
+* __dos__ — DOS system calls
+* __dos.async__ — DOS asynchronous file I/O
+* __dos.cdrom__ — MSCDEX calls
+* __dos.himem__ — EMS or XMS calls
+* __dos.memory__ — DOS memory manager
+* __dos.mouse__ — DOS mouse handling
+* __floppy__ — floppy controller
+* __fmtowns__ — FM-Towns system calls
+* __gameport__ — joystick port
+* __keyboard__ — keyboard controller
+* __lowmem__ — log accesses to low memory
+* __pic__ — interrupt controller
+* __pit__ — system timer
+* __ppi__ — I/O ports (for keyboard and other system functions)
+* __rtc__ — real-time clock/CMOS
+* __script__ — scripting output and errors
+* __serial__ — serial port
+* __stdout__ — any text printed to stdout gets sent here
+* __timers__ — internal timers
+* __video__ — video system
+* __video.bios__ — video BIOS calls
+* __video.crtc__ — video CRT controller
+* __video.dac__ — palette DAC
+* __video.vga.attr__ — VGA attribute controller
+* __video.vga.crtc__ — VGA CRT controller
+* __video.vga.gc__ — VGA graphics controller
+* __video.vga.read__ — VGA frame buffer reads
+* __video.vga.seq__ — VGA sequencer
+* __video.vga.write__ — VGA frame buffer writes
+* __windows__ — Windows API calls
+* __windows.msg__ — Windows messages (in Spy++ format)
+* __windows.sound__ — Windows sound-related logs
+* __windows.unexpected__ — unexpected results from Windows that might help point to problems
 
 
 ### Interactive Debugger
@@ -614,39 +614,39 @@ DREAMM ships with an internal debugger that you can enable by launching with the
 ### Debugging Tips
 
 * You can reference various CPU register values in debugger expressions:
-    * 32-bit registers: **eip**, **eflags**, **eax**, **ebx**, **ecx**, **edx**, **esi**, **edi**, **ebp**, **esp**
-    * 16-bit registers: **ip**, **flags**, **ax**, **bx**, **cx**, **dx**, **si**, **di**, **bp**, **sp**
-    * 8-bit registers: **ah**, **al**, **bh**, **bl**, **ch**, **cl**, **dh**, **dl**
-    * individual flags: **iflag**, **dflag**, **oflag**, **cflag**, **zflag**, **pflag**, **sflag**, **aflag**, **tflag**, **rflag**
-    * linear IP: **lip** = csbase + (e)ip depending on mode
-    * linear stack pointer: **lsp** = ssbase + (e)sp depending on mode
-    * floating-point stack: **st0** ... **st7**
-    * MMX registers: **mm0** ... **mm7**
-    * segment registers: **cs**, **ds**, **es**, **fs**, **gs**, **ss**
-    * segment bases: **csbase**, **dsbase**, **esbase**, **fsbase**, **gsbase**, **ssbase**
-    * segment limits: **cslimit**, **dslimit**, **eslimit**, **fslimit**, **gslimit**, **sslimit**
-    * descriptor tables: **gdtrbase**, **gdtrlimit**, **idtrbase**, **idtrlimit**
-    * control/debug registers: **cr0** ... **cr7**, and **dr0** ... **dr7**
-    * watchpoint info: **wpdata**, **wpprev**
-    * exception info: **excode**
-    * video position info: **vpos**, **hpos**, **frame**
-    * DOS PSP base: **psp**
+    * 32-bit registers: __eip__, __eflags__, __eax__, __ebx__, __ecx__, __edx__, __esi__, __edi__, __ebp__, __esp__
+    * 16-bit registers: __ip__, __flags__, __ax__, __bx__, __cx__, __dx__, __si__, __di__, __bp__, __sp__
+    * 8-bit registers: __ah__, __al__, __bh__, __bl__, __ch__, __cl__, __dh__, __dl__
+    * individual flags: __iflag__, __dflag__, __oflag__, __cflag__, __zflag__, __pflag__, __sflag__, __aflag__, __tflag__, __rflag__
+    * linear IP: __lip__ = csbase + (e)ip depending on mode
+    * linear stack pointer: __lsp__ = ssbase + (e)sp depending on mode
+    * floating-point stack: __st0__ ... __st7__
+    * MMX registers: __mm0__ ... __mm7__
+    * segment registers: __cs__, __ds__, __es__, __fs__, __gs__, __ss__
+    * segment bases: __csbase__, __dsbase__, __esbase__, __fsbase__, __gsbase__, __ssbase__
+    * segment limits: __cslimit__, __dslimit__, __eslimit__, __fslimit__, __gslimit__, __sslimit__
+    * descriptor tables: __gdtrbase__, __gdtrlimit__, __idtrbase__, __idtrlimit__
+    * control/debug registers: __cr0__ ... __cr7__, and __dr0__ ... __dr7__
+    * watchpoint info: __wpdata__, __wpprev__
+    * exception info: __excode__
+    * video position info: __vpos__, __hpos__, __frame__
+    * DOS PSP base: __psp__
 * Debugger expressions can also make use of a few custom functions:
-    * **byte(addr)**/**word(addr)**/**dword(addr)**/**qword(addr)** — reads memory of the given size from the addr
-    * **fdword(addr)**/**fqword(addr)** — reads memory of the given size from the addr and interprets it as a floating-point value
-    * **set_byte(addr, val)**/**set_word(addr, val)**/**set_dword(addr, val)**/**set_qword(addr, val)** — writes a value to the given addr
-    * **set_fdword(addr, val)**/**set_fqword(addr, val)** — writes a floating-point value to the given addr
-    * **string(addr)**/**wstring(addr)** — reads a 0-terminated string/wide string from memory at the given addr
+    * __byte(addr)__/__word(addr)__/__dword(addr)__/__qword(addr)__ — reads memory of the given size from the addr
+    * __fdword(addr)__/__fqword(addr)__ — reads memory of the given size from the addr and interprets it as a floating-point value
+    * __set_byte(addr, val)__/__set_word(addr, val)__/__set_dword(addr, val)__/__set_qword(addr, val)__ — writes a value to the given addr
+    * __set_fdword(addr, val)__/__set_fqword(addr, val)__ — writes a floating-point value to the given addr
+    * __string(addr)__/__wstring(addr)__ — reads a 0-terminated string/wide string from memory at the given addr
 * The `?` command can be used to print the result of an expression to the console. (Good for testing out expressions.)
-* There is limited watchpoint support. You can set a watchpoint on a range of memory via the `wp` command, but DREAMM only detects *changes* to memory, not the act of writing itself. If a value is initialized to 0 and you want to catch someone writing a 0 value to that location, you can use the `write` command to seed it with a non-zero value so that the next write produces a change that DREAMM can notice.
+* There is limited watchpoint support. You can set a watchpoint on a range of memory via the `wp` command, but DREAMM only detects _changes_ to memory, not the act of writing itself. If a value is initialized to 0 and you want to catch someone writing a 0 value to that location, you can use the `write` command to seed it with a non-zero value so that the next write produces a change that DREAMM can notice.
 * Breakpoints and watchpoints can have conditions. For example, `bpint 21,ah==4c` will break on the next INT 21h call but only when AH is 4Ch. Any of the variables/functions listed above can be used in the condition.
 * Breakpoints and watchpoints can also have actions. These are debugger commands that are executed upon a successful break; multiple commands can be separated by a triple ampersand. For example: `bpint 21,ah==3d,?string(ds:dx)&&&go` sets a conditional breakpoint on the DOS open file command; each time it is hit, it prints the string at ds:dx (should be the filename), and then executes a `go` command to resume execution. This example could be used to trace all file opens in a program.
 * The `gc` (go conditional) command can be useful for more esoteric cases. It single steps and tests the provided condition after each instruction. For example, if you are currently in real mode and want to skip until you enter protected mode, you can do `gc (cr0 & 1)`. Or if you are in a loop and want to run until the ECX register is a certain value, you can do `gc ecx==value`.
 * DREAMM can step backwards! In order to step backwards, you must first enable history tracking, which is off by default (because it’s expensive) via the `hist` command. Once enabled, you can step backwards through the history using the `sb` command (or F9) to step one instruction at a time. Note that the highlight on the instruction is now purple instead of yellow, to indicate that you are currently back in time. To return to the present time, use the `go` command (or F5).
 * When stepping backwards, you can use the `sob` command to “step over” backwards to the call instruction.
 * To debug a crash, use the `bpex *` command to set a breakpoint on any exception. Using this in conjunction with `hist` enables backwards stepping to help understand the events leading up to the crash.
-* **(Windows)** The first things you execute will be the various DLL initialization routines. If you want to skip past those, use the `gu` command (or Shift+F11) to skip over each one until the `Mod:` field on the left side of the debugger shows your executable name, and not kernel32.dll.
-* **(Windows)** If you find yourself on a thread you don’t care about, you can use the `ignore` command to ignore it when stepping.
+* __(Windows)__ The first things you execute will be the various DLL initialization routines. If you want to skip past those, use the `gu` command (or Shift+F11) to skip over each one until the `Mod:` field on the left side of the debugger shows your executable name, and not kernel32.dll.
+* __(Windows)__ If you find yourself on a thread you don’t care about, you can use the `ignore` command to ignore it when stepping.
 
 ## Tips and Tricks
 
@@ -663,7 +663,7 @@ script[setlabel]: code = drive_set_label("D", "*volumename*")
 ```
 
 * If a DOS game launches but immediately quits, it might have printed something useful to the console before it exited. You can use `-log stdout` to output any console text to your system console.
-* DREAMM supports an internal **test** property. You can set `test = true` in a <a href='#variant'>variant</a> or <a href='#desc'>desc</a> object and it will not be considered when showing or installing games. This is useful if something is broken and you want to fix it, but don’t want people reporting issues.
+* DREAMM supports an internal __test__ property. You can set `test = true` in a <a href='#variant'>variant</a> or <a href='#desc'>desc</a> object and it will not be considered when showing or installing games. This is useful if something is broken and you want to fix it, but don’t want people reporting issues.
 * For games that require installation, it can be helpful to install the game once on another emulator, and then see what files (and registry keys in the case of Windows) are placed on the hard disk. With that information, you can attempt to recreate the install by hand.
 * Many CD games are organized with most of the files on the CD, and a subset of the files installed to the hard drive. In this case, you can often just include <a href='#file'>file</a> objects for the contents of the CD, and then add a mount for the hard drive that points to the directory where the files are copied from. For example, if the game lives at `D:\GAME\GAME.EXE` on the CD, you can add a mount like this:
 
@@ -671,7 +671,7 @@ script[setlabel]: code = drive_set_label("D", "*volumename*")
 mount[]: vpath = $(rootpath); srcpath = $(ifsinstallpath)/GAME
 ```
 
-* If a Windows game is complaining about a missing CD, run the game with `-log windows`. Typically, they put up a messagebox, so you search for **MessageBox** in the log to see where the messagebox was initiated. A few steps back from that should be the location where the CD check was — from there you might get some ideas of what it was looking for.
+* If a Windows game is complaining about a missing CD, run the game with `-log windows`. Typically, they put up a messagebox, so you search for __MessageBox__ in the log to see where the messagebox was initiated. A few steps back from that should be the location where the CD check was — from there you might get some ideas of what it was looking for.
 * To pre-populate the registry for Windows games, put the contents of a standard .REG file into a variable and use a script to import it:
 
 ```

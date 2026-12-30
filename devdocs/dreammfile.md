@@ -66,7 +66,7 @@ where `<property>` is the name of the property to set and `<value>` is what you 
 
 Property names can be any sequence of letters, numbers, and underscores.
 
-> **WARNING:**
+> __WARNING:__
 > By convention, properties defined by DREAMM are all-lowercase.
 > If you specify an all-lowercase property that is not recognized, DREAMM will issue a warning.
 > Game-specific properties should be written in UPPERCASE; these will be fully ignored by DREAMM except for performing substitutions.
@@ -179,7 +179,7 @@ anddelim = [[[$(SP)and$(SP)
 Objects are structured collections of properties and possibly other objects.
 Objects are introduced by a keyword, followed by either an empty pair of brackets `[]` or a bracketed id `[<id>]`, followed by a colon.
 
-> **IMPORTANT:**
+> __IMPORTANT:__
 > By convention, the bracketed id, if provided, must contain only lowercase characters, the digits 0-9, or hyphens.
 > DREAMM enforces this convention when parsing .dreamm files.
 
@@ -394,8 +394,8 @@ They are not strictly required in other cases, but if you plan to eventually sha
 |__companies__|Specifies a comma-separated list of companies involved in developing and/or publishing the game. List the most important company first. Company names included should match up with existing examples where possible, and should be stripped of any “Corporation”, “Limited”, “LLC”, “GmbH”, etc suffixes.|
 |__genres__|Specifies a comma-separated list of applicable genres. See the [genres](#genres) full description below for a list of supported genres.|
 |__languages__|Specifies a comma-separated list of languages supported by the game. See the [languages](#languages) full description below for a list of supported languages.|
-|__releasedate__|Specifies the initial release date of the game, in `YYYY[-MM[-DD]]` format. Do not add separate release dates for each variant, even if later versions were added. If the release date is important to differentiate versions, include the date in the **version** property instead. The purpose of this field is for frontend filtering.|
-|__version__|Specifies a comma-separated list of version identifiers. Do not use parentheses or brackets in the version number, and do not prefix version numbers with a **v**. This version information, combined with the **languages** field, is used to auto-generate a variant name when no **name** is explicitly specified.|
+|__releasedate__|Specifies the initial release date of the game, in `YYYY[-MM[-DD]]` format. Do not add separate release dates for each variant, even if later versions were added. If the release date is important to differentiate versions, include the date in the __version__ property instead. The purpose of this field is for frontend filtering.|
+|__version__|Specifies a comma-separated list of version identifiers. Do not use parentheses or brackets in the version number, and do not prefix version numbers with a __v__. This version information, combined with the __languages__ field, is used to auto-generate a variant name when no __name__ is explicitly specified.|
 
 #### DOS-Specific Properties
 
@@ -425,9 +425,9 @@ These properties only apply to __windows__ systems.
 
 #### drivetypes
 
-The __drivetypes__ property specifies one letter per drive indicating the drive type, either __F__ for a floppy drive, __H__ for a hard disk, __C__ for a CD-ROM drive, or any other character to indicate unmapped.
+The __drivetypes__ property specifies one letter per drive indicating the drive type, either __F__ for a floppy drive, __H__ for a hard disk, __C__ for a CD-ROM drive, or a __.__ character to indicate an unmapped drive.
 
-The default value is __FFHC__, which maps A: and B: to floppy disks, C: to a hard disk, and D: to a CD-ROM drive.
+The default value is __F.HC__, which maps A: as a floppy disk, leaves B: unmapped, map C: to a hard disk, and map D: to a CD-ROM drive.
 
 After each drive letter, you can optionally include further details in brackets:
 
@@ -687,7 +687,7 @@ This is useful when a game provides options that don’t easily translate into D
 
 Configutil objects may have a bracketed id, but it is not required or used.
 
-> **IMPORTANT:**
+> __IMPORTANT:__
 > Because executing a configutil involves executing another program under emulation in the same context as the game, configutil options are only available in the frontend, when the game is not running.
 
 The following properties are defined for configutil objects:
@@ -764,7 +764,7 @@ The following properties are defined for script objects:
 File objects describe the details of all the files required to run a game.
 DREAMM uses the list of file objects when scanning for and installing new games.
 
-> **IMPORTANT:**
+> __IMPORTANT:__
 > Any path specified in the file object’s __name__ field is relative to the installation path.
 > This means that the set of file objects should describe the final layout of the files as they will appear the install directory.
 > This layout does not necessarily correspond to the layout of the files on the source discs; DREAMM’s search algorithm is responsible for shuffling things to match your desired final layout.

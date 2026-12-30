@@ -51,14 +51,14 @@ This page describes where it is used, its syntax, and the list of built-in funct
 
 DREAMMScript is fundamentally a C-like language, but tailored for a scripting environment.
 
-* **Operators:** The standard set of C operators and operator precedence is supported, including ternary ?: and short-circuiting logical and/or.
-* **Control flow:** DREAMMScript supports standard C syntax **if**, **for**, and **while** statements (but not **do...while**).
-* **Variable declarations:** Variables are not explicitly declared. Rather, to declare a variable, just begin using it.
-* **Variable types:** Variables are not explicitly typed. The type of a variable is inferred from its usage. Internally, DREAMMScript treats variables as either integers, floating-point, or strings. A couple of special [custom objects](#custom-objects) are also used by some built-in functions.
-* **Tuples:** DREAMMScript does not have formal array or structure types, but it does have tuples, which are arbitrary lists of other variables. Tuples are created and accessed similar to C arrays via square brackets.
-* **Variable scope:** All variables in DREAMMScript are global to a given script, even those used in functions. This means that functions should use uniquely-named variables. It also means that recursion isn’t really possible.
-* **Code flow:** DREAMMScript code doesn’t have a `main` function. Rather, execution of statements flows through the code (similar to JavaScript).
-* **Functions:** Functions can be defined via the `func` keyword. Functions can have parameters, which are treated like local variables.
+* __Operators:__ The standard set of C operators and operator precedence is supported, including ternary ?: and short-circuiting logical and/or.
+* __Control flow:__ DREAMMScript supports standard C syntax __if__, __for__, and __while__ statements (but not __do...while__).
+* __Variable declarations:__ Variables are not explicitly declared. Rather, to declare a variable, just begin using it.
+* __Variable types:__ Variables are not explicitly typed. The type of a variable is inferred from its usage. Internally, DREAMMScript treats variables as either integers, floating-point, or strings. A couple of special [custom objects](#custom-objects) are also used by some built-in functions.
+* __Tuples:__ DREAMMScript does not have formal array or structure types, but it does have tuples, which are arbitrary lists of other variables. Tuples are created and accessed similar to C arrays via square brackets.
+* __Variable scope:__ All variables in DREAMMScript are global to a given script, even those used in functions. This means that functions should use uniquely-named variables. It also means that recursion isn’t really possible.
+* __Code flow:__ DREAMMScript code doesn’t have a `main` function. Rather, execution of statements flows through the code (similar to JavaScript).
+* __Functions:__ Functions can be defined via the `func` keyword. Functions can have parameters, which are treated like local variables.
 
 Here is an example script showing some of the behaviors described above:
 
@@ -100,7 +100,7 @@ Currently there are two custom objects defined:
 
 #### file objects
 
-**file** objects represent a handle to an open file.
+__file__ objects represent a handle to an open file.
 They are created by [file_open](#file_open) or [file_create](#file_create) functions.
 Remember that since all variables are global, files opened this way remain open until explicitly closed via [file_close](#file_close).
 
@@ -121,7 +121,7 @@ file_close(file)
 
 #### blob objects
 
-**blob** objects represent an arbitrary block of binary data, with an optional mask.
+__blob__ objects represent an arbitrary block of binary data, with an optional mask.
 Blobs are created by [blob_create](#blob_create) and are used in a number of [file](#file-functions) and [CPU](#cpu-functions) functions as parameters.
 
 * To get the size of a blob, convert it to an integer type or use it in an integer expression.
@@ -157,7 +157,7 @@ See descriptions below for a list of what is supported in each.
 
 ### Condition environment
 
-The **condition environment** is the most unique among these three environments.
+The __condition environment__ is the most unique among these three environments.
 Conditions are used in .dreamm files for many objects, and are simple expressions that must ultimately return a Boolean true/false value.
 
 Conditions do not support functions or control flow (if/while/for).
@@ -172,7 +172,7 @@ condition = is_installer() || is_upgrader()
 condition = file_exists("$$(rootpath)\\SETUP.EXE")
 ```
 
-> **IMPORTANT:** Because scripts are defined in .dreamm files, all dreamm file variable substitution is handled prior to the script being processed.
+> __IMPORTANT:__ Because scripts are defined in .dreamm files, all dreamm file variable substitution is handled prior to the script being processed.
 > See the [.dreamm File Specification](dreammfile.html#variable-substitution) for details on how variable substitution is handled.
 
 Condition environment expressions have access to the core scripting language, plus these functions:
@@ -183,7 +183,7 @@ Condition environment expressions have access to the core scripting language, pl
 
 ### Pre-launch environment
 
-The **pre-launch environment** is available when a script is run outside of the context of a running game.
+The __pre-launch environment__ is available when a script is run outside of the context of a running game.
 At the moment this is used exclusively for custom configuration options, where a script can be directly embedded via the `script` property.
 
 Pre-launch scripts are executed in the frontend when a game variant is selected; when the particular configuration option is selected; and just before the game is launched.
@@ -217,7 +217,7 @@ Pre-launch environment scripts have access to the full scripting language, plus 
 
 ### In-game environment
 
-The **in-game environment** is used when executing a script while a game is actually loaded and running.
+The __in-game environment__ is used when executing a script while a game is actually loaded and running.
 This environment provides the richest set of functions, allowing for quite a bit of manipulation.
 
 In-game scripts are executed when the game is launched.
@@ -270,37 +270,37 @@ These events can be detected and acted on in several ways:
 * Using the [hook](#hook) function to register a script function that will be called when the event occurs.
 * Defining a script function with the same name as the notification, and it will be implicitly registered as if [hook](#hook) had be called.
 
-> **IMPORTANT:** Functions registered with [hook](#hook) (either explicitly or implicitly) are expected to complete quickly, and thus cannot call blocking functions.
+> __IMPORTANT:__ Functions registered with [hook](#hook) (either explicitly or implicitly) are expected to complete quickly, and thus cannot call blocking functions.
 > If you wish to call a blocking function from one of these handlers, use [script_run_async](#script_run_async) to call another function asynchronously, and have that function make the blocking calls.
 
 The following notifications are currently defined for all OS environments:
 
 |Notification|Description|
 |--|--------------------|
-|exit|Signalled when the system is exiting. **Parameter:** none|
-|progload|Signalled when a new program is loaded, before execution. In Windows environments, this is called after the EXE and all dependencies are processed. **Parameter:** (string) the EXE filename (not full path)|
-|progexit|Signalled when a program exits. **Parameter:** (string) the EXE filename (not full path)|
-|update|Signalled whenever a new snapshot of the video screen is completed. **Parameter:** none|
-|vsync|Signalled at the start and end of VSYNC. **Parameter:** (integer) 1 for VSYNC start, 0 for VSYNC end.|
-|videomode|Signalled whenever the video mode changes. **Parameter:** (integer) mode encoded as `((width << 20) | (height << 8) | depth)`.|
+|exit|Signalled when the system is exiting. __Parameter:__ none|
+|progload|Signalled when a new program is loaded, before execution. In Windows environments, this is called after the EXE and all dependencies are processed. __Parameter:__ (string) the EXE filename (not full path)|
+|progexit|Signalled when a program exits. __Parameter:__ (string) the EXE filename (not full path)|
+|update|Signalled whenever a new snapshot of the video screen is completed. __Parameter:__ none|
+|vsync|Signalled at the start and end of VSYNC. __Parameter:__ (integer) 1 for VSYNC start, 0 for VSYNC end.|
+|videomode|Signalled whenever the video mode changes. __Parameter:__ (integer) mode encoded as `((width << 20) | (height << 8) | depth)`.|
 
 The following notifications are currently defined for DOS environments:
 
 |Notification|Description|
 |--|--------------------|
-|int16|Signalled whenever an INT 16h call (BIOS keyboard) is made. **Parameter:** (integer) the value of AH. **Return:** a function registered with [hook](#hook) can return true to suppress the call.|
-|int21|Signalled whenever an INT 21h call (DOS services) is made. **Parameter:** (integer) the value of AH. **Return:** a function registered with [hook](#hook) can return true to suppress the call.|
-|int2f|Signalled whenever an INT 2Fh call (DOS multiplexed services) is made. **Parameter:** (integer) the value of AH. **Return:** a function registered with [hook](#hook) can return true to suppress the call.|
-|int33|Signalled whenever an INT 33h call (DOS mouse) is made. **Parameter:** (integer) the value of AX. **Return:** a function registered with [hook](#hook) can return true to suppress the call.|
-|mouseirq|Signalled whenever a DOS mouse user polling IRQ is generated. **Parameter:** none.|
+|int16|Signalled whenever an INT 16h call (BIOS keyboard) is made. __Parameter:__ (integer) the value of AH. __Return:__ a function registered with [hook](#hook) can return true to suppress the call.|
+|int21|Signalled whenever an INT 21h call (DOS services) is made. __Parameter:__ (integer) the value of AH. __Return:__ a function registered with [hook](#hook) can return true to suppress the call.|
+|int2f|Signalled whenever an INT 2Fh call (DOS multiplexed services) is made. __Parameter:__ (integer) the value of AH. __Return:__ a function registered with [hook](#hook) can return true to suppress the call.|
+|int33|Signalled whenever an INT 33h call (DOS mouse) is made. __Parameter:__ (integer) the value of AX. __Return:__ a function registered with [hook](#hook) can return true to suppress the call.|
+|mouseirq|Signalled whenever a DOS mouse user polling IRQ is generated. __Parameter:__ none.|
 
 The following notifications are currently defined for Windows environments:
 
 |Notification|Description|
 |--|--------------------|
-|wintitle|Signalled whenever a new window becomes active. **Parameter:** (string) the name of the window.|
-|winclass|Signalled whenever a new window becomes active. **Parameter:** (string) the class name of the window.|
-|winmodload|Signalled whenever a new module (EXE/DLL) is loaded, before imports are processed. **Parameter:** (string) the filename of the module (not full path).|
+|wintitle|Signalled whenever a new window becomes active. __Parameter:__ (string) the name of the window.|
+|winclass|Signalled whenever a new window becomes active. __Parameter:__ (string) the class name of the window.|
+|winmodload|Signalled whenever a new module (EXE/DLL) is loaded, before imports are processed. __Parameter:__ (string) the filename of the module (not full path).|
 
 
 
@@ -319,9 +319,9 @@ These functions are available to all scripts, both `condition` expressions as we
 
 Parameters:
 
-* **unicode** — integer specifying the Unicode character to generate
+* __unicode__ — integer specifying the Unicode character to generate
 
-Returns a string consisting of the single Unicode character represented by **unicode**.
+Returns a string consisting of the single Unicode character represented by __unicode__.
 
 
 ### echo
@@ -329,11 +329,11 @@ Returns a string consisting of the single Unicode character represented by **uni
 
 Parameters:
 
-* **value** — string(s) to be output
+* __value__ — string(s) to be output
 
 Outputs one or more values as text to the script log stream.
 
-Each **value** is converted to a string and concatenated into a a final string, which is output as a single line.
+Each __value__ is converted to a string and concatenated into a a final string, which is output as a single line.
 
 
 ### float
@@ -341,9 +341,9 @@ Each **value** is converted to a string and concatenated into a a final string, 
 
 Parameters:
 
-* **value** — any variable type that you want to convert to a floating-point value
+* __value__ — any variable type that you want to convert to a floating-point value
 
-Explicitly coerces **value** into floating-point form:
+Explicitly coerces __value__ into floating-point form:
 String values are parsed into floating-point values, and integer values are promoted to floating-point.
 
 The behavior of other value types depends on the particular type.
@@ -354,11 +354,11 @@ The behavior of other value types depends on the particular type.
 
 Parameters:
 
-* **value** — an integer value containing a raw floating-point value
-* **size** — an integer specifying the size of the floating-point value (either 4 or 8 bytes)
+* __value__ — an integer value containing a raw floating-point value
+* __size__ — an integer specifying the size of the floating-point value (either 4 or 8 bytes)
 
-Converts the raw bit pattern contained in **value** to a floating-point value.
-**size** specifies whether the bits contain a 4-byte float or an 8-byte double.
+Converts the raw bit pattern contained in __value__ to a floating-point value.
+__size__ specifies whether the bits contain a 4-byte float or an 8-byte double.
 
 
 ### float_to_bits
@@ -366,11 +366,11 @@ Converts the raw bit pattern contained in **value** to a floating-point value.
 
 Parameters:
 
-* **value** — a floating-point value whose raw bit representation you wish to return
-* **size** — an integer specifying the size of floating-point value you wish to produce (either 4 or 8 bytes)
+* __value__ — a floating-point value whose raw bit representation you wish to return
+* __size__ — an integer specifying the size of floating-point value you wish to produce (either 4 or 8 bytes)
 
-Converts the floating-point **value** into its raw bit pattern.
-**size** specifies whether to convert it into a 4-byte float or an 8-byte double.
+Converts the floating-point __value__ into its raw bit pattern.
+__size__ specifies whether to convert it into a 4-byte float or an 8-byte double.
 
 
 ### hexstr
@@ -378,12 +378,12 @@ Converts the floating-point **value** into its raw bit pattern.
 
 Parameters:
 
-* **value** — integer value you wish to represent
-* **mindigits** (optional) — integer specifying the minimum number of digits in the output
+* __value__ — integer value you wish to represent
+* __mindigits__ (optional) — integer specifying the minimum number of digits in the output
 
-Converts **value** to an integer and then produces a hexadecimal string.
+Converts __value__ to an integer and then produces a hexadecimal string.
 
-If **mindigits** is specifed, then the resulting string will have at least **mindigits** digits in it.
+If __mindigits__ is specifed, then the resulting string will have at least __mindigits__ digits in it.
 
 
 ### if
@@ -391,11 +391,11 @@ If **mindigits** is specifed, then the resulting string will have at least **min
 
 Parameters:
 
-* **bool** — Boolean value to test
-* **trueval** — any variable type that you want to return if **bool** is true
-* **falseval** — any variable type that you want to return if **bool** is false
+* __bool__ — Boolean value to test
+* __trueval__ — any variable type that you want to return if __bool__ is true
+* __falseval__ — any variable type that you want to return if __bool__ is false
 
-Selects either **trueval** or **falseval** based on whether **bool** evaluates to true or false.
+Selects either __trueval__ or __falseval__ based on whether __bool__ evaluates to true or false.
 
 
 ### int
@@ -403,9 +403,9 @@ Selects either **trueval** or **falseval** based on whether **bool** evaluates t
 
 Parameters:
 
-* **value** — any variable type that you want to convert to an integer
+* __value__ — any variable type that you want to convert to an integer
 
-Explicitly coerces **value** into integral form:
+Explicitly coerces __value__ into integral form:
 String values are parsed into integers; floating-point values are truncated to integers.
 
 The behavior of other value types depends on the particular type.
@@ -416,9 +416,9 @@ The behavior of other value types depends on the particular type.
 
 Parameters:
 
-* **string** — string value to operate on
+* __string__ — string value to operate on
 
-Returns an integer representing the Unicode value of the first character of **string**.
+Returns an integer representing the Unicode value of the first character of __string__.
 
 This function is the opposite of [chr](#chr).
 
@@ -428,9 +428,9 @@ This function is the opposite of [chr](#chr).
 
 Parameters:
 
-* **value** — any variable type that you want to convert to a string
+* __value__ — any variable type that you want to convert to a string
 
-Explicitly coerces **value** into string form:
+Explicitly coerces __value__ into string form:
 Integer and float values are converted to strings.
 
 The behavior of other value types depends on the particular type.
@@ -440,9 +440,9 @@ The behavior of other value types depends on the particular type.
 
 Parameters:
 
-* **string** — string whose length you wish to query
+* __string__ — string whose length you wish to query
 
-Returns the length, in characters, of the provided **string**.
+Returns the length, in characters, of the provided __string__.
 
 
 ### strmap
@@ -450,12 +450,12 @@ Returns the length, in characters, of the provided **string**.
 
 Parameters:
 
-* **key** — string containing the key to look up
-* **map** — string containing the map
+* __key__ — string containing the key to look up
+* __map__ — string containing the map
 
-Looks up the given **key** in the map string **map**.
+Looks up the given __key__ in the map string __map__.
 
-The first character of **map** specifies the separator between keys and values in the **map**, and the second character of **map** specifies the separator between entries in the **map**.
+The first character of __map__ specifies the separator between keys and values in the __map__, and the second character of __map__ specifies the separator between entries in the __map__.
 
 For example:
 
@@ -466,7 +466,7 @@ val = strmap("bar", "=;foo=1;bar=2")
 would split the second string into two entries using the second character (semicolon), and would treat each entry as a key/value pair separated by the first character (equal sign).
 In this example, the resulting value would be 2.
 
-Note that the format of **map** is well-suited to the [multi-line values](dreammfile.html#multiline) support in .dreamm files:
+Note that the format of __map__ is well-suited to the [multi-line values](dreammfile.html#multiline) support in .dreamm files:
 
 ```
 MAP = [[[;  // specifies to insert a ; character after each line
@@ -486,12 +486,12 @@ end
 
 Parameters:
 
-* **haystack** — string you wish to search
-* **needle** — string you wish to search for
+* __haystack__ — string you wish to search
+* __needle__ — string you wish to search for
 
-Returns the position of the last occurrence of **needle** in the string **haystack**.
+Returns the position of the last occurrence of __needle__ in the string __haystack__.
 
-If **needle** is not found, this function returns -1.
+If __needle__ is not found, this function returns -1.
 
 
 ### strstr
@@ -499,15 +499,15 @@ If **needle** is not found, this function returns -1.
 
 Parameters:
 
-* **haystack** — string you wish to search
-* **needle** — string you wish to search for
-* **startpos** (optional) — integer specifying the position within **haystack** to begin searching
+* __haystack__ — string you wish to search
+* __needle__ — string you wish to search for
+* __startpos__ (optional) — integer specifying the position within __haystack__ to begin searching
 
-Returns the position of the first occurrence of **needle** in the string **haystack**.
+Returns the position of the first occurrence of __needle__ in the string __haystack__.
 
-If **startpos** is provided, the search starts from that character index; otherwise, the search starts at the beginning of the string.
+If __startpos__ is provided, the search starts from that character index; otherwise, the search starts at the beginning of the string.
 
-If **needle** is not found, this function returns -1.
+If __needle__ is not found, this function returns -1.
 
 
 ### strword
@@ -515,10 +515,10 @@ If **needle** is not found, this function returns -1.
 
 Parameters:
 
-* **index** — integer index of the word to return
-* **map** — string containing words to be returned
+* __index__ — integer index of the word to return
+* __map__ — string containing words to be returned
 
-Returns word number **index** from the given **string**.
+Returns word number __index__ from the given __string__.
 Words are assumed to be separated by spaces.
 
 
@@ -527,15 +527,15 @@ Words are assumed to be separated by spaces.
 
 Parameters:
 
-* **string** — string value to extract the substring from
-* **start** — integer specifying the first character to start
-* **length** (optional) — integer specifying the number of characters to extract
+* __string__ — string value to extract the substring from
+* __start__ — integer specifying the first character to start
+* __length__ (optional) — integer specifying the number of characters to extract
 
-Returns a copy of a substring of **string**, starting at character position **start** and consisting of **length** characters.
+Returns a copy of a substring of __string__, starting at character position __start__ and consisting of __length__ characters.
 
-If **length** is omitted, the substring includes all characters up to the end of the string.
+If __length__ is omitted, the substring includes all characters up to the end of the string.
 
-If **start** is negative, it represents a position from the end of the string; for example, setting **start** to -3 would indicate a position 3 characters from the end.
+If __start__ is negative, it represents a position from the end of the string; for example, setting __start__ to -3 would indicate a position 3 characters from the end.
 
 
 
@@ -550,9 +550,9 @@ These functions are available to all scripts.
 
 Parameters:
 
-* **name** — string providing the name of the environment variable to look up
+* __name__ — string providing the name of the environment variable to look up
 
-Returns the current environment string associated with **name**, or an empty string if there is no value defined.
+Returns the current environment string associated with __name__, or an empty string if there is no value defined.
 
 This can be used at initialization time to examine the game’s environment variables.
 
@@ -564,10 +564,10 @@ Note that this reflects the environment as it will be passed to the system when 
 
 Parameters:
 
-* **name** — string providing the name of the environment variable to set
-* **value** — string containing the new value
+* __name__ — string providing the name of the environment variable to set
+* __value__ — string containing the new value
 
-Sets the environment string associated with **name** to **value**, replacing any existing value.
+Sets the environment string associated with __name__ to __value__, replacing any existing value.
 
 This can be used at initialization time to set up or modify the game’s environment variables.
 
@@ -579,9 +579,9 @@ Note that this only affects the environment as it will be passed to the system w
 
 Parameters:
 
-* **filename** — string describing the path to the file to test
+* __filename__ — string describing the path to the file to test
 
-Returns true if the given **filename** exists in the game’s virtual file system.
+Returns true if the given __filename__ exists in the game’s virtual file system.
 
 
 ### file_size
@@ -589,9 +589,9 @@ Returns true if the given **filename** exists in the game’s virtual file syste
 
 Parameters:
 
-* **filename** — string describing the path to the file to query
+* __filename__ — string describing the path to the file to query
 
-Returns the size of **filename** if it is present within the game’s virtual file system; otherwise it returns 0.
+Returns the size of __filename__ if it is present within the game’s virtual file system; otherwise it returns 0.
 
 
 ### game_id
@@ -659,9 +659,9 @@ To check for the classic Tandy video mode, check `is_tandy() && is_cga()`.
 
 Parameters:
 
-* **string** — value to convert into an id
+* __string__ — value to convert into an id
 
-Converts the given **string** to a valid ID that meets the strictest requirements for .dreamm object IDs.
+Converts the given __string__ to a valid ID that meets the strictest requirements for .dreamm object IDs.
 
 
 ### prop
@@ -669,11 +669,11 @@ Converts the given **string** to a valid ID that meets the strictest requirement
 
 Parameters:
 
-* **name** — string providing the name of the property you wish to query
+* __name__ — string providing the name of the property you wish to query
 
-Returns the string value of the property **name** in the current environment’s list of system properties.
+Returns the string value of the property __name__ in the current environment’s list of system properties.
 
-If **name** doesn’t exist, it will return an empty string.
+If __name__ doesn’t exist, it will return an empty string.
 
 
 
@@ -687,11 +687,11 @@ Disk and mount functions are available in both pre-launch and in-game environmen
 
 Parameters:
 
-* **name** — string describing the name of the disc to insert
-* **writeprotected** (optional) — Boolean value indicating whether to insert the disc as write protected
+* __name__ — string describing the name of the disc to insert
+* __writeprotected__ (optional) — Boolean value indicating whether to insert the disc as write protected
 
-Changes the currently-inserted disc to **name**, setting its read-only status to **writeprotected**.
-If **writeprotected** is not specified, the disc is inserted read/write.
+Changes the currently-inserted disc to __name__, setting its read-only status to __writeprotected__.
+If __writeprotected__ is not specified, the disc is inserted read/write.
 
 This is only applicable if your game description contains [mounts](dreammfile.html#mount) with the `disc` property.
 
@@ -703,8 +703,8 @@ Returns true if a valid disc name was provided, or false otherwise.
 
 Parameters:
 
-* **letter** — string specifying the drive letter of the disc to modify
-* **label** — value to return for the volume label
+* __letter__ — string specifying the drive letter of the disc to modify
+* __label__ — value to return for the volume label
 
 Sets the disc label for the given drive.
 
@@ -719,8 +719,8 @@ Returns true if the change was successful, or false otherwise.
 
 Parameters:
 
-* **id** — string specifying the id of the mount to modify
-* **writable** — Boolean value indicating whether to the mount should be writable
+* __id__ — string specifying the id of the mount to modify
+* __writable__ — Boolean value indicating whether to the mount should be writable
 
 Modifies the writable state of the given mount.
 Only mounts that have bracketed ids can be modified in this way.
@@ -742,11 +742,11 @@ File functions are available in both pre-launch and in-game environments.
 
 Parameters:
 
-* **file** — file object to close
+* __file__ — file object to close
 
-Closes the given **file** object, which must have been opened by [file_create](#file_create) or [file_open](#file_open).
+Closes the given __file__ object, which must have been opened by [file_create](#file_create) or [file_open](#file_open).
 
-Returns true if **file** was successfully closed.
+Returns true if __file__ was successfully closed.
 
 
 ### file_copy
@@ -754,12 +754,12 @@ Returns true if **file** was successfully closed.
 
 Parameters:
 
-* **destname** — string containing path to the target file
-* **srcname** — one or more strings containing path(s) to the source file(s)
+* __destname__ — string containing path to the target file
+* __srcname__ — one or more strings containing path(s) to the source file(s)
 
-Copies the contents of the file at **srcname** to a new file at **destname**.
+Copies the contents of the file at __srcname__ to a new file at __destname__.
 
-If more than one **srcname** is provided, then the contents of all provided files are concatenated to the result.
+If more than one __srcname__ is provided, then the contents of all provided files are concatenated to the result.
 
 This function returns the number of source files it successfully copied.
 
@@ -770,9 +770,9 @@ This function returns the number of source files it successfully copied.
 
 Parameters:
 
-* **filename** — string containing path to the file whose contents you want a CRC computed for
+* __filename__ — string containing path to the file whose contents you want a CRC computed for
 
-Loads the file specified by the given **filename** and computes the file’s CRC-32.
+Loads the file specified by the given __filename__ and computes the file’s CRC-32.
 
 If the file is not found, this function will return 0.
 
@@ -782,9 +782,9 @@ If the file is not found, this function will return 0.
 
 Parameters:
 
-* **filename** — string containing path to the file you wish to create
+* __filename__ — string containing path to the file you wish to create
 
-Attempts to create a new file named **filename**.
+Attempts to create a new file named __filename__.
 
 If the file already exists, it will be overwritten and truncated.
 
@@ -796,11 +796,11 @@ This function returns a file object; you can test for success by checking `if (f
 
 Parameters:
 
-* **filename** — string containing path to the file you wish to create
-* **size** — integer containing the size of bytes of the file
+* __filename__ — string containing path to the file you wish to create
+* __size__ — integer containing the size of bytes of the file
 
 Creates a temporary “null” file of the given size.
-This file does not actually exist, but programs will see it as a file of the given **size**.
+This file does not actually exist, but programs will see it as a file of the given __size__.
 The file can be opened and read, but will just return zeros.
 
 
@@ -809,9 +809,9 @@ The file can be opened and read, but will just return zeros.
 
 Parameters:
 
-* **filename** — one or more strings containing path(s) to the file(s) you wish to delete
+* __filename__ — one or more strings containing path(s) to the file(s) you wish to delete
 
-Deletes one or more files, specified by **filename**.
+Deletes one or more files, specified by __filename__.
 
 This function returns the number of files it successfully deleted.
 
@@ -822,9 +822,9 @@ This function returns the number of files it successfully deleted.
 
 Parameters:
 
-* **filename** — string describing the path to the file to test
+* __filename__ — string describing the path to the file to test
 
-Returns true if the given **filename** exists in the game’s virtual file system.
+Returns true if the given __filename__ exists in the game’s virtual file system.
 
 
 ### file_load_blob
@@ -832,9 +832,9 @@ Returns true if the given **filename** exists in the game’s virtual file syste
 
 Parameters:
 
-* **filename** — string containing the path of the file to load
+* __filename__ — string containing the path of the file to load
 
-Reads the full contents of **filename** into a [blob object](#blob-objects).
+Reads the full contents of __filename__ into a [blob object](#blob-objects).
 
 If the file is not found, the size of the resulting blob will be 0.
 
@@ -844,9 +844,9 @@ If the file is not found, the size of the resulting blob will be 0.
 
 Parameters:
 
-* **filename** — string containing the path of the file to load
+* __filename__ — string containing the path of the file to load
 
-Reads the full contents of **filename** into a string.
+Reads the full contents of __filename__ into a string.
 
 If the file is not found, this function returns an empty string.
 
@@ -856,12 +856,12 @@ If the file is not found, this function returns an empty string.
 
 Parameters:
 
-* **filename** — string containing the path of the file to open
-* **writable** (optional) — Boolean value specifying whether the file is open for write as well as reads
+* __filename__ — string containing the path of the file to open
+* __writable__ (optional) — Boolean value specifying whether the file is open for write as well as reads
 
-Attempts to open an existing file named **filename**.
+Attempts to open an existing file named __filename__.
 
-By default the file is opened as read-only, but if you pass a **writable** value that evaluates to true, the file will be opened read-write.
+By default the file is opened as read-only, but if you pass a __writable__ value that evaluates to true, the file will be opened read-write.
 
 This function returns a file object; you can test for success by checking `if (file)`.
 
@@ -872,10 +872,10 @@ This function returns a file object; you can test for success by checking `if (f
 
 Parameters:
 
-* **file** — file object to read from
-* **count** — integer specifying the number of bytes to read
+* __file__ — file object to read from
+* __count__ — integer specifying the number of bytes to read
 
-Reads **count** bytes from the **file** at the current position
+Reads __count__ bytes from the __file__ at the current position
 
 The data is returned as a [blob object](#blob-objects); the size of the resulting blob tells you how many bytes were read.
 
@@ -885,9 +885,9 @@ file_read_stringz(file)`
 
 Parameters:
 
-* **file** — file object to read from
+* __file__ — file object to read from
 
-Reads a null-terminated string from **file** at the current position.
+Reads a null-terminated string from __file__ at the current position.
 
 If the file contains no nulls, then the entire file contents are read.
 
@@ -899,12 +899,12 @@ Returns the result as a string.
 
 Parameters:
 
-* **filename** — string containing the path of the file to create
-* **data** (optional) — one or more data items to write to the file
+* __filename__ — string containing the path of the file to create
+* __data__ (optional) — one or more data items to write to the file
 
-Creates a new file named **filename** and writes the provided **data** to it.
+Creates a new file named __filename__ and writes the provided __data__ to it.
 
-The **data** to write is specified in the same format as for [blob_create](#blob_create).
+The __data__ to write is specified in the same format as for [blob_create](#blob_create).
 
 Returns true if successful, or false on a failure.
 
@@ -914,19 +914,19 @@ Returns true if successful, or false on a failure.
 
 Parameters:
 
-* **file** — file object to seek within
-* **offset** (optional) — integer offset to seek to
-* **whence** (optional) — integer describing whether to seek absolutely, from the current position, or from the end
+* __file__ — file object to seek within
+* __offset__ (optional) — integer offset to seek to
+* __whence__ (optional) — integer describing whether to seek absolutely, from the current position, or from the end
 
-Seeks to a new position within an open **file** object.
+Seeks to a new position within an open __file__ object.
 
-If **offset** is not specified, then this function does nothing except return the current file position.
+If __offset__ is not specified, then this function does nothing except return the current file position.
 
-If **whence** is either 0 or not specified, then **offset** is treated as an absolute position.
+If __whence__ is either 0 or not specified, then __offset__ is treated as an absolute position.
 
-If **whence** is 1, then **offset** is relative to the current file position.
+If __whence__ is 1, then __offset__ is relative to the current file position.
 
-If **whence** is 2, then **offset** is relative to the current end of file.
+If __whence__ is 2, then __offset__ is relative to the current end of file.
 
 This function returns the resulting file position.
 
@@ -936,9 +936,9 @@ This function returns the resulting file position.
 
 Parameters:
 
-* **filename** — string describing the path to the file to query
+* __filename__ — string describing the path to the file to query
 
-Returns the size of **filename** if it is present within the game’s virtual file system; otherwise it returns 0.
+Returns the size of __filename__ if it is present within the game’s virtual file system; otherwise it returns 0.
 
 
 ### file_write
@@ -946,12 +946,12 @@ Returns the size of **filename** if it is present within the game’s virtual fi
 
 Parameters:
 
-* **file** — file object to write to
-* **data** (optional) — one or more data items to write to the file
+* __file__ — file object to write to
+* __data__ (optional) — one or more data items to write to the file
 
-Writes data to the given **file** at the current position.
+Writes data to the given __file__ at the current position.
 
-The **data** to write is specified in the same format as for [blob_create](#blob_create).
+The __data__ to write is specified in the same format as for [blob_create](#blob_create).
 
 Returns the number of bytes written.
 
@@ -961,9 +961,9 @@ Returns the number of bytes written.
 
 Parameters:
 
-* **part** — one or more strings containing partial paths to assemble
+* __part__ — one or more strings containing partial paths to assemble
 
-Concatenates each **part** provided, separated by backslashes, into a final path string.
+Concatenates each __part__ provided, separated by backslashes, into a final path string.
 
 
 
@@ -972,9 +972,9 @@ Concatenates each **part** provided, separated by backslashes, into a final path
 
 Parameters:
 
-* **path** — string describing the directory to set as current
+* __path__ — string describing the directory to set as current
 
-Changes the current directory to **path**.
+Changes the current directory to __path__.
 
 Returns true on success, or false on failure.
 
@@ -984,9 +984,9 @@ Returns true on success, or false on failure.
 
 Parameters:
 
-* **path** — string describing the path to the directory to create
+* __path__ — string describing the path to the directory to create
 
-Creates a new directory named **path**.
+Creates a new directory named __path__.
 
 Returns true on success, or false on failure.
 
@@ -996,14 +996,14 @@ Returns true on success, or false on failure.
 
 Parameters:
 
-* **pathspec** — string describing the file specification to scan for
-* **function** — string providing the name of a function to call for each entry
+* __pathspec__ — string describing the file specification to scan for
+* __function__ — string providing the name of a function to call for each entry
 
-Enumerates all the files present in **pathspec**, by calling **function** for each one.
+Enumerates all the files present in __pathspec__, by calling __function__ for each one.
 
-**pathspec** can be either a directory or filename, and can contain wildcards.
+__pathspec__ can be either a directory or filename, and can contain wildcards.
 
-**function** is passed as a string and should be defined as `func enum_callback(filename)`.
+__function__ is passed as a string and should be defined as `func enum_callback(filename)`.
 
 Returns the number of files enumerated.
 
@@ -1013,7 +1013,7 @@ Returns the number of files enumerated.
 
 Parameters:
 
-* **path** — string containing the path to extract the stem from
+* __path__ — string containing the path to extract the stem from
 
 Returns the stem (aka filename minus extension) of the given path.
 
@@ -1030,11 +1030,11 @@ Blob functions are available in both pre-launch and in-game environments.
 
 Parameters:
 
-* **data** (optional) — one or more data items to insert into the blob
+* __data__ (optional) — one or more data items to insert into the blob
 
 Creates a new empty blob object.
 
-If any **data** parameters are provided, they are appended in order to the empty blob, with each parameter treated as follows:
+If any __data__ parameters are provided, they are appended in order to the empty blob, with each parameter treated as follows:
 
 * strings — raw string bytes are appended to the blob
 * extended strings — strings beginning with a ` character are extended strings, described below
@@ -1093,15 +1093,15 @@ blob5a = blob_create("`b:0xcd,0x21`i:7`b:0xcd,0x21");
 
 Parameters:
 
-* **blob** — blob object to modify
-* **offset** — integer offset within the blob to begin deleting
-* **size** (optional) — number of bytes to delete
+* __blob__ — blob object to modify
+* __offset__ — integer offset within the blob to begin deleting
+* __size__ (optional) — number of bytes to delete
 
-Deletes **size** bytes from a blob starting at offset **offset**.
+Deletes __size__ bytes from a blob starting at offset __offset__.
 
-If **offset** is negative, **size** bytes are removed from the end of the blob.
+If __offset__ is negative, __size__ bytes are removed from the end of the blob.
 
-If **size** is not specified, the blob is truncated to **offset**.
+If __size__ is not specified, the blob is truncated to __offset__.
 
 Returns the resulting blob, which is the modified original (not a copy).
 
@@ -1111,15 +1111,15 @@ Returns the resulting blob, which is the modified original (not a copy).
 
 Parameters:
 
-* **blob** — blob object to extract from
-* **offset** — integer offset within the blob to extract
-* **size** (optional) — number of bytes to extract
+* __blob__ — blob object to extract from
+* __offset__ — integer offset within the blob to extract
+* __size__ (optional) — number of bytes to extract
 
-Returns a new blob that is a subset of an existing **blob**, starting at the given **offset** and being of **size** bytes.
+Returns a new blob that is a subset of an existing __blob__, starting at the given __offset__ and being of __size__ bytes.
 
-If **offset** is negative, then the final **size** bytes are extracted from the blob.
+If __offset__ is negative, then the final __size__ bytes are extracted from the blob.
 
-If **size** is not specified, this function extracts everything from **offset** until the end of the blob.
+If __size__ is not specified, this function extracts everything from __offset__ until the end of the blob.
 
 
 ### blob_fill
@@ -1127,20 +1127,20 @@ If **size** is not specified, this function extracts everything from **offset** 
 
 Parameters:
 
-* **blob** — blob object to modify
-* **offset** — integer offset within the blob to write to
-* **repeats** — integer number of repetitions of the data to write
-* **data** — one or more data items to write into the blob
+* __blob__ — blob object to modify
+* __offset__ — integer offset within the blob to write to
+* __repeats__ — integer number of repetitions of the data to write
+* __data__ — one or more data items to write into the blob
 
-Writes **repeats** copies of **data** into an existing **blob** at the provided **offset**.
+Writes __repeats__ copies of __data__ into an existing __blob__ at the provided __offset__.
 
-If **offset** is negative, **data** is written starting at the end of the blob.
+If __offset__ is negative, __data__ is written starting at the end of the blob.
 
 The size of blob is expanded to fit if necessary.
 
-Note that by setting **repeats** to 1 this function can be used to write data into a blob at any position.
+Note that by setting __repeats__ to 1 this function can be used to write data into a blob at any position.
 
-See [blob_create](#blob_create) for a description of how **data** is interpreted.
+See [blob_create](#blob_create) for a description of how __data__ is interpreted.
 
 Returns the resulting blob, which is the modified original (not a copy).
 
@@ -1150,15 +1150,15 @@ Returns the resulting blob, which is the modified original (not a copy).
 
 Parameters:
 
-* **blob** — blob object to modify
-* **offset** — integer offset within the blob to begin search
-* **data** — one or more data items to search for in the blob
+* __blob__ — blob object to modify
+* __offset__ — integer offset within the blob to begin search
+* __data__ — one or more data items to search for in the blob
 
-Searches for **data** in a **blob**, starting at the provided **offset**.
+Searches for __data__ in a __blob__, starting at the provided __offset__.
 
-If **offset** is negative, the search begins at the end of the blob, minus the absolute value of **offset**.
+If __offset__ is negative, the search begins at the end of the blob, minus the absolute value of __offset__.
 
-See [blob_create](#blob_create) for a description of how **data** is interpreted.
+See [blob_create](#blob_create) for a description of how __data__ is interpreted.
 
 Returns a byte offset if found, or -1 if not found.
 
@@ -1168,17 +1168,17 @@ Returns a byte offset if found, or -1 if not found.
 
 Parameters:
 
-* **blob** — blob object to modify
-* **offset** — integer offset within the blob to insert at
-* **data** — one or more data items to write into the blob
+* __blob__ — blob object to modify
+* __offset__ — integer offset within the blob to insert at
+* __data__ — one or more data items to write into the blob
 
-Inserts **data** into an existing **blob** at the provided **offset**.
+Inserts __data__ into an existing __blob__ at the provided __offset__.
 
-Existing data after **offset** is shifted to after the newly-inserted **data**.
+Existing data after __offset__ is shifted to after the newly-inserted __data__.
 
-If **offset** is negative, **data** is appended starting at the end of the blob.
+If __offset__ is negative, __data__ is appended starting at the end of the blob.
 
-See [blob_create](#blob_create) for a description of how **data** is interpreted.
+See [blob_create](#blob_create) for a description of how __data__ is interpreted.
 
 Returns the resulting blob, which is the modified original (not a copy).
 
@@ -1188,20 +1188,20 @@ Returns the resulting blob, which is the modified original (not a copy).
 
 Parameters:
 
-* **blob** — blob object to modify
-* **offset** — integer offset within the blob to write to
-* **repeats** — integer number of repetitions of the data to write
-* **data** — one or more data items to write into the blob
+* __blob__ — blob object to modify
+* __offset__ — integer offset within the blob to write to
+* __repeats__ — integer number of repetitions of the data to write
+* __data__ — one or more data items to write into the blob
 
-Writes **repeats** copies of **data** into an existing **blob**’s mask at the provided **offset**.
+Writes __repeats__ copies of __data__ into an existing __blob__’s mask at the provided __offset__.
 
-If **offset** is negative, **data** is written starting at the end of the blob.
+If __offset__ is negative, __data__ is written starting at the end of the blob.
 
 The size of blob is expanded to fit if necessary.
 
-Note that by setting **repeats** to 1 this function can be used to write data into a blob’s mask at any position.
+Note that by setting __repeats__ to 1 this function can be used to write data into a blob’s mask at any position.
 
-See [blob_create](#blob_create) for a description of how **data** is interpreted.
+See [blob_create](#blob_create) for a description of how __data__ is interpreted.
 
 Returns the resulting blob, which is the modified original (not a copy).
 
@@ -1211,15 +1211,15 @@ Returns the resulting blob, which is the modified original (not a copy).
 
 Parameters:
 
-* **blob** — blob object to read from
-* **offset** — integer offset within the blob to read from
-* **size** (optional) — integer size of the data to return
+* __blob__ — blob object to read from
+* __offset__ — integer offset within the blob to read from
+* __size__ (optional) — integer size of the data to return
 
-Returns the integer value stored in **blob**’s mask at the given **offset** as an integer of the specified **size**.
+Returns the integer value stored in __blob__’s mask at the given __offset__ as an integer of the specified __size__.
 
-If **offset** is negative, it is treated as an offset from the end of the blob.
+If __offset__ is negative, it is treated as an offset from the end of the blob.
 
-If **size** is not specified, this function returns a single byte.
+If __size__ is not specified, this function returns a single byte.
 
 
 ### blob_string
@@ -1227,15 +1227,15 @@ If **size** is not specified, this function returns a single byte.
 
 Parameters:
 
-* **blob** — blob object to read from
-* **offset** — integer offset within the blob to read from
-* **maxlen** (optional) — integer maximum length of the string
+* __blob__ — blob object to read from
+* __offset__ — integer offset within the blob to read from
+* __maxlen__ (optional) — integer maximum length of the string
 
-Returns a NULL-terminated string stored in **blob** at the given **offset**, with a maximum length of **maxlen**.
+Returns a NULL-terminated string stored in __blob__ at the given __offset__, with a maximum length of __maxlen__.
 
-If **offset** is negative, it is treated as an offset from the end of the blob.
+If __offset__ is negative, it is treated as an offset from the end of the blob.
 
-If **maxlen** is not specified, the remainder of the blob starting at **offset** until the first 0 byte will be returned.
+If __maxlen__ is not specified, the remainder of the blob starting at __offset__ until the first 0 byte will be returned.
 
 
 ### blob_value
@@ -1243,15 +1243,15 @@ If **maxlen** is not specified, the remainder of the blob starting at **offset**
 
 Parameters:
 
-* **blob** — blob object to read from
-* **offset** — integer offset within the blob to read from
-* **size** (optional) — integer size of the data to return
+* __blob__ — blob object to read from
+* __offset__ — integer offset within the blob to read from
+* __size__ (optional) — integer size of the data to return
 
-Returns the integer value stored in **blob** at the given **offset** as an integer of the specified **size**.
+Returns the integer value stored in __blob__ at the given __offset__ as an integer of the specified __size__.
 
-If **offset** is negative, it is treated as an offset from the end of the blob.
+If __offset__ is negative, it is treated as an offset from the end of the blob.
 
-If **size** is not specified, this function returns a single byte.
+If __size__ is not specified, this function returns a single byte.
 
 
 
@@ -1266,17 +1266,17 @@ They are only available to in-game environments.
 
 Parameters:
 
-* **notification** — string containing the name of the notification to register
-* **function** — string specifying the name of the function to call
-* **parameter** (optional) — parameter to match against (may be string or integer depending on notification)
+* __notification__ — string containing the name of the notification to register
+* __function__ — string specifying the name of the function to call
+* __parameter__ (optional) — parameter to match against (may be string or integer depending on notification)
 
-Registers the given **function** to be called whenever the specified **notification** is received.
+Registers the given __function__ to be called whenever the specified __notification__ is received.
 
-If a **parameter** is provided, then the function will only be called if the notification parameter matches **parameter**.
+If a __parameter__ is provided, then the function will only be called if the notification parameter matches __parameter__.
 
 See the [notifications](#notifications) section for a list of available notifications and their parameters.
 
-> **IMPORTANT:** Functions with names matching any of the standard [notifications](#notifications) are automatically registered as a hook for that notification.
+> __IMPORTANT:__ Functions with names matching any of the standard [notifications](#notifications) are automatically registered as a hook for that notification.
 
 
 ### script_run_async
@@ -1284,17 +1284,17 @@ See the [notifications](#notifications) section for a list of available notifica
 
 Parameters:
 
-* **function** — string specifying the name of the function to call
-* **parameter** (optional) — one or more parameters to pass to the function
+* __function__ — string specifying the name of the function to call
+* __parameter__ (optional) — one or more parameters to pass to the function
 
 Calls the given function, allowing it to execute asynchronous calls.
 
-**function** is passed to this function as a string, and may take any number of parameters.
+__function__ is passed to this function as a string, and may take any number of parameters.
 
-The **parameter**s passed here are forwarded on to the function.
+The __parameter__s passed here are forwarded on to the function.
 
 Execution of the function proceeds synchronously until a blocking function is executed, at which point control returns to the caller.
-Thus, if **function** never makes an asynchronous function call, it will execute synchronously.
+Thus, if __function__ never makes an asynchronous function call, it will execute synchronously.
 
 This function returns a unique identifier that can be used by the [script_running](#script_running) function to see if the function has completed.
 
@@ -1304,11 +1304,11 @@ This function returns a unique identifier that can be used by the [script_runnin
 
 Parameters:
 
-* **id** — integer ID of the asynchronous script
+* __id__ — integer ID of the asynchronous script
 
 Returns true if the given script has not yet completed.
 
-The **id** passed here must be a value returned from a previous call to [script_run_async](#script_run_async).
+The __id__ passed here must be a value returned from a previous call to [script_run_async](#script_run_async).
 
 
 ### sleep
@@ -1316,11 +1316,11 @@ The **id** passed here must be a value returned from a previous call to [script_
 
 Parameters:
 
-* **msec** — integer duration of the sleep, in milliseconds
+* __msec__ — integer duration of the sleep, in milliseconds
 
-Suspends execution for **msec** milliseconds.
+Suspends execution for __msec__ milliseconds.
 
-> **NOTE:** This is a blocking function; it can only be executed from within an asynchronous script.
+> __NOTE:__ This is a blocking function; it can only be executed from within an asynchronous script.
 
 
 ### wait
@@ -1328,16 +1328,16 @@ Suspends execution for **msec** milliseconds.
 
 Parameters:
 
-* **notification** — string containing the name of the notification to register
-* **parameter** (optional) — parameter to match against (may be string or integer depending on notification)
+* __notification__ — string containing the name of the notification to register
+* __parameter__ (optional) — parameter to match against (may be string or integer depending on notification)
 
-Suspends execution until the specified **notification** is received.
+Suspends execution until the specified __notification__ is received.
 
-If a **parameter** is provided, execution will only resume if the notification parameter matches **parameter**.
+If a __parameter__ is provided, execution will only resume if the notification parameter matches __parameter__.
 
 See the [notifications](#notifications) section for a list of available notifications and their parameters.
 
-> **NOTE:** This is a blocking function; it can only be executed from within an asynchronous script.
+> __NOTE:__ This is a blocking function; it can only be executed from within an asynchronous script.
 
 
 
@@ -1352,13 +1352,13 @@ They are only available to in-game environments.
 
 Parameters:
 
-* **enable** (optional) — turns system-wide time throttling on if true, or off if false; if this parameter is omitted, the setting remains unchanged
+* __enable__ (optional) — turns system-wide time throttling on if true, or off if false; if this parameter is omitted, the setting remains unchanged
 
 Controls system-wide throttling behavior.
 Normally, DREAMM runs such that time in the emulated system ticks by at the same rate as real time.
 
 However, a script may want to temporary “fast forward” emulation to get past something slow or tedious.
-To do that, you can call this function with *enable* set to false to tell DREAMM to run as quickly as possible, and then set it back to true when complete.
+To do that, you can call this function with _enable_ set to false to tell DREAMM to run as quickly as possible, and then set it back to true when complete.
 
 The return value of this function is the previous throttle setting.
 If you call it with no parameters, the current throttle setting remains unchanged, just providing the return value.
@@ -1375,9 +1375,9 @@ They are only available to in-game environments.
 
 Parameters:
 
-* **id** — string containing the ID of the overlay to hide
+* __id__ — string containing the ID of the overlay to hide
 
-Hides the previously-shown overlay with ID **id**.
+Hides the previously-shown overlay with ID __id__.
 
 
 ### overlay_show
@@ -1385,26 +1385,26 @@ Hides the previously-shown overlay with ID **id**.
 
 Parameters:
 
-* **id** — string containing the ID of the overlay
-* **position** — integer specifying either -1 or 1 as the overlay position
-* **message** — string containing message to display
-* **duration** (optional) — integer specifying how long to show the overlay, in seconds
+* __id__ — string containing the ID of the overlay
+* __position__ — integer specifying either -1 or 1 as the overlay position
+* __message__ — string containing message to display
+* __duration__ (optional) — integer specifying how long to show the overlay, in seconds
 
 Displays or updates an overlay.
 
-The **id** parameter provides an ID that is used internally to represent this overlay.
+The __id__ parameter provides an ID that is used internally to represent this overlay.
 Calling [overlay_show](#overlay_show) with the same ID replaces the existing overlay.
 The same ID can be passed to [overlay_hide](#overlay_hide) to hide the overlay.
 
-The **position** parameter specifies whether the overlay should appear at the top (-1) or bottom (1) of the screen.
+The __position__ parameter specifies whether the overlay should appear at the top (-1) or bottom (1) of the screen.
 
-The **text** parameter specifies the text to display.
+The __text__ parameter specifies the text to display.
 
 Custom images may be embedded within the text by using the escape sequence `!!<filename>[@<scale>]!!`,
 where `<filename>` is the name of a PNG file located in the DREAMMPack’s customs directory,
 and `<scale>` is an optional scale factor, with 100 being normal scale.
 
-If a **duration** parameter is provided, it auto-dismisses the overlay after the specified number of seconds;
+If a __duration__ parameter is provided, it auto-dismisses the overlay after the specified number of seconds;
 otherwise, the overlay remains onscreen until explicitly hidden.
 
 
@@ -1413,9 +1413,9 @@ otherwise, the overlay remains onscreen until explicitly hidden.
 
 Parameters:
 
-* **string** — string containing the text to display; an empty string removes the display
+* __string__ — string containing the text to display; an empty string removes the display
 
-Enables the display of **string** in the upper-right corner, as part of the statistics display.
+Enables the display of __string__ in the upper-right corner, as part of the statistics display.
 This is useful for less-obtrusive running information that you want onscreen at all times.
 
 
@@ -1431,10 +1431,10 @@ They are only available to in-game environments.
 
 Parameters:
 
-* **scancode** — integer specifying the scancode to respond to
-* **function** — string containing the name of the function to call when the key is pressed
+* __scancode__ — integer specifying the scancode to respond to
+* __function__ — string containing the name of the function to call when the key is pressed
 
-Registers a callback **function** to be called whenever the key matching **scancode** is pressed.
+Registers a callback __function__ to be called whenever the key matching __scancode__ is pressed.
 
 Keys registered in this way are blocked from passing through to the emulated machine, so they can be used to add cheats or other helpers.
 
@@ -1444,7 +1444,7 @@ Keys registered in this way are blocked from passing through to the emulated mac
 
 Parameters:
 
-* **enable** — Boolean value indicating the state of the lockout
+* __enable__ — Boolean value indicating the state of the lockout
 
 This function enables or disables a system-wide keyboard lockout.
 When enabled, user-intiated keyboard events are ignored.
@@ -1459,25 +1459,25 @@ See also: [input_lockout](#input_lockout).
 
 Parameters:
 
-* **text** — string containing the text to type
-* **interkey** — integer containing the inter-key delay, in milliseconds
-* **makebreak** — integer containing the make-break delay, in milliseconds
+* __text__ — string containing the text to type
+* __interkey__ — integer containing the inter-key delay, in milliseconds
+* __makebreak__ — integer containing the make-break delay, in milliseconds
 
-Types the specified **text** on the keyboard.
+Types the specified __text__ on the keyboard.
 
-The **text** string can be a normal ASCII string, including mixed case and symbols.
+The __text__ string can be a normal ASCII string, including mixed case and symbols.
 DREAMM presumes the Shift and CapsLock states are both clear when typing.
 
 For more detailed control, direct scancodes can be embedded within the string using the `` `<XX> `` escape sequence, where `<XX>` is a two-character hexadecimal scancode number.
 To type a regular `` ` `` character, include a double ` `` ` sequence.
 
-If **interkey** is provided, then it specifies the delay between successive keypresses, in milliseconds.
+If __interkey__ is provided, then it specifies the delay between successive keypresses, in milliseconds.
 The default delay is 250ms.
 
-If **makebreak** is provided, then it specifies the delay between the key down and key up signals, in milliseconds.
+If __makebreak__ is provided, then it specifies the delay between the key down and key up signals, in milliseconds.
 By default, both are sent immediately, with no delay between.
 
-> **NOTE:** This is a blocking function; it can only be executed from within an asynchronous script.
+> __NOTE:__ This is a blocking function; it can only be executed from within an asynchronous script.
 
 
 
@@ -1498,17 +1498,17 @@ Mouse button 0 (left) is bit 0, mouse button 1 (right) is bit 1, etc.
 
 Parameters:
 
-* **button** — integer specifying the button index
-* **duration** — integer specifying the length of the click, in milliseconds
+* __button__ — integer specifying the button index
+* __duration__ — integer specifying the length of the click, in milliseconds
 
 Simulates a mouse button down/up sequence.
 
-**button** specifies the button index, with 0 meaning the left button, 1 the right, etc.
+__button__ specifies the button index, with 0 meaning the left button, 1 the right, etc.
 
-If provided, **duration** controls how long the button is left in the down state, in milliseconds.
+If provided, __duration__ controls how long the button is left in the down state, in milliseconds.
 The default duration is 250ms.
 
-> **NOTE:** This is a blocking function; it can only be executed from within an asynchronous script.
+> __NOTE:__ This is a blocking function; it can only be executed from within an asynchronous script.
 
 
 ### mouse_force_relative_zero
@@ -1516,7 +1516,7 @@ The default duration is 250ms.
 
 Parameters:
 
-* **enable** — Boolean value indicating whether to force relative motion to 0
+* __enable__ — Boolean value indicating whether to force relative motion to 0
 
 Enables or disables the “forced relative zero” mode.
 When this mode is enabled, all attempts by the DOS mouse driver to read relative motion return zero.
@@ -1529,7 +1529,7 @@ This can be used by scripts that take over mouse handling for games, ensuring th
 
 Parameters:
 
-* **enable** — Boolean value indicating the state of the lockout
+* __enable__ — Boolean value indicating the state of the lockout
 
 This function enables or disables a system-wide mouse lockout.
 When enabled, user-intiated mouse movement events are ignored.
@@ -1544,21 +1544,21 @@ See also: [input_lockout](#input_lockout).
 
 Parameters:
 
-* **xcoord** — integer value indicating the target mouse X coordinate
-* **ycoord** — integer value indicating the target mouse Y coordinate
-* **pixpersec** — integer value indicating movement speed, in pxiels/second
+* __xcoord__ — integer value indicating the target mouse X coordinate
+* __ycoord__ — integer value indicating the target mouse Y coordinate
+* __pixpersec__ — integer value indicating movement speed, in pxiels/second
 
-Moves the mouse from its current position to the screen position (**xcoord**, **ycoord**).
+Moves the mouse from its current position to the screen position (__xcoord__, __ycoord__).
 
-> **Note:** mouse coordinates are provided in native DOS mouse driver coordinates.
+> __Note:__ mouse coordinates are provided in native DOS mouse driver coordinates.
 > Typically, this is a 640×200 grid regardless of the screen resolution, unless otherwise changed by the game.
 
-If provided, **pixpersec** controls the speed of movement, in pixels/second.
+If provided, __pixpersec__ controls the speed of movement, in pixels/second.
 The default speed is 320 pixels/second.
 
 This can be used in scripts to position the mouse to a particular spot, for games that query the absolute position of the mouse from the mouse driver.
 
-> **NOTE:** This is a blocking function; it can only be executed from within an asynchronous script.
+> __NOTE:__ This is a blocking function; it can only be executed from within an asynchronous script.
 
 See also: [mouse_move_rel](#mouse_move_rel).
 
@@ -1568,10 +1568,10 @@ See also: [mouse_move_rel](#mouse_move_rel).
 
 Parameters:
 
-* **xmickeys** — integer value indicating mouse movement in the X direction
-* **ymickeys** — integer value indicating mouse movement in the Y direction
+* __xmickeys__ — integer value indicating mouse movement in the X direction
+* __ymickeys__ — integer value indicating mouse movement in the Y direction
 
-Supplies a one-shot delta movement amount of (**xmickeys**, **ymickeys**) that will be applied to the next relative mouse read.
+Supplies a one-shot delta movement amount of (__xmickeys__, __ymickeys__) that will be applied to the next relative mouse read.
 
 This can be used in scripts to affect mouse movement for games that query relative mouse movements.
 
@@ -1597,7 +1597,7 @@ They are only available to in-game environments.
 
 Parameters:
 
-* **enable** — Boolean value indicating the state of the lockout
+* __enable__ — Boolean value indicating the state of the lockout
 
 This function enables or disables a system-wide gameport (joystick) lockout.
 When enabled, user-intiated joystick movement events are ignored.
@@ -1612,7 +1612,7 @@ See also: [input_lockout](#input_lockout).
 
 Parameters:
 
-* **enable** — Boolean value indicating the state of the lockout
+* __enable__ — Boolean value indicating the state of the lockout
 
 This function enables or disables a system-wide input lockout, affecting keyboard, mouse, and gameport.
 When enabled, user-intiated input events are ignored.
@@ -1632,18 +1632,18 @@ They are only available to in-game environments.
 
 Parameters:
 
-* **region** — string containing an encoded region definition
-* **flags** (optional) — integer containing zero or more flag values
+* __region__ — string containing an encoded region definition
+* __flags__ (optional) — integer containing zero or more flag values
 
-This function creates a fingerprint from the pixels in the given **region**, optionally after applying the specified **flags**.
+This function creates a fingerprint from the pixels in the given __region__, optionally after applying the specified __flags__.
 
-The currently supported values for **flags** are:
+The currently supported values for __flags__ are:
 
-* **0** (default) — no transformations
-* **1** (or **MF_COLLAPSE16**) — reduces 256-color pixel values to 16 colors by ORing the top nibble with the bottom nibble; useful for some LucasArts games that play fast and loose with this
-* **2** (or **MF_MOUSE**) — loosens match requirements so that only 5/9 tiles must match; this is to account for a user-controlled mouse cursor that might overlap one or more tiles
+* __0__ (default) — no transformations
+* __1__ (or __MF_COLLAPSE16__) — reduces 256-color pixel values to 16 colors by ORing the top nibble with the bottom nibble; useful for some LucasArts games that play fast and loose with this
+* __2__ (or __MF_MOUSE__) — loosens match requirements so that only 5/9 tiles must match; this is to account for a user-controlled mouse cursor that might overlap one or more tiles
 
-The **region** parameter is a string describing the region.
+The __region__ parameter is a string describing the region.
 It can be generated from within the DREAMM debugger via the `scrape` command, or via the [scraper_region](#scraper_region) function.
 
 The return value is a string fingerprint that can be used in the [scraper_match](#scraper_match) function.
@@ -1657,19 +1657,19 @@ Note that for this function (and [scraper_match](#scraper_match)) overlapping re
 
 Parameters:
 
-* **region** — string containing an encoded region definition
-* **fingerprints** — string containing one or more fingerprint=val strings, separated by commas
-* **flags** (optional) — integer containing zero or more flag values
+* __region__ — string containing an encoded region definition
+* __fingerprints__ — string containing one or more fingerprint=val strings, separated by commas
+* __flags__ (optional) — integer containing zero or more flag values
 
-This function attempts to match pixels in the given **region** against the provided **fingerprints**, optionally after applying the specified **flags**.
+This function attempts to match pixels in the given __region__ against the provided __fingerprints__, optionally after applying the specified __flags__.
 
-The **region** parameter is a string describing the region.
+The __region__ parameter is a string describing the region.
 It can be generated from within the DREAMM debugger via the `scrape` command, or via the [scraper_region](#scraper_region) function.
 
-Supported values for **flags** are described in the [scraper_fingerprint](#scraper_fingerprint) function.
+Supported values for __flags__ are described in the [scraper_fingerprint](#scraper_fingerprint) function.
 
-The **fingerprints** parameter is a string in the form of a comma-separated list of `<fingerprint>=<id>`.
-If the specified fingerprint is the best match for the given **region**, then the return from this function will be the associated id.
+The __fingerprints__ parameter is a string in the form of a comma-separated list of `<fingerprint>=<id>`.
+If the specified fingerprint is the best match for the given __region__, then the return from this function will be the associated id.
 
 
 ### scraper_read
@@ -1677,21 +1677,21 @@ If the specified fingerprint is the best match for the given **region**, then th
 
 Parameters:
 
-* **region** — string containing an encoded region definition
-* **flags** (optional) — integer containing zero or more flag values
+* __region__ — string containing an encoded region definition
+* __flags__ (optional) — integer containing zero or more flag values
 
-This function attempts to reads the raw pixel values from the given **region** and returns them as a [blob](#blob-objects), optionally after applying the specified **flags**.
+This function attempts to reads the raw pixel values from the given __region__ and returns them as a [blob](#blob-objects), optionally after applying the specified __flags__.
 
-The **region** parameter is a string describing the region.
+The __region__ parameter is a string describing the region.
 It can be generated from within the DREAMM debugger via the `scrape` command, or via the [scraper_region](#scraper_region) function.
 
-The currently supported values for **flags** are:
+The currently supported values for __flags__ are:
 
-* **0** (default) — no transformations; in video modes that are 256-color or less, this function returns raw pixel values, while deeper color modes return RGB values in R-G-B order
-* **1** (or **RF_FORCERGB**) — forces all video modes to return pixel values in R-G-B order
+* __0__ (default) — no transformations; in video modes that are 256-color or less, this function returns raw pixel values, while deeper color modes return RGB values in R-G-B order
+* __1__ (or __RF_FORCERGB__) — forces all video modes to return pixel values in R-G-B order
 
 The order of pixels is left-to-right, top-to-bottom within each rectangle.
-If multiple rectangles are described by **region** then the pixels for each rectangle are concatenated together into a single blob.
+If multiple rectangles are described by __region__ then the pixels for each rectangle are concatenated together into a single blob.
 
 
 ### scraper_region
@@ -1699,13 +1699,13 @@ If multiple rectangles are described by **region** then the pixels for each rect
 
 Parameters:
 
-* **region** (optional) — string containing a region to append to
-* **rectangle** — one or more tuples containing rectangle coordinates
+* __region__ (optional) — string containing a region to append to
+* __rectangle__ — one or more tuples containing rectangle coordinates
 
 This function defines a new region or appends to an existing region, based on coordinates in the current video mode.
 It returns a string representing the new region, which can be used with other scraper functions.
 
-If **region** is specified, then new rectangles are appended to that region; otherwise, a fresh empty region is used as the starting point.
+If __region__ is specified, then new rectangles are appended to that region; otherwise, a fresh empty region is used as the starting point.
 
 The bounds for each rectangle are specified as a tuple in the order: [ left, top, right, bottom ].
 Multiple rectangles can be specified in one command.
@@ -1717,45 +1717,45 @@ Note that the behavior of multiple overlapping rectangles can vary depending on 
 
 Parameters:
 
-* **region** — string containing a region to expand
+* __region__ — string containing a region to expand
 
-This function returns a tuple of rectangles described by **region**, scaled to the current video mode.
+This function returns a tuple of rectangles described by __region__, scaled to the current video mode.
 Each rectangle is itself a tuple of coordinates in the order [ left, top, right, bottom ].
 
 
 ### scraper_string
-`scraper_string(*region*, *charset*, *color*[, *flags*])`
+`scraper_string(region, charset, color[, flags])`
 
 Parameters:
 
-* **region** — string containing a region to examine
-* **charset** — string containing the name of the character set
-* **color** — integer or tuple containing the colors to consider
-* **flags** (optional) — integer containing zero or more flag values
+* __region__ — string containing a region to examine
+* __charset__ — string containing the name of the character set
+* __color__ — integer or tuple containing the colors to consider
+* __flags__ (optional) — integer containing zero or more flag values
 
-This function attempts to identify a string in the given **region** using the provided **charset**.
-Only pixels with the specified **color** are considered.
-The optional **flags** field lets you control the behavior:
+This function attempts to identify a string in the given __region__ using the provided __charset__.
+Only pixels with the specified __color__ are considered.
+The optional __flags__ field lets you control the behavior:
 
-* **0** (default) — default behavior
-* **1** (or **SF_HALFWIDTH**) — for 4-bit and lower video modes, combines two neighboring pixels into a single pixel, with the first pixel value in the upper bits and the second pixel value in the lower bits; this is useful for early games that ran in high-resolution with dither patterns as it combines pairs of pixels together for identification purposes
-* **2** (or **SF_BGCOLOR**) — treat color matches as inverted, i.e., match pixels that *don’t* match any of the colors; this allows you to specify the background color if it’s easier
-* **4** (or **SF_PLACEHOLDERS**) — include placeholder (ASCII 1) characters in the string for unrecognized characters; by default, these are just ignored
+* __0__ (default) — default behavior
+* __1__ (or __SF_HALFWIDTH__) — for 4-bit and lower video modes, combines two neighboring pixels into a single pixel, with the first pixel value in the upper bits and the second pixel value in the lower bits; this is useful for early games that ran in high-resolution with dither patterns as it combines pairs of pixels together for identification purposes
+* __2__ (or __SF_BGCOLOR__) — treat color matches as inverted, i.e., match pixels that _don’t_ match any of the colors; this allows you to specify the background color if it’s easier
+* __4__ (or __SF_PLACEHOLDERS__) — include placeholder (ASCII 1) characters in the string for unrecognized characters; by default, these are just ignored
 
-The **region** parameter is a string describing the region.
+The __region__ parameter is a string describing the region.
 It can be generated from within the DREAMM debugger via the `csid` command.
 
-The **charset** parameter must specify a valid charset as defined in the game’s .dreamm file, or one of the built-in charsets: **8x8**, **8x14**, **9x14**, **8x16**, **9x16**, or **system**.
-The **system** charset is special in that it selects one of the other built-in charsets based on the current video mode (useful for text mode scraping).
+The __charset__ parameter must specify a valid charset as defined in the game’s .dreamm file, or one of the built-in charsets: __8x8__, __8x14__, __9x14__, __8x16__, __9x16__, or __system__.
+The __system__ charset is special in that it selects one of the other built-in charsets based on the current video mode (useful for text mode scraping).
 
-> **Note:** Built-in fonts can be subsetted by specifying the name followed by the list of character indices to include in brackets `[]` afterwards.
+> __Note:__ Built-in fonts can be subsetted by specifying the name followed by the list of character indices to include in brackets `[]` afterwards.
 > Both ranges and individual characters are supported, and all numbers are specified as hexadecimal numbers.
 > For example, `8x8[30-3f+40-5f+61+63]` specifies to include characters in the 0x30-0x3F range, plus the characters in the 0x40-0x5F range, plus the characters 0x61 and 0x63.
 
-The **color** parameter specifies the color(s) that are included.
+The __color__ parameter specifies the color(s) that are included.
 For video modes above 8-bit, there can be only a single color, described by the low 24 bits in R-G-B order.
 For other video modes, up to 8 colors can be included for consideration, specified as a tuple.
-For example, to specify both colors 2 and 4, provide a **color** of [2, 4].
+For example, to specify both colors 2 and 4, provide a __color__ of [2, 4].
 
 
 
@@ -1776,7 +1776,7 @@ There are 5 entries in the tuple: [ pixel_width, pixel_height, bits_per_pixel, t
 
 Parameters:
 
-* **enable** — Boolean value indicating the new suppression state
+* __enable__ — Boolean value indicating the new suppression state
 
 This function enables or disables a video output.
 For example, it can be used to hide short-lived screens while selections are made.
@@ -1801,15 +1801,15 @@ They are only available to in-game environments.
 
 Parameters:
 
-* **drive** — string path to drive root, e.g. "A:"
-* **tracknum** — integer track number
-* **headnum** — integer head (side) number
-* **sectors** (1) — integer count of the number of sectors to lay out on the track
-* **formatinfo** (2) — [blob](#blob-objects) containing raw formatting info, in 4-byte chunks
+* __drive__ — string path to drive root, e.g. "A:"
+* __tracknum__ — integer track number
+* __headnum__ — integer head (side) number
+* __sectors__ (1) — integer count of the number of sectors to lay out on the track
+* __formatinfo__ (2) — [blob](#blob-objects) containing raw formatting info, in 4-byte chunks
 
-(1) Formats the track **tracknum** on side **headnum** of the floppy mounted in **drive** with the specified number of **sectors**.
+(1) Formats the track __tracknum__ on side __headnum__ of the floppy mounted in __drive__ with the specified number of __sectors__.
 
-(2) Formats the track **tracknum** on side **headnum** of the floppy mounted in **drive**, using the provided raw **formatinfo**. The **formatinfo** is a blob describing the track layout and consists of a sequence of 4 bytes for each sector.
+(2) Formats the track __tracknum__ on side __headnum__ of the floppy mounted in __drive__, using the provided raw __formatinfo__. The __formatinfo__ is a blob describing the track layout and consists of a sequence of 4 bytes for each sector.
 These 4 bytes are the raw data passed to the floppy controller and are, in order: track, head, sector number, sector size (typically 2).
 
 These two examples are equivalent:
@@ -1835,12 +1835,12 @@ floppy_track_format("A:", 4, 1, blob_create(4, 1, 1, 2,
 
 Parameters:
 
-* **drive** — string path to drive root, e.g. "A:"
-* **tracknum** — integer track number
-* **headnum** — integer head (side) number
-* **sectornum** — integer sector number
+* __drive__ — string path to drive root, e.g. "A:"
+* __tracknum__ — integer track number
+* __headnum__ — integer head (side) number
+* __sectornum__ — integer sector number
 
-Fetches the raw floppy track specified by the **drive**/**tracknum**/**headnum** combination and returns sector **sectornum** from it.
+Fetches the raw floppy track specified by the __drive__/__tracknum__/__headnum__ combination and returns sector __sectornum__ from it.
 
 Data is returned as a [blob](#blob-objects).
 If unable to load the sector, an empty blob will be returned.
@@ -1851,13 +1851,13 @@ If unable to load the sector, an empty blob will be returned.
 
 Parameters:
 
-* **drive** — string path to drive root, e.g. "A:"
-* **tracknum** — integer track number
-* **headnum** — integer head (side) number
-* **sectornum** — integer sector number
-* **blob** — a [blob](#blob-objects) containing the data to write
+* __drive__ — string path to drive root, e.g. "A:"
+* __tracknum__ — integer track number
+* __headnum__ — integer head (side) number
+* __sectornum__ — integer sector number
+* __blob__ — a [blob](#blob-objects) containing the data to write
 
-Writes the given **blob** to the **sectornum** on the floppy track described by the **drive**/**tracknum**/**headnum** combination.
+Writes the given __blob__ to the __sectornum__ on the floppy track described by the __drive__/__tracknum__/__headnum__ combination.
 
 Returns true if successful; false otherwise.
 
@@ -1874,11 +1874,11 @@ They are only available to in-game environments.
 
 Parameters:
 
-* **destaddr** — integer destination address for the copy
-* **srcaddr** — integer source address for the copy
-* **size** — integer count of bytes to copy
+* __destaddr__ — integer destination address for the copy
+* __srcaddr__ — integer source address for the copy
+* __size__ — integer count of bytes to copy
 
-Copies **size** bytes from CPU memory at virtual address **srcaddr** to virtual address **dstaddr**.
+Copies __size__ bytes from CPU memory at virtual address __srcaddr__ to virtual address __dstaddr__.
 
 
 ### cpu_crcmem
@@ -1886,8 +1886,8 @@ Copies **size** bytes from CPU memory at virtual address **srcaddr** to virtual 
 
 Parameters:
 
-* **address** — integer starting address of region to CRC
-* **size** — integer count of bytes to CRC
+* __address__ — integer starting address of region to CRC
+* __size__ — integer count of bytes to CRC
 
 Computes and returns the CRC-32 of size bytes from CPU memory at virtual address address.
 
@@ -1916,13 +1916,13 @@ To access 8-bit or 16-bit portions of registers, simply mask the results.
 
 Parameters:
 
-* **address** — integer starting address of region to search
-* **size** — integer count of bytes to search
-* **data** — one or more data items to serach for
+* __address__ — integer starting address of region to search
+* __size__ — integer count of bytes to search
+* __data__ — one or more data items to serach for
 
-Searches **size** bytes of CPU memory starting at **address** for the pattern specified by **data**.
+Searches __size__ bytes of CPU memory starting at __address__ for the pattern specified by __data__.
 
-The **data** to search for is specified in the same format as for [blob_create](#blob_create).
+The __data__ to search for is specified in the same format as for [blob_create](#blob_create).
 Masks are respected when searching, so wildcards can be used.
 
 
@@ -1931,10 +1931,10 @@ Masks are respected when searching, so wildcards can be used.
 
 Parameters:
 
-* **address** — integer address of code to break on
-* **function** — string contianing the name of the script function to call
+* __address__ — integer address of code to break on
+* __function__ — string contianing the name of the script function to call
 
-Installs a breakpoint at **address** that will call **function** when reached.
+Installs a breakpoint at __address__ that will call __function__ when reached.
 
 
 ### cpu_protected
@@ -1948,12 +1948,12 @@ Returns true if the CPU is currently running in protected mode.
 
 Parameters:
 
-* **address** — integer address of memory to read from
-* **size** — integer number of bytes to read
+* __address__ — integer address of memory to read from
+* __size__ — integer number of bytes to read
 
-Reads **size** bytes from CPU memory at virtual address **address**.
+Reads __size__ bytes from CPU memory at virtual address __address__.
 
-If **size** is 1, 2, 4, or 8, the value is returned as an integer; otherwise, it is returned as a [blob](#blob-objects).
+If __size__ is 1, 2, 4, or 8, the value is returned as an integer; otherwise, it is returned as a [blob](#blob-objects).
 
 
 ### cpu_set_eax, cpu_set_ebx, cpu_set_ecx, cpu_set_edx, cpu_set_esi, cpu_set_edi, cpu_set_ebp, cpu_set_esp
@@ -1961,7 +1961,7 @@ If **size** is 1, 2, 4, or 8, the value is returned as an integer; otherwise, it
 
 Parameters:
 
-* **value** — integer value to set the given register to
+* __value__ — integer value to set the given register to
 
 Sets the value of the given general purpose register.
 
@@ -1973,15 +1973,15 @@ Sets the value of the given general purpose register.
 
 Parameters:
 
-* **address** — integer address of memory to write to
-* **size** — integer number of bytes to write
-* **data** — integer value to write
-* **blob** — blob of data to write
+* __address__ — integer address of memory to write to
+* __size__ — integer number of bytes to write
+* __data__ — integer value to write
+* __blob__ — blob of data to write
 
-The first form writes the **data** value to CPU memory at virtual address **address**, occupying **size** bytes.
-**size** can be 1, 2, 4, or 8 bytes.
+The first form writes the __data__ value to CPU memory at virtual address __address__, occupying __size__ bytes.
+__size__ can be 1, 2, 4, or 8 bytes.
 
-The second form writes an arbitrary [blob](#blob-objects) of data to CPU memory at virtual address **address**.
+The second form writes an arbitrary [blob](#blob-objects) of data to CPU memory at virtual address __address__.
 If the blob contains a mask, the mask is used when applying the data.
 
 
@@ -1997,11 +1997,11 @@ They are only available to in-game environments.
 
 Parameters:
 
-* **lba** — integer specifying LBA address to convert
+* __lba__ — integer specifying LBA address to convert
 
-Converts the provided linear block address **lba** to a track number (1-99).
+Converts the provided linear block address __lba__ to a track number (1-99).
 
-Invalid **lba** values return 0.
+Invalid __lba__ values return 0.
 
 
 ### cdda_measure_silence
@@ -2009,9 +2009,9 @@ Invalid **lba** values return 0.
 
 Parameters:
 
-* **track** — integer specifying the audio track to examine
+* __track__ — integer specifying the audio track to examine
 
-Scans the audio data for track number **track** to find the first non-zero sector.
+Scans the audio data for track number __track__ to find the first non-zero sector.
 
 Returns the track-relative sector index of the first non-zero sector.
 
@@ -2021,10 +2021,10 @@ Returns the track-relative sector index of the first non-zero sector.
 
 Parameters:
 
-* **lbastart** — integer specifying the starting audio playback position
-* **lbastop** — integer specifying the ending audio playback position
+* __lbastart__ — integer specifying the starting audio playback position
+* __lbastop__ — integer specifying the ending audio playback position
 
-Begins audio playback at **lbastart**, stopping at **lbastop**.
+Begins audio playback at __lbastart__, stopping at __lbastop__.
 
 
 ### cdda_set_offset
@@ -2032,9 +2032,9 @@ Begins audio playback at **lbastart**, stopping at **lbastop**.
 
 Parameters:
 
-* **sectors** — integer specifying the sector offset
+* __sectors__ — integer specifying the sector offset
 
-Sets the global audio playback offset to **sectors**, meaning that all future play requests will be implicitly offset by the provided amount.
+Sets the global audio playback offset to __sectors__, meaning that all future play requests will be implicitly offset by the provided amount.
 
 
 ### cdda_status
@@ -2048,11 +2048,11 @@ Returns 1 if CD audio is currently playing, 0 if CD audio is stopped or paused, 
 
 Parameters:
 
-* **track** — integer specifying the track number to convert
+* __track__ — integer specifying the track number to convert
 
-Returns the linear block address of the start of **track**.
+Returns the linear block address of the start of __track__.
 
-Invalid **track** values return 0.
+Invalid __track__ values return 0.
 
 
 
@@ -2091,9 +2091,9 @@ Returns a handle to the currently executing process context.
 
 Parameters:
 
-* **process** — integer (handle) or string (name) of process whose context we want
+* __process__ — integer (handle) or string (name) of process whose context we want
 
-Sets the currently active process context to **process**, which can be specified either by handle or by name.
+Sets the currently active process context to __process__, which can be specified either by handle or by name.
 
 
 ### wincontrol_click
@@ -2101,12 +2101,12 @@ Sets the currently active process context to **process**, which can be specified
 
 Parameters:
 
-* **id** — integer specifying the control ID
-* **window** (optional) — string specifying the title of the window containing the control
+* __id__ — integer specifying the control ID
+* __window__ (optional) — string specifying the title of the window containing the control
 
-Simulates a click on the control specified by **id**.
+Simulates a click on the control specified by __id__.
 
-If **window** is specified, DREAMM looks for the control in the provided window; otherwise it looks in the active window.
+If __window__ is specified, DREAMM looks for the control in the provided window; otherwise it looks in the active window.
 
 
 ### winregistry_import_file
@@ -2114,9 +2114,9 @@ If **window** is specified, DREAMM looks for the control in the provided window;
 
 Parameters:
 
-* **filename** — string containing the path to the file to import
+* __filename__ — string containing the path to the file to import
 
-Reads the contents of the .REG file at **filename** and imports those entries into the current registry.
+Reads the contents of the .REG file at __filename__ and imports those entries into the current registry.
 
 The .REG file is interpreted as a standard Windows Registry file, with two minor extensions:
 
@@ -2129,9 +2129,9 @@ The .REG file is interpreted as a standard Windows Registry file, with two minor
 
 Parameters:
 
-* **string** — string containing the contents of a .REG file
+* __string__ — string containing the contents of a .REG file
 
-Treats **string** as a .REG file and imports those entries into the current registry.
+Treats __string__ as a .REG file and imports those entries into the current registry.
 
 Note that this registry string supports the same extensions described in [winregistry_import_file](#winregistry_import_file).
 
@@ -2141,9 +2141,9 @@ Note that this registry string supports the same extensions described in [winreg
 
 Parameters:
 
-* **module** — string containing the name of the module
+* __module__ — string containing the name of the module
 
-Returns the image base for the given **module**, which can be specified either by handle or by name.
+Returns the image base for the given __module__, which can be specified either by handle or by name.
 
 
 ### winmodule_size
@@ -2151,6 +2151,6 @@ Returns the image base for the given **module**, which can be specified either b
 
 Parameters:
 
-* **module** — string containing the name of the module
+* __module__ — string containing the name of the module
 
-Returns the in-memory size of the given **module**, which can be specified either by handle or by name.
+Returns the in-memory size of the given __module__, which can be specified either by handle or by name.
