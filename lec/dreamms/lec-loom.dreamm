@@ -442,7 +442,7 @@ end
 // English v1.1, Classic Adventures
 //
 game[pc-1.1-en-classic = pc-1.1-en-6x360k]:
-    version = EGA 1.1, Classic Adventures
+    version = EGA, 1.1, Classic Adventures
     file[]: crc = 69060c00; size =    99872; name = LOOM.EXE
 end
 

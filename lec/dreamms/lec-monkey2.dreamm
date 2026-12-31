@@ -234,7 +234,7 @@ end
 // MONKEY2.EXE has been hand-edited to accept any copy protection answer
 //
 game[pc-sputm5.2.02-en-kixx = pc-sputm5.2.02-en]:
-    version = KiXX XL
+    version = SPUTM 5.2.02, KiXX XL
     file[]: crc = 0b23aa36; size =    110811; name = MONKEY2.EXE
 end
 
@@ -276,7 +276,7 @@ end
 // No copy protection or difficulty selection.
 //
 game[pc-en-combo = pc-sputm5.2.02-en]:
-    version = Monkey 1/2 Combo
+    version = SPUTM 5.2.02, Monkey 1/2 Combo
     file[]: crc = c568563e; size =    114195; name = MONKEY2.EXE
     file[]: crc = de961111; size =     20736; name = ADLIB.IMS
     file[]: crc = 3f89f7f5; size =     18976; name = ROLAND.IMS
@@ -395,6 +395,7 @@ end
 //
 game[pc-fr-combo = pc-en-combo]:
     languages = fr
+    version = Monkey 1/2 Combo
     file[]: crc = 876218a1; size =     11135; name = MONKEY2.000
     file[]: crc = e93eba9f; size =   9115980; name = MONKEY2.001
 end
@@ -430,6 +431,7 @@ end
 //
 game[pc-it-cd = pc-en-combo]:
     languages = it
+    version = Monkey 1/2 Combo
     file[]: crc = 209b46d9; size =     70770; name = MONKEY2.EXE
     file[]: crc = 619e0eb4; size =     11135; name = MONKEY2.000
     file[]: crc = 36103095; size =   9097053; name = MONKEY2.001
@@ -484,6 +486,7 @@ end
 //
 game[pc-es-combo = pc-en-combo]:
     languages = es
+    version = Monkey 1/2 Combo
     file[]: crc = b29dc431; size =     11135; name = MONKEY2.000
     file[]: crc = eb123ffe; size =   9093581; name = MONKEY2.001
 end
