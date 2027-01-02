@@ -15,9 +15,10 @@ mips = $(MIPS_386DX_33)
 ramkb = 4096
 rootpath = C:\ATLANTIS
 launch = $(rootpath)\$(EXENAME).EXE $(CMDLINE_VIDEO) $(CMDLINE_AUDIO)
-VIDCONFIG = 1
+CMDLINE_VIDEO = $(NULL)
+VIDCONFIG = true
 EXENAME = ATLANTIS
-NOSOUND = 0
+NOSOUND = false
 filter = lucasarts, adventure, indy
 
 //
@@ -263,7 +264,7 @@ game[pc-1.0-sputm5.5.00-en]:
     languages = en
     version = Talkie
     anchorfile = ATLANTIS.001
-    VIDCONFIG = 0
+    VIDCONFIG = false
     launch = $(rootpath)\$(EXENAME).EXE $(CMDLINE_AUDIO)
     file[]: crc = a803103f; size =    128283; name = ATLANTIS.EXE
     file[]: crc = 60e9988f; size =     12035; name = ATLANTIS.000
@@ -283,7 +284,7 @@ game[pc-1.0-sputm5.5.00-en-rr]:
     version = Talkie, Renamed
     anchorfile = FATE.001
     EXENAME = FATE
-    VIDCONFIG = 0
+    VIDCONFIG = false
     launch = $(rootpath)\$(EXENAME).EXE $(CMDLINE_AUDIO)
     file[]: crc = a803103f; size =    128283; name = FATE.EXE
     file[]: crc = 60e9988f; size =     12035; name = FATE.000
@@ -545,7 +546,7 @@ end
 // Japanese Talkie v1.0 (SPUTM 5.5.00J)
 //
 game[pc-1.0-sputm5.5.00j-jp = pc-1.0-sputm5.5.00-en]:
-    languages = jp
+    languages = ja
     version = $(NULL)
     file[]: crc = 062c1802; size =     78412; name = ATLANTIS.EXE
     file[]: crc = 47724f6b; size =     11915; name = ATLANTIS.000
@@ -556,7 +557,7 @@ end
 // Japanese FM Towns
 //
 game[fmtowns-jp = fmtowns-base]:
-    languages = jp
+    languages = ja
     version = FM Towns
     anchorfile = INDY4.EXP
     anchordepth = 1
@@ -579,7 +580,7 @@ demo[pc-demo-911008]:
     version = 1991-10-08
     launch = $(rootpath)\INDYDEMO.BAT
     anchorfile = IDM.EXE
-    NOSOUND = 1
+    NOSOUND = true
     file[]: crc = 51e3c2e6; size =    157019; name = IDM.EXE
     file[]: crc = 99a54f43; size =     39890; name = DEMO.REC
     file[]: crc = c6ee30eb; size =     35869; name = DEMO1.REC
@@ -726,7 +727,7 @@ demo[pc-demo-en-talkie]:
     languages = en
     version = Talkie
     EXENAME = FATE
-    VIDCONFIG = 0
+    VIDCONFIG = false
     anchorfile = FATE.000
     file[]: crc = 24b1f1a5; size =    128283; name = FATE.EXE
     file[]: crc = 8a19ca9e; size =     11105; name = FATE.000
@@ -760,9 +761,9 @@ end
 //   Redump: Star Wars - Dark Forces (Japan)
 //
 demo[pc-demo-jp-talkie]:
-    languages = jp
+    languages = ja
     anchorfile = ATLANTIS.001
-    VIDCONFIG = 0
+    VIDCONFIG = false
     file[]: crc = 4ed6febd; size =     78395; name = ATLANTIS.EXE
     file[]: crc = 680def98; size =     11425; name = ATLANTIS.000
     file[]: crc = 43294301; size =   4819178; name = ATLANTIS.001
@@ -783,7 +784,7 @@ end
 //   Redump: Monkey Island 2 - LeChuck's Revenge (Japan) (En,Ja)
 //
 demo[fmtowns-demo-jp = fmtowns-base]:
-    languages = jp
+    languages = ja
     version = FM Towns
     anchorfile = INDYDEMO.EXP
     anchordepth = 1

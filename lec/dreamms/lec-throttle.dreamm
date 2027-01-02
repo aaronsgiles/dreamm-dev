@@ -125,7 +125,7 @@ script[mouse]:
                     -12,                               // ...
                     0xc3                               // ret
                 );
-                if (addr != 0)
+                if (addr != -1)
                 {
                     addrx = cpu_readmem(addr + 2, 4);
                     addry = cpu_readmem(addr + 43, 4);

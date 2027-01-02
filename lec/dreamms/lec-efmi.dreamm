@@ -1346,7 +1346,7 @@ end
 // Korean
 //
 game[pc-1.2a-kr = textures]:
-    languages = kr
+    languages = ko
     version = 1.2a
     anchorfile = Monkey4.exe
     anchordepth = 1

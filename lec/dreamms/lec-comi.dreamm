@@ -158,7 +158,7 @@ end
 // Korean
 //
 game[pc-kr = pc-en]:
-    languages = kr
+    languages = ko
     file[]: crc = 9749aad3; size = 486400; name = COMI.EXE
     file[]: crc = 835c53c1; size =  88904; name = RESOURCE\FONT0.NUT
     file[]: crc = 72e7a16a; size = 105692; name = RESOURCE\FONT1.NUT

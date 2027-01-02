@@ -703,7 +703,7 @@ end
 // Japanese FM Towns v1.0
 //
 game[fmtowns-1.0-jp = fmtowns-base]:
-    languages = jp
+    languages = ja
     version = FM Towns, 1.0
     anchorfile = ZAK.EXP
     anchordepth = 1

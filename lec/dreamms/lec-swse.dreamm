@@ -457,7 +457,7 @@ end
 // Japanese (CD)
 //
 game[pc-jp-cd = pc-en-cd]:
-    languages = jp
+    languages = ja
     file[]: crc = eb988734; size =    583680; name = BIOS.IMX
     file[]: crc = c102b8a6; size =    369664; name = BLUPRINT.IMX
     file[]: crc = 8c374ce8; size =    173126; name = CANTINA.IMX

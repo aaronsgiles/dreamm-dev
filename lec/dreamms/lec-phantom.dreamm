@@ -382,7 +382,7 @@ end
 // Japanese
 //
 game[pc-1.0-jp = pc-1.0-en]:
-    languages = jp
+    languages = ja
     locale = ja-jp
     file[]: crc = 6bbf6863; size =    651692; name = SS0.BIK
     file[]: crc = e3240ce1; size =   2498428; name = SS1.BIK

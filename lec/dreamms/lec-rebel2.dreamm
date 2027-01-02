@@ -1587,7 +1587,7 @@ end
 // Japanese vFR1.14
 //
 game[pc-fr1.14-jp = pc-fa1.08-en]:
-    languages = jp
+    languages = ja
     version = FR1.14
     file[]: crc = 955c6b75; size =    262144; name = LAUNCH\KANJI.FNT
     file[]: crc = a1efc799; size =     69552; name = LAUNCH\LAUNCH.TRS

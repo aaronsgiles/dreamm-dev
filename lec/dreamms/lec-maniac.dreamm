@@ -456,18 +456,6 @@ game[pc-enh-de-2x360k]:
 end
 
 //
-// installer for above
-//
-installer[pc-enh-de-2x360k-install]:
-    installid = pc-enh-de-2x360k
-    version = Topshots, 2×360k Floppy
-    mips = $(MIPS_MAX)
-    anchorfile = PMANIAC.EXE
-    launch = $(rootpath)\PMANIAC.EXE
-    file[]: crc = a421cb4a; size =    383226; name = PMANIAC.EXE; exactonly = true
-end
-
-//
 // German Enhanced (Zehn Adventures)
 // Found on LucasArts Classic Adventures (Germany); Zehn Adventures CD
 //

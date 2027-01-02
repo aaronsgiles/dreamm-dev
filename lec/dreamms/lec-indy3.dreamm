@@ -1503,7 +1503,7 @@ end
 // Japanese FM Towns version 1.5.13
 //
 game[fmtowns-1.5.13-jp = fmtowns-base]:
-    languages = jp
+    languages = ja
     version = FM Towns, 1.5.13
     anchorfile = INDY3.EXP
     anchordepth = 1

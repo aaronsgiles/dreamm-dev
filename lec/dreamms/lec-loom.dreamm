@@ -885,7 +885,7 @@ end
 // assume it must have come with a CP-enabled EXE.
 //
 game[pc-2.3-iw-6x360k = ega-base]:
-    languages = iw
+    languages = he
     version = 6×360k Floppy
     file[]: crc = d3fa7819; size =   102339; name = LOOM.EXE
     file[]: crc = 2c0c2b00; size =     5748; name = 00.LFL
@@ -968,7 +968,7 @@ end
 // Japanese FM Towns version
 //
 game[fmtowns-jp = fmtowns-base]:
-    languages = jp
+    languages = ja
     version = FM Towns
     anchorfile = LOOM.EXP
     anchordepth = 1

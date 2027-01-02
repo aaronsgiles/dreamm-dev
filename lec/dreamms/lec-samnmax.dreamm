@@ -217,7 +217,7 @@ script[mouse]:
                         -30,                            // ...
                         0x66,0x81,0x3d,-4,0xc7,0x00     // cmp word [<addry>],0c7h
                     );
-                    if (addr != 0)
+                    if (addr != -1)
                     {
                         addrx = cpu_readmem(addr + 42, 4);
                         addry = cpu_readmem(addr + 81, 4);

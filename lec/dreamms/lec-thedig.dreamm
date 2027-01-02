@@ -133,7 +133,7 @@ script[mouse]:
                     0x66,0xa1,-4,                      // mov ax,[<maxy>]
                     0x48                               // dec eax
                 );
-                if (addr != 0)
+                if (addr != -1)
                 {
                     addrx = cpu_readmem(addr + 3, 4);
                     addry = cpu_readmem(addr + 34, 4);
@@ -153,7 +153,7 @@ script[mouse]:
                         0x66,0xa1,-4,                      // mov ax,[<maxy>]
                         0x48                               // dec eax
                     );
-                    if (addr != 0)
+                    if (addr != -1)
                     {
                         addrx = cpu_readmem(addr + 3, 4);
                         addry = cpu_readmem(addr + 33, 4);
@@ -479,7 +479,7 @@ end
 // Korean v1.0 (SPUTM 8.0.0, iMUSE 1996-06-03)
 //
 game[pc-1.0-sputm8.0.0-imuse960603-kr = pc-1.0-sputm8.0.0-imuse960603-en]:
-    languages = kr
+    languages = ko
     version = $(NULL)
     file[]: crc = 84d42912; size =    468941; name = DIG.EXE
     file[]: crc = ea321b59; size =  89032094; name = DIGVOICE.BUN
@@ -517,7 +517,7 @@ end
 // Japanese DOS-V (SPUTM 8.0.0, iMUSE 1996-06-03)
 //
 game[pc-1.0-sputm8.0.0-imuse960603-jp = pc-1.0-sputm8.0.0-imuse960603-en]:
-    languages = jp
+    languages = ja
     version = $(NULL)
     file[]: crc = ccbc4bca; size =    468881; name = DIG.EXE
     file[]: crc = c32fc47b; size =     34626; name = VIDEO\DIG.TRS
@@ -530,7 +530,7 @@ end
 // Japanese v1.0 (Windows)
 //
 game[pc-1.0-jp-win = pc-1.0-en-dig95]:
-    languages = jp
+    languages = ja
     file[]: crc = 84085148; size =    402944; name = DIG95.EXE
     file[]: crc = 99a9d874; size =     10805; name = VIDEO\DIGTXT.TRS
     file[]: crc = 955c6b75; size =    262144; name = VIDEO\KANJI16.FNT

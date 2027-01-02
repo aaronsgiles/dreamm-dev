@@ -1044,7 +1044,7 @@ end
 // Japanese FM Towns
 //
 game[fmtowns-jp = fmtowns-base]:
-    languages = jp
+    languages = ja
     version = FM Towns
     launch = D:\MONKEYK.EXP
     anchorfile = MONKEYK.EXP

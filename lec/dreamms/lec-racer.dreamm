@@ -4078,7 +4078,7 @@ end
 // Japanese
 //
 game[pc-1.0-jp = pc-1.0-en]:
-    languages = jp
+    languages = ja
     locale = ja-jp
     file[]: crc = 24b64f20; size =    909312; name = SWEP1RCR.EXE
     file[]: crc = 02776de4; size =    113382; name = RACERJ.LFI

@@ -224,7 +224,7 @@ end
 // Japanese
 //
 game[pc-jp = sfx]:
-    languages = jp
+    languages = ja
     anchorfile = yodesk.exe
     locale = ja-jp
     file[]: crc = 5ac79b1a; size =      1300; name = Yodesk.cnt

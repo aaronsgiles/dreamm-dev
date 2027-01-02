@@ -153,7 +153,7 @@ script[midi]:
             {
                 eip = cpu_lip();
                 ptr = cpu_findmem(eip - size, size * 2, search);
-                if (ptr != 0) echo("Found at " + hexstr(ptr) + "; eip = " + hexstr(eip));
+                if (ptr != -1) echo("Found at " + hexstr(ptr) + "; eip = " + hexstr(eip));
                 if (eip >= ptr && eip < ptr + size)
                 {
                     echo("Detected loop; escaping");
@@ -387,7 +387,7 @@ end
 // Japanese
 //
 game[pc-jp = pc-v1-en]:
-    languages = jp
+    languages = ja
     TIMING_ADDR = 0x2d829c
     file[]: crc = 6e9e6624; size = 14259153; name = DARK.GOB
     file[]: crc = 541cb4c9; size =   585827; name = IMUSE.EXE
@@ -414,7 +414,7 @@ end
 // Korean
 //
 game[pc-kr = pc-v1-en]:
-    languages = kr
+    languages = ko
     TIMING_ADDR = 0x2d80ec
     file[]: crc = f96eac67; size = 14284562; name = DARK.GOB
     file[]: crc = 541cb4c9; size =   585827; name = IMUSE.EXE

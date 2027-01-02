@@ -141,7 +141,7 @@ end
 // Japanese
 //
 game[pc-jp = pc-en-960301]:
-    languages = jp
+    languages = ja
     version = $(NULL)
     locale = ja-jp
     file[]: crc = 21b755d4; size =    264256; name = DESKADV.EXE

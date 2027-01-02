@@ -15,6 +15,7 @@ mips = $(MIPS_386DX_33)
 ramkb = 1024
 rootpath = C:\MONKEY2
 launch = $(rootpath)\$(EXENAME).EXE $(CMDLINE_VIDEO) $(CMDLINE_AUDIO)
+CMDLINE_AUDIO = $(NULL)
 EXENAME = MONKEY2
 UTALKIE = false
 PROTO = false
@@ -495,7 +496,7 @@ end
 // Japanese FM Towns version
 //
 game[fmtowns-jp = fmtowns-base]:
-    languages = jp
+    languages = ja
     version = FM Towns
     anchorfile = MONKEY2.EXP
     anchordepth = 1

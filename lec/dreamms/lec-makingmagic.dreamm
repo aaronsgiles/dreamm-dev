@@ -870,7 +870,7 @@ end
 // Japanese
 //
 game[pc-jp = pc-de, win32-base]:
-    languages = jp
+    languages = ja
     anchorfile = MAGIC.EXE
     launch = D:\DATA\MKGMAGIC.EXE
     file[]: crc = acfb2dc9; size =    276992; name = MAGIC.EXE

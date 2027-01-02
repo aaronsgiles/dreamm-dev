@@ -309,7 +309,7 @@ end
 // Windows version (Japan)
 //
 game[pc-jp = pc-world]:
-    languages = jp
+    languages = ja
     locale = ja-jp
     JAPANESE = 1
     file[]: crc = dc4be7d3; size =  20670026; name = DATA_B08.DAT

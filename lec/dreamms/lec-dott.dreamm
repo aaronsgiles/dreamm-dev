@@ -16,7 +16,7 @@ ramkb = 4096
 rootpath = C:\DOTT
 EXENAME = TENTACLE
 GMIDI_MISSING = false
-launch = $(rootpath)\$(EXENAME).EXE $(CMDLINE_VIDEO) $(CMDLINE_AUDIO) $(CMDLINE_DIGITAL)
+launch = $(rootpath)\$(EXENAME).EXE $(CMDLINE_AUDIO) $(CMDLINE_DIGITAL)
 videohw = vga
 filter = lucasarts, adventure
 
