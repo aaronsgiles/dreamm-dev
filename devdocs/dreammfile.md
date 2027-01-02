@@ -544,7 +544,7 @@ Below is a description of each type:
 
 All variant objects must have a bracketed id.
 
-Variant objects can contain both [System Properties](#system-properties) and user-defined properties, which take precedence over properties in the __[desc](desc-objects)__ object.
+Variant objects can contain both [System Properties](#system-properties) and user-defined properties, which take precedence over properties in the __[desc](#desc-objects)__ object.
 If a __game__ or __demo__ variant has one or more __addon__ variants applied, then the properties in the addons take precedence over properties in the base variant.
 
 Apart from properties, variants must contain one or more __[file](#file-objects)__ objects.
